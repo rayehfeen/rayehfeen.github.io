@@ -1,0 +1,64 @@
+rules_version = '2';
+// Paste this in the Firebase console: Firestore Database, then Rules, then Publish.
+// The limits are the same as in public/js/core/cafe.js. Change both together.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function had() { return exists(/databases/$(database)/documents/seats/$(request.auth.uid)); }
+    function has() { return existsAfter(/databases/$(database)/documents/seats/$(request.auth.uid)); }
+    function owner() { return signedIn() && exists(/databases/$(database)/documents/owners/$(request.auth.uid)); }
+
+    // How many seats are taken, and whether the café is open. A seat and the count change together or not at all.
+    match /cafe/door {
+      allow read: if true;
+      allow create: if signedIn() && !had() && has() && request.resource.data == {'seats': 1, 'open': false};
+      allow update: if (owner() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['open']) && request.resource.data.open is bool)
+        || (signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seats'])
+          && ((!had() && has() && request.resource.data.seats == resource.data.seats + 1)
+            || (had() && !has() && request.resource.data.seats == resource.data.seats - 1)));
+    }
+
+    // A seat holds two times and nothing else: when it was taken, and when its owner last posted.
+    match /seats/{uid} {
+      function mine() { return signedIn() && request.auth.uid == uid; }
+      function count() { return get(/databases/$(database)/documents/cafe/door).data.seats; }
+      function countAfter() { return getAfter(/databases/$(database)/documents/cafe/door).data.seats; }
+      allow get: if mine() || owner();
+      allow create: if mine() && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time
+        && (!exists(/databases/$(database)/documents/cafe/door) || countAfter() == count() + 1);
+      allow update: if mine() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['last']) && request.resource.data.last == request.time;
+      allow delete: if mine() && countAfter() == count() - 1;
+    }
+
+    // Owners are added by hand in the console, never from the site.
+    match /owners/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /posts/{id} {
+      function clean(s) {
+        return !s.lower().matches('[\\s\\S]*(https?:|www[.]|wa[.]me|t[.]me|bit[.]ly|[.]com|@)[\\s\\S]*') && !s.matches('[\\s\\S]*[0-9٠-٩]{9}[\\s\\S]*');
+      }
+      // Half a minute between two posts from the same person.
+      function paced() {
+        let before = get(/databases/$(database)/documents/seats/$(request.auth.uid)).data;
+        let after = getAfter(/databases/$(database)/documents/seats/$(request.auth.uid)).data;
+        return after.last == request.time && (!('last' in before) || request.time > before.last + duration.value(30, 's'));
+      }
+      function written(p) {
+        return p.keys().hasOnly(['by', 'nick', 'text', 'topic', 'to', 'state', 'at']) && p.by == request.auth.uid && p.state == 'waiting' && p.at == request.time
+          && p.nick is string && p.nick.size() >= 2 && p.nick.size() <= 20 && clean(p.nick)
+          && p.text is string && p.text.size() >= 8 && p.text.size() <= 500 && clean(p.text)
+          && p.topic in ['question', 'story', 'papers', 'together']
+          && p.to is string && (p.to == '' || exists(/databases/$(database)/documents/posts/$(p.to)));
+      }
+      allow read: if resource.data.state == 'up' || (signedIn() && resource.data.by == request.auth.uid) || owner();
+      allow create: if signedIn() && had() && get(/databases/$(database)/documents/cafe/door).data.open == true && written(request.resource.data) && paced();
+      // The owner decides. Anyone with a seat can report a post, which hides it until the owner looks. What the owner has settled stays up.
+      allow update: if (owner() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state', 'settled']))
+        || (signedIn() && had() && resource.data.state == 'up' && request.resource.data.state == 'reported'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state']) && resource.data.get('settled', false) == false);
+      allow delete: if owner() || (signedIn() && resource.data.by == request.auth.uid);
+    }
+  }
+}

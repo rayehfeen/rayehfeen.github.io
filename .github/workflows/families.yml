@@ -1,0 +1,33 @@
+# Every Sunday: read the EU's list of joint master's, and drop each closing day whose sentence is no longer on its page.
+# The next morning's run of station.yml builds, tests and publishes what this one saves.
+name: Read the lines
+on:
+  schedule:
+    - cron: '17 2 * * 0'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: families
+  cancel-in-progress: false
+jobs:
+  families:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm run families
+      # A list that breaks the tests is not saved.
+      - run: npm run build
+      - run: npm test
+      - name: Keep the list
+        run: |
+          git add public/data/families.json tools/families/erasmus-facts.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=station -c user.email=station@localhost commit -m "This week's lines"
+          git checkout -- .
+          git -c user.name=station -c user.email=station@localhost pull --rebase
+          git push

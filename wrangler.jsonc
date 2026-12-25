@@ -1,0 +1,10 @@
+// How Cloudflare runs the site. Before the first publish: create the BOX storage and the SALT secret (see README).
+{
+  "name": "rayehfeen",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"], "not_found_handling": "404-page" },
+  "ai": { "binding": "AI" },
+  "kv_namespaces": [{ "binding": "BOX", "id": "PUT-THE-STORAGE-ID-HERE" }],
+  "vars": { "MODEL": "@cf/google/gemma-4-26b-a4b-it", "DAILY_EACH": "5", "DAILY_ALL": "400" }
+}

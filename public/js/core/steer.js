@@ -1,0 +1,121 @@
+// Steering. The robot brings hundreds of ads; a student should meet a few that make sense, each with its reason.
+// These ads were not checked by us, so nothing here ever says "you may apply".
+import { MAJOR_GROUPS, MAJORS } from './majors.js';
+import { regionOf, yours, HIDDEN } from './browse.js';
+import { money } from './money.js';
+import { plain } from './plain.js';
+
+const GROUP_FIELD = ['health', 'science', 'engineering', 'computing', 'agriculture', 'business', 'humanities'];
+// Majors that are at home in a second field.
+const ALSO = { 'computer-eng': ['computing'], 'biomedical-eng': ['health'], bioinformatics: ['science', 'health'], maths: ['computing', 'business'], statistics: ['computing', 'business'], 'information-systems': ['business'], 'food-science': ['science'], agriculture: ['science'], pharmacy: ['science'], 'medical-lab': ['science'], 'public-health': ['humanities'], psychology: ['health'], politics: ['humanities'], law: ['humanities'], media: ['business'], tourism: ['business'], biochemistry: ['health'], biotech: ['health'], 'industrial-eng': ['business'], environment: ['engineering'] };
+const fieldsFor = (major) => { const g = MAJOR_GROUPS.findIndex(([, , list]) => list.some(([id]) => id === major)); return GROUP_FIELD[g] ? [GROUP_FIELD[g], ...(ALSO[major] ?? [])] : []; };
+
+const TONGUE = {
+  de: /\((?:m\/w\/d|w\/m\/d|d\/m\/w|w\/m\/div\.?|m\/f\/d gern)\)|\b(praktik\w+|werkstudent\w*|abschlussarbeit|studentische|im bereich)\b/i,
+  fr: /\b(h\/f|f\/h|stagiaires?|alternance|alternante?|chargée?)\b|^stage\b/i,
+  es: /\b(becari[oa]s?|prácticas|pasante|practicante)\b/i, pt: /\b(estagi[aá]ri[oa]s?|estágio|volunt[aá]ri[oa]s?)\b/i, it: /\b(tirocini?o?|stagista)\b/i, tr: /\bstajyer\b/i, zh: /[\u4e00-\u9fff]/,
+};
+/** What the title itself asks for: the language it is written in, and the degree it names. */
+export function asksFor(title) {
+  const has = (re) => re.test(title);
+  const levels = [has(/\b(b\.?s\.?c?|bachelor'?s?|undergrad\w*)\b/i) && 'bachelor', has(/\b(m\.?s\.?c?|master'?s?|mba)\b/i) && 'master', has(/\b(ph\.?d|doctoral)\b/i) && 'phd'].filter(Boolean);
+  return { langs: Object.keys(TONGUE).filter((k) => has(TONGUE[k])).slice(0, 1), levels };
+}
+const RANK = { bachelor: 0, graduate: 0.5, master: 1, mastered: 1.5, phd: 2 };
+const NEED = { bachelor: 0, master: 1, phd: 2 };
+
+const DAY = 86400e3;
+const daysTo = (iso, today) => Math.ceil((Date.parse(iso) - today) / DAY);
+const over = (item, today) => Boolean(item.closes) && item.closes < today.toISOString().slice(0, 10);
+/** Kinds that take every major when their title names none. */
+const WIDE = ['scholarship', 'masters', 'volunteer'];
+const GOALS = { scholarship: ['masters', 'fellowship'] };
+
+/** @returns { score, why, visa } or null when the ad itself rules the student out */
+export function fitOf(item, { card, filters, today = new Date() }) {
+  if (!card) return null;
+  const why = [];
+  let score = 0;
+  if (filters.kinds.length && !(GOALS[item.kind] ?? [item.kind]).some((k) => filters.kinds.includes(k))) return null;
+  if (item.only && card.nationality && !item.only.includes(card.nationality)) return null;
+  const { langs, levels } = asksFor(item.title);
+  if (langs.length && !langs.some((l) => card.languages?.includes(l))) return null;
+  if (['internship', 'research'].includes(item.kind) && levels.length && RANK[card.level] < Math.min(...levels.map((l) => NEED[l])) - (card.level === 'graduate' ? 0.5 : 0)) return null;
+
+  const mine = fieldsFor(card.major);
+  const at = mine.findIndex((x) => item.fields?.includes(x));
+  if (at >= 0) { score += at ? 3 : 5; why.push('field'); }
+  // Another field is not for this student. No field at all suits everyone only when it is not a job at a desk somewhere.
+  else if (mine.length && (item.fields?.length || !WIDE.includes(item.kind))) return null;
+  else if (!item.fields?.length) why.push('every');
+
+  const home = item.country && [card.nationality, card.study].includes(item.country);
+  const world = item.src === 'un';
+  if (home) { score += 4; why.push('near'); }
+  // "Remote" at a company often means inside its own country.
+  else if (item.remote) { score += item.country ? 1 : 3; why.push('remote'); }
+  else if (item.country && filters.regions.length + filters.countries.length) {
+    if (!filters.countries.includes(item.country) && !filters.regions.includes(regionOf(item.country))) return null;
+    score += 2; why.push('place');
+  }
+  if (world) { score += 2; why.push('world'); }
+  if (item.news) score += 2;
+  if (item.only) { score += 3; why.push('yours'); }
+  const visa = !home && !world && !item.news && !(item.remote && !item.country);
+  if (visa) score -= 1;
+  if (item.closes) { score += 1; if (daysTo(item.closes, today) <= 10) why.push('closing'); }
+  score -= Math.min(2, Math.max(0, -daysTo(item.posted ?? item.seen, today)) / 30);
+  return { score, why, visa };
+}
+
+/** At most two from one organisation in every six, as far as the list allows. */
+function spread(list) {
+  const wait = [...list];
+  const out = [];
+  while (wait.length) {
+    const lately = out.slice(-5).map((x) => x.item.org);
+    const i = wait.findIndex((x) => lately.filter((o) => o === x.item.org).length < 2);
+    out.push(...wait.splice(Math.max(0, i), 1));
+  }
+  return out;
+}
+
+const words = (item) => plain(`${item.title} ${item.org} ${item.place ?? ''}`);
+/** @returns [{ item, fits }] best first. Without `all`, only those that suit the student. */
+export function arrivals(items, { card, filters, today = new Date(), all = false, kind = '', text = '' }) {
+  const asked = plain(text).split(/\s+/).filter(Boolean);
+  const open = items.filter((x) => !HIDDEN.includes(x.kind) && !over(x, today) && (!kind || x.kind === kind) && asked.every((w) => words(x).includes(w)));
+  // Picking a kind on the board is a newer wish than the one made at the ticket window.
+  const wish = kind ? { ...filters, kinds: [] } : filters;
+  const seen = open.map((item) => ({ item, fits: fitOf(item, { card, filters: wish, today }) }));
+  const good = seen.filter((x) => x.fits).sort((a, b) => b.fits.score - a.fits.score || (b.item.posted ?? '').localeCompare(a.item.posted ?? ''));
+  return [...spread(good), ...(all ? seen.filter((x) => !x.fits) : [])];
+}
+
+const cost = (r) => (r.verdict === 'on' ? 0 : r.missing.length) + r.rules.filter((x) => ['ask', 'card'].includes(x.state)).length;
+const when = (r) => (r.programme.deadline ? Date.parse(r.programme.deadline) : Infinity);
+/** Three rides to start with: the least work, the best paid from another line, and something that just came in. */
+export function picks(results, fresh) {
+  const wait = (r) => (r.notOpenYet ? 1 : 0);
+  const line = [...results].sort((a, b) => wait(a) - wait(b) || cost(a) - cost(b) || yours(b) - yours(a) || (when(a) === when(b) ? 0 : when(a) - when(b)));
+  const easy = line[0];
+  const paid = line.filter((r) => r !== easy && money(r.programme) === 'full');
+  const dream = paid.find((r) => r.programme.kind !== easy.programme.kind) ?? paid[0];
+  return [easy && { why: 'easy', result: easy }, dream && { why: 'dream', result: dream }, fresh[0] && { why: 'new', ...fresh[0] }].filter(Boolean);
+}
+
+const WHAT = { internship: 'internship', research: 'undergraduate research internship', masters: "master's scholarship", fellowship: 'fellowship for students', volunteer: 'volunteer' };
+/** Ready-made searches on sites a robot may not read. They get the subject, never the student. */
+export function elsewhere({ card, filters }) {
+  const major = card?.major && card.major !== 'other' ? MAJORS.get(card.major).en : '';
+  const kind = WHAT[filters.kinds[0]] ? filters.kinds[0] : 'internship';
+  const q = encodeURIComponent([major, WHAT[kind]].filter(Boolean).join(' '));
+  return [
+    { id: 'linkedin', name: 'LinkedIn', url: `https://www.linkedin.com/jobs/search/?keywords=${q}` },
+    { id: 'google', name: 'Google', url: `https://www.google.com/search?q=${q}%20fully%20funded%202027` },
+    { id: 'euraxess', name: 'EURAXESS', url: 'https://euraxess.ec.europa.eu/jobs/search' },
+    { id: 'unv', name: 'UN Volunteers', url: 'https://app.unv.org/' },
+    { id: 'solidarity', name: 'European Solidarity Corps', url: 'https://youth.europa.eu/solidarity/young-people/volunteering_en' },
+    { id: 'wuzzuf', name: 'Wuzzuf', url: `https://wuzzuf.net/search/jobs/?q=${q}` },
+  ];
+}

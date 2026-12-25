@@ -1,0 +1,33 @@
+/* The station: turquoise, sign yellow, leaving red, black and white. Pink paper and violet ink only when papers are judged. */
+@font-face{font-family:Rakkas;src:url(../fonts/rakkas-arabic-400-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Rakkas;src:url(../fonts/rakkas-latin-400-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0000-00FF,U+2010-2027,U+20AC}
+@font-face{font-family:Cairo;font-weight:200 1000;src:url(../fonts/cairo-arabic-wght-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:200 1000;src:url(../fonts/cairo-latin-wght-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0000-00FF,U+2010-2027,U+20AC}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:500;src:url(../fonts/noto-naskh-arabic-arabic-500-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:700;src:url(../fonts/noto-naskh-arabic-arabic-700-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:500;src:url(../fonts/noto-naskh-arabic-latin-500-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0000-00FF,U+2010-2027,U+20AC}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:700;src:url(../fonts/noto-naskh-arabic-latin-700-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0000-00FF,U+2010-2027,U+20AC}
+@font-face{font-family:'Reem Kufi';font-weight:700;src:url(../fonts/reem-kufi-arabic-700-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Reem Kufi';font-weight:700;src:url(../fonts/reem-kufi-latin-700-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0000-00FF}
+:root{color-scheme:light;--teal:#0B6E6D;--sign:#FFD23F;--red:#D62718;--ink:#000;--road:#DFEBE9;--pink:#FFC9D6;--violet:#4B1FA6;--night:#1E1440;--sign-face:Rakkas,serif;--read:Cairo,'Segoe UI',Tahoma,sans-serif;--paper:'Noto Naskh Arabic',serif;--stamp:'Reem Kufi',sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:500 1rem/1.6 var(--read)}
+h1,h2,h3{margin:0;font-family:var(--sign-face);font-weight:400;line-height:1.16;text-wrap:balance}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--red);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.25rem;padding:.4rem 1.25rem;border:0;background:var(--red);color:#fff;font-weight:800;font-size:1.06rem;line-height:1.35;text-decoration:none;text-align:center}
+.btn:hover{background:#000;color:#fff}
+.btn.go{background:var(--teal)}.btn.go:hover{background:#000}
+.btn.sign{background:var(--sign);color:#000}.btn.sign:hover{background:#000;color:var(--sign)}
+.btn.line{background:#fff;color:#000;border:2px solid #000}.btn.line:hover{background:#000;color:#fff}
+.btn[disabled]{background:#cfcfcf;color:#333;cursor:default}
+.arm{transition:transform .7s cubic-bezier(.3,1.25,.5,1)}
+@media (prefers-reduced-motion:reduce){.arm{transition:none}}
+.toast{position:fixed;z-index:40;bottom:5.4rem;inset-inline:1rem;margin:auto;width:fit-content;max-width:min(32rem,calc(100% - 2rem));background:#000;color:#fff;border:3px solid var(--sign);padding:.6rem 1.1rem;font-weight:700;display:flex;align-items:center;gap:1.1rem}.toast:empty{display:none}.toast button{border:0;background:var(--sign);color:#000;font-weight:800;min-height:2.75rem;padding:0 1rem;white-space:nowrap}
+.square[aria-pressed=false] .i-snow{opacity:.55}

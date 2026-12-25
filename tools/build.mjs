@@ -1,0 +1,42 @@
+// Writes the website pages, the app's name card and the offline part. Run after changing settings or data: npm run build
+import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { SETTINGS as KEPT } from '../public/js/settings.js';
+import { homePage, privacyPage, lostPage, appPolicy } from './site.mjs';
+import { expand } from '../public/js/core/family.js';
+
+// The daily robot knows the public address before anyone has written it in the settings.
+const SETTINGS = { ...KEPT, url: KEPT.url ?? (process.env.SITE_URL || null) };
+const at = (p) => new URL(`../public/${p}`, import.meta.url);
+const put = async (p, s) => { await mkdir(new URL('./', at(p)), { recursive: true }); await writeFile(at(p), s); };
+const { programmes, updated } = JSON.parse(await readFile(at('data/programmes.json'), 'utf8'));
+const fresh = JSON.parse(await readFile(at('data/fresh.json'), 'utf8').catch(() => 'null'));
+const today = new Date();
+const rides = expand(programmes, JSON.parse(await readFile(at('data/families.json'), 'utf8').catch(() => '{}')).families, today);
+
+for (const lang of ['ar', 'en']) {
+  const dir = lang === 'ar' ? '' : 'en/';
+  await put(`${dir}index.html`, homePage({ lang, settings: SETTINGS, programmes, rides, updated, fresh, today }));
+  await put(`${dir}privacy/index.html`, privacyPage({ lang, settings: SETTINGS }));
+}
+await put('404.html', lostPage({ settings: SETTINGS }));
+await put('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /api/\n');
+await put('manifest.webmanifest', `${JSON.stringify({
+  id: './app/', name: `${SETTINGS.name.ar} | ${SETTINGS.name.en}`, short_name: SETTINGS.name.ar, description: SETTINGS.tagline.ar, lang: 'ar', dir: 'rtl',
+  start_url: './app/', scope: './', display: 'standalone', background_color: '#0B6E6D', theme_color: '#0B6E6D', categories: ['education'],
+  icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'icons/mask-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }],
+}, null, 2)}\n`);
+
+// The app's own page carries the name before its code runs.
+const app = await readFile(at('app/index.html'), 'utf8');
+await put('app/index.html', app.replace(/<title>.*?<\/title>/, `<title>${SETTINGS.name.ar}</title>`).replace(/(<meta http-equiv="Content-Security-Policy" content=")[^"]*/, (_, tag) => tag + appPolicy(SETTINGS.firebase, SETTINGS.url)));
+
+const KEEP = ['app', 'css', 'data', 'fonts', 'js'];
+const files = (await Promise.all(KEEP.map(async (d) => (await readdir(at(d), { recursive: true, withFileTypes: true })).filter((f) => f.isFile()).map((f) => `${f.parentPath}/${f.name}`.replaceAll('\\', '/').split('/public/').pop()))))
+  .flat().filter((f) => f !== 'js/site.js' && f !== 'css/site.css').concat(['icons/icon.svg', 'icons/icon-192.png', 'manifest.webmanifest']).sort();
+const template = await readFile(new URL('./sw.template.js', import.meta.url), 'utf8');
+const hash = createHash('sha256').update(template);
+for (const f of files) hash.update(f).update(await readFile(at(f)));
+const plan = (await readFile(at('js/core/plan.js'), 'utf8')).replace(/^export /gm, '');
+await put('sw.js', template.replace('/*VERSION*/', () => hash.digest('hex').slice(0, 12)).replace('/*FILES*/', () => files.map((f) => `'${f.replace(/index\.html$/, '')}'`).join(', ')).replace('/*PLAN*/', () => plan));
+console.log(`Built 5 pages and an offline copy of ${files.length} files.`);

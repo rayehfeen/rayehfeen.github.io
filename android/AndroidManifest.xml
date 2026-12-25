@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.mawqaf.station">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <!-- allowBackup is off because the app promises that answers never leave the phone. -->
+  <application android:label="@string/name" android:icon="@mipmap/icon" android:theme="@style/App" android:supportsRtl="true" android:allowBackup="false" android:dataExtractionRules="@xml/keep" android:usesCleartextTraffic="false">
+    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+      android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|locale|layoutDirection">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+    <service android:name=".Reminders" android:exported="true" android:permission="android.permission.BIND_JOB_SERVICE" />
+    <provider android:name=".Files" android:authorities="app.mawqaf.station.files" android:exported="false" android:grantUriPermissions="true" />
+  </application>
+</manifest>

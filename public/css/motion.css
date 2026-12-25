@@ -1,0 +1,52 @@
+/* Everything that moves, in one place. Things move when they arrive or when they are touched, then they rest. */
+/* Snow: the flakes hang over the screen, the heaps lie on the page, under anything that opens */
+.snowsky{position:fixed;inset:0;z-index:28;overflow:hidden;contain:strict;pointer-events:none}.snowlie{position:absolute;top:0;left:0;z-index:19;pointer-events:none}
+.heap{position:absolute;top:0;left:0;display:block}.flake{position:absolute;top:-4px;left:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #7FA9BE}[data-sky=night] .flake{box-shadow:none}
+
+/* Christmas: a string of lights, a hat on the bus, bulbs that take turns */
+[data-feast] .topbar::after,[data-feast] .hero::before{content:'';position:absolute;z-index:3;inset-inline:0;height:2.1rem;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='34'%3E%3Cpath d='M0 3Q60 20 120 3T240 3' fill='none' stroke='%23000' stroke-width='3'/%3E%3Cg stroke='%23000' stroke-width='2.5'%3E%3Cpath d='M21 9l8 2-2 13q-5 5-9 0z' fill='%23D62718'/%3E%3Cpath d='M56 13h9l1 12q-5 6-11 0z' fill='%23FFD23F'/%3E%3Cpath d='M92 11l8-2 3 13q-4 6-10 1z' fill='%23fff'/%3E%3Cpath d='M141 9l8 2-2 13q-5 5-9 0z' fill='%2386D0F0'/%3E%3Cpath d='M176 13h9l1 12q-5 6-11 0z' fill='%23D62718'/%3E%3Cpath d='M212 11l8-2 3 13q-4 6-10 1z' fill='%23FFD23F'/%3E%3C/g%3E%3C/svg%3E") 0 0/240px 34px repeat-x}
+[data-feast] .topbar::after{top:100%}[data-feast] .hero::before{top:0}[data-feast] .hero .top{padding-top:2.2rem}[data-feast] .head h1{padding-top:.6rem}
+[data-feast] :is(.yard-bus,.busat:first-child)::before{content:'';position:absolute;z-index:1;top:0;translate:0 -74%;inset-inline-start:4%;width:44%;aspect-ratio:120/84;transform:rotate(-9deg);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 84'%3E%3Cg stroke='%23000' stroke-width='4' stroke-linejoin='round'%3E%3Cpath d='M12 62Q22 8 66 6Q100 6 106 40L92 34Q96 48 98 62Z' fill='%23D62718'/%3E%3Crect x='4' y='56' width='104' height='22' rx='11' fill='%23fff'/%3E%3Ccircle cx='106' cy='44' r='11' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.busat{position:relative}[dir=rtl] :is(.yard-bus,.busat:first-child)::before{transform:scaleX(-1) rotate(-9deg)}
+
+/* Santa crosses, then he is gone */
+.santa{position:absolute;z-index:1;left:0;width:clamp(19rem,36vw,33rem);cursor:pointer;animation:fly 17s linear both;will-change:transform}
+.santa svg{display:block;width:100%;height:auto;animation:bob 1.7s ease-in-out infinite alternate}.santa .leg{animation:gallop .42s ease-in-out infinite alternate;transform-origin:20px 44px}.santa .leg.two{animation-direction:alternate-reverse;transform-origin:62px 44px}
+.santa.back{animation-direction:reverse}.santa:hover svg{animation-duration:.5s}
+.gift{position:absolute;z-index:29;width:3rem;margin-left:-1.5rem;pointer-events:none;animation:drop 1.15s cubic-bezier(.5,0,.9,.6) both}
+@keyframes fly{from{transform:translateX(-105%)}to{transform:translateX(calc(100vw + 5%))}}
+@keyframes bob{from{transform:translateY(-.35rem) rotate(-1.2deg)}to{transform:translateY(.4rem) rotate(1.2deg)}}
+@keyframes gallop{from{rotate:14deg}to{rotate:-14deg}}
+@keyframes drop{from{transform:none}85%{opacity:1}to{transform:translateY(17rem) rotate(200deg);opacity:0}}
+
+/* The website: each part arrives the way it would in a station */
+[data-motion] .rank{animation:pullin 1s cubic-bezier(.2,.8,.25,1) both}
+[data-motion] .unseen :is(.stub3,.signpost li,.backbus,.gate2 .arm,.mark,.seats .row,.wifibus,.scam li,.phone,.daily){animation:none!important;opacity:0}
+.seen .stub3{animation:print .7s cubic-bezier(.2,.8,.3,1) both}.seen .stub3:nth-child(2){animation-delay:.12s}.seen .stub3:nth-child(3){animation-delay:.24s}.seen .stub3:nth-child(4){animation-delay:.36s}
+.seen .gate2 .arm{animation:lower .8s cubic-bezier(.4,1.5,.6,1) both}.seen .mark{animation:thump .45s .55s cubic-bezier(.2,.9,.3,1.2) both}.seen .done .mark{animation:thump2 .4s cubic-bezier(.2,.9,.3,1.2) both}.seen .done .gate2 .arm{animation:none}
+.seen .signpost li{animation:swing .7s cubic-bezier(.3,1.5,.5,1) both;transform-origin:78% 50%}.seen .signpost li:nth-child(even){transform-origin:22% 50%}.seen .signpost li:nth-child(n+3){animation-delay:.08s}.seen .signpost li:nth-child(n+5){animation-delay:.16s}.seen .signpost li:nth-child(n+7){animation-delay:.24s}.seen .signpost li:nth-child(n+9){animation-delay:.32s}
+.seen .seats .row{animation:board 1s steps(12) both}.seen .seats li:nth-child(2) .row{animation-delay:.15s}.seen .seats li:nth-child(n+3) .row{animation-delay:.3s}
+.seen .backbus{animation:pullin .9s cubic-bezier(.2,.8,.25,1) both}.seen .phone{animation:settle .7s cubic-bezier(.3,1.4,.5,1) both}
+.seen .wifibus{animation:settle .7s cubic-bezier(.3,1.4,.5,1) both}.seen .waves path{animation:signal 1.5s ease-in-out 5}.seen .waves path:nth-child(2){animation-delay:.2s}.seen .waves path:nth-child(3){animation-delay:.4s}
+.seen .scam li b{animation:thump .35s .3s cubic-bezier(.2,.9,.3,1.2) both}.seen .scam li:nth-child(2) b{animation-delay:.55s}.seen .scam li:nth-child(3) b{animation-delay:.8s}
+@keyframes print{from{clip-path:inset(0 0 100% 0);transform:translateY(-1.2rem)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes lower{from{transform:rotate(-64deg)}to{transform:none}}[dir=rtl] .seen .gate2 .arm{animation-name:lower-ar}@keyframes lower-ar{from{transform:rotate(64deg)}to{transform:none}}
+@keyframes thump{from{opacity:0;scale:1.9}60%{opacity:1;scale:.94}to{scale:1}}@keyframes thump2{from{opacity:0;scale:1.9}60%{opacity:1;scale:.94}to{scale:1}}
+@keyframes swing{from{opacity:0;transform:rotate(-16deg)}35%{opacity:1}to{transform:none}}
+@keyframes board{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}:lang(en) .seen .seats .row{animation-name:board-en}@keyframes board-en{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes pullin{from{translate:var(--from,-60vw) 0}to{translate:0 0}}[dir=rtl] :is(.rank,.backbus,.yard-bus){--from:60vw}
+@keyframes settle{from{opacity:0;translate:0 5rem}to{opacity:1;translate:0 0}}
+@keyframes signal{0%,60%,100%{opacity:1}30%{opacity:.12}}
+
+/* The app: only when a new screen opens, never while someone is ticking papers */
+.enter .yard-bus{animation:pullin .9s cubic-bezier(.2,.8,.25,1) both}
+.enter .pickcard{animation:print .5s cubic-bezier(.2,.8,.3,1) both}.enter .pickbox li:nth-child(2) .pickcard{animation-delay:.09s}.enter .pickbox li:nth-child(3) .pickcard{animation-delay:.18s}
+.enter .arr,.enter .kept li{animation:flap .45s both;transform-origin:50% 0}.enter :is(.arr,.kept li):nth-child(2){animation-delay:.07s}.enter :is(.arr,.kept li):nth-child(3){animation-delay:.14s}.enter :is(.arr,.kept li):nth-child(4){animation-delay:.21s}.enter :is(.arr,.kept li):nth-child(n+5){animation-delay:.28s}
+.enter .bay:first-of-type .ride{animation:print .5s .15s cubic-bezier(.2,.8,.3,1) both}
+.enter .stamp,.restamp .stamp{animation:thump .45s .25s cubic-bezier(.2,.9,.3,1.2) both}.restamp .stamp{animation-delay:0s}.restamp .sheet{animation:shake .25s .2s}
+.enter .roastcard{animation:thump .4s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes shake{25%{translate:-2px 1px}75%{translate:2px -1px}}
+.yard-bus:hover .busfront,.stub3:hover .s-name,.backbus:hover svg{animation:engine .16s linear infinite alternate}@keyframes engine{from{translate:0 0}to{translate:.6px 1.2px}}
+.btn:active,.act:active,.pick:active,.chip:active,.stub3:active,.square:active{translate:0 2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.btn:active,.act:active,.pick:active,.chip:active,.stub3:active,.square:active{translate:none}}
+@media print{.snowsky,.snowlie,.santa,.gift{display:none!important}[data-feast] .topbar::after{content:none}}

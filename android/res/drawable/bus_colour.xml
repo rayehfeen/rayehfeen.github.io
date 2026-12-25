@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The bus of icons/mask-512.png, drawn on Android's 108 grid. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="512" android:viewportHeight="512">
+  <path android:fillColor="#0B6E6D" android:pathData="M139,188Q139,164 163,164H314Q334,164 344,184L374,246Q379,257 379,270V314H139Z" />
+  <path android:fillColor="#FFFFFF" android:pathData="M163,191H223V242H163ZM244,191H304V242H244ZM322,191L349,242H322Z" />
+  <path android:fillColor="#D62718" android:pathData="M139,266H378.5L379,284H139Z" />
+  <path android:fillColor="#000000" android:pathData="M166,317A30,30 0,1 1,226 317A30,30 0,1 1,166 317ZM292,317A30,30 0,1 1,352 317A30,30 0,1 1,292 317Z" />
+</vector>

@@ -1,0 +1,19 @@
+# Every Monday: open the official pages and see whether each quoted sentence is still there.
+# When one is gone this run fails, and GitHub emails the owner. The run's log says which sentence.
+name: Check the facts
+on:
+  schedule:
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm run check-data

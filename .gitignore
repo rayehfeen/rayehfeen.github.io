@@ -1,0 +1,7 @@
+node_modules/
+.superpowers/
+public/_try/
+public/phone.txt
+android/build/
+android/*.apk
+android/*.idsig

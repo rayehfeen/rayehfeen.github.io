@@ -1,0 +1,16 @@
+{
+  "name": "station",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "start": "node tools/serve.mjs",
+    "check-data": "node tools/check-data.mjs",
+    "build": "node tools/build.mjs",
+    "phone-list": "node tools/phone-list.mjs",
+    "android": "node tools/android.mjs",
+    "collect": "node tools/collect.mjs",
+    "families": "node tools/families.mjs"
+  }
+}

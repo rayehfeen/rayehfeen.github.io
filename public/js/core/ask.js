@@ -1,0 +1,100 @@
+// The eight questions asked before anything is suggested. Used by the website's first page and by the app.
+import { KINDS, REGIONS, EMPTY_FILTERS, applyFilters, possible, sortBy } from './browse.js';
+import { cleanSaved } from './mine.js';
+
+export const STEPS = ['goal', 'level', 'major', 'home', 'grade', 'languages', 'place', 'money'];
+export const REQUIRED = ['goal', 'level', 'major'];
+
+const DONE = {
+  goal: (d) => d.goals.length > 0,
+  level: (d) => Boolean(d.card.level),
+  major: (d) => Boolean(d.card.major),
+  home: (d) => Boolean(d.card.nationality || d.card.study),
+  grade: (d) => Boolean(d.card.gpa),
+  languages: (d) => (d.card.languages ?? []).length > 0,
+  place: (d) => d.anywhere || d.regions.length > 0,
+  money: (d) => Boolean(d.money),
+};
+/** What a question needs before a CV may answer it without the student seeing it. */
+const WHOLE = {
+  level: ({ level, year, finish, graduated }) => ({ bachelor: year && finish, master: finish, graduate: graduated, mastered: graduated, phd: true })[level],
+  home: ({ nationality, study }) => nationality && study,
+};
+
+export const isAnswered = (step, draft) => DONE[step](draft);
+export const canPass = (step, draft) => !REQUIRED.includes(step) || isAnswered(step, draft);
+
+const settledByCv = (step, d) => d.fromCv.includes(step) && isAnswered(step, d) && (WHOLE[step] ? Boolean(WHOLE[step](d.card)) : true);
+export const nextStep = (draft, from) => STEPS.slice(STEPS.indexOf(from) + 1).find((s) => !settledByCv(s, draft)) ?? null;
+export const prevStep = (draft, from) => STEPS[STEPS.indexOf(from) - 1] ?? null;
+
+const BLANK = { goals: [], card: {}, regions: [], anywhere: false, money: null, fromCv: [], step: 'goal', studySet: false };
+
+/** A short mark of the card and choices some answers were copied from, to notice when those have changed since. */
+function markOf({ card, filters }) {
+  const f = { ...EMPTY_FILTERS, ...filters };
+  const said = JSON.stringify([card, f.kinds, f.regions, f.money]);
+  let h = 7;
+  for (let i = 0; i < said.length; i++) h = Math.imul(h ^ said.charCodeAt(i), 0x01000193) >>> 0;
+  return h.toString(36);
+}
+
+/** Where the questions start: empty for someone new, the saved answers for someone coming back. */
+export function draftFrom({ card, filters }) {
+  if (!card) return structuredClone(BLANK);
+  const f = { ...EMPTY_FILTERS, ...filters };
+  return { ...structuredClone(BLANK), of: markOf({ card, filters }), studySet: Boolean(card.study), card: structuredClone(card), goals: f.kinds.length ? [...f.kinds] : [...KINDS], regions: [...f.regions], anywhere: !f.regions.length, money: f.money };
+}
+
+/** Answers half done in an earlier visit. @returns null when there is nothing usable */
+export function cleanDraft(d) {
+  if (d === null || typeof d !== 'object' || Array.isArray(d)) return null;
+  const pick = (v, ok) => (Array.isArray(v) ? ok.filter((x) => v.includes(x)) : []);
+  return {
+    goals: pick(d.goals, KINDS), card: cleanSaved({ card: d.card ?? {} }, [])?.card ?? {}, regions: pick(d.regions, REGIONS), anywhere: d.anywhere === true,
+    money: ['full', 'some', 'any'].includes(d.money) ? d.money : null, fromCv: pick(d.fromCv, STEPS), step: STEPS.includes(d.step) ? d.step : 'goal',
+    studySet: d.studySet === true, ...(typeof d.of === 'string' && { of: d.of }),
+  };
+}
+
+/** Where to go on. Answers left half way are dropped once the card or the choices they were copied from have changed. */
+export function resume(state) {
+  const d = cleanDraft(state.draft);
+  return d && (!state.card || d.of === markOf(state)) ? d : draftFrom(state);
+}
+
+/** Most students study at home, so the country follows the nationality until the student picks one. */
+export function pickNationality(draft, code) {
+  const { nationality, study, ...card } = draft.card;
+  const place = draft.studySet ? study : code;
+  return { ...draft, card: { ...card, ...(code && { nationality: code }), ...(place && { study: place }) } };
+}
+
+const STEP_OF = { major: 'major', level: 'level', year: 'level', finish: 'level', graduated: 'level', gpa: 'grade', nationality: 'home', study: 'home', languages: 'languages' };
+/** @param read what the CV said; the student's own answers stay as they are */
+export function fillFromCv(draft, read) {
+  const { papers, about, ...fields } = read;
+  const isEmpty = (v) => v == null || (Array.isArray(v) && !v.length);
+  const added = Object.fromEntries(Object.entries(fields).filter(([k]) => isEmpty(draft.card[k])));
+  return { ...draft, studySet: draft.studySet || Boolean(added.study), card: { ...draft.card, ...added, papers: { ...draft.card.papers, ...papers } }, fromCv: [...new Set([...draft.fromCv, ...Object.keys(added).map((k) => STEP_OF[k]).filter(Boolean)])] };
+}
+
+const KEEPS = { bachelor: ['year', 'finish'], master: ['finish'], graduate: ['graduated'], mastered: ['graduated'], phd: [] };
+const cardOf = ({ card }) => {
+  const out = { ...card, languages: card.languages ?? [], papers: { ...card.papers, letters: card.papers?.letters ?? 0 } };
+  for (const k of ['year', 'finish', 'graduated']) if (!(KEEPS[card.level] ?? []).includes(k)) delete out[k];
+  return out;
+};
+const filtersOf = (d) => ({ ...EMPTY_FILTERS, kinds: d.goals.length === KINDS.length ? [] : [...d.goals], regions: d.anywhere ? [] : [...d.regions], money: d.money ?? 'any' });
+export const finish = (draft) => ({ card: cardOf(draft), filters: filtersOf(draft) });
+
+/** Nobody sees a suggestion before answering. A single programme opened by its link was asked for by name. */
+export const needsAsking = (screen, { card }) => !card && screen !== 'check';
+
+export const stillPossible = (programmes, draft, today) => applyFilters(possible(programmes, cardOf(draft), today), filtersOf(draft));
+/** Real places for the bus signs, once the student has said enough for them to mean something. */
+export function signs(programmes, draft, today, many = 4) {
+  if (!REQUIRED.every((s) => isAnswered(s, draft))) return [];
+  const seen = new Set();
+  return sortBy(stillPossible(programmes, draft, today), 'fit').filter((r) => !seen.has(r.programme.city.en) && seen.add(r.programme.city.en)).slice(0, many);
+}

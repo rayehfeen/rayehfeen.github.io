@@ -1,0 +1,127 @@
+// The public website, written once per language from the same data the app uses.
+import { html } from '../public/js/ui/dom.js';
+import { shortDate, num } from '../public/js/ui/words.js';
+import { talk, count } from '../public/js/ui/talk.js';
+import { askView, rankView, freshUi } from '../public/js/ui/ask.js';
+import { skyline, busBack, busFront, wifiBus, busMark, saying, teaTray } from '../public/js/ui/art.js';
+import { icon } from '../public/js/ui/bits.js';
+import { after } from '../public/js/settings.js';
+import { draftFrom } from '../public/js/core/ask.js';
+import { KINDS, shown } from '../public/js/core/browse.js';
+import { judge } from '../public/js/core/check.js';
+import { money } from '../public/js/core/money.js';
+import { countryName } from '../public/js/core/countries.js';
+
+const T = {
+  ar: {
+    other: 'English', snow: 'التلج والزينة', nav: ['الخطوط', 'لجنة الورق', 'جوازك', 'خط الواي فاي', 'التطبيق'], soon: 'قريبًا', h1: 'رايح فين؟',
+    sub: 'قول لنا إنت مين الأول. بعدها نوريك تركب إيه، وورقك ناقص إيه.', about: 'تدريب وبحث علمي وماجستير وزمالات وتطوّع: جاوب على ٨ أسئلة وشوف تركب أنهي فرصة، وورقك ناقص إيه. مجاني ومن غير حساب.',
+    note: 'مجاني، ومن غير حساب، وإجاباتك مابتخرجش من جهازك.', again: 'ليك كارنيه هنا.', againGo: 'ادخل الموقف',
+    lines: 'خمس خطوط بيطلعوا من هنا', linesP: 'مش هنقترح عليك اسم قبل ما نعرفك. اختار خط وابدأ منه.', ready: (n) => count(n, 'برنامج واحد', 'برنامجين', 'برامج', 'برنامج'), start: 'ابدأ من هنا',
+    kinds: { internship: ['من شهر لسنة', 'شركة أو منظمة دولية، ومنح تكنولوجيا مجانية في مصر.'], research: ['من شهر لـ٣ شهور', 'صيف في معمل جامعة كبيرة، وأغلبهم بيدفعوا السكن والتذكرة.'], masters: ['سنة أو سنتين', 'بعد البكالوريوس، ومنهم اللي بيدفع السكن والمصروف كمان.'], fellowship: ['من أسبوع لسنة', 'برنامج قيادة أو قمة شباب، ومنهم في جامعتك.'], volunteer: ['من أسبوع لسنة', 'مزرعة أو بطولة كورة أو موقع أثري. وفيه اللي بتعمله من سريرك.'] },
+    daily: (ads, lists) => `والجديد بيوصل كل يوم: لفّينا على ${num(lists, 'ar')} قايمة ولقينا ${num(ads, 'ar')} إعلان.`, dailyP: 'مش هنرميهم عليك. بنوريك ٦ على مقاسك، والباقي لو طلبته.', dailyGo: 'شوف اللي لسه واصل',
+    h2: 'نوقّفك هنا أحسن ما يرفضوك هناك', p2: 'بنراجع شروط البرنامج سطر سطر، ونقولك الورقة الناقصة وميعادها. ولو صفحتهم مش كاتبة حاجة، بنقولك اسأل الأول.',
+    sheet: 'مثال: رايح أوكيناوا؟ ورّيني ورقك', papers: ['بيان الدرجات', 'CV', 'جواب توصية', 'خطاب شخصي'], have: 'معايا', missing: 'ناقص', full: 'ورقك كامل', short: 'ورقك ناقص', try: 'جرّب: كمّل الورق', undo: 'رجّع الورق ناقص',
+    pass: 'جوازك بيفرق', passP: 'فيه منح لجنسيات معينة بس. عشان كده بنسأل عن جنسيتك والبلد اللي بتدرس فيها، حتى لو إنت بره بلدك.', py: 'خط الواي فاي', pyP: 'شغل أونلاين من غير مواصلات. المحطة الوحيدة: بيتك.', pyScam: 'وعلى أوله كمين للنصابين', pyRules: [['عايزين منك فلوس عشان يشغّلوك', 'يقف'], ['"كلّمنا على الواتساب" ومفيش اسم شركة', 'يقف'], ['شغل واضح، وعقد، وطريقة دفع معروفة', 'يعدّي']], pyWait: 'لسه بندوّر على باسورد الواي فاي. الخط هيفتح قريب.', pyNow: 'لحد ما يفتح: تطوّع من البيت',
+    passNote: (n) => `عدد البرامج المفتوحة لكل جنسية، من ${num(n, 'ar')} برنامج راجعناهم.`,
+    h3: 'الأجرة على مين؟', fareP: (d) => `بنكتب اللي في صفحاتهم الرسمية بس. لو مش مكتوب مين بيدفع، مابنسمّيهاش منحة. آخر مراجعة ${d}.`, fares: { full: ['عليهم كلها', 'المصاريف والسكن والمصروف'], part: ['جزء عليهم', 'والباقي عليك'], none: ['عليك', 'من غير مرتب ولا سكن'], home: ['مفيش أجرة', 'من بيتك'], ask: ['مش كاتبين', 'لازم تسأل الأول'] },
+    back: 'حفلة التبّاع', another: 'عربية تانية', roast: 'خلّي التبّاع يحفّل عليك', roastP: 'التبّاع بيقرا كارنيهك ويقولك اللي صحابك مكسوفين يقولوه: ورقك فين، ومأجّل ليه. وفي آخر كل نكتة حل.',
+    cafe: 'القهوة', cafeH: 'قهوة الموقف', cafeP: 'اسأل واحد راح قبلك، أو احكي اتقبلت إزاي. كل بوست بيتقري قبل ما ينزل.', cafeSeat: 'الكرسي مجاني، ومش لازم لأي حاجة تانية في الموقع.', cafeGo: 'ادخل القهوة',
+    h4: 'خدها معاك', p4: 'نفس الموقف على شاشة موبايلك، بيفتح من غير نت وبيفكّرك بالمواعيد. وبيحدّث نفسه لوحده.', install: 'ثبّته من المتصفح', open: 'افتح التطبيق', android: 'نزّل تطبيق أندرويد', androidWhy: 'بعد التنزيل افتح الملف واضغط تثبيت. موبايلك هيسأل الأول عشان التطبيق نازل من موقعنا، مش من المتجر.',
+    iphone: 'على الآيفون: افتح الموقع في سفاري، اضغط مشاركة، وبعدها إضافة إلى الشاشة الرئيسية.', others: 'من غير ملف على أندرويد: افتح قايمة كروم، واختار "تثبيت التطبيق".',
+    foot: 'مجاني للطلبة. وأي إعلان مكتوب عليه إعلان.', privacy: 'خصوصيتك', all: 'كل الرحلات', home: 'الرئيسية', allYear: 'طول السنة', lost: 'العربية دي مش هنا', lostP: 'الصفحة اللي بتدوّر عليها مش موجودة. ارجع الموقف.',
+    policy: [['على جهازك بس', 'الـCV بيتقري على جهازك ومش بيتبعت لأي مكان. بنحفظ منه سطور قصيرة على الجهاز عشان رأي التبّاع (زي اسم مشروع أو تدريب)، من غير اسمك ولا رقمك ولا إيميلك. إجاباتك وتقديماتك وملاحظاتك محفوظين في المتصفح ده، وتقدر تمسحهم من صفحة الكارنيه.'], ['تطبيق أندرويد', 'لما تفتحه، بيسأل موقعنا لو فيه نسخة أو فرص أحدث وبينزّلها. مابيبعتش حاجة عنك.'], ['لما تسأل التبّاع', 'لو ضغطت "اسأل"، سؤالك وشروط البرنامج وإنت محقق أنهي شرط، وتخصصك ومرحلتك وورقك، بيتبعتوا لذكاء اصطناعي على سيرفرات Cloudflare. مابنبعتش اسمك، فماتكتبوش في السؤال. ومابنحفظش السؤال ولا الرد.'], ['لما تبلّغ عن غلط', 'بيوصلنا اسم البرنامج والنتيجة اللي ظهرتلك والشروط اللي مش واضحة بس، من غير الكارنيه بتاعك. وبيتمسح بعد ٩٠ يوم.'], ['حد الاستخدام', 'عشان الخدمة تفضل مجانية، بنعدّ عدد أسئلة كل جهاز في اليوم برقم مشفّر بيتغيّر كل يوم وبيتمسح بعد يومين.'], ['لما تبعت رحلة لحد', 'الرسالة فيها اسم البرنامج وميعاده واللينك بس، ومفيهاش حاجة عنك.'], ['لما تبعت لصاحبك "روحوا سوا"', 'اللينك فيه تخصصك وسنتك ولغاتك بس، من غير اسم ولا معدل ولا ورق. اللي معاه اللينك يقدر يشوفهم.'], ['من غير تتبّع', 'مفيش كوكيز، ولا إعلانات بتتابعك، ولا أدوات إحصا.'], ['نسختك المحفوظة', 'صورة الكارنيه فيها إجاباتك وتقديماتك وملاحظاتك في كود. خليها ليك.']],
+  },
+  en: {
+    other: 'عربي', snow: 'Snow and lights', nav: ['The lines', 'Checkpoint', 'Your passport', 'The Wi-Fi Line', 'The app'], soon: 'Coming soon', h1: 'Where to?',
+    sub: 'Tell us who you are first. Then we show you what you can really catch, and which papers are missing.', about: "Internships, research, master's, fellowships and volunteering: answer 8 questions and see which ones you can really catch, and which papers you are missing. Free, no account.",
+    note: 'Free, no account, and your answers never leave your device.', again: 'You have a card here.', againGo: 'Enter the station',
+    lines: 'Five lines leave from here', linesP: 'We name no programme before we know you. Pick a line and start there.', ready: (n) => `${n} programmes`, start: 'Start here',
+    kinds: { internship: ['A month to a year', 'In a company or an international organisation, and free tech grants in Egypt.'], research: ['One to three months', "A summer in a big university's lab. Most pay your housing and flight."], masters: ['One or two years', "After your bachelor's. Some pay your housing and living costs too."], fellowship: ['A week to a year', 'A leadership programme or a youth summit. Some are at your own university.'], volunteer: ['A week to a year', 'A farm, a football cup or a heritage site. Some you can do from your bed.'] },
+    daily: (ads, lists) => `And new ones arrive daily: we went round ${lists} lists and found ${ads} ads.`, dailyP: 'We will not pour them on you. You see six in your size, and the rest if you ask.', dailyGo: 'See what just arrived',
+    h2: 'Better stopped here than rejected there', p2: 'We check the programme rules line by line, then name the missing paper and its deadline. If their page does not say, we tell you to ask first.',
+    sheet: 'Example: headed to Okinawa? Show me your papers', papers: ['Transcript', 'CV', 'One letter', 'Personal statement'], have: 'Got it', missing: 'Missing', full: 'Papers complete', short: 'Papers missing', try: 'Try it: complete the papers', undo: 'Take the papers away',
+    pass: 'Your passport matters', passP: 'Some scholarships are for certain nationalities only. So we ask for your nationality and the country you study in, even if you live abroad.', py: 'The Wi-Fi Line', pyP: 'Online work, no commute. The only stop is home.', pyScam: 'With a checkpoint for scammers', pyRules: [['They want money from you before they hire you', 'Stopped'], ['"Message us on WhatsApp" and no company name', 'Stopped'], ['Clear work, a contract, a payment method you know', 'Passes']], pyWait: 'We are still looking for the password. This line opens soon.', pyNow: 'Until then: volunteer from home',
+    passNote: (n) => `Programmes open to each nationality, out of the ${n} we checked.`,
+    h3: 'Who pays the fare?', fareP: (d) => `We write only what their official pages say. If a page does not say who pays, we never call it funded. Last checked ${d}.`, fares: { full: ['They pay it all', 'Fees, housing and living costs'], part: ['They pay part', 'You pay the rest'], none: ['You pay', 'No salary, no housing'], home: ['No fare', 'From your home'], ask: ['Not written', 'Ask them first'] },
+    back: "The conductor's roast", another: 'Next bus', roast: 'Let the conductor roast you', roastP: 'He reads your card and says what your friends are too shy to say: where are your papers, and why are you postponing. Every joke ends with a fix.',
+    cafe: 'Café', cafeH: 'The station café', cafeP: 'Ask someone who went before you, or tell how you got in. Every post is read before it goes up.', cafeSeat: 'A seat is free, and nothing else on the site needs one.', cafeGo: 'Go into the café',
+    h4: 'Take it with you', p4: 'The same station on your phone. It opens without internet and reminds you of deadlines. It updates itself.', install: 'Install from the browser', open: 'Open the app', android: 'Download for Android', androidWhy: 'Open the file once it downloads and tap Install. Your phone asks first because the app comes from our site, not from the store.',
+    iphone: 'On iPhone: open the site in Safari, tap Share, then Add to Home Screen.', others: 'Android without the file: open the Chrome menu and choose "Install app".',
+    foot: 'Free for students. Every ad is labelled as an ad.', privacy: 'Your privacy', all: 'All rides', home: 'Home', allYear: 'All year', lost: 'No bus on this road', lostP: 'The page you want is not here. Head back to the station.',
+    policy: [['On your device only', 'Your CV is read on your device and is not sent anywhere. A few short lines from it (a project or an internship, say) stay on the device for the conductor\'s opinion, without your name, phone or email. Your answers, applications and notes are kept in this browser, and you can delete them from the Card screen.'], ['The Android app', 'When you open it, it asks our site for a newer version or newer opportunities and downloads them. It sends nothing about you.'], ['When you ask the conductor', 'If you press "Ask", your question, the programme rules and which of them you meet, your major, your stage and your papers go to an AI on Cloudflare servers. We do not send your name, so do not type it in the question. We keep neither the question nor the answer.'], ['When you report a mistake', 'We receive only the programme name, the result you saw and the unclear rules, without your card. It is deleted after 90 days.'], ['Usage limits', 'To keep this free, we count each device\'s questions per day with a scrambled number that changes daily and is deleted after two days.'], ['When you send a ride to a friend', 'The message holds only the programme name, its last day and the link. Nothing about you.'], ['When you send a friend the "Go together" link', 'The link holds your major, year and languages only. No name, grade or papers. Whoever has the link can read those three.'], ['No tracking', 'No cookies, no ads that follow you, no analytics tools.'], ['Your saved copy', 'The card picture holds your answers, applications and notes in its code. Keep it to yourself.']],
+  },
+};
+
+/** What the app's page may talk to. Nothing but this site, until the owner turns sign-in on. */
+export const appPolicy = (firebase, url) => ["default-src 'self'", firebase && "script-src 'self' https://www.gstatic.com https://apis.google.com", firebase && `frame-src https://${firebase.authDomain}`, "img-src 'self' blob: data:", "style-src 'self' 'unsafe-inline'", "worker-src 'self' blob:",
+  `connect-src 'self'${url ? ` ${new URL(url).origin}` : ''}${firebase ? ' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com' : ''}`, "object-src 'none'", "base-uri 'none'", "form-action 'none'"].filter(Boolean).join('; ');
+
+/** Said only while sign-in is on. */
+const SIGNED = {
+  ar: [['لو حجزت كرسي في القهوة', 'تسجيل الدخول اختياري، ومفيش حاجة تانية في الموقع محتاجاه. لما تفتح صفحة القهوة، المتصفح بيكلّم Firebase من جوجل. لو سجّلت، بيتحفظ هناك اسمك وإيميلك وصورتك من الحساب اللي دخلت بيه، وميعاد حجز الكرسي، والبوستات اللي كتبتها بالاسم اللي اخترته. الكارنيه والورق والـCV مابيتبعتوش.'], ['لما تمسح حساب القهوة', 'زرار "مسح الحساب" في صفحة القهوة بيمسح الحساب والكرسي وكل بوستاتك.']],
+  en: [['If you take a seat in the café', 'Signing in is optional, and nothing else on the site needs it. When you open the café page, your browser contacts Google Firebase. If you sign in, it keeps the name, email and picture of the account you used, when you took the seat, and the posts you wrote under the name you chose. Your card, papers and CV are never sent.'], ['When you delete your café account', 'The "Delete my account" button on the café page deletes the account, the seat and all your posts.']],
+};
+
+function shell({ lang, settings, title, about, up, other, body, script }) {
+  const t = T[lang];
+  const name = settings.name[lang];
+  const abs = (path) => settings.url && `${settings.url.replace(/\/$/, '')}/${path}`;
+  return `<!doctype html>\n${html`<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>${title}</title><meta name="description" content="${about}"><meta name="theme-color" content="#0B6E6D">
+<meta property="og:title" content="${title}"><meta property="og:description" content="${about}"><meta property="og:type" content="website">${abs('') && html`<meta property="og:image" content="${abs(`icons/share-${lang}.png`)}"><meta name="twitter:card" content="summary_large_image">`}
+<link rel="alternate" hreflang="${lang === 'ar' ? 'en' : 'ar'}" href="${other}"><link rel="icon" href="${up}icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${up}icons/icon-180.png"><link rel="manifest" href="${up}manifest.webmanifest">
+<link rel="preload" href="${up}fonts/rakkas-${lang === 'ar' ? 'arabic' : 'latin'}-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${up}css/base.css"><link rel="stylesheet" href="${up}css/start.css"><link rel="stylesheet" href="${up}css/site.css"><link rel="stylesheet" href="${up}css/motion.css"></head><body data-app="${up}app/?lang=${lang}">${body}
+<footer class="foot"><div class="wrap"><strong class="name">${name}</strong><p>${t.foot}</p><a href="${up}${lang === 'ar' ? '' : 'en/'}privacy/">${t.privacy}</a></div></footer>${script && html`<div class="toast" id="toast" role="status"></div>`}${script && html`<script type="module" src="${up}js/site.js"></script><script type="module" src="${up}js/start.js"></script>`}</body></html>`}\n`;
+}
+
+// On the Arabic front page the big line is the name itself, so the corner holds only the bus.
+const topBar = (lang, settings, home, other, links, big = '') => html`<div class="wrap top">${big === settings.name[lang] ? html`<a class="name bare" href="${home}" aria-label="${settings.name[lang]}">${busMark()}</a>` : html`<a class="name" href="${home}">${busMark()}${settings.name[lang]}</a>`}<nav>${links}</nav><button class="snowbtn" id="snow" hidden aria-label="${T[lang].snow}" title="${T[lang].snow}">${icon('snow')}</button><a class="swap" href="${other}" lang="${lang === 'ar' ? 'en' : 'ar'}">${T[lang].other}</a></div>`;
+
+const PASSPORTS = ['EG', 'SD', 'PS', 'SY', 'JO', 'MA', 'YE', 'IQ', 'NG', 'IN'];
+const openTo = (programmes, code) => programmes.filter((p) => !judge(p, { nationality: code }, {}).rules.some((r) => r.rule.kind === 'country' && r.rule.of !== 'study' && r.state === 'unmet')).length;
+const SEAT = html`<svg aria-hidden="true" viewBox="0 0 30 34"><path d="M6 2h13q4 0 4 4l1 13h4v7H9Q5 26 4.5 22L3 6q0-4 3-4ZM9 26v6M24 26v6" /></svg>`;
+
+export function homePage({ lang, settings, programmes: every, rides = [], updated, fresh, today }) {
+  const programmes = shown(every);
+  const t = T[lang];
+  const all = talk(lang, false);
+  const up = lang === 'ar' ? '' : '../';
+  const app = `${up}app/?lang=${lang}`;
+  const main = programmes.filter((p) => !p.deadline || new Date(p.deadline) > today);
+  // A line's rides count one by one, so the programme that only describes them does not.
+  const open = [...main.filter((p) => !rides.some((r) => r.of === p.id)), ...rides.filter((p) => !judge(p, null, {}, today).gone)];
+  const draft = draftFrom({ card: null });
+  const of = (k) => open.filter((p) => p.kind === k).length;
+  const pays = (k) => main.filter((p) => money(p) === k).length;
+  const body = html`<header class="hero">${topBar(lang, settings, './', lang === 'ar' ? 'en/' : '../', [...t.nav.map((n, i) => [['lines', 'checkpoint', 'passport', 'wifi', 'app'][i], n]).toSpliced(4, 0, ...(settings.firebase ? [['cafe', t.cafe]] : []))].map(([to, n]) => html`<a href="#${to}">${n}${to === 'wifi' && html`<sup class="soon">${t.soon}</sup>`}</a>`), t.h1)}
+  <div class="wrap lead"><div class="say"><h1>${t.h1}</h1><p class="big">${t.sub}</p><p class="small-note">${t.note}</p><p class="again" id="again" hidden>${t.again} <a class="btn sign" href="${app}#/station">${t.againGo}</a></p></div>
+  <div id="booth">${askView({ draft, lang, her: false, programmes: null, today, ui: freshUi() })}</div></div>
+  <div class="city">${skyline()}</div><div class="wrap"><div class="rank" id="rank">${rankView({ draft, lang, her: false, programmes: null, today, many: 3 })}</div></div><div class="road"></div></header>
+  <main><section id="lines"><div class="wrap"><h2>${t.lines}</h2><p class="big">${t.linesP}</p><div class="tickets3">${KINDS.map((k) => html`<button class="stub3 ${k}" data-goal="${k}"><span class="s-name">${all.kinds[k]}</span><span class="s-text">${t.kinds[k][1]}</span><span class="s-foot"><b>${t.ready(of(k))}</b><span>${t.kinds[k][0]}</span></span><span class="s-go">${t.start}</span></button>`)}</div>${fresh && html`<div class="daily"><div><strong>${t.daily(fresh.items.length, fresh.sources.length)}</strong><p>${t.dailyP}</p></div><a class="btn black" href="${app}#/arrivals">${t.dailyGo}</a></div>`}</div></section>
+  <section class="grey" id="checkpoint"><div class="wrap two"><div><h2>${t.h2}</h2><p class="big">${t.p2}</p><button class="btn black" id="try" aria-pressed="false" data-on="${t.undo}" data-off="${t.try}">${t.try}</button></div>
+  <div id="demo"><div class="gate2"><div class="arm"></div><div class="post"></div></div><div class="sheet2"><div class="pink2"><h3>${t.sheet}</h3><ul>${t.papers.map((p, i) => html`<li><span>${p}</span>${i < 2 ? html`<b>${t.have}</b>` : html`<b class="bad" data-on="${t.have}" data-off="${t.missing}">${t.missing}</b>`}</li>`)}</ul><div class="mark" role="status" data-on="${t.full}" data-off="${t.short}">${t.short}</div></div></div></div></div></section>
+  <section class="night" id="passport"><div class="wrap two"><div><h2>${t.pass}</h2><p class="big">${t.passP}</p><p>${t.passNote(open.length)}</p></div><ul class="signpost">${PASSPORTS.map((k) => html`<li><span>${countryName(k, lang)}</span><b>${num(openTo(open, k), lang)}</b></li>`)}</ul></div></section>
+  <section class="wifi" id="wifi"><div class="wrap two"><div><span class="soontag">${t.soon}</span><h2>${t.py}</h2><p class="big">${t.pyP}</p><p><strong>${t.pyWait}</strong> <a href="${app}#/check/zooniverse">${t.pyNow}</a></p></div><div class="pyart">${wifiBus({ sign: lang === 'ar' ? 'البيت' : 'Home', lang })}<div class="scam"><h3>${t.pyScam}</h3><ul>${t.pyRules.map(([what, mark], i) => html`<li class="${i < 2 ? 'stop' : 'pass'}"><span>${what}</span><b>${mark}</b></li>`)}</ul></div></div></div></section>
+  <section class="yellow"><div class="wrap"><h2>${t.h3}</h2><p class="big">${t.fareP(shortDate(updated, lang))}</p><ul class="seats">${['full', 'part', 'home', 'none', 'ask'].filter(pays).map((k) => html`<li class="${k}"><b>${t.fares[k][0]}</b><span class="row" aria-hidden="true">${Array.from({ length: pays(k) }, () => SEAT)}</span><span class="n">${num(pays(k), lang)}</span><small>${t.fares[k][1]}</small></li>`)}</ul></div></section>
+  <section class="grey sayings"><div class="wrap two"><div class="backbus">${busBack(lang)}<p id="saying" aria-live="polite">${saying(lang, 0)}</p></div><div><h2>${t.back}</h2><p class="big">${t.roastP}</p><div class="ctas"><a class="btn" href="${app}#/roast">${t.roast}</a><button class="btn line" id="another">${t.another}</button></div></div></div></section>
+  ${settings.firebase && html`<section class="night coffee" id="cafe"><div class="wrap two"><div><h2>${t.cafeH}</h2><p class="big">${t.cafeP}</p><p>${t.cafeSeat}</p><div class="ctas"><a class="btn" href="${app}#/cafe">${t.cafeGo}</a></div></div>${teaTray()}</div></section>`}
+  <section id="app"><div class="wrap two"><div><h2>${t.h4}</h2><p class="big">${t.p4}</p><div class="ctas">${settings.androidFile && html`<a class="btn" href="${up}${settings.androidFile}" download>${t.android}</a>`}<button class="btn line" id="install" hidden>${t.install}</button><a class="btn line" id="open" href="${app}">${t.open}</a></div>${settings.androidFile && html`<p>${t.androidWhy}</p>`}<p>${t.iphone}</p><p>${t.others}</p></div><div class="phone" aria-hidden="true"><b class="ph-name">${settings.name[lang]}</b><div class="ph-city">${skyline()}<div class="ph-bus">${busFront({ sign: lang === 'ar' ? 'رايح فين' : 'Where to', lang, paint: 0 })}</div></div><div class="ph-road"></div><div class="ph-paper"><span></span><span></span><span></span><b>${t.full}</b></div></div></div></section></main>`;
+  return shell({ lang, settings, title: after(lang, settings.tagline[lang]), about: t.about, up, other: lang === 'ar' ? 'en/' : '../', body, script: true });
+}
+
+export function privacyPage({ lang, settings }) {
+  const t = T[lang];
+  const up = lang === 'ar' ? '../' : '../../';
+  const other = lang === 'ar' ? '../en/privacy/' : '../../privacy/';
+  const body = html`<header class="hero small">${topBar(lang, settings, '../', other, html`<a href="../">${t.home}</a>`)}<div class="wrap"><h1>${t.privacy}</h1></div></header><main class="wrap text">${[...t.policy, ...(settings.firebase ? SIGNED[lang] : [])].map(([h, p]) => html`<h2>${h}</h2><p>${p}</p>`)}</main>`;
+  return shell({ lang, settings, title: `${t.privacy} | ${settings.name[lang]}`, about: t.note, up, other, body });
+}
+
+/** Shown at any address, however deep, so its links start from the top of the site: the root, or /station/ under a longer address. */
+export function lostPage({ settings }) {
+  const top = settings.url ? `${new URL(settings.url).pathname.replace(/\/$/, '')}/` : '/';
+  const body = html`<header class="hero small"><div class="wrap top"><a class="name" href="${top}">${settings.name.ar}</a></div><div class="wrap"><h1>${T.ar.lost}</h1></div></header><main class="wrap text"><p>${T.ar.lostP}</p><p lang="en" dir="ltr">${T.en.lostP}</p><p><a class="btn" href="${top}">${T.ar.home}</a></p></main>`;
+  return shell({ lang: 'ar', settings, title: settings.name.ar, about: T.ar.lostP, up: top, other: `${top}en/`, body });
+}
