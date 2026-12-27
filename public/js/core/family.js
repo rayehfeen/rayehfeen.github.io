@@ -8,12 +8,12 @@ const DAY = 86400e3;
 const isLink = (u) => typeof u === 'string' && u.startsWith('https://');
 
 const PAPERS = [
-  { id: 'passport' }, { id: 'transcript' }, { id: 'diploma', note: t('أو إثبات إنك في آخر سنة', 'Or proof that you are in your last year') }, { id: 'cv' },
-  { id: 'english', note: t('معظمهم بيطلب شهادة إنجليزي', 'Most of them ask for a certificate') }, { id: 'motivation' }, { id: 'letter', n: 1 }, { id: 'letter', n: 2 },
+  { id: 'passport' }, { id: 'transcript' }, { id: 'diploma', note: t('أو إثبات إنك في آخر سنة', "Or proof that you're in your final year") }, { id: 'cv' },
+  { id: 'english', note: t('معظمهم بيطلب شهادة إنجليزي', 'Most ask for a certificate') }, { id: 'motivation' }, { id: 'letter', n: 1 }, { id: 'letter', n: 2 },
 ];
-const COURSE = { kind: 'confirm', id: 'course', text: t('صفحة الماجستير بتقبل تخصصك', 'Its page accepts your major'), why: t('افتح شروط القبول على صفحتهم الأول', 'Read the entry requirements on their page first'), who: t('صفحة الماجستير', "The master's own page"), quote: null, src: 'own', ours: true };
-const SEATS = { kind: 'confirm', id: 'seats', text: t('لسه فيه منح للدفعة دي', 'Scholarships are left for this intake'), why: t('الاتحاد الأوروبي اختاره من سنين، فممكن منحه تكون خلصت', 'The EU chose it years ago, so its scholarships may have run out'), who: t('صفحة الماجستير', "The master's own page"), quote: null, src: 'own', ours: true };
-const LIST = { kind: 'note', id: 'papers-list', text: t('دي الأوراق المعتادة. راجع لستتهم قبل ما تقدّم', 'These are the usual papers. Check their own list before you apply'), quote: null, src: 'own', ours: true };
+const COURSE = { kind: 'confirm', id: 'course', text: t('صفحة الماجستير بتقبل تخصصك', 'Their page accepts your major'), why: t('افتح شروط القبول على صفحتهم الأول', 'Check the entry requirements on their page first'), who: t('صفحة الماجستير', "The master's own page"), quote: null, src: 'own', ours: true };
+const SEATS = { kind: 'confirm', id: 'seats', text: t('لسه فيه منح للدفعة دي', 'There are still scholarships for this intake'), why: t('الاتحاد الأوروبي اختاره من سنين، فممكن منحه تكون خلصت', 'The EU funded this one years ago, so its scholarships may have run out'), who: t('صفحة الماجستير', "The master's own page"), quote: null, src: 'own', ours: true };
+const LIST = { kind: 'note', id: 'papers-list', text: t('دي الأوراق المعتادة. راجع لستتهم قبل ما تقدّم', 'These are the usual documents. Check their own list before you apply'), quote: null, src: 'own', ours: true };
 
 const YEARS = { 12: t('سنة', 'One year'), 18: t('سنة ونص', 'A year and a half'), 24: t('سنتين', 'Two years') };
 const who = (person, ar, en, quote = null, src = 'own') => ({ who: person, text: t(ar, en), quote, src });
@@ -23,7 +23,7 @@ function fareOf(ride, parent) {
   const q = ride.payQuote ?? null;
   if (ride.pay === 'self') { const you = (ar, en) => who('you', ar, en, q, 'pay'); return { housing: you('عليك', 'You pay'), travel: you('عليك', 'You pay'), living: you('عليك', 'You pay'), fees: you('مفيش منح الدورة دي', 'No scholarships this round') }; }
   if (ride.pay === 'waiver') return { housing: who('you', 'عليك', 'You pay'), travel: who('you', 'عليك', 'You pay'), living: who('you', 'عليك', 'You pay'), fees: who('part', 'فيه إعفاء من المصاريف بس', 'Fee waivers only', q, 'pay') };
-  const ask = () => who('unknown', 'لو لسه فيه منح، زي باقي الخط', 'If scholarships are left, like the rest of the line');
+  const ask = () => who('unknown', 'لو لسه فيه منح، زي باقي الخط', 'Covered if there are scholarships left');
   return { housing: ask(), travel: ask(), living: ask(), fees: ask() };
 }
 
@@ -31,7 +31,7 @@ function fareOf(ride, parent) {
 function undated(opens, usual, parent, today) {
   const from = opens ?? usual;
   const early = Date.parse(from) > today;
-  return { deadline: null, calls: [[from, null]], ...(early && opens ? {} : { window: early ? parent.window : t('الميعاد على صفحتهم', 'The day is on their page') }) };
+  return { deadline: null, calls: [[from, null]], ...(early && opens ? {} : { window: early ? parent.window : t('الميعاد على صفحتهم', "The date's on their page") }) };
 }
 
 function programmeOf(ride, parent, family, today) {
@@ -49,8 +49,8 @@ function programmeOf(ride, parent, family, today) {
     country: null, region: parent.region, scene: parent.scene, email: null, checked: family.updated ?? parent.checked, apply: ride.url, ...when,
     sources: { ...parent.sources, own: ride.url, ...(isLink(ride.src) && { dates: ride.src }), ...(isLink(ride.paySrc) && { pay: ride.paySrc }), list: family.source },
     majors: ride.majors, countries: ride.countries ?? [], pay: ride.pay,
-    length: long ? t(`${long.ar}، في بلدين أو أكتر`, `${long.en}, in two countries or more`) : parent.length,
-    how: t('التقديم على موقع الماجستير نفسه. الاتحاد الأوروبي بيختار الماجستير، والماجستير هو اللي بيختار الطلبة.', "You apply on the master's own site. The EU picks the master's; the master's picks its students."),
+    length: long ? t(`${long.ar}، في بلدين أو أكتر`, `${long.en}, across two or more countries`) : parent.length,
+    how: t('التقديم على موقع الماجستير نفسه. الاتحاد الأوروبي بيختار الماجستير، والماجستير هو اللي بيختار الطلبة.', "Apply on the programme's own site. The EU chooses the programmes, and each programme chooses its students."),
     rules: [{ ...degree, by: later(degree.by, years) }, COURSE, ...(ride.pay === 'ask' ? [SEATS] : []), LIST], papers: PAPERS, fare: fareOf(ride, parent),
   };
 }

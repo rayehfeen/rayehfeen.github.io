@@ -11,7 +11,7 @@ import { busFront, skyline } from '../public/js/ui/art.js';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const browser = process.env.BROWSER ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 // In English the name needs its meaning beside it.
-const SAY = { ar: { big: SETTINGS.name.ar, small: '', to: 'ألمانيا', plate: 'مجاني', stamp: 'ورقك ناقص', paper: 'جواب التوصية' }, en: { big: 'Where to?', small: SETTINGS.name.en, to: 'Germany', plate: 'Free', stamp: 'Papers missing', paper: 'Reference' } };
+const SAY = { ar: { big: SETTINGS.name.ar, small: '', to: 'ألمانيا', plate: 'مجاني', stamp: 'ورقك ناقص', paper: 'جواب التوصية' }, en: { big: 'Where to?', small: SETTINGS.name.en, to: 'Germany', plate: 'Free', stamp: 'Missing docs', paper: 'Reference' } };
 const page = (lang, css) => {
   const s = SAY[lang];
   return `<!doctype html><html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"><meta charset="utf-8"><link rel="stylesheet" href="${css}"><style>

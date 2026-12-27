@@ -64,5 +64,5 @@ test('advice of ours never passes as the organiser\'s rule', () => {
   const state = { lang: 'en', her: false, card, mine: {} };
   const c = makeContext({ state, programmes, route: { screen: 'check', id: 'wwoof' }, today: TODAY });
   const page = String(screenOf(c));
-  assert.match(page, /Our advice, not their rule/);
+  assert.match(page, /Our advice, not one of their rules/);
 });

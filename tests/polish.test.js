@@ -30,7 +30,7 @@ describe('what is said', () => {
   test("a student who is a year too early is told so, not that the line has nothing in their major", () => {
     const all = [...programmes, ...expand(programmes, families, today)];
     const page = String(screenOf(seenBy('line', 'erasmus-mundus', {}, 'en', all)));
-    assert.match(page, /in your major, but your degree has to be finished/);
+    assert.match(page, /in your major, but you&#39;ll need to graduate/);
     assert.doesNotMatch(page, /Nothing like that close to your major/);
   });
 });

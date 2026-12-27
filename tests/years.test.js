@@ -109,7 +109,7 @@ describe('everywhere the year is said', () => {
   test('the letters', () => {
     assert.match(whoIs(withYear(at('civil-eng'), '3'), 'en'), /^third-year/);
     assert.match(whoIs(withYear(at('civil-eng'), 'prep'), 'en'), /^preparatory-year/);
-    assert.match(whoIs(withYear(at('medicine'), 'intern1'), 'en'), /internship year of Medicine/);
+    assert.match(whoIs(withYear(at('medicine'), 'intern1'), 'en'), /internship year of medicine/);
     assert.equal(whoIs(withYear(at('medicine'), 'intern1'), 'ar'), 'طب بشري، أول سنة امتياز');
     const p = { name: { ar: 'س', en: 'X' }, apply: 'https://x.org' };
     assert.match(letterFor('programme', { programme: p, card: withYear(at('civil-eng'), '2'), rule: { kind: 'year', min: 3 }, lang: 'en' }).body, /preparatory year/);

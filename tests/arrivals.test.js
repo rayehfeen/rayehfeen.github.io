@@ -25,9 +25,9 @@ describe('just arrived', () => {
     assert.doesNotMatch(page({}, { arr: { shown: 24 } }), /Show \d+ more/);
   });
   test('says these were not checked, in both languages, and never that you can go', () => {
-    assert.match(page(), /not checked/i);
+    assert.match(page(), /haven&#39;t checked these/i);
     assert.match(page({ lang: 'ar' }), /ما راجعناه/);
-    assert.doesNotMatch(page(), /Get on now/);
+    assert.doesNotMatch(page(), /Hop on now|Good to go/);
   });
   test('opens the original in a new window, safely', () => assert.match(page(), /<a [^>]*href="https:\/\/x\.org\/\d+" target="_blank" rel="noopener noreferrer"/));
   test('gives the reason for each one', () => assert.match(page(), /Your field[\s\S]*In your country/));
@@ -38,7 +38,7 @@ describe('just arrived', () => {
   test('titles cannot smuggle code in', () => assert.doesNotMatch(page({}, { fresh: fresh([ad(1, { title: '<img src=x onerror=alert(1)>', fields: [] })]) }), /<img src=x/));
   test('nothing for you today is said plainly, with a way on', () => {
     const s = page({}, { fresh: fresh([ad(1, { fields: ['engineering'] })]) });
-    assert.match(s, /Nothing new in your size today/);
+    assert.match(s, /Nothing new for you today/);
     assert.match(s, /linkedin\.com/);
   });
   test('without the list the screen still draws', () => { assert.match(page({}, { fresh: null }), /linkedin\.com/); assert.doesNotMatch(page({}, { fresh: null }), /undefined|NaN/); });
@@ -61,7 +61,7 @@ describe('the station does not pile up', () => {
   test('three picks, each with its reason', () => {
     const s = String(stationResults(st()));
     assert.equal(count(s, /class="pickcard /g), 3);
-    for (const x of ['Easiest for you', 'The dream', 'Just arrived']) assert.ok(s.includes(x), x);
+    for (const x of ['Your easiest win', 'The dream', 'Just in']) assert.ok(s.includes(x), x);
   });
   test('no picks while searching by words', () => assert.equal(count(String(stationResults(st({ filters: { ...EMPTY_FILTERS, text: 'geneva' } }))), /pickcard/g), 0));
   test('six cards for the whole page, the rest in rows, and nothing is lost', () => {

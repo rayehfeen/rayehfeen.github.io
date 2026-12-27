@@ -4,15 +4,15 @@ import { opinionOf } from '../core/opinion.js';
 import { toHer } from '../core/her.js';
 import { count } from './talk.js';
 import { num } from './words.js';
-import { comeBack, fieldName, paperName, reason, shortDate } from './words.js';
+import { midSentence, comeBack, fieldName, paperName, reason, shortDate } from './words.js';
 
 const NOUN = {
   ar: { coding: 'البرمجة', projects: 'المشاريع', research: 'البحث', lab: 'شغل المعمل', leadership: 'القيادة', volunteering: 'التطوّع', awards: 'الإنجازات', languages: 'اللغات', skills: 'الأدوات', experience: 'الخبرة' },
-  en: { coding: 'code', projects: 'real projects', research: 'research', lab: 'lab work', leadership: 'leading people', volunteering: 'helping others', awards: 'achievements', languages: 'languages', skills: 'the tools you know', experience: 'work' },
+  en: { coding: 'coding', projects: 'real projects', research: 'research', lab: 'lab work', leadership: 'leadership', volunteering: 'volunteering', awards: 'awards', languages: 'languages', skills: 'practical tools', experience: 'work experience' },
 };
 const LINE = {
   ar: { internship: 'التدريب', research: 'البحث العلمي', masters: 'الماجستير', fellowship: 'الزمالات', volunteer: 'التطوّع', phd: 'الدكتوراه' },
-  en: { internship: 'internships', research: 'research places', masters: "a master's", fellowship: 'fellowships', volunteer: 'volunteering', phd: 'a PhD' },
+  en: { internship: 'internships', research: 'research programmes', masters: "a master's", fellowship: 'fellowships', volunteer: 'volunteering', phd: 'a PhD' },
 };
 /** What to do about something the CV does not show. One small step each. */
 const FIX = {
@@ -23,10 +23,10 @@ const FIX = {
     awards: 'أي تكريم يتكتب، ولو من الكلية.', languages: 'اكتب درجة امتحان أو مستوى زي B2، مش كلمة Good.', skills: 'اكتب الأدوات بأسمائها، مش "مهارات كمبيوتر".',
   },
   en: {
-    coding: 'Put one small finished project on GitHub and link it in your CV.', projects: 'Write your course project like a job: the problem, the solution, the result.',
-    research: 'Ask a teaching assistant or a professor for two hours a week in running research.', lab: 'Name every device and method you used in your lab sections.',
-    leadership: 'Write down any time you were the one responsible, even a project team of three.', volunteering: 'One day a month is enough to start, and much of our volunteering line is free.',
-    awards: 'Any recognition counts, even one from your own faculty.', languages: 'Write a test score or a level such as B2, not the word "good".', skills: 'Name your tools, not "computer skills".',
+    coding: 'Put one small, finished project on GitHub and link to it from your CV.', projects: 'Write up a course project like a job: the problem, what you built, the result.',
+    research: 'Ask a TA or professor if you can help with their research for two hours a week.', lab: "List every device and method you've used in your labs.",
+    leadership: 'Include any time you were in charge, even if it was a three-person project.', volunteering: 'One day a month is enough to start, and a lot of our volunteering rides are free.',
+    awards: 'Any recognition counts, even from your own faculty.', languages: 'Give a test score or a level like B2 instead of just "good".', skills: 'Name the actual tools instead of writing "computer skills".',
   },
 };
 const turn = (id) => [...id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
@@ -46,30 +46,30 @@ export function opinionLines(o, { lang, her, programme, card, result }) {
   const kind = LINE[lang][programme.kind];
   const worth = own({
     ar: { go: 'تستاهل. اركب.', prepare: 'تستاهل، بس جهّز الأول.', later: 'مش دلوقتي.', no: 'دي مش سكّتك.' },
-    en: { go: 'Worth it. Get on.', prepare: 'Worth it, but prepare first.', later: 'Not now.', no: 'Not your road.' },
+    en: { go: 'Worth it. Hop on.', prepare: 'Worth it, once you prepare.', later: 'Not yet.', no: 'Not your route.' },
   }[lang][o.worth]);
   const why = o.why.map((x) => dot({
-    waits: () => (ar ? `بتفتح ${day(x.at)}` : `It opens on ${day(x.at)}`),
-    soon: () => (ar ? (x.days <= 0 ? 'بتقفل النهارده' : `فاضل ${count(x.days, 'يوم واحد', 'يومين', 'أيام', 'يوم')}`) : x.days <= 0 ? 'It closes today' : `${x.days} ${x.days === 1 ? 'day' : 'days'} left`),
-    tight: () => (ar ? 'جواب التوصية مش بيطلع في يوم وليلة' : 'A recommendation letter does not come overnight'),
-    paid: () => (ar ? 'كل المصاريف عليهم' : 'They pay for everything'), cost: () => own(ar ? 'المصاريف عليك' : 'The costs are yours'),
-    field: () => (ar ? 'تخصصك مكتوب في شروطهم' : 'Your major is named in their rules'),
+    waits: () => (ar ? `بتفتح ${day(x.at)}` : `Opens on ${day(x.at)}`),
+    soon: () => (ar ? (x.days <= 0 ? 'بتقفل النهارده' : `فاضل ${count(x.days, 'يوم واحد', 'يومين', 'أيام', 'يوم')}`) : x.days <= 0 ? 'Closes today' : `${x.days} ${x.days === 1 ? 'day' : 'days'} left`),
+    tight: () => (ar ? 'جواب التوصية مش بيطلع في يوم وليلة' : "You won't get a recommendation letter overnight"),
+    paid: () => (ar ? 'كل المصاريف عليهم' : 'Everything is paid for'), cost: () => own(ar ? 'المصاريف عليك' : "You'll have to cover the costs"),
+    field: () => (ar ? 'تخصصك مكتوب في شروطهم' : 'They ask for your major by name'),
     stop: () => own(reason(result, card, lang, her)), gone: () => (ar ? 'الدور ده قفل' : 'This round has closed'),
   }[x.id]()));
   const lead = o.lead.map((x, i) => {
-    if (x.gpa) return ar ? s`معدلك ${mark(x.gpa)} وهم طالبين ${mark(x.need)}. خلّيه في أول الصفحة.` : `Your grade is ${mark(x.gpa)} and they ask for ${mark(x.need)}. Keep it at the top.`;
+    if (x.gpa) return ar ? s`معدلك ${mark(x.gpa)} وهم طالبين ${mark(x.need)}. خلّيه في أول الصفحة.` : `You have ${mark(x.gpa)} and they ask for ${mark(x.need)}, so put your grade right at the top.`;
     const noun = NOUN[lang][x.want];
-    if (x.because === 'kind') return ar ? s`«${keep(x.text)}»: دي أقوى حاجة معاك في ${kind}. حطها في الأول.` : `“${keep(x.text)}”: your strongest card for ${kind}. Put it first.`;
+    if (x.because === 'kind') return ar ? s`«${keep(x.text)}»: دي أقوى حاجة معاك في ${kind}. حطها في الأول.` : `“${keep(x.text)}”: this is your strongest point for ${kind}. Put it first.`;
     return (turn(programme.id) + i) % 2
-      ? ar ? s`افتح بـ«${keep(x.text)}»، عشان اللي بيفرق هنا ${noun}.` : `Open with “${keep(x.text)}”, because ${noun} is what counts here.`
-      : ar ? s`حط «${keep(x.text)}» في أول الـCV. الرحلة دي قايمة على ${noun}.` : `Put “${keep(x.text)}” at the top of your CV. This ride is about ${noun}.`;
+      ? ar ? s`افتح بـ«${keep(x.text)}»، عشان اللي بيفرق هنا ${noun}.` : `Open with “${keep(x.text)}”, because this one is all about ${noun}.`
+      : ar ? s`حط «${keep(x.text)}» في أول الـCV. الرحلة دي قايمة على ${noun}.` : `Put “${keep(x.text)}” at the top of your CV. They care most about ${noun}.`;
   });
   const weak = o.weak.map((x) => {
-    if (x.gpa) return { line: ar ? `معدلك ${mark(x.gpa)} قريب جدًا من أقل حاجة بيقبلوها، ${mark(x.need)}.` : `Your grade, ${mark(x.gpa)}, is very close to their lowest, ${mark(x.need)}.`, fix: ar ? 'خلّي باقي الورق أقوى، وخصوصًا الخطاب.' : 'Make the rest of the papers stronger, the letter above all.' };
+    if (x.gpa) return { line: ar ? `معدلك ${mark(x.gpa)} قريب جدًا من أقل حاجة بيقبلوها، ${mark(x.need)}.` : `Your grade is ${mark(x.gpa)}, and their minimum is ${mark(x.need)}. That's cutting it close.`, fix: ar ? 'خلّي باقي الورق أقوى، وخصوصًا الخطاب.' : 'Make the rest of your application stronger, especially your letter.' };
     const noun = NOUN[lang][x.want];
     const page = x.because === 'page';
     return {
-      line: ar ? `الـCV مفيهوش حاجة عن ${noun}، ${page ? 'وصفحتهم بتتكلم عن ده' : `وده بيفرق في ${kind}`}.` : `Your CV shows nothing about ${noun}, ${page ? 'and their page talks about it' : `and that matters for ${kind}`}.`,
+      line: ar ? `الـCV مفيهوش حاجة عن ${noun}، ${page ? 'وصفحتهم بتتكلم عن ده' : `وده بيفرق في ${kind}`}.` : `Your CV doesn't mention ${noun}, ${page ? 'and their page does' : `and it matters for ${kind}`}.`,
       ...(page && { quote: x.quote, src: x.src }), fix: own(FIX[lang][x.want]),
     };
   });
@@ -77,19 +77,19 @@ export function opinionLines(o, { lang, her, programme, card, result }) {
   const about = f.rule && fieldName(f.rule.kind, lang);
   const months = f.days && Math.round(f.days / 30);
   const first = {
-    card: () => (ar ? own(`كمّل الكارنيه: ${about ?? 'إجابة ناقصة'}.`) : `Finish your card: ${about ?? 'one answer is missing'}.`),
-    ask: () => (f.rule.kind === 'confirm' ? own(ar ? 'فيه شرط محتاج إجابة منك. جاوب عليه الأول.' : 'One rule needs your answer. Answer it first.') : own(ar ? `اسألهم عن ${about ?? 'الشرط اللي مش واضح'} قبل أي ورق.` : `Ask them about ${about ?? 'the unclear rule'} before any paper.`)),
-    paper: () => { const name = paperName(f.paper, lang); return f.slow ? (ar ? own(`اطلب ${name} النهارده. دي أكتر ورقة بتتأخر.`) : `Ask for this today: ${name.toLowerCase()}. It is the slowest one.`) : ar ? own(`ابدأ بـ: ${name}.`) : `Start with this: ${name.replace(/^[A-Z](?![A-Z])/, (ch) => ch.toLowerCase())}.`; },
-    build: () => (ar ? own(`${months ? `معاك ${count(months, 'شهر', 'شهرين', 'شهور', 'شهر')}. ` : ''}اشتغل على ${NOUN.ar[f.want]} من دلوقتي.`) : `${months ? `You have ${months} ${months === 1 ? 'month' : 'months'}. ` : ''}Start on ${NOUN.en[f.want]} now.`),
-    wait: () => (ar ? `ورقك جاهز. استنّى ${day(f.at)}.` : `Your papers are ready. Wait for ${day(f.at)}.`),
-    apply: () => own(ar ? 'قدّم دلوقتي. ورقك كامل.' : 'Apply now. Your papers are complete.'),
-    back: () => dot(comeBack(f.back, lang, her)), next: () => own(ar ? 'اختار غيرها، ولما يفتحوا الدور الجاي نعلّمها "جديد".' : 'Pick another, and look here again when their next round opens.'),
-    other: () => own(ar ? 'سيبها، وارجع الموقف. فيه غيرها.' : 'Leave it and go back to the station. There are others.'),
+    card: () => (ar ? own(`كمّل الكارنيه: ${about ?? 'إجابة ناقصة'}.`) : `Add ${about ?? 'the missing answer'} to your profile.`),
+    ask: () => (f.rule.kind === 'confirm' ? own(ar ? 'فيه شرط محتاج إجابة منك. جاوب عليه الأول.' : "There's a requirement only you can confirm. Start there.") : own(ar ? `اسألهم عن ${about ?? 'الشرط اللي مش واضح'} قبل أي ورق.` : `Ask them about ${about ?? "the part that isn't clear"} before you prepare anything.`)),
+    paper: () => { const name = paperName(f.paper, lang); return f.slow ? (ar ? own(`اطلب ${name} النهارده. دي أكتر ورقة بتتأخر.`) : `Ask for your ${midSentence(name)} today. It takes the longest.`) : ar ? own(`ابدأ بـ: ${name}.`) : `Start with your ${midSentence(name)}.`; },
+    build: () => (ar ? own(`${months ? `معاك ${count(months, 'شهر', 'شهرين', 'شهور', 'شهر')}. ` : ''}اشتغل على ${NOUN.ar[f.want]} من دلوقتي.`) : `${months ? `You have ${months} ${months === 1 ? 'month' : 'months'}. ` : ''}Start working on ${NOUN.en[f.want]} now.`),
+    wait: () => (ar ? `ورقك جاهز. استنّى ${day(f.at)}.` : `You've got everything. Now wait for ${day(f.at)}.`),
+    apply: () => own(ar ? 'قدّم دلوقتي. ورقك كامل.' : "Apply now. You've got everything you need."),
+    back: () => dot(comeBack(f.back, lang, her)), next: () => own(ar ? 'اختار غيرها، ولما يفتحوا الدور الجاي نعلّمها "جديد".' : 'Pick another one for now, and check back when the next round opens.'),
+    other: () => own(ar ? 'سيبها، وارجع الموقف. فيه غيرها.' : "Let this one go. There are plenty more at the station."),
   }[f.do]();
   const stopped = ['later', 'no'].includes(o.worth);
-  const note = stopped ? '' : o.cv === 'none' ? (ar ? 'ده رأي من الكارنيه بس. مع الـCV الكلام بيبقى عنك إنت.' : 'This is from your card alone. With your CV it speaks about you.')
-    : o.cv === 'thin' ? (ar ? 'الـCV اتقرا، بس مفيهوش عناوين واضحة زي "خبرات" أو Projects. الرأي ده من الكارنيه بس.' : 'We read your CV but found no clear headings such as Experience or Projects. This is from your card alone.')
-      : o.says ? '' : ar ? 'صفحتهم مش كاتبة بيدوّروا على إيه غير الشروط. الباقي رأينا.' : 'Their page does not say what they look for beyond the rules. The rest is our view.';
+  const note = stopped ? '' : o.cv === 'none' ? (ar ? 'ده رأي من الكارنيه بس. مع الـCV الكلام بيبقى عنك إنت.' : 'This is based on your profile alone. Add your CV and it gets personal.')
+    : o.cv === 'thin' ? (ar ? 'الـCV اتقرا، بس مفيهوش عناوين واضحة زي "خبرات" أو Projects. الرأي ده من الكارنيه بس.' : "We read your CV but couldn't find clear headings like Experience or Projects, so this is based on your profile alone.")
+      : o.says ? '' : ar ? 'صفحتهم مش كاتبة بيدوّروا على إيه غير الشروط. الباقي رأينا.' : "Their page doesn't say what they look for beyond the requirements, so the rest is our opinion.";
   return { worth, why, lead, weak, first, note: own(note) };
 }
 

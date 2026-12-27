@@ -7,7 +7,7 @@
    "result": "not-egypt",
    "why": {
     "ar": "مصر مش في قايمة البلاد بتاعتهم",
-    "en": "Egypt is not on their list of countries"
+    "en": "Egypt isn't on their list of countries"
    },
    "page": "https://www.mitacs.ca/our-programs/globalink-research-internship-students/",
    "read": "2026-12-25"
@@ -18,7 +18,7 @@
    "result": "no-answer",
    "why": {
     "ar": "صفحتهم مش بتفتح للبرامج اللي بتقرا. افتحها بنفسك",
-    "en": "Their page does not open for our reader. Open it yourself"
+    "en": "We couldn't open their page, so check it yourself"
    },
    "page": "https://mbzuai.ac.ae/ugrip/",
    "read": "2026-12-25"
@@ -29,7 +29,7 @@
    "result": "no-answer",
    "why": {
     "ar": "صفحتهم مش بتفتح للبرامج اللي بتقرا. افتحها بنفسك",
-    "en": "Their page does not open for our reader. Open it yourself"
+    "en": "We couldn't open their page, so check it yourself"
    },
    "page": "https://www.stowers.org/education/summer-scholars",
    "read": "2026-12-25"
@@ -40,7 +40,7 @@
    "result": "no-answer",
    "why": {
     "ar": "الصفحة الرسمية مش شغالة دلوقتي",
-    "en": "The official page is not working now"
+    "en": "The official page isn't working right now"
    },
    "page": "https://www.embl.org/about/info/scholars-programme/",
    "read": "2026-12-25"
@@ -51,7 +51,7 @@
    "result": "no-answer",
    "why": {
     "ar": "أنظمة DAAD واقفة من مشكلة في ديسمبر. هنرجع لها",
-    "en": "DAAD's systems are down since December. We will come back to it"
+    "en": "DAAD's systems have been down since December. We'll check again later"
    },
    "page": "https://www.daad-interim.de/de/",
    "read": "2026-12-25"
@@ -62,7 +62,7 @@
    "result": "not-egypt",
    "why": {
     "ar": "لأهل الاتحاد الأوروبي والبلاد اللي داخلاه قريب بس",
-    "en": "Only for the EU and countries about to join it"
+    "en": "Only for the EU and countries about to join"
    },
    "page": "https://traineeships.ec.europa.eu/about/programme-essentials_en",
    "read": "2026-12-25"
@@ -73,7 +73,7 @@
    "result": "not-egypt",
    "why": {
     "ar": "معمول لأهل الاتحاد الأوروبي",
-    "en": "Made for citizens of the European Union"
+    "en": "Only for EU citizens"
    },
    "page": "https://ep-stages.gestmax.eu/website/homepage",
    "read": "2026-12-25"
@@ -84,7 +84,7 @@
    "result": "no-answer",
    "why": {
     "ar": "صفحتهم مش بتفتح للبرامج اللي بتقرا. افتحها بنفسك",
-    "en": "Their page does not open for our reader. Open it yourself"
+    "en": "We couldn't open their page, so check it yourself"
    },
    "page": "https://www.oecd.org/en/about/careers/internship-programme.html",
    "read": "2026-12-25"
@@ -95,7 +95,7 @@
    "result": "no-answer",
    "why": {
     "ar": "صفحتهم مش بتفتح للبرامج اللي بتقرا. افتحها بنفسك",
-    "en": "Their page does not open for our reader. Open it yourself"
+    "en": "We couldn't open their page, so check it yourself"
    },
    "page": "https://www.imf.org/en/About/Recruitment/working-at-the-imf/fund-internship-program",
    "read": "2026-12-25"
@@ -106,7 +106,7 @@
    "result": "no-answer",
    "why": {
     "ar": "صفحتهم مش بتفتح للبرامج اللي بتقرا. افتحها بنفسك",
-    "en": "Their page does not open for our reader. Open it yourself"
+    "en": "We couldn't open their page, so check it yourself"
    },
    "page": "https://www.afdb.org/en/about-us/careers/internship-program",
    "read": "2026-12-25"
@@ -117,7 +117,7 @@
    "result": "no-answer",
    "why": {
     "ar": "صفحتهم مش بتفتح للبرامج اللي بتقرا. افتحها بنفسك",
-    "en": "Their page does not open for our reader. Open it yourself"
+    "en": "We couldn't open their page, so check it yourself"
    },
    "page": "https://www.ifad.org/en/careers/internship",
    "read": "2026-12-25"
@@ -128,7 +128,7 @@
    "result": "no-answer",
    "why": {
     "ar": "صفحتهم مش بتفتح للبرامج اللي بتقرا. افتحها بنفسك",
-    "en": "Their page does not open for our reader. Open it yourself"
+    "en": "We couldn't open their page, so check it yourself"
    },
    "page": "https://www.unhcr.org/about-unhcr/careers-unhcr/internships",
    "read": "2026-12-25"
@@ -139,7 +139,7 @@
    "result": "no-answer",
    "why": {
     "ar": "صفحتهم مش بتفتح للبرامج اللي بتقرا. افتحها بنفسك",
-    "en": "Their page does not open for our reader. Open it yourself"
+    "en": "We couldn't open their page, so check it yourself"
    },
    "page": "https://www.iom.int/internships-iom",
    "read": "2026-12-25"
@@ -150,7 +150,7 @@
    "result": "closed",
    "why": {
     "ar": "الدور ده قفل ومفيش ميعاد جديد مكتوب",
-    "en": "This round is closed and no new date is written"
+    "en": "This round has closed, and there's no new date yet"
    },
    "page": "https://egfwd.com/",
    "read": "2026-12-25"
@@ -161,7 +161,7 @@
    "result": "no-answer",
    "why": {
     "ar": "صفحتهم مش كاتبة شروط ولا مواعيد",
-    "en": "Their page has no rules or dates written"
+    "en": "Their page doesn't list any rules or dates"
    },
    "page": "https://www.nti.sci.eg/",
    "read": "2026-12-25"
@@ -172,7 +172,7 @@
    "result": "no-answer",
    "why": {
     "ar": "صفحتهم مش كاتبة شروط ولا مواعيد",
-    "en": "Their page has no rules or dates written"
+    "en": "Their page doesn't list any rules or dates"
    },
    "page": "https://sprints.ai/en-eg",
    "read": "2026-12-25"
@@ -183,7 +183,7 @@
    "result": "closed",
    "why": {
     "ar": "البرنامج وقف",
-    "en": "The programme has stopped"
+    "en": "The programme has ended"
    },
    "page": "https://www.uu.nl/en/masters/utrecht-excellence-scholarships",
    "read": "2026-12-25"
@@ -194,7 +194,7 @@
    "result": "not-egypt",
    "why": {
     "ar": "مصر مش في قايمة البلاد بتاعتهم",
-    "en": "Egypt is not on their list of countries"
+    "en": "Egypt isn't on their list of countries"
    },
    "page": "https://www.vliruos.be/get-funded/study-scholarships",
    "read": "2026-12-25"
@@ -205,7 +205,7 @@
    "result": "not-egypt",
    "why": {
     "ar": "لبلاد الكومنولث، ومصر مش منهم",
-    "en": "For Commonwealth countries, and Egypt is not one"
+    "en": "Only for Commonwealth countries, and Egypt isn't one"
    },
    "page": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
    "read": "2026-12-25"
@@ -216,7 +216,7 @@
    "result": "not-egypt",
    "why": {
     "ar": "منحة الماجستير بتاعتهم للبلاد الأقل نموًا، ومصر مش منهم",
-    "en": "Their M.Sc. grant is for the least developed member countries, and Egypt is not one"
+    "en": "Their M.Sc. grant is for the least developed member countries, and Egypt isn't one"
    },
    "page": "https://www.isdb.org/scholarships",
    "read": "2026-12-25"
@@ -238,7 +238,7 @@
    "result": "not-students",
    "why": {
     "ar": "لطلبة المدارس، والمدرسة هي اللي بترشّح",
-    "en": "For school pupils, put forward by their school"
+    "en": "For school pupils nominated by their school"
    },
    "page": "https://future.utoronto.ca/pearson-scholarships",
    "read": "2026-12-25"
@@ -249,7 +249,7 @@
    "result": "closed",
    "why": {
     "ar": "الدور ده قفل ومفيش ميعاد جديد مكتوب",
-    "en": "This round is closed and no new date is written"
+    "en": "This round has closed, and there's no new date yet"
    },
    "page": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/",
    "read": "2026-12-25"
@@ -260,7 +260,7 @@
    "result": "no-answer",
    "why": {
     "ar": "صفحتهم مش بتفتح للبرامج اللي بتقرا. افتحها بنفسك",
-    "en": "Their page does not open for our reader. Open it yourself"
+    "en": "We couldn't open their page, so check it yourself"
    },
    "page": "https://mbzuai.ac.ae/study/graduate-admission-process/",
    "read": "2026-12-25"
@@ -271,7 +271,7 @@
    "result": "no-answer",
    "why": {
     "ar": "صفحتهم مش بتفتح للبرامج اللي بتقرا. افتحها بنفسك",
-    "en": "Their page does not open for our reader. Open it yourself"
+    "en": "We couldn't open their page, so check it yourself"
    },
    "page": "https://study-uk.britishcouncil.org/scholarships-funding/great-scholarships/egypt",
    "read": "2026-12-25"
@@ -282,7 +282,7 @@
    "result": "no-answer",
    "why": {
     "ar": "صفحتهم مش بتفتح للبرامج اللي بتقرا. افتحها بنفسك",
-    "en": "Their page does not open for our reader. Open it yourself"
+    "en": "We couldn't open their page, so check it yourself"
    },
    "page": "https://www.kas.de/en/web/begabtenfoerderung-und-kultur",
    "read": "2026-12-25"
@@ -293,7 +293,7 @@
    "result": "no-answer",
    "why": {
     "ar": "الصفحة الرسمية مش شغالة دلوقتي",
-    "en": "The official page is not working now"
+    "en": "The official page isn't working right now"
    },
    "page": "https://stipendiumhungaricum.hu/apply/",
    "read": "2026-12-25"
@@ -304,7 +304,7 @@
    "result": "no-answer",
    "why": {
     "ar": "الصفحة الرسمية مش شغالة دلوقتي",
-    "en": "The official page is not working now"
+    "en": "The official page isn't working right now"
    },
    "page": "https://www.studyinkorea.go.kr/ko/plan/gksNotice.do",
    "read": "2026-12-25"
@@ -315,7 +315,7 @@
    "result": "no-answer",
    "why": {
     "ar": "الصفحة الرسمية مش شغالة دلوقتي",
-    "en": "The official page is not working now"
+    "en": "The official page isn't working right now"
    },
    "page": "https://yenchingacademy.pku.edu.cn/ADMISSIONS/Eligibility.htm",
    "read": "2026-12-25"
@@ -326,7 +326,7 @@
    "result": "no-answer",
    "why": {
     "ar": "صفحتهم مش كاتبة شروط ولا مواعيد",
-    "en": "Their page has no rules or dates written"
+    "en": "Their page doesn't list any rules or dates"
    },
    "page": "https://studyinromania.gov.ro/",
    "read": "2026-12-25"
@@ -337,7 +337,7 @@
    "result": "no-answer",
    "why": {
     "ar": "صفحتهم مش كاتبة شروط ولا مواعيد",
-    "en": "Their page has no rules or dates written"
+    "en": "Their page doesn't list any rules or dates"
    },
    "page": "https://fulbright-egypt.org/",
    "read": "2026-12-25"
@@ -348,7 +348,7 @@
    "result": "no-answer",
    "why": {
     "ar": "صفحتهم مش كاتبة شروط ولا مواعيد",
-    "en": "Their page has no rules or dates written"
+    "en": "Their page doesn't list any rules or dates"
    },
    "page": "https://the.akdn/en/how-we-work/our-agencies/aga-khan-foundation/international-scholarship-programme",
    "read": "2026-12-25"
@@ -359,7 +359,7 @@
    "result": "no-answer",
    "why": {
     "ar": "أنظمة DAAD واقفة من مشكلة في ديسمبر. هنرجع لها",
-    "en": "DAAD's systems are down since December. We will come back to it"
+    "en": "DAAD's systems have been down since December. We'll check again later"
    },
    "page": "https://www.daad-interim.de/de/",
    "read": "2026-12-25"
@@ -370,7 +370,7 @@
    "result": "not-egypt",
    "why": {
     "ar": "لبلاد جنوب الصحراء بس",
-    "en": "Only for countries south of the Sahara"
+    "en": "Only for sub-Saharan African countries"
    },
    "page": "https://www.mandelawashingtonfellowship.org/",
    "read": "2026-12-25"
@@ -381,7 +381,7 @@
    "result": "not-students",
    "why": {
     "ar": "لأصحاب المشاريع الشغالة فعلًا",
-    "en": "For people already running a venture"
+    "en": "For people who already run a venture"
    },
    "page": "https://echoinggreen.org/fellowship/",
    "read": "2026-12-25"
@@ -392,7 +392,7 @@
    "result": "not-students",
    "why": {
     "ar": "للي اشتغلوا في السلام والتنمية قبل كده",
-    "en": "For people with work behind them in peace and development"
+    "en": "For people with work experience in peace and development"
    },
    "page": "https://www.rotary.org/en/our-programs/peace-fellowships",
    "read": "2026-12-25"
@@ -403,7 +403,7 @@
    "result": "no-answer",
    "why": {
     "ar": "صفحتهم مش بتفتح للبرامج اللي بتقرا. افتحها بنفسك",
-    "en": "Their page does not open for our reader. Open it yourself"
+    "en": "We couldn't open their page, so check it yourself"
    },
    "page": "https://exchanges.state.gov/non-us/program/study-us-institutes-student-leaders",
    "read": "2026-12-25"
@@ -414,7 +414,7 @@
    "result": "no-answer",
    "why": {
     "ar": "صفحتهم مش كاتبة شروط ولا مواعيد",
-    "en": "Their page has no rules or dates written"
+    "en": "Their page doesn't list any rules or dates"
    },
    "page": "https://www.un.org/en/raf",
    "read": "2026-12-25"
@@ -425,7 +425,7 @@
    "result": "no-answer",
    "why": {
     "ar": "صفحتهم مش كاتبة شروط ولا مواعيد",
-    "en": "Their page has no rules or dates written"
+    "en": "Their page doesn't list any rules or dates"
    },
    "page": "https://www.globalshapers.org/",
    "read": "2026-12-25"
@@ -436,7 +436,7 @@
    "result": "no-answer",
    "why": {
     "ar": "صفحتهم مش كاتبة شروط ولا مواعيد",
-    "en": "Their page has no rules or dates written"
+    "en": "Their page doesn't list any rules or dates"
    },
    "page": "https://watson.is/",
    "read": "2026-12-25"

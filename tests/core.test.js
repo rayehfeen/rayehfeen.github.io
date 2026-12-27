@@ -116,7 +116,7 @@ describe('ready letters', () => {
   });
   test('ask the programme about exactly the unclear rule, in English', () => {
     const t = letterFor('programme', { programme, card, rule: { kind: 'major' }, lang: 'ar' });
-    assert.match(t.body, /Computer science/);
+    assert.match(t.body, /computer science/);
     assert.match(t.body, /third-year/);
   });
   test('leave blanks for names instead of inventing them', () => {
@@ -124,7 +124,7 @@ describe('ready letters', () => {
   });
   test('the question for your own AI carries the rules and the source', () => {
     const q = questionForAi({ programme, card, question: 'Which professor?', result: { rules: [{ state: 'ask', rule: { kind: 'gpa', min: 3.5, scale: 4, quote: 'Minimum GPA 3.5' } }], papers: [] }, lang: 'en' });
-    for (const part of ['Which professor?', 'Minimum GPA 3.5', 'https://example.org/p', 'Computer science']) assert.ok(q.includes(part), part);
+    for (const part of ['Which professor?', 'Minimum GPA 3.5', 'https://example.org/p', 'computer science']) assert.ok(q.includes(part), part);
   });
 });
 

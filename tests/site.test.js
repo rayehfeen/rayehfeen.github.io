@@ -50,7 +50,7 @@ test('the Android button leads to a real app file, in both languages, and says w
     const s = readFileSync(new URL(`../public/${lang === 'ar' ? '' : 'en/'}index.html`, import.meta.url), 'utf8');
     const link = s.match(/href="([^"]+\.apk)"/)?.[1];
     assert.equal(link, `${lang === 'ar' ? '' : '../'}${SETTINGS.androidFile}`);
-    assert.match(s, lang === 'ar' ? /مش من المتجر/ : /not from the store/);
+    assert.match(s, lang === 'ar' ? /مش من المتجر/ : /not the Play Store/);
   }
   const file = readFileSync(new URL(`../public/${SETTINGS.androidFile}`, import.meta.url));
   assert.equal(file.toString('latin1', 0, 2), 'PK');

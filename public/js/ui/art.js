@@ -89,7 +89,7 @@ export function skyline() {
 /** Written the way microbuses write them, about the things students go through. */
 export const SAYINGS = {
   ar: ['الصبر جميل، بس الديدلاين أجمل', 'متبصليش كده، أنا كمان مستني جواب التوصية', 'على مهلك يا دكتور، ورايا سيستم بيقفل', 'اللي يقدّم بدري ينام مرتاح', 'لو رفضوك هناك، فيه عربية تانية هنا', 'ماتزمّرش، البيان لسه بيتختم', 'سوق على مهلك، شؤون الطلبة بتقفل الساعة ٢', 'العربية قديمة، بس رايحة طوكيو'],
-  en: ['Patience is beautiful. Deadlines are not.', 'Do not stare, I am waiting for my letter too', 'I brake for deadlines', 'Apply early, sleep well', 'Rejected there? Another bus leaves here', 'Do not honk, my transcript is being stamped', 'Drive slowly, student affairs closes at two', 'Old bus. Going to Tokyo anyway.'],
+  en: ['Patience is a virtue. Deadlines disagree.', 'If you can read this, your CV is overdue', 'I brake for deadlines', 'Apply early. Sleep well.', "Rejected? There's another bus behind me", "Don't honk. I'm waiting on a transcript", 'My other bus is a fully funded flight', 'Old bus. Still going to Tokyo.'],
 };
 export const saying = (lang, n) => SAYINGS[lang][((n % 8) + 8) % 8];
 

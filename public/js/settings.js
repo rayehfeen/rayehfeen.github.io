@@ -2,7 +2,7 @@
 export const SETTINGS = {
   name: { ar: 'رايح فين؟', en: 'Rayeh Feen' },
   file: 'rayeh-feen', // the name, where only plain letters are allowed
-  tagline: { ar: 'شوف تركب أنهي فرصة، وورقك ناقص إيه', en: 'See which opportunities you can really catch, and which papers are missing' },
+  tagline: { ar: 'شوف تركب أنهي فرصة، وورقك ناقص إيه', en: 'Find opportunities you can actually apply for' },
   url: 'https://rayehfeen.github.io', // the public address, without a slash at the end
   telegram: null,   // public channel link, once it exists
   androidFile: 'download/rayeh-feen.apk', // the Android app inside the site; npm run android puts it there

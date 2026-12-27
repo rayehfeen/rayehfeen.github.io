@@ -106,7 +106,7 @@
      "id": "first-time",
      "text": {
       "ar": "ماتكونش اشتركت فيه قبل كده",
-      "en": "You have not taken part before"
+      "en": "You haven't taken part before"
      },
      "quote": "not previously participated in the Summer Student Programme at CERN",
      "src": "main"
@@ -152,7 +152,7 @@
      "who": "pay",
      "text": {
       "ar": "من المصروف بتاعهم، وبيساعدوك تلاقيه",
-      "en": "Out of their daily money, and they help you find it"
+      "en": "Paid out of your daily allowance, and they help you find a place"
      },
      "quote": "Assistance to find accommodation on the CERN site or nearby.",
      "src": "main"
@@ -161,7 +161,7 @@
      "who": "ask",
      "text": {
       "ar": "حسب ظروفك، اسألهم",
-      "en": "Depends on your case, ask them"
+      "en": "It depends, so ask them"
      },
      "quote": "Travel expenses to Geneva upon joining CERN, depending on your individual circumstances.",
      "src": "main"
@@ -255,7 +255,7 @@
      "id": "asean",
      "text": {
       "ar": "الأولوية لدول آسيان، وباقي الدول مسموح لها",
-      "en": "ASEAN students get priority, others may apply"
+      "en": "ASEAN students get priority, but anyone can apply"
      },
      "quote": null,
      "src": "main"
@@ -281,7 +281,7 @@
      "id": "cv",
      "note": {
       "ar": "صفحتين بالكتير",
-      "en": "Two pages at most"
+      "en": "Two pages max"
      },
      "quote": null,
      "src": "main"
@@ -324,7 +324,7 @@
      "who": "them",
      "text": {
       "ar": "٦٠٠ دولار سنغافوري مرة واحدة",
-      "en": "SGD 600, once"
+      "en": "SGD 600, one-time"
      },
      "quote": null,
      "src": "main"
@@ -490,7 +490,7 @@
      "when": "accepted",
      "note": {
       "ar": "بعد القبول بس",
-      "en": "Only after you are accepted"
+      "en": "Only once you've been accepted"
      },
      "quote": "you may submit your application without an English test score",
      "src": "main"
@@ -501,7 +501,7 @@
      "who": "them",
      "text": {
       "ar": "عليهم، أوضة خاصة",
-      "en": "They pay, private room"
+      "en": "Covered, with a private room"
      },
      "quote": "Private Bedroom/Bathroom",
      "src": "main"
@@ -510,7 +510,7 @@
      "who": "them",
      "text": {
       "ar": "عليهم رايح جاي",
-      "en": "They pay both ways"
+      "en": "Return travel covered"
      },
      "quote": "Airfare to KAUST and back",
      "src": "main"
@@ -558,11 +558,11 @@
    },
    "length": {
     "ar": "المدة بالاتفاق معاهم",
-    "en": "Length agreed with them"
+    "en": "You agree the length with them"
    },
    "how": {
     "ar": "بتبعت الورق لرئيس المعمل اللي تختاره على طول.",
-    "en": "You send your papers straight to the group leader you choose."
+    "en": "Send your application straight to the group leader you want to work with."
    },
    "rules": [
     {
@@ -584,7 +584,7 @@
      ],
      "text": {
       "ar": "صفحتهم مش محددة تخصص، والمركز شغله جينات",
-      "en": "Their page names no major; the centre works on genomics"
+      "en": "Their page doesn't name a major, but the centre works on genomics"
      },
      "quote": "international teams representing a broad range of disciplines",
      "src": "main"
@@ -602,7 +602,7 @@
      },
      "who": {
       "ar": "شؤون الطلبة أو مكتب العلاقات الدولية في كليتك",
-      "en": "Student affairs or the international office at your faculty"
+      "en": "Student affairs or your faculty's international office"
      },
      "quote": "any type of internship with a learning agreement with your university",
      "src": "main"
@@ -636,7 +636,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -645,7 +645,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -654,7 +654,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة، اسأل قبل ما تقدّم",
-      "en": "Their page does not say, ask before you apply"
+      "en": "Their page doesn't say, so ask before you apply"
      },
      "quote": null,
      "src": "main"
@@ -766,7 +766,7 @@
        "other": "no",
        "text": {
         "ar": "علوم الحياة، أو مجال شغله قريب منها",
-        "en": "Life sciences, or work close to them"
+        "en": "Life sciences or a related field"
        },
        "quote": "Your degree must be in a Life Science or directly related field.",
        "src": "main"
@@ -776,7 +776,7 @@
        "id": "lab",
        "text": {
         "ar": "عندك ٣ شهور خبرة معمل أو بحث، حتى لو مشروع في الكلية",
-        "en": "You have 3 months of lab or research experience, a degree project counts"
+        "en": "You have 3 months of lab or research experience (a degree project counts)"
        },
        "why": {
         "ar": "لازم ٣ شهور خبرة معمل",
@@ -791,7 +791,7 @@
        "id": "cv",
        "note": {
         "ar": "صفحتين بالكتير",
-        "en": "Two pages at most"
+        "en": "Two pages max"
        },
        "quote": "CV (maximum 2 pages)",
        "src": "faq"
@@ -800,7 +800,7 @@
        "id": "transcript",
        "note": {
         "ar": "بالإنجليزي، وترجمتك إنت تنفع",
-        "en": "In English, your own translation is fine"
+        "en": "In English. Your own translation is fine"
        },
        "quote": "Transcript(s) for all years completed (unofficial accepted)",
        "src": "faq"
@@ -809,7 +809,7 @@
        "id": "enrolment",
        "note": {
         "ar": "شهادة من الجامعة، مش الكارنيه",
-        "en": "A certificate, not your student card"
+        "en": "An official certificate, not your student ID"
        },
        "quote": "not your student card",
        "src": "main"
@@ -819,7 +819,7 @@
        "optional": true,
        "note": {
         "ar": "ولو لسه، ارفع ورقة تشرح",
-        "en": "If not ready, upload a note explaining"
+        "en": "If it's not ready, upload a note explaining why"
        },
        "quote": "upload a brief note explaining the situation",
        "src": "main"
@@ -828,7 +828,7 @@
        "id": "form",
        "note": {
         "ar": "ملف PDF بتملاه وترفعه",
-        "en": "A PDF you fill in and upload"
+        "en": "Fill in their PDF and upload it"
        },
        "quote": "Part 2 is a downloadable PDF",
        "src": "main"
@@ -867,7 +867,7 @@
        "id": "lab",
        "text": {
         "ar": "عندك ٣ شهور خبرة معمل أو بحث، حتى لو مشروع في الكلية",
-        "en": "You have 3 months of lab or research experience, a degree project counts"
+        "en": "You have 3 months of lab or research experience (a degree project counts)"
        },
        "why": {
         "ar": "لازم ٣ شهور خبرة معمل",
@@ -881,7 +881,7 @@
        "id": "phd-plan",
        "text": {
         "ar": "ناوي تعمل دكتوراه في علوم الحياة بعد الطب",
-        "en": "You plan a life-science PhD after medicine"
+        "en": "You're planning a life-science PhD after medicine"
        },
        "why": {
         "ar": "لطلبة الطب اللي ناويين دكتوراه",
@@ -896,7 +896,7 @@
        "id": "cv",
        "note": {
         "ar": "صفحتين بالكتير",
-        "en": "Two pages at most"
+        "en": "Two pages max"
        },
        "quote": "CV (maximum 2 pages)",
        "src": "faq"
@@ -905,7 +905,7 @@
        "id": "transcript",
        "note": {
         "ar": "بالإنجليزي، وترجمتك إنت تنفع",
-        "en": "In English, your own translation is fine"
+        "en": "In English. Your own translation is fine"
        },
        "quote": "Transcript(s) for all years completed (unofficial accepted)",
        "src": "faq"
@@ -914,7 +914,7 @@
        "id": "enrolment",
        "note": {
         "ar": "شهادة من الجامعة، مش الكارنيه",
-        "en": "A certificate, not your student card"
+        "en": "An official certificate, not your student ID"
        },
        "quote": "not your student card",
        "src": "main"
@@ -924,7 +924,7 @@
        "optional": true,
        "note": {
         "ar": "ولو لسه، ارفع ورقة تشرح",
-        "en": "If not ready, upload a note explaining"
+        "en": "If it's not ready, upload a note explaining why"
        },
        "quote": "upload a brief note explaining the situation",
        "src": "main"
@@ -933,7 +933,7 @@
        "id": "form",
        "note": {
         "ar": "ملف PDF بتملاه وترفعه",
-        "en": "A PDF you fill in and upload"
+        "en": "Fill in their PDF and upload it"
        },
        "quote": "Part 2 is a downloadable PDF",
        "src": "main"
@@ -1019,11 +1019,11 @@
        "id": "limited",
        "text": {
         "ar": "جامعتك إمكانياتها البحثية قليلة، وماتدربتش في معامل قبل كده",
-        "en": "Your university has limited research facilities and you have little or no lab experience"
+        "en": "Your university has limited research facilities, and you have little or no lab experience"
        },
        "why": {
         "ar": "للطلبة اللي فرصهم في البحث قليلة",
-        "en": "For students with few research chances"
+        "en": "For students who don't get many research opportunities"
        },
        "quote": "limited research infrastructure and/or no access to international research networks",
        "src": "main"
@@ -1034,7 +1034,7 @@
        "id": "cv",
        "note": {
         "ar": "صفحتين بالكتير",
-        "en": "Two pages at most"
+        "en": "Two pages max"
        },
        "quote": "CV (maximum 2 pages)",
        "src": "faq"
@@ -1043,7 +1043,7 @@
        "id": "transcript",
        "note": {
         "ar": "بالإنجليزي، وترجمتك إنت تنفع",
-        "en": "In English, your own translation is fine"
+        "en": "In English. Your own translation is fine"
        },
        "quote": "Transcript(s) for all years completed (unofficial accepted)",
        "src": "faq"
@@ -1052,7 +1052,7 @@
        "id": "enrolment",
        "note": {
         "ar": "شهادة من الجامعة، مش الكارنيه",
-        "en": "A certificate, not your student card"
+        "en": "An official certificate, not your student ID"
        },
        "quote": "not your student card",
        "src": "main"
@@ -1062,7 +1062,7 @@
        "optional": true,
        "note": {
         "ar": "ولو لسه، ارفع ورقة تشرح",
-        "en": "If not ready, upload a note explaining"
+        "en": "If it's not ready, upload a note explaining why"
        },
        "quote": "upload a brief note explaining the situation",
        "src": "main"
@@ -1071,7 +1071,7 @@
        "id": "form",
        "note": {
         "ar": "ملف PDF بتملاه وترفعه",
-        "en": "A PDF you fill in and upload"
+        "en": "Fill in their PDF and upload it"
        },
        "quote": "Part 2 is a downloadable PDF",
        "src": "main"
@@ -1080,7 +1080,7 @@
        "id": "referees",
        "note": {
         "ar": "دكتور أو حد اشتغلت معاه",
-        "en": "A lecturer or someone you worked with"
+        "en": "A lecturer or someone you've worked with"
        },
        "quote": "names and contact details of two potential references",
        "src": "faq"
@@ -1102,7 +1102,7 @@
      "who": "them",
      "text": {
       "ar": "بيرجّعوه ليك، والفيزا عليهم",
-      "en": "Paid back to you, visa covered"
+      "en": "Reimbursed, visa included"
      },
      "quote": "Reimbursement of region-appropriate travel costs to and from Vienna",
      "src": "fare"
@@ -1156,7 +1156,7 @@
    },
    "how": {
     "ar": "بتختار من مشروع لتلات مشاريع من القايمة بتاعتهم.",
-    "en": "You pick one to three projects from their list."
+    "en": "Pick one to three projects from their list."
    },
    "rules": [
     {
@@ -1192,7 +1192,7 @@
      ],
      "text": {
       "ar": "حسب المشاريع: علوم وهندسة",
-      "en": "Depends on the projects: science and engineering"
+      "en": "Depends on the project, mostly science and engineering"
      },
      "quote": "Aalto's School of Science and its three Schools of Engineering",
      "src": "main"
@@ -1217,7 +1217,7 @@
      "id": "transcript",
      "note": {
       "ar": "ومعاه شرح نظام الدرجات",
-      "en": "With your grading scale explained"
+      "en": "Include an explanation of your grading scale"
      },
      "quote": "Please make sure the grading scale is explained.",
      "src": "how"
@@ -1236,7 +1236,7 @@
      "id": "english-proof",
      "note": {
       "ar": "شهادة، أو جواب من جامعتك، أو بحث كتبته",
-      "en": "A test, a letter from your university or a paper you wrote"
+      "en": "A test score, a letter from your university or a paper you've written"
      },
      "quote": "standard test is recommended but not required",
      "src": "how"
@@ -1247,7 +1247,7 @@
      "who": "you",
      "text": {
       "ar": "عليك، وبيساعدوك تلاقي سكن رخيص",
-      "en": "You pay, they help you find a cheap place"
+      "en": "You pay, but they help you find somewhere affordable"
      },
      "quote": "assistance finding low-cost student housing",
      "src": "main"
@@ -1256,7 +1256,7 @@
      "who": "part",
      "text": {
       "ar": "٨٠٠ يورو مساعدة، والباقي عليك",
-      "en": "EUR 800 towards it, the rest is yours"
+      "en": "They give you EUR 800 towards it, and you cover the rest"
      },
      "quote": "modest travel bonus (400/800EUR",
      "src": "main"
@@ -1412,7 +1412,7 @@
      "optional": true,
      "note": {
       "ar": "من غيره السفر والسكن عليك",
-      "en": "Without it, travel and housing are on you"
+      "en": "Without it, you pay for travel and housing"
      },
      "quote": "must do so at the time of application submission",
      "src": "apply"
@@ -1423,7 +1423,7 @@
      "who": "ask",
      "text": {
       "ar": "عليهم لو وافقوا على طلب الدعم",
-      "en": "They pay if your support request is approved"
+      "en": "Covered if they approve your funding request"
      },
      "quote": "Only participants who request and receive approval for financial support",
      "src": "main"
@@ -1432,7 +1432,7 @@
      "who": "ask",
      "text": {
       "ar": "بيرجّعوا لحد ٣٠٠ ألف ين لو وافقوا",
-      "en": "Up to JPY 300,000 back if approved"
+      "en": "Up to JPY 300,000 reimbursed if approved"
      },
      "quote": "North&Latin America area: 300,000JPY",
      "src": "before"
@@ -1441,7 +1441,7 @@
      "who": "you",
      "text": {
       "ar": "الأكل والمصاريف عليك",
-      "en": "Food and daily costs are yours"
+      "en": "You cover food and daily costs"
      },
      "quote": "Participants are responsible for meal expenses and other daily living costs.",
      "src": "before"
@@ -1547,11 +1547,11 @@
      "id": "vacancy",
      "text": {
       "ar": "لقيت إعلان تدريب عندهم مناسب ليك",
-      "en": "You found one of their openings that suits you"
+      "en": "You've found an opening that suits you"
      },
      "why": {
       "ar": "اختار إعلان من صفحتهم الأول",
-      "en": "Pick one of their openings first"
+      "en": "Find an opening on their site first"
      },
      "who": {
       "ar": "صفحة الوظايف بتاعتهم",
@@ -1565,7 +1565,7 @@
      "id": "relatives",
      "text": {
       "ar": "مالكش قرايب موظفين فيها",
-      "en": "No relatives on its staff"
+      "en": "You don't have relatives who work there"
      },
      "quote": "You are not related to a WHO",
      "src": "main"
@@ -1577,7 +1577,7 @@
      "when": "accepted",
      "note": {
       "ar": "ماتبعتش حاجة غير لما يطلبوا",
-      "en": "Send nothing until they ask"
+      "en": "Don't send anything until they ask"
      },
      "quote": "requested not to send any documents until specifically asked",
      "src": "main"
@@ -1588,7 +1588,7 @@
      "who": "you",
      "text": {
       "ar": "عليك، والسكن في جنيف غالي",
-      "en": "You pay, and Geneva is expensive"
+      "en": "You pay, and Geneva isn't cheap"
      },
      "quote": "living in Geneva is expensive and finding accommodation can be challenging",
      "src": "main"
@@ -1597,7 +1597,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -1684,11 +1684,11 @@
      "id": "vacancy",
      "text": {
       "ar": "لقيت إعلان تدريب عندهم مناسب ليك",
-      "en": "You found one of their openings that suits you"
+      "en": "You've found an opening that suits you"
      },
      "why": {
       "ar": "اختار إعلان من صفحتهم الأول",
-      "en": "Pick one of their openings first"
+      "en": "Find an opening on their site first"
      },
      "who": {
       "ar": "صفحة الوظايف بتاعتهم",
@@ -1702,7 +1702,7 @@
      "id": "relatives",
      "text": {
       "ar": "مالكش قرايب من الدرجة الأولى شغالين فيها",
-      "en": "No immediate relatives working there"
+      "en": "You don't have immediate family who work there"
      },
      "quote": "Have no immediate relatives",
      "src": "main"
@@ -1714,7 +1714,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -1723,7 +1723,7 @@
      "who": "ask",
      "text": {
       "ar": "مبلغ مرة واحدة لو فيه ميزانية",
-      "en": "A one-time sum when funding allows"
+      "en": "A one-time payment if there's funding"
      },
      "quote": "may also be granted when funding is available",
      "src": "main"
@@ -1808,11 +1808,11 @@
      "id": "vacancy",
      "text": {
       "ar": "لقيت إعلان تدريب عندهم مناسب ليك",
-      "en": "You found one of their openings that suits you"
+      "en": "You've found an opening that suits you"
      },
      "why": {
       "ar": "اختار إعلان من صفحتهم الأول",
-      "en": "Pick one of their openings first"
+      "en": "Find an opening on their site first"
      },
      "who": {
       "ar": "صفحة الوظايف بتاعتهم",
@@ -1826,7 +1826,7 @@
      "id": "relatives",
      "text": {
       "ar": "مالكش قرايب من الدرجة الأولى شغالين فيه",
-      "en": "No immediate relatives working there"
+      "en": "You don't have immediate family who work there"
      },
      "quote": "have no immediate relatives (sister, brother, mother, father) working for WFP",
      "src": "main"
@@ -1838,7 +1838,7 @@
      "who": "you",
      "text": {
       "ar": "عليك، والمكافأة مساعدة بس",
-      "en": "You pay, the stipend is only a contribution"
+      "en": "You pay. The stipend only covers part of it"
      },
      "quote": "a contribution towards basic subsistence costs",
      "src": "main"
@@ -1847,7 +1847,7 @@
      "who": "them",
      "text": {
       "ar": "رايح جاي لو بتدرس في بلدك وبلدك نامية",
-      "en": "Both ways for students from developing economies studying at home"
+      "en": "Return travel covered for students from developing economies who study in their home country"
      },
      "quote": "nationals of developing economies studying in their home country",
      "src": "main"
@@ -1917,7 +1917,7 @@
      "kind": "major",
      "text": {
       "ar": "تخصص له قسم في كاوست: علوم أو هندسة أو حاسبات",
-      "en": "A field KAUST teaches: science, engineering or computing"
+      "en": "A subject KAUST teaches: science, engineering or computing"
      },
      "yes": [
       "biology",
@@ -1977,7 +1977,7 @@
      "id": "usual-gpa",
      "text": {
       "ar": "٣ من ٤ هو الحد الأدنى، بس أغلب المقبولين فوق ٣٫٥",
-      "en": "3 of 4 is the minimum, most people admitted are above 3.5"
+      "en": "3 out of 4 is the minimum, but most people who get in have above 3.5"
      },
      "quote": "75% have a GPA above 3.5 on a 4-point scale",
      "src": "rules"
@@ -1988,7 +1988,7 @@
      "id": "transcript",
      "note": {
       "ar": "بالإنجليزي، ولو لسه ما اتخرجتش ينفع اللي معاك",
-      "en": "In English, a partial one is fine before you graduate"
+      "en": "In English. A partial one is fine if you haven't graduated yet"
      },
      "quote": "official university transcripts",
      "src": "rules"
@@ -2026,7 +2026,7 @@
      "optional": true,
      "note": {
       "ar": "IELTS 7 أو TOEFL 5 من 6",
-      "en": "IELTS 7 or TOEFL 5 of 6"
+      "en": "IELTS 7 or TOEFL 5 out of 6"
      },
      "quote": "official English language test score (if available)",
      "src": "rules"
@@ -2037,7 +2037,7 @@
      "who": "them",
      "text": {
       "ar": "عليهم، سكن مشترك جوه الجامعة",
-      "en": "They pay, shared on campus"
+      "en": "Covered, shared housing on campus"
      },
      "quote": "Base accommodation is included",
      "src": "money"
@@ -2046,7 +2046,7 @@
      "who": "them",
      "text": {
       "ar": "عليهم: الفيزا والانتقال",
-      "en": "They pay: visa and moving costs"
+      "en": "Visa and relocation costs covered"
      },
      "quote": "Relocation support (visa, relocation and travel costs)",
      "src": "money"
@@ -2145,7 +2145,7 @@
        "id": "cv",
        "note": {
         "ar": "على النموذج بتاعهم، ٣ صفحات بالكتير",
-        "en": "On their own template, 3 pages at most"
+        "en": "On their template, 3 pages max"
        },
        "quote": "You must use SI's provided template for CV 2027/2028.",
        "src": "main"
@@ -2164,7 +2164,7 @@
        "n": 1,
        "note": {
         "ar": "من حد اشتغلت معاه",
-        "en": "From someone you worked with"
+        "en": "From someone you've worked with"
        },
        "quote": "submit two letters of reference from two different referees",
        "src": "main"
@@ -2224,7 +2224,7 @@
        "id": "cv",
        "note": {
         "ar": "على النموذج بتاعهم، ٣ صفحات بالكتير",
-        "en": "On their own template, 3 pages at most"
+        "en": "On their template, 3 pages max"
        },
        "quote": "You must use SI's provided template for CV 2027/2028.",
        "src": "main"
@@ -2243,7 +2243,7 @@
        "n": 1,
        "note": {
         "ar": "من حد اشتغلت معاه",
-        "en": "From someone you worked with"
+        "en": "From someone you've worked with"
        },
        "quote": "submit two letters of reference from two different referees",
        "src": "main"
@@ -2384,15 +2384,15 @@
      "id": "leadership",
      "text": {
       "ar": "قدت ناس أو مشروع: شغل أو شركتك أو عمل أهلي",
-      "en": "You have led people or a project: at work, your own business or a volunteer group"
+      "en": "You've led people or a project: at work, in your own business or as a volunteer"
      },
      "why": {
       "ar": "لازم خبرة قيادة تثبتها",
-      "en": "Needs leadership experience you can prove"
+      "en": "You need leadership experience you can prove"
      },
      "who": {
       "ar": "إنت، وبعدها حد يمضيلك",
-      "en": "You, then someone who can sign for it"
+      "en": "You write it, then someone signs to confirm it"
      },
      "quote": "you must be able to demonstrate your leadership experience",
      "src": "main"
@@ -2403,7 +2403,7 @@
      "who": "pay",
      "text": {
       "ar": "من المصروف بتاعهم",
-      "en": "Out of the monthly money"
+      "en": "Paid out of your monthly allowance"
      },
      "quote": "to cover your living expenses throughout the study period",
      "src": "main"
@@ -2412,7 +2412,7 @@
      "who": "them",
      "text": {
       "ar": "١٥ ألف كرونة مرة واحدة",
-      "en": "SEK 15,000, once"
+      "en": "SEK 15,000, one-time"
      },
      "quote": "A travel grant of SEK 15,000",
      "src": "main"
@@ -2592,7 +2592,7 @@
      "who": "them",
      "text": {
       "ar": "تذكرة رايح وتذكرة رجوع بعد التخرج",
-      "en": "A ticket there, and one home when you graduate"
+      "en": "A ticket there, and one back home when you graduate"
      },
      "quote": "Once-off flight ticket (at the beginning of education and when graduating)",
      "src": "dates"
@@ -2799,7 +2799,7 @@
      "who": "pay",
      "text": {
       "ar": "من فلوس المنحة",
-      "en": "Out of the grant"
+      "en": "Paid out of your grant"
      },
      "quote": null,
      "src": "main"
@@ -2808,7 +2808,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -2826,7 +2826,7 @@
      "who": "them",
      "text": {
       "ar": "عليهم، غير ضريبة إقليمية وتأمين",
-      "en": "Waived, except a regional tax and insurance"
+      "en": "Waived, except for a regional tax and insurance"
      },
      "quote": "are exempt from paying enrolment fees and university contributions",
      "src": "main"
@@ -2842,7 +2842,7 @@
    },
    "what": {
     "ar": "ماجستير في هولندا بخصم كبير",
-    "en": "Master's in the Netherlands, most fees off"
+    "en": "Master's in the Netherlands, most of the tuition covered"
    },
    "name": {
     "ar": "منحة جامعة رادبود",
@@ -2978,7 +2978,7 @@
      "id": "excellent",
      "text": {
       "ar": "المنافسة على درجاتك، ٣٢ منحة بس",
-      "en": "Chosen on grades, only 32 scholarships"
+      "en": "Based on grades, with only 32 scholarships"
      },
      "quote": "Outstanding study results in your present field of study",
      "src": "main"
@@ -3028,7 +3028,7 @@
      "who": "part",
      "text": {
       "ar": "الفيزا والإقامة والتأمين عليهم",
-      "en": "They pay visa, permit and insurance"
+      "en": "Visa, permit and insurance covered"
      },
      "quote": "covers costs for visa, residence permit, health insurance and liability insurance",
      "src": "main"
@@ -3062,7 +3062,7 @@
    },
    "what": {
     "ar": "ماجستير في هولندا، منحة جزئية",
-    "en": "Master's in the Netherlands, part paid"
+    "en": "Master's in the Netherlands, partly funded"
    },
    "name": {
     "ar": "منحة جامعة تفينته UTS",
@@ -3202,11 +3202,11 @@
      },
      "why": {
       "ar": "لأول ١٠٪ في الدفعة",
-      "en": "For the top 10% of a class"
+      "en": "Only for the top 10% of a class"
      },
      "who": {
       "ar": "شؤون الطلبة تديك ترتيبك",
-      "en": "Student affairs can give you your rank"
+      "en": "Student affairs can tell you your rank"
      },
      "quote": "you only belong to the best 5 to 10 percent of your graduation class",
      "src": "main"
@@ -3216,7 +3216,7 @@
      "id": "eight-weeks",
      "text": {
       "ar": "القبول بياخد ٨ أسابيع، فقدّم على الماجستير في يناير",
-      "en": "Admission takes up to 8 weeks, so apply for the course in January"
+      "en": "Admission takes up to 8 weeks, so apply to the course in January"
      },
      "quote": "it may take up to 8 weeks before you receive the results",
      "src": "main"
@@ -3262,7 +3262,7 @@
      "who": "you",
      "text": {
       "ar": "الباقي عليك",
-      "en": "The rest is yours to cover"
+      "en": "You cover the rest"
      },
      "quote": "can pay for the remaining costs next to the scholarship",
      "src": "main"
@@ -3287,7 +3287,7 @@
    },
    "what": {
     "ar": "ماجستير هندسة، المصاريف عليهم",
-    "en": "Engineering master's, tuition paid"
+    "en": "Engineering master's, tuition covered"
    },
    "name": {
     "ar": "منحة جامعة KTH",
@@ -3432,7 +3432,7 @@
      "by": "2027-02-01",
      "note": {
       "ar": "أو إثبات إنك في آخر سنة",
-      "en": "Or proof that you are in your final year"
+      "en": "Or proof that you're in your final year"
      },
      "quote": "we will use the documents you submitted in your application to universityadmissions.se",
      "src": "main"
@@ -3470,7 +3470,7 @@
      "who": "them",
      "text": {
       "ar": "عليهم في السنتين",
-      "en": "They pay both years"
+      "en": "Covered for both years"
      },
      "quote": "covers the tuition fee at KTH for the first and the second year",
      "src": "main"
@@ -3486,7 +3486,7 @@
    },
    "what": {
     "ar": "ماجستير في فنلندا، المصاريف عليهم",
-    "en": "Master's in Finland, tuition paid"
+    "en": "Master's in Finland, tuition covered"
    },
    "name": {
     "ar": "ماجستير جامعة آلتو ومنحة التميز",
@@ -3578,7 +3578,7 @@
      "id": "ask-in-form",
      "text": {
       "ar": "اطلب المنحة في نفس الاستمارة، مابتتقبلش بعدين",
-      "en": "Ask for the scholarship in the same form, it cannot be added later"
+      "en": "Apply for the scholarship in the same form. You can't add it later"
      },
      "quote": "Scholarship must be applied during the application period.",
      "src": "money"
@@ -3612,7 +3612,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "money"
@@ -3630,7 +3630,7 @@
      "who": "them",
      "text": {
       "ar": "عليهم لو أخدت المنحة، وعددها قليل",
-      "en": "Waived if you win the scholarship, and there are few"
+      "en": "Waived if you win a scholarship, but there aren't many"
      },
      "quote": "tuition fee waivers that cover the full tuition fee",
      "src": "money"
@@ -3646,7 +3646,7 @@
    },
    "what": {
     "ar": "٤٠ ماجستير بالإنجليزي، ونص المصاريف",
-    "en": "40 master's in English, half the fees off"
+    "en": "40 master's programmes in English, half the tuition covered"
    },
    "name": {
     "ar": "ماجستير جامعة هلسنكي",
@@ -3748,7 +3748,7 @@
      "id": "fee",
      "text": {
       "ar": "رسوم التقديم ١٠٠ يورو، ومابترجعش",
-      "en": "The application costs EUR 100, not refunded"
+      "en": "There's a non-refundable EUR 100 application fee"
      },
      "quote": "The fee is a one-time national fee of 100 euros",
      "src": "main"
@@ -3759,7 +3759,7 @@
      "id": "diploma",
      "note": {
       "ar": "أو إثبات إنك في آخر سنة",
-      "en": "Or proof that you are in your final year"
+      "en": "Or proof that you're in your final year"
      },
      "quote": "degree certificate",
      "src": "papers"
@@ -3789,7 +3789,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "money"
@@ -3862,7 +3862,7 @@
    },
    "how": {
     "ar": "كل ماجستير ليه موقع وميعاد وورق لوحده. افتح الدليل واختار.",
-    "en": "Every course has its own site, deadline and papers. Open the catalogue and pick."
+    "en": "Every course has its own site, deadline and documents. Open the catalogue and choose one."
    },
    "rules": [
     {
@@ -3877,11 +3877,11 @@
      "id": "course",
      "text": {
       "ar": "لقيت ماجستير في تخصصك في الدليل بتاعهم",
-      "en": "You found a course in your field in their catalogue"
+      "en": "You've found a course in your field in their catalogue"
      },
      "why": {
       "ar": "اختار ماجستير من الدليل الأول",
-      "en": "Pick a course from the catalogue first"
+      "en": "Choose a course from the catalogue first"
      },
      "who": {
       "ar": "دليل إيراسموس على صفحتهم",
@@ -3897,7 +3897,7 @@
      "who": "pay",
      "text": {
       "ar": "من المصروف بتاعهم",
-      "en": "Out of the monthly money"
+      "en": "Paid out of your monthly allowance"
      },
      "quote": null,
      "src": "main"
@@ -3924,7 +3924,7 @@
      "who": "them",
      "text": {
       "ar": "عليهم للي ياخد المنحة",
-      "en": "Paid for scholarship winners"
+      "en": "Covered for scholarship winners"
      },
      "quote": "Scholarships cover your participation costs",
      "src": "main"
@@ -4026,7 +4026,7 @@
      ],
      "why": {
       "ar": "للصينيين ميعاد تاني",
-      "en": "Chinese citizens have a different call"
+      "en": "Chinese citizens apply through a separate call"
      },
      "quote": "Applicants with Chinese citizenship",
      "src": "main"
@@ -4037,7 +4037,7 @@
      "id": "cv",
      "note": {
       "ar": "صفحتين بالكتير",
-      "en": "Two pages at most"
+      "en": "Two pages max"
      },
      "quote": "resume or CV (maximum 2 pages)",
      "src": "main"
@@ -4094,7 +4094,7 @@
      "who": "them",
      "text": {
       "ar": "سكن وأكل عليهم",
-      "en": "Room and board paid"
+      "en": "Room and board covered"
      },
      "quote": "Room & Board",
      "src": "money"
@@ -4103,7 +4103,7 @@
      "who": "them",
      "text": {
       "ar": "رايح جاي عليهم",
-      "en": "Paid both ways"
+      "en": "Return travel covered"
      },
      "quote": "Travel to and from Beijing",
      "src": "money"
@@ -4179,7 +4179,7 @@
      "kind": "major",
      "text": {
       "ar": "تخصص له قسم في كاوست: علوم أو هندسة أو حاسبات",
-      "en": "A field KAUST teaches: science, engineering or computing"
+      "en": "A subject KAUST teaches: science, engineering or computing"
      },
      "yes": [
       "biology",
@@ -4244,7 +4244,7 @@
      "id": "transcript",
      "note": {
       "ar": "بالإنجليزي، ولو لسه ما اتخرجتش ينفع اللي معاك",
-      "en": "In English, a partial one is fine before you graduate"
+      "en": "In English. A partial one is fine if you haven't graduated yet"
      },
      "quote": "official university transcripts",
      "src": "rules"
@@ -4282,7 +4282,7 @@
      "optional": true,
      "note": {
       "ar": "IELTS 7 أو TOEFL 5 من 6",
-      "en": "IELTS 7 or TOEFL 5 of 6"
+      "en": "IELTS 7 or TOEFL 5 out of 6"
      },
      "quote": "official English language test score (if available)",
      "src": "rules"
@@ -4293,7 +4293,7 @@
      "who": "them",
      "text": {
       "ar": "عليهم، سكن مشترك جوه الجامعة",
-      "en": "They pay, shared on campus"
+      "en": "Covered, shared housing on campus"
      },
      "quote": "Base accommodation is included",
      "src": "money"
@@ -4302,7 +4302,7 @@
      "who": "them",
      "text": {
       "ar": "عليهم: الفيزا والانتقال",
-      "en": "They pay: visa and moving costs"
+      "en": "Visa and relocation costs covered"
      },
      "quote": "Relocation support (visa, relocation and travel costs)",
      "src": "money"
@@ -4492,7 +4492,7 @@
      "who": "them",
      "text": {
       "ar": "تذكرة رايح وتذكرة رجوع بعد التخرج",
-      "en": "A ticket there, and one home when you graduate"
+      "en": "A ticket there, and one back home when you graduate"
      },
      "quote": "Once-off flight ticket (at the beginning of education and when graduating)",
      "src": "dates"
@@ -4526,7 +4526,7 @@
    },
    "what": {
     "ar": "دكتوراه بمرتب، وتنفع بعد البكالوريوس",
-    "en": "Paid PhD, open after a bachelor's"
+    "en": "Paid PhD you can start after a bachelor's"
    },
    "name": {
     "ar": "دكتوراه معهد ISTA جنب فيينا",
@@ -4653,7 +4653,7 @@
      "who": "pay",
      "text": {
       "ar": "من مرتبك",
-      "en": "Out of your salary"
+      "en": "You cover it from your salary"
      },
      "quote": null,
      "src": "faq"
@@ -4662,7 +4662,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "faq"
@@ -4735,7 +4735,7 @@
      ],
      "why": {
       "ar": "محتاج ماجستير، أو بكالوريوس ٤ سنين بامتياز",
-      "en": "Needs a master's, or a 4-year bachelor's with top honours"
+      "en": "You need a master's, or a 4-year bachelor's with top honours"
      },
      "quote": "provide the official master degree certificate and academic transcripts latest 6 months from the application deadline",
      "src": "faq"
@@ -4744,7 +4744,7 @@
      "kind": "major",
      "text": {
       "ar": "علوم الحياة أو مجال قريب",
-      "en": "Life sciences or close to them"
+      "en": "Life sciences or a related field"
      },
      "yes": [
       "biology",
@@ -4785,7 +4785,7 @@
      "id": "diploma",
      "note": {
       "ar": "الماجستير والبكالوريوس",
-      "en": "Both master's and bachelor's"
+      "en": "For both your master's and your bachelor's"
      },
      "quote": "master degree certificate and academic transcripts",
      "src": "papers"
@@ -4827,7 +4827,7 @@
      "who": "pay",
      "text": {
       "ar": "من مرتبك",
-      "en": "Out of your salary"
+      "en": "You cover it from your salary"
      },
      "quote": "most students live comfortably, and many save money during their PhD",
      "src": "main"
@@ -4854,7 +4854,7 @@
      "who": "them",
      "text": {
       "ar": "بترجعلك طول الدكتوراه",
-      "en": "Refunded for the whole PhD"
+      "en": "Refunded for your whole PhD"
      },
      "quote": "tuition fees reimbursed for the duration of the PhD",
      "src": "main"
@@ -4936,7 +4936,7 @@
      "id": "second-round",
      "text": {
       "ar": "دي الجولة التانية ومقاعدها أقل. الأولى بتقفل أول ديسمبر",
-      "en": "This is the second round, with fewer places. The first closes on 1 December"
+      "en": "This is the second round, which has fewer places. The first closes on 1 December"
      },
      "quote": "a relatively much smaller number of candidates",
      "src": "main"
@@ -5009,7 +5009,7 @@
      "who": "pay",
      "text": {
       "ar": "من مرتبك",
-      "en": "Out of your salary"
+      "en": "You cover it from your salary"
      },
      "quote": null,
      "src": "money"
@@ -5018,7 +5018,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "money"
@@ -5036,7 +5036,7 @@
      "who": "pay",
      "text": {
       "ar": "رسوم تسجيل بسيطة من مرتبك",
-      "en": "Small registration fees, out of your salary"
+      "en": "Small registration fees, which you cover from your salary"
      },
      "quote": "a registration fee (at the beginning of your studies)",
      "src": "money"
@@ -5100,7 +5100,7 @@
      ],
      "why": {
       "ar": "محتاج شهادة تدخلك دكتوراه في بلدك، غالبًا ماجستير",
-      "en": "Needs a degree that lets you start a PhD in your own country, usually a master's"
+      "en": "You need a degree that lets you start a PhD in your own country, usually a master's"
      },
      "quote": "a university degree that would formally qualify them to enter a PhD or equivalent programme in the country where the degree was obtained",
      "src": "main"
@@ -5187,7 +5187,7 @@
      "who": "pay",
      "text": {
       "ar": "من المرتب",
-      "en": "Out of the stipend"
+      "en": "You cover it from your stipend"
      },
      "quote": null,
      "src": "money"
@@ -5196,7 +5196,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "money"
@@ -5214,7 +5214,7 @@
      "who": "unknown",
      "text": {
       "ar": "EMBL مش بتاخد رسوم. تسجيل الجامعة مش مكتوب مين بيدفعه",
-      "en": "EMBL charges none. Who pays the university registration is not written"
+      "en": "EMBL doesn't charge any. Their page doesn't say who pays the university registration"
      },
      "quote": "EMBL does not charge a fee at any stage of the recruitment process",
      "src": "main"
@@ -5358,7 +5358,7 @@
      "who": "pay",
      "text": {
       "ar": "من مرتبك",
-      "en": "Out of your salary"
+      "en": "You cover it from your salary"
      },
      "quote": null,
      "src": "main"
@@ -5367,7 +5367,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -5385,7 +5385,7 @@
      "who": "pay",
      "text": {
       "ar": "رسوم الجامعة للطلبة من مرتبك",
-      "en": "The university's student fees, out of your salary"
+      "en": "University student fees, which you cover from your salary"
      },
      "quote": "registering as a student and paying the student fees is mandatory",
      "src": "requirements"
@@ -5429,7 +5429,7 @@
    },
    "how": {
     "ar": "في الاستمارة اختار EUI Special Doctoral Fellowship، وإلا مش هيتحسب.",
-    "en": "In the form, choose the EUI Special Doctoral Fellowship option, or it does not count."
+    "en": "Make sure you choose \"EUI Special Doctoral Fellowship\" in the form, or it won't count."
    },
    "rules": [
     {
@@ -5437,7 +5437,7 @@
      "of": "nationality",
      "why": {
       "ar": "بلدك مش في قايمة المنحة دي",
-      "en": "Your country is not on this fellowship's list"
+      "en": "Your country isn't on this fellowship's list"
      },
      "text": {
       "ar": "جنسيتك في قايمتهم",
@@ -5652,7 +5652,7 @@
      "optional": true,
      "note": {
       "ar": "لقسم الاقتصاد بس",
-      "en": "For the economics department only"
+      "en": "Only for the economics department"
      },
      "quote": "the mandatory GRE test score",
      "src": "papers"
@@ -5663,7 +5663,7 @@
      "who": "pay",
      "text": {
       "ar": "من المنحة",
-      "en": "Out of the grant"
+      "en": "Paid out of your grant"
      },
      "quote": null,
      "src": "main"
@@ -5690,7 +5690,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحة المنحة مش كاتبة. اسألهم قبل ما تقدّم",
-      "en": "The fellowship page does not say. Ask them before you apply"
+      "en": "The fellowship page doesn't say. Ask them before you apply"
      },
      "quote": null,
      "src": "main"
@@ -5706,7 +5706,7 @@
    },
    "what": {
     "ar": "صيف فيزيا في معمل DESY",
-    "en": "A physics summer at DESY"
+    "en": "A summer of physics at DESY"
    },
    "name": {
     "ar": "برنامج DESY الصيفي للطلبة",
@@ -5757,7 +5757,7 @@
      "kind": "major",
      "text": {
       "ar": "فيزيا، أو علوم وحاسبات قريبة منها",
-      "en": "Physics, or science and computing close to it"
+      "en": "Physics, or related science and computing"
      },
      "yes": [
       "physics",
@@ -5793,7 +5793,7 @@
      ],
      "text": {
       "ar": "جامعتك مش في روسيا أو بيلاروسيا",
-      "en": "Your university is not in Russia or Belarus"
+      "en": "Your university isn't in Russia or Belarus"
      },
      "quote": "DESY has suspended all participation of Russian and Belarusian institutes",
      "src": "rules"
@@ -5832,7 +5832,7 @@
      "id": "motivation",
      "note": {
       "ar": "١٠٠٠ حرف بالكتير",
-      "en": "1,000 characters at most"
+      "en": "1,000 characters max"
      },
      "quote": "short motivation statement (max. 1000 characters)",
      "src": "papers"
@@ -5851,7 +5851,7 @@
      "id": "form",
      "note": {
       "ar": "إقرار القيد بتاعهم، تمضيه وتختمه جامعتك",
-      "en": "Their enrolment declaration, signed and stamped by your university"
+      "en": "Their enrolment form, signed and stamped by your university"
      },
      "quote": "signed and stamped by your university",
      "src": "papers"
@@ -5878,7 +5878,7 @@
      "who": "part",
      "text": {
       "ar": "جزء من تمن السفر على الأقل",
-      "en": "At least part of your travel"
+      "en": "At least part of your travel covered"
      },
      "quote": "at least partial reimbursement of travel costs",
      "src": "main"
@@ -5903,7 +5903,7 @@
    },
    "what": {
     "ar": "تدريب بحثي في اليابان، كله عليهم",
-    "en": "Research in Japan, all paid"
+    "en": "Fully funded research in Japan"
    },
    "name": {
     "ar": "تدريب معهد OIST البحثي",
@@ -6015,7 +6015,7 @@
      "id": "statement",
      "note": {
       "ar": "٢٥٠ كلمة بالكتير",
-      "en": "250 words at most"
+      "en": "250 words max"
      },
      "quote": "no more than 250 words (1500 characters)",
      "src": "main"
@@ -6030,7 +6030,7 @@
      "n": 1,
      "note": {
       "ar": "لازم توصل قبل ما تبعت الاستمارة",
-      "en": "It must arrive before you can submit"
+      "en": "You can't submit until it arrives"
      },
      "quote": "only after at least one recommendation letter is received",
      "src": "main"
@@ -6051,7 +6051,7 @@
      "who": "them",
      "text": {
       "ar": "سكن مفروش عليهم",
-      "en": "Furnished housing, paid"
+      "en": "Furnished housing, covered"
      },
      "quote": "Furnished accommodation on or off campus, funded by OIST",
      "src": "money"
@@ -6179,11 +6179,11 @@
      "id": "vacancy",
      "text": {
       "ar": "لقيت إعلان تدريب عندهم مناسب ليك",
-      "en": "You found one of their openings that suits you"
+      "en": "You've found an opening that suits you"
      },
      "why": {
       "ar": "اختار إعلان من صفحتهم الأول",
-      "en": "Pick one of their openings first"
+      "en": "Find an opening on their site first"
      },
      "who": {
       "ar": "صفحة الوظايف بتاعتهم",
@@ -6198,7 +6198,7 @@
      "id": "cv",
      "note": {
       "ar": "صفحتين بالكتير",
-      "en": "Two pages at most"
+      "en": "Two pages max"
      },
      "quote": "CV/Resume Highlight relevant academic and professional, experience (max. 2 pages)",
      "src": "main"
@@ -6227,7 +6227,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -6236,7 +6236,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -6288,7 +6288,7 @@
    },
    "how": {
     "ar": "كل إعلان له ميعاد وورق لوحده.",
-    "en": "Every opening has its own deadline and papers."
+    "en": "Every opening has its own deadline and documents."
    },
    "rules": [
     {
@@ -6320,11 +6320,11 @@
      "id": "vacancy",
      "text": {
       "ar": "لقيت إعلان تدريب عندهم مناسب ليك",
-      "en": "You found one of their openings that suits you"
+      "en": "You've found an opening that suits you"
      },
      "why": {
       "ar": "اختار إعلان من صفحتهم الأول",
-      "en": "Pick one of their openings first"
+      "en": "Find an opening on their site first"
      },
      "who": {
       "ar": "صفحة الوظايف بتاعتهم",
@@ -6340,7 +6340,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -6349,7 +6349,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -6401,7 +6401,7 @@
    },
    "how": {
     "ar": "كل إعلان له ميعاد وورق لوحده.",
-    "en": "Every opening has its own deadline and papers."
+    "en": "Every opening has its own deadline and documents."
    },
    "rules": [
     {
@@ -6447,11 +6447,11 @@
      "id": "vacancy",
      "text": {
       "ar": "لقيت إعلان تدريب عندهم مناسب ليك",
-      "en": "You found one of their openings that suits you"
+      "en": "You've found an opening that suits you"
      },
      "why": {
       "ar": "اختار إعلان من صفحتهم الأول",
-      "en": "Pick one of their openings first"
+      "en": "Find an opening on their site first"
      },
      "who": {
       "ar": "صفحة الوظايف بتاعتهم",
@@ -6541,7 +6541,7 @@
    "region": "europe",
    "how": {
     "ar": "كل مشروع ليه ميعاد لوحده. سجّل من ١٧ سنة وابدأ من ١٨.",
-    "en": "Every project has its own date. Register from 17, start from 18."
+    "en": "Every project has its own dates. You can register at 17 and start at 18."
    },
    "rules": [
     {
@@ -6622,11 +6622,11 @@
      "id": "project",
      "text": {
       "ar": "سجّلت على موقعهم ولقيت مشروع مناسب",
-      "en": "You registered and found a project that suits you"
+      "en": "You've registered and found a project that suits you"
      },
      "why": {
       "ar": "التقديم على كل مشروع لوحده، ومعاه منظمة من بلدك بتساعدك",
-      "en": "You apply to each project, and an organisation near you helps"
+      "en": "You apply to each project separately, with help from an organisation near you"
      },
      "who": {
       "ar": "قايمة المنظمات على موقعهم",
@@ -6640,7 +6640,7 @@
      "id": "visa",
      "text": {
       "ar": "مصاريف الفيزا ممكن تتغطى. اسأل المشروع",
-      "en": "Visa costs may be covered. Ask the project"
+      "en": "They might cover visa costs, so ask the project"
      },
      "quote": "costs related to specific needs (e.g. additional help, reinforced mentorship, disability, visa, etc.)",
      "src": "main"
@@ -6652,7 +6652,7 @@
      "who": "them",
      "text": {
       "ar": "عليهم، ومعاه الأكل",
-      "en": "Covered, with food"
+      "en": "Covered, food included"
      },
      "quote": "basic costs (your travel to and from the project, accommodation and food)",
      "src": "main"
@@ -6661,7 +6661,7 @@
      "who": "them",
      "text": {
       "ar": "رايح جاي عليهم",
-      "en": "There and back"
+      "en": "Return travel covered"
      },
      "quote": "basic costs (your travel to and from the project, accommodation and food)",
      "src": "main"
@@ -6728,7 +6728,7 @@
      "id": "open-cup",
      "text": {
       "ar": "سجّلت، ولقيت بطولة فاتحة تقديم",
-      "en": "You joined, and a tournament is taking applications"
+      "en": "You've joined, and there's a tournament taking applications"
      },
      "why": {
       "ar": "كاس العالم للسيدات ٢٠٢٧ في البرازيل وصل للمقابلات من أكتوبر، فغالبًا اللي جاي بطولة بعده",
@@ -6746,7 +6746,7 @@
      "id": "crowd",
      "text": {
       "ar": "الزحمة كبيرة: ١٦١ ألف قدّموا على ٦٠٠٠ مكان في ٢٠٢٧. قدّم أول يوم",
-      "en": "It is crowded: 161,000 applied for about 6,000 places in 2027. Apply on day one"
+      "en": "It's competitive: 161,000 people applied for about 6,000 places in 2027. Apply on day one"
      },
      "quote": "A record-breaking 161,000 people from 183 countries have applied",
      "src": "news"
@@ -6768,7 +6768,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -6777,7 +6777,7 @@
      "who": "unknown",
      "text": {
       "ar": "تذكرة الطيران مش مكتوبة. المواصلات جوه المدينة عليهم",
-      "en": "The flight is not mentioned. Transport inside the city is covered"
+      "en": "They don't mention flights. Transport within the city is covered"
      },
      "quote": "transport solutions within the Host City",
      "src": "main"
@@ -6786,7 +6786,7 @@
      "who": "part",
      "text": {
       "ar": "وجبات في الورديات ولبس البطولة",
-      "en": "Meals during shifts and the uniform"
+      "en": "Uniform and meals during shifts"
      },
      "quote": "provided with meals during their shifts",
      "src": "main"
@@ -6802,7 +6802,7 @@
    },
    "what": {
     "ar": "عيش مع عيلة فلاحين واشتغل معاهم، والسكن والأكل عليهم",
-    "en": "Live with a farming family and help out, bed and food included"
+    "en": "Live with a farming family and help out, with bed and food included"
    },
    "name": {
     "ar": "ووف: مزارع عضوية حوالين العالم",
@@ -6826,11 +6826,11 @@
    },
    "length": {
     "ar": "إنت وصاحب المزرعة بتتفقوا",
-    "en": "You agree it with the farmer"
+    "en": "You arrange it with the farmer"
    },
    "how": {
     "ar": "مافيش ميعاد. اختار البلد، سجّل، وكلّم المزرعة.",
-    "en": "No deadline. Choose a country, sign up, write to a farm."
+    "en": "No deadline. Choose a country, sign up and message a farm."
    },
    "rules": [
     {
@@ -6838,7 +6838,7 @@
      "id": "group",
      "text": {
       "ar": "اخترت البلد وسجّلت في مجموعة ووف بتاعتها",
-      "en": "You chose a country and joined its WWOOF group"
+      "en": "You've chosen a country and joined its WWOOF group"
      },
      "why": {
       "ar": "كل بلد ليها مجموعة واشتراك وشروط سن لوحدها",
@@ -6856,11 +6856,11 @@
      "id": "visa",
      "text": {
       "ar": "سألت عن الفيزا المناسبة للبلد دي",
-      "en": "You asked which visa that country wants"
+      "en": "You've checked which visa that country requires"
      },
      "why": {
       "ar": "بلاد كتير بتعتبر المساعدة في مزرعة شغل",
-      "en": "Many countries count farm help as work"
+      "en": "Many countries count helping on a farm as work"
      },
      "who": {
       "ar": "سفارة البلد",
@@ -6874,7 +6874,7 @@
      "id": "no-money",
      "text": {
       "ar": "مفيش فلوس بينك وبين صاحب المزرعة",
-      "en": "No money changes hands with the farmer"
+      "en": "No money changes hands between you and the farmer"
      },
      "quote": "no money exchanged between hosts and WWOOFers",
      "src": "main"
@@ -6895,7 +6895,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -6904,7 +6904,7 @@
      "who": "part",
      "text": {
       "ar": "الأكل عليهم، ومن غير مصروف",
-      "en": "Food is covered, no pocket money"
+      "en": "Food is covered, but there's no pocket money"
      },
      "quote": "Hosts offer accommodation and meals",
      "src": "main"
@@ -6920,7 +6920,7 @@
    },
    "what": {
     "ar": "ساعد ٤ ساعات في اليوم، والسكن والأكل قصادهم",
-    "en": "Help about four hours a day for a bed and meals"
+    "en": "Help out for about four hours a day in exchange for a bed and meals"
    },
    "name": {
     "ar": "هيلب إكس",
@@ -6943,7 +6943,7 @@
    },
    "length": {
     "ar": "إنت والمضيف بتتفقوا",
-    "en": "You agree it with the host"
+    "en": "You arrange it with the host"
    },
    "rules": [
     {
@@ -6951,11 +6951,11 @@
      "id": "agreed",
      "text": {
       "ar": "اتفقت مع المضيف على الشغل والسكن قبل ما تسافر",
-      "en": "You agreed the work and the bed with the host before travelling"
+      "en": "You've agreed the work and the accommodation with the host before you travel"
      },
      "why": {
       "ar": "اقرا رأي اللي راحوا قبلك واسأل كتير",
-      "en": "Read what others said about them and ask a lot"
+      "en": "Read their reviews and ask plenty of questions"
      },
      "who": {
       "ar": "المضيف",
@@ -6969,11 +6969,11 @@
      "id": "visa",
      "text": {
       "ar": "سألت عن الفيزا المناسبة",
-      "en": "You asked which visa you need"
+      "en": "You've checked which visa you need"
      },
      "why": {
       "ar": "بلاد كتير بتعتبر المساعدة دي شغل",
-      "en": "Many countries count this help as work"
+      "en": "Many countries count this as work"
      },
      "who": {
       "ar": "سفارة البلد",
@@ -6998,7 +6998,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -7016,7 +7016,7 @@
      "who": "you",
      "text": {
       "ar": "٢٠ يورو كل سنتين عشان تكلّم كل المضيفين",
-      "en": "20 euros for two years to contact every host"
+      "en": "20 euros for two years of access to all hosts"
      },
      "quote": "Premier membership costs 20 Euros for 2 years",
      "src": "main"
@@ -7032,7 +7032,7 @@
    },
    "what": {
     "ar": "أسبوعين أو تلاتة مع ناس من كل بلد في مشروع بيخدم أهل المكان",
-    "en": "Two or three weeks with people from everywhere on a local project"
+    "en": "Two or three weeks on a local project with people from all over the world"
    },
    "name": {
     "ar": "الخدمة المدنية الدولية",
@@ -7063,11 +7063,11 @@
      "id": "branch",
      "text": {
       "ar": "لقيت منظمة قريبة منك بتبعت متطوعين معاهم",
-      "en": "You found an organisation near you that sends volunteers with them"
+      "en": "You've found an organisation near you that sends volunteers through them"
      },
      "why": {
       "ar": "التقديم غالبًا عن طريق منظمة في بلدك",
-      "en": "You usually apply through one in your country"
+      "en": "You usually apply through an organisation in your country"
      },
      "who": {
       "ar": "قايمة الفروع والشركا على موقعهم",
@@ -7093,7 +7093,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -7102,7 +7102,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -7111,7 +7111,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -7120,7 +7120,7 @@
      "who": "you",
      "text": {
       "ar": "اشتراك، وبيقولوا إنه قليل",
-      "en": "A fee they keep low"
+      "en": "A small fee"
      },
      "quote": "keeping participation fees low",
      "src": "main"
@@ -7215,7 +7215,7 @@
      ],
      "text": {
       "ar": "بلدك أو البلد اللي عايش فيها عندها فرع ليهم. مصر لسه مش في القايمة",
-      "en": "Your country, or the one you live in, has a member. Egypt is not on the list yet"
+      "en": "The country you're from or live in has a member organisation. Egypt isn't on the list yet"
      },
      "quote": "If your country of origin is not listed, it means there is currently no ICYE National Committee there, and unfortunately it is not possible to participate",
      "src": "main"
@@ -7225,7 +7225,7 @@
      "id": "long",
      "text": {
       "ar": "البرامج الطويلة لحد ٣٠ سنة",
-      "en": "The long ones are for ages 18 to 30"
+      "en": "Longer stays are for ages 18 to 30"
      },
      "quote": "Long-term volunteering is open to young people aged 18 to 30 years",
      "src": "main"
@@ -7237,7 +7237,7 @@
      "who": "part",
      "text": {
       "ar": "مع عيلة، وتمنه في الاشتراك",
-      "en": "With a family, paid for by the fee"
+      "en": "With a family, included in the fee"
      },
      "quote": "Food and accommodation within a local family",
      "src": "main"
@@ -7246,7 +7246,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -7255,7 +7255,7 @@
      "who": "part",
      "text": {
       "ar": "الأكل داخل في الاشتراك",
-      "en": "Food is part of the fee"
+      "en": "Food is included in the fee"
      },
      "quote": "Food and accommodation within a local family",
      "src": "main"
@@ -7264,7 +7264,7 @@
      "who": "you",
      "text": {
       "ar": "اشتراك بيحدده فرع بلدك",
-      "en": "A fee set by the member in your country"
+      "en": "Your country's member organisation sets the fee"
      },
      "quote": "applications, fees and processes are managed locally by each ICYE Member Organisation",
      "src": "main"
@@ -7280,7 +7280,7 @@
    },
    "what": {
     "ar": "مشاريع تطوّع للطلبة، ومعاك فريق هنا وفريق هناك",
-    "en": "Volunteer projects for students, with a team here and there"
+    "en": "Volunteer projects for students, with a team at home and at your destination"
    },
    "name": {
     "ar": "المتطوع العالمي، آيسك",
@@ -7303,7 +7303,7 @@
    },
    "length": {
     "ar": "صفحتهم مش كاتبة",
-    "en": "Their page does not say"
+    "en": "Their page doesn't say"
    },
    "rules": [
     {
@@ -7311,11 +7311,11 @@
      "id": "project",
      "text": {
       "ar": "لقيت مشروع مناسب وسألت عن رسوم آيسك",
-      "en": "You found a project and asked about AIESEC's fee"
+      "en": "You've found a project and asked about AIESEC's fee"
      },
      "why": {
       "ar": "صفحتهم مش كاتبة الرسوم، فاسأل فرع جامعتك قبل ما تمضي",
-      "en": "Their page does not give the fee, so ask your university's branch before you sign"
+      "en": "Their page doesn't mention the fee, so ask your university's branch before you sign up"
      },
      "who": {
       "ar": "فرع آيسك في جامعتك",
@@ -7341,7 +7341,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -7350,7 +7350,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -7359,7 +7359,7 @@
      "who": "ask",
      "text": {
       "ar": "بيقولولك التكلفة الأساسية قبل ما تسافر",
-      "en": "They tell you the basic living costs before you go"
+      "en": "They'll tell you the basic living costs before you go"
      },
      "quote": "You will get information about accommodation and basic living costs",
      "src": "main"
@@ -7406,7 +7406,7 @@
      "id": "camp",
      "text": {
       "ar": "لقيت معسكر ٢٠٢٧ مناسب وقريت شروطه",
-      "en": "You found a 2027 camp and read its rules"
+      "en": "You've found a 2027 camp and read its rules"
      },
      "why": {
       "ar": "كل معسكر بتنظمه جهة محلية بشروطها ورسومها",
@@ -7424,7 +7424,7 @@
      "id": "size",
      "text": {
       "ar": "من ١٠ لـ٣٠ متطوع في المعسكر",
-      "en": "10 to 30 volunteers in a camp"
+      "en": "10 to 30 volunteers per camp"
      },
      "quote": "Each action camp accommodates ten to thirty national and international volunteer participants",
      "src": "main"
@@ -7436,7 +7436,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -7445,7 +7445,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -7454,7 +7454,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -7493,7 +7493,7 @@
    },
    "length": {
     "ar": "من شهور لسنة، حسب الإعلان",
-    "en": "Months to a year, by assignment"
+    "en": "A few months to a year, depending on the assignment"
    },
    "rules": [
     {
@@ -7501,11 +7501,11 @@
      "id": "assignment",
      "text": {
       "ar": "لقيت إعلان وقريت خانة السن والخبرة والجنسية",
-      "en": "You found an assignment and read its age, experience and nationality lines"
+      "en": "You've found an assignment and checked its age, experience and nationality requirements"
      },
      "why": {
       "ar": "كل إعلان بشروط. اللي مكتوب عليه National لأهل البلد أو المقيمين فيها",
-      "en": "Every one has its own rules. Those marked National are for people of that country or living in it"
+      "en": "Each one has its own rules. The ones marked \"National\" are only for that country's citizens or residents"
      },
      "who": {
       "ar": "صفحة الإعلان",
@@ -7521,7 +7521,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -7530,7 +7530,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -7539,7 +7539,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -7609,7 +7609,7 @@
      "who": "none",
      "text": {
       "ar": "مش محتاج، من بيتك",
-      "en": "Not needed, it is done from home"
+      "en": "Not needed, since you do it from home"
      },
      "quote": null,
      "src": "main"
@@ -7618,7 +7618,7 @@
      "who": "none",
      "text": {
       "ar": "مش محتاج، من بيتك",
-      "en": "Not needed, it is done from home"
+      "en": "Not needed, since you do it from home"
      },
      "quote": null,
      "src": "main"
@@ -7627,7 +7627,7 @@
      "who": "none",
      "text": {
       "ar": "مش محتاج، من بيتك",
-      "en": "Not needed, it is done from home"
+      "en": "Not needed, since you do it from home"
      },
      "quote": null,
      "src": "main"
@@ -7682,7 +7682,7 @@
      ],
      "text": {
       "ar": "لغة تانية جنب العربي",
-      "en": "A second language besides your own"
+      "en": "A second language"
      },
      "quote": "dedicated language enthusiasts",
      "src": "main"
@@ -7692,7 +7692,7 @@
      "id": "certificate",
      "text": {
       "ar": "فيه دورات وشهادات",
-      "en": "It comes with courses and certificates"
+      "en": "Includes courses and certificates"
      },
      "quote": "Learn and earn certificates that will help you improve your language skills and also boost your resume",
      "src": "main"
@@ -7704,7 +7704,7 @@
      "who": "none",
      "text": {
       "ar": "مش محتاج، من بيتك",
-      "en": "Not needed, it is done from home"
+      "en": "Not needed, since you do it from home"
      },
      "quote": null,
      "src": "main"
@@ -7713,7 +7713,7 @@
      "who": "none",
      "text": {
       "ar": "مش محتاج، من بيتك",
-      "en": "Not needed, it is done from home"
+      "en": "Not needed, since you do it from home"
      },
      "quote": null,
      "src": "main"
@@ -7722,7 +7722,7 @@
      "who": "none",
      "text": {
       "ar": "مش محتاج، من بيتك",
-      "en": "Not needed, it is done from home"
+      "en": "Not needed, since you do it from home"
      },
      "quote": null,
      "src": "main"
@@ -7878,7 +7878,7 @@
      "who": "them",
      "text": {
       "ar": "مبلغ ثابت للسفر",
-      "en": "A fixed travel sum"
+      "en": "A fixed travel allowance"
      },
      "quote": "Travel allowance on a lump sum basis at the end of your stay",
      "src": "main"
@@ -7903,7 +7903,7 @@
    },
    "what": {
     "ar": "٩ أسابيع في معمل بيولوجي، والسكن والأكل عليهم",
-    "en": "Nine weeks in a biology lab, bed and food paid"
+    "en": "Nine weeks in a biology lab, room and food covered"
    },
    "name": {
     "ar": "صيف معمل كولد سبرنج هاربور",
@@ -7956,11 +7956,11 @@
      "id": "middle-years",
      "text": {
       "ar": "لسه قدامك سنة دراسة على الأقل بعد الصيف",
-      "en": "You will still have at least a year of study after the summer"
+      "en": "You'll still have at least a year of study left after the summer"
      },
      "why": {
       "ar": "بياخدوا سنة تانية وتالتة في نظام الأربع سنين",
-      "en": "They take second and third years of a four-year degree"
+      "en": "They take second and third-year students on four-year degrees"
      },
      "who": {
       "ar": "شؤون الطلبة",
@@ -7973,7 +7973,7 @@
      "kind": "major",
      "text": {
       "ar": "بيولوجي وعلوم قريبة منها",
-      "en": "Biology and sciences near it"
+      "en": "Biology and related sciences"
      },
      "yes": [
       "biology",
@@ -8042,7 +8042,7 @@
      "who": "them",
      "text": {
       "ar": "كبائن جوه المعمل",
-      "en": "Cabins on the campus"
+      "en": "Cabins on campus"
      },
      "quote": "Room and board expenses are covered.",
      "src": "main"
@@ -8051,7 +8051,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -8076,7 +8076,7 @@
    },
    "what": {
     "ar": "٨ أسابيع بحث، والسكن ومعظم التذكرة عليهم",
-    "en": "Eight weeks of research, room paid and money for the flight"
+    "en": "Eight weeks of research, with a room and money towards your flight"
    },
    "name": {
     "ar": "صيف مركز دريسدن للأبحاث",
@@ -8110,7 +8110,7 @@
    ],
    "window": {
     "ar": "لآخر يناير. اليوم مكتوب عندهم",
-    "en": "Until late January. The day is on their page"
+    "en": "Until late January. The exact date is on their page"
    },
    "wants": [
     {
@@ -8213,7 +8213,7 @@
      "id": "letter",
      "note": {
       "ar": "جديد، ومبعوت قبل الميعاد",
-      "en": "New, and sent before the deadline"
+      "en": "A recent one, sent before the deadline"
      },
      "n": 1,
      "quote": "Without a valid letter of recommendation we will not consider your application.",
@@ -8239,7 +8239,7 @@
      "who": "part",
      "text": {
       "ar": "بيرجعوا لحد ٦٠٠ يورو من التذكرة",
-      "en": "They pay back up to €600 of the ticket"
+      "en": "They refund up to €600 of your ticket"
      },
      "quote": "The reimbursement is limited to €200 for round trips within the EU and €600 for round trips from countries outside the EU.",
      "src": "faq"
@@ -8318,11 +8318,11 @@
      "id": "not-graduating",
      "text": {
       "ar": "مش هتتخرج قبل الصيف ده",
-      "en": "You will not graduate before this summer"
+      "en": "You won't graduate before this summer"
      },
      "why": {
       "ar": "اللي يتخرج قبلها مش مقبول",
-      "en": "Anyone who graduates before it is not accepted"
+      "en": "You can't take part if you graduate before it starts"
      },
      "who": {
       "ar": "شؤون الطلبة",
@@ -8335,7 +8335,7 @@
      "kind": "major",
      "text": {
       "ar": "علوم أو هندسة ليها علاقة بالبحر",
-      "en": "Science or engineering that touches the sea"
+      "en": "Science or engineering related to the ocean"
      },
      "yes": [
       "chemistry",
@@ -8401,7 +8401,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "faq"
@@ -8410,7 +8410,7 @@
      "who": "part",
      "text": {
       "ar": "لحد ٧٤٠ دولار، والتذكرة من مصر أغلى",
-      "en": "Up to USD 740, less than a flight from Egypt"
+      "en": "Up to USD 740, which won't cover a flight from Egypt"
      },
      "quote": "A travel allowance of up to $740 is also provided.",
      "src": "faq"
@@ -8419,7 +8419,7 @@
      "who": "them",
      "text": {
       "ar": "٧٤٣ دولار في الأسبوع، وبيتخصم منهم ضريبة ١٤٪",
-      "en": "USD 743 a week, less 14% tax"
+      "en": "USD 743 a week, minus 14% tax"
      },
      "quote": "The stipend for the summer of 2027 is $743 per week.",
      "src": "faq"
@@ -8536,7 +8536,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -8545,7 +8545,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -8554,7 +8554,7 @@
      "who": "them",
      "text": {
       "ar": "فلوس تكفّي المعيشة هناك",
-      "en": "Money to cover living there"
+      "en": "An allowance to cover living costs"
      },
      "quote": "Financial support is provided to cover the cost of living in the area.",
      "src": "main"
@@ -8570,7 +8570,7 @@
    },
    "what": {
     "ar": "أسبوعين فيزيا نظرية، والسفر والسكن عليهم",
-    "en": "Two weeks of theoretical physics, travel and room paid"
+    "en": "Two weeks of theoretical physics, travel and room covered"
    },
    "name": {
     "ar": "مدرسة بيريميتر الصيفية",
@@ -8593,7 +8593,7 @@
    },
    "length": {
     "ar": "من ١٤ لـ٢٥ يونيو، وممكن تدريب بفلوس بعدها",
-    "en": "14 to 25 June, and maybe a paid internship"
+    "en": "14 to 25 June, possibly followed by a paid internship"
    },
    "noHour": true,
    "start": "2027-06-14",
@@ -8612,7 +8612,7 @@
      "by": "2028-12-31",
      "text": {
       "ar": "ناوي على دراسات عليا في الفيزيا من ٢٠٢٨",
-      "en": "Planning graduate study in physics from 2028"
+      "en": "You're planning to start graduate study in physics from 2028"
      },
      "quote": "must plan to apply to a graduate program in physics that starts in 2028 or later",
      "src": "main"
@@ -8650,7 +8650,7 @@
      "who": "them",
      "text": {
       "ar": "سكن وأكل",
-      "en": "Room and food"
+      "en": "Room and food covered"
      },
      "quote": "Travel support, accommodation, and food are provided",
      "src": "main"
@@ -8668,7 +8668,7 @@
      "who": "them",
      "text": {
       "ar": "الأكل عليهم",
-      "en": "Food is paid"
+      "en": "Food is covered"
      },
      "quote": "Travel support, accommodation, and food are provided",
      "src": "main"
@@ -8693,7 +8693,7 @@
    },
    "what": {
     "ar": "صيف بحث في أكاديمية تايوان",
-    "en": "A research summer at Taiwan's academy"
+    "en": "A summer of research at Taiwan's national academy"
    },
    "name": {
     "ar": "تدريب تايوان الدولي",
@@ -8830,7 +8830,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -8839,7 +8839,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -8848,7 +8848,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -8922,11 +8922,11 @@
      "id": "return",
      "text": {
       "ar": "هترجع تكمّل ترم على الأقل بعد البرنامج",
-      "en": "You go back for at least one more term afterwards"
+      "en": "You'll go back to university for at least one more term afterwards"
      },
      "why": {
       "ar": "اللي خلّص دراسته مش مقبول",
-      "en": "They do not take people who have finished"
+      "en": "They don't take people who've already graduated"
      },
      "who": {
       "ar": "شؤون الطلبة",
@@ -8939,7 +8939,7 @@
      "kind": "major",
      "text": {
       "ar": "علوم طبيعية أو قريب منها",
-      "en": "Natural science or close to it"
+      "en": "Natural science or a related field"
      },
      "yes": [
       "chemistry",
@@ -8986,7 +8986,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -8995,7 +8995,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -9004,7 +9004,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -9128,7 +9128,7 @@
      "id": "top",
      "text": {
       "ar": "بيدوّروا على أول ١٠٪ في الدفعة",
-      "en": "They look for the top 10% of the class"
+      "en": "They're looking for the top 10% of the class"
      },
      "quote": "You are among the top 10% of your class with a high GPA.",
      "src": "who"
@@ -9151,7 +9151,7 @@
      "who": "pay",
      "text": {
       "ar": "من المصروف",
-      "en": "Out of the allowance"
+      "en": "You cover it from your allowance"
      },
      "quote": "to cover their housing and living expenses",
      "src": "faq"
@@ -9265,7 +9265,7 @@
      "who": "pay",
      "text": {
       "ar": "من المصروف",
-      "en": "Out of the allowance"
+      "en": "You cover it from your allowance"
      },
      "quote": "Accepted students will receive a living allowance of CHF 1,800.- per month",
      "src": "main"
@@ -9274,7 +9274,7 @@
      "who": "them",
      "text": {
       "ar": "بيرجعوا تمن السفر",
-      "en": "Travel is paid back"
+      "en": "Travel is reimbursed"
      },
      "quote": "a refund of travelling costs",
      "src": "main"
@@ -9356,7 +9356,7 @@
      "kind": "major",
      "text": {
       "ar": "بيولوجي وكيميا وحاجات قريبة",
-      "en": "Biology, chemistry and close fields"
+      "en": "Biology, chemistry and related fields"
      },
      "yes": [
       "biology",
@@ -9390,7 +9390,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -9399,7 +9399,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -9408,7 +9408,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -9544,7 +9544,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "about"
@@ -9553,7 +9553,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "about"
@@ -9562,7 +9562,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "about"
@@ -9578,7 +9578,7 @@
    },
    "what": {
     "ar": "تدريب بحثي في الحاسبات، كله عليهم",
-    "en": "A computing research internship, all paid"
+    "en": "A fully funded computing research internship"
    },
    "name": {
     "ar": "تدريب ماكس بلانك للحاسبات",
@@ -9667,7 +9667,7 @@
      "who": "them",
      "text": {
       "ar": "السكن عليهم",
-      "en": "Housing is paid"
+      "en": "Housing is covered"
      },
      "quote": "their housing cost and the cost of travel from their habitual residence to the hosting institute and back are covered",
      "src": "main"
@@ -9676,7 +9676,7 @@
      "who": "them",
      "text": {
       "ar": "رايح جاي",
-      "en": "There and back"
+      "en": "Return travel covered"
      },
      "quote": "their housing cost and the cost of travel from their habitual residence to the hosting institute and back are covered",
      "src": "main"
@@ -9840,7 +9840,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -9849,7 +9849,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -9858,7 +9858,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -9874,7 +9874,7 @@
    },
    "what": {
     "ar": "ماجستير سنة في أي جامعة بريطانية، كله عليهم",
-    "en": "A one-year master's anywhere in the UK, all paid"
+    "en": "A fully funded one-year master's anywhere in the UK"
    },
    "name": {
     "ar": "منحة تشيفنينج",
@@ -9931,7 +9931,7 @@
      "need": "bachelor",
      "text": {
       "ar": "بكالوريوس خلصان من سنتين",
-      "en": "A bachelor's finished two years ago"
+      "en": "You finished your bachelor's at least two years ago"
      },
      "quote": "Hold an undergraduate degree that qualifies you for a UK master’s programme.",
      "src": "main"
@@ -9941,7 +9941,7 @@
      "id": "return",
      "text": {
       "ar": "بترجع بلدك سنتين على الأقل بعدها",
-      "en": "You go home for at least two years afterwards"
+      "en": "You'll go home for at least two years afterwards"
      },
      "quote": "Commit to returning to your home country (country of award) for at least two years after your scholarship ends.",
      "src": "main"
@@ -9963,7 +9963,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "egypt"
@@ -9972,7 +9972,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "egypt"
@@ -9981,7 +9981,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "egypt"
@@ -9990,7 +9990,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحة مصر مش كاتبة التفاصيل",
-      "en": "The Egypt page does not give details"
+      "en": "The page for Egypt doesn't give details"
      },
      "quote": null,
      "src": "egypt"
@@ -10006,7 +10006,7 @@
    },
    "what": {
     "ar": "ماجستير في فرنسا، والمدرسة هي اللي بترشّحك",
-    "en": "A master's in France. Your school puts you forward"
+    "en": "A master's in France, where your school nominates you"
    },
    "name": {
     "ar": "منحة إيفل",
@@ -10045,7 +10045,7 @@
      "by": "2027-09-01",
      "text": {
       "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
-      "en": "A bachelor's, done before you start"
+      "en": "You'll have finished your bachelor's before you start"
      },
      "quote": "to enable French higher education institutions to attract top foreign students to enroll in their masters and PhD programs",
      "src": "main"
@@ -10055,11 +10055,11 @@
      "id": "school",
      "text": {
       "ar": "مدرسة فرنسية قبلتك ووافقت ترشّحك",
-      "en": "A French school accepted you and agreed to put you forward"
+      "en": "A French school has accepted you and agreed to nominate you"
      },
      "why": {
       "ar": "المدرسة هي اللي بتقدّم، وميعادها أبدر من ده",
-      "en": "The school applies for you, and its own day is earlier"
+      "en": "The school applies for you, and its own deadline is earlier"
      },
      "quote": "Only applications submitted by French higher education institutions are accepted.",
      "src": "main"
@@ -10071,7 +10071,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -10080,7 +10080,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -10089,7 +10089,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -10098,7 +10098,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -10114,7 +10114,7 @@
    },
    "what": {
     "ar": "ماجستير تنمية كامل للي اشتغل شوية",
-    "en": "A full development master's for people with work behind them"
+    "en": "A fully funded development master's for people with work experience"
    },
    "name": {
     "ar": "منحة البنك الدولي واليابان",
@@ -10160,7 +10160,7 @@
      "by": "2027-09-01",
      "text": {
       "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
-      "en": "A bachelor's, done before you start"
+      "en": "You'll have finished your bachelor's before you start"
      },
      "quote": "who are applying to a master's degree program in a development-related topic",
      "src": "main"
@@ -10170,11 +10170,11 @@
      "id": "listed",
      "text": {
       "ar": "بلدك في قايمتهم، وعندك خبرة شغل في التنمية",
-      "en": "Your country is on their list and you have worked in development"
+      "en": "Your country is on their list, and you've worked in development"
      },
      "why": {
       "ar": "لازم الاتنين. القايمة على صفحتهم",
-      "en": "Both are needed. The list is on their page"
+      "en": "You need both. The list is on their page"
      },
      "quote": "citizens of certain developing countries with relevant professional experience",
      "src": "main"
@@ -10184,11 +10184,11 @@
      "id": "admitted",
      "text": {
       "ar": "معاك قبول في واحد من الـ٤٤ برنامج بتوعهم",
-      "en": "You are admitted to one of their 44 master's programmes"
+      "en": "You've been admitted to one of their 44 master's programmes"
      },
      "why": {
       "ar": "القبول لازم الأول",
-      "en": "The place at the university comes first"
+      "en": "You need a place at the university first"
      },
      "quote": "if you are not admitted to one of these 44 Participating Master’s Programs, you are not eligible",
      "src": "main"
@@ -10210,7 +10210,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -10237,7 +10237,7 @@
      "who": "them",
      "text": {
       "ar": "المصاريف عليهم",
-      "en": "Tuition is paid"
+      "en": "Tuition is covered"
      },
      "quote": "A JJ/WBGSP scholarship provides tuition",
      "src": "main"
@@ -10253,7 +10253,7 @@
    },
    "what": {
     "ar": "ماجستير ETH، المصاريف والمعيشة عليهم",
-    "en": "An ETH master's, study and living paid"
+    "en": "An ETH master's, with tuition and living costs covered"
    },
    "name": {
     "ar": "منحة التميز ETH",
@@ -10296,7 +10296,7 @@
      "by": "2028-09-01",
      "text": {
       "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
-      "en": "A bachelor's, done before you start"
+      "en": "You'll have finished your bachelor's before you start"
      },
      "quote": "Very good result in Bachelor’s degree programme (top 10% of Bachelor’s degree programme",
      "src": "main"
@@ -10306,7 +10306,7 @@
      "id": "top",
      "text": {
       "ar": "بيدوّروا على أول ١٠٪ في الدفعة",
-      "en": "They look for the top 10% of the class"
+      "en": "They're looking for the top 10% of the class"
      },
      "quote": "top 10% of Bachelor’s degree programme = grade A",
      "src": "main"
@@ -10349,7 +10349,7 @@
      "who": "pay",
      "text": {
       "ar": "من المنحة",
-      "en": "Out of the grant"
+      "en": "Paid out of your grant"
      },
      "quote": null,
      "src": "main"
@@ -10358,7 +10358,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -10432,7 +10432,7 @@
    ],
    "window": {
     "ar": "ديسمبر أو أول يناير، حسب الكورس",
-    "en": "December or early January, by course"
+    "en": "December or early January, depending on the course"
    },
    "wants": [
     {
@@ -10455,7 +10455,7 @@
      ],
      "text": {
       "ar": "مش بريطاني",
-      "en": "Not a UK citizen"
+      "en": "You're not a UK citizen"
      },
      "quote": "a citizen of any country outside the United Kingdom",
      "src": "main"
@@ -10466,7 +10466,7 @@
      "by": "2027-09-01",
      "text": {
       "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
-      "en": "A bachelor's, done before you start"
+      "en": "You'll have finished your bachelor's before you start"
      },
      "quote": "one-year postgraduate course (full-time), with some exceptions",
      "src": "main"
@@ -10498,7 +10498,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -10507,7 +10507,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -10516,7 +10516,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -10525,7 +10525,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحة الشروط مش كاتبة",
-      "en": "The rules page does not say"
+      "en": "The rules page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -10564,7 +10564,7 @@
    },
    "length": {
     "ar": "مدة الكورس",
-    "en": "The length of the course"
+    "en": "For as long as the course lasts"
    },
    "calls": [
     [
@@ -10578,7 +10578,7 @@
    ],
    "window": {
     "ar": "ديسمبر أو يناير، حسب الكورس",
-    "en": "December or January, by course"
+    "en": "December or January, depending on the course"
    },
    "blocked": true,
    "wants": [
@@ -10600,7 +10600,7 @@
      "by": "2027-09-01",
      "text": {
       "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
-      "en": "A bachelor's, done before you start"
+      "en": "You'll have finished your bachelor's before you start"
      },
      "quote": "The scholarships aim to support outstanding university graduates and professionals, mainly from developing and emerging economies",
      "src": "main"
@@ -10614,7 +10614,7 @@
      },
      "why": {
       "ar": "القوايم على صفحتهم. مصر فيها",
-      "en": "The lists are on their page. Egypt is there"
+      "en": "The lists are on their page, and Egypt is on them"
      },
      "quote": "You must also be offered a place to study on a eligible course, as well as being ordinarily resident in one of the eligible countries.",
      "src": "main"
@@ -10624,7 +10624,7 @@
      "id": "return",
      "text": {
       "ar": "ناوي ترجع بلدك بعدها",
-      "en": "You mean to go home afterwards"
+      "en": "You plan to go home afterwards"
      },
      "quote": "You should be intending to return to your country of ordinary residence once your course is completed.",
      "src": "main"
@@ -10651,7 +10651,7 @@
      "who": "pay",
      "text": {
       "ar": "من المصروف",
-      "en": "Out of the grant"
+      "en": "Paid out of your grant"
      },
      "quote": null,
      "src": "main"
@@ -10660,7 +10660,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -10736,7 +10736,7 @@
      "of": "nationality",
      "text": {
       "ar": "جنسيتك من برّه الاتحاد الأوروبي",
-      "en": "Your nationality is from outside the EU"
+      "en": "You're from outside the EU"
      },
      "out": [
       "AT",
@@ -10780,7 +10780,7 @@
      "by": "2027-09-01",
      "text": {
       "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
-      "en": "A bachelor's, done before you start"
+      "en": "You'll have finished your bachelor's before you start"
      },
      "quote": "You are applying in a regular application round to Master's level studies leading to a degree at Lund University",
      "src": "main"
@@ -10801,7 +10801,7 @@
      "id": "admission",
      "note": {
       "ar": "قدّم على universityadmissions.se قبل نص يناير",
-      "en": "Apply on universityadmissions.se by mid January"
+      "en": "Apply on universityadmissions.se by mid-January"
      },
      "quote": "You are applying in a regular application round to Master's level studies",
      "src": "main"
@@ -10821,7 +10821,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -10855,7 +10855,7 @@
    },
    "what": {
     "ar": "منح مصاريف لماجستير هندسة وتكنولوجيا",
-    "en": "Fee grants for engineering and technology"
+    "en": "Tuition grants for engineering and technology"
    },
    "name": {
     "ar": "منح تشالمرز",
@@ -10888,7 +10888,7 @@
      "by": "2027-09-01",
      "text": {
       "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
-      "en": "A bachelor's, done before you start"
+      "en": "You'll have finished your bachelor's before you start"
      },
      "quote": "All applicants to Chalmers Master programmes will receive a message on their account at universityadmissions.se when the portal is open.",
      "src": "main"
@@ -10909,7 +10909,7 @@
      "id": "admission",
      "note": {
       "ar": "قدّم على universityadmissions.se قبل نص يناير",
-      "en": "Apply on universityadmissions.se by mid January"
+      "en": "Apply on universityadmissions.se by mid-January"
      },
      "quote": "You can only apply once you have submitted your programme application",
      "src": "main"
@@ -10920,7 +10920,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -10929,7 +10929,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -10938,7 +10938,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -10947,7 +10947,7 @@
      "who": "part",
      "text": {
       "ar": "خصم من المصاريف، والنسبة حسب المنحة",
-      "en": "Money off the fee. How much depends on the grant"
+      "en": "A discount on tuition. How much depends on the grant"
      },
      "quote": "Scholarship offers are valid for two years of study under certain conditions.",
      "src": "main"
@@ -11005,7 +11005,7 @@
      "of": "nationality",
      "text": {
       "ar": "جنسيتك من برّه الاتحاد الأوروبي",
-      "en": "Your nationality is from outside the EU"
+      "en": "You're from outside the EU"
      },
      "out": [
       "AT",
@@ -11049,7 +11049,7 @@
      "by": "2028-09-01",
      "text": {
       "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
-      "en": "A bachelor's, done before you start"
+      "en": "You'll have finished your bachelor's before you start"
      },
      "quote": "For excellent students joining a full-time Leiden University Master's degree programme",
      "src": "main"
@@ -11059,7 +11059,7 @@
      "id": "top",
      "text": {
       "ar": "بيدوّروا على أول ١٠٪ في الدفعة",
-      "en": "They look for the top 10% of the class"
+      "en": "They're looking for the top 10% of the class"
      },
      "quote": "the student is amongst the top 10% of graduates in their previous study programme",
      "src": "main"
@@ -11070,7 +11070,7 @@
      "id": "motivation",
      "note": {
       "ar": "٥٠٠ كلمة بالكتير",
-      "en": "500 words at most"
+      "en": "500 words max"
      },
      "quote": "upload your LExS motivation letter",
      "src": "main"
@@ -11090,7 +11090,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -11099,7 +11099,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -11108,7 +11108,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -11175,7 +11175,7 @@
      "of": "nationality",
      "text": {
       "ar": "جنسيتك من برّه الاتحاد الأوروبي",
-      "en": "Your nationality is from outside the EU"
+      "en": "You're from outside the EU"
      },
      "out": [
       "AT",
@@ -11219,7 +11219,7 @@
      "by": "2028-09-01",
      "text": {
       "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
-      "en": "A bachelor's, done before you start"
+      "en": "You'll have finished your bachelor's before you start"
      },
      "quote": "who have been admitted to a master’s programme at UM",
      "src": "main"
@@ -11241,7 +11241,7 @@
      "who": "pay",
      "text": {
       "ar": "من المرتب",
-      "en": "Out of the stipend"
+      "en": "You cover it from your stipend"
      },
      "quote": null,
      "src": "main"
@@ -11250,7 +11250,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -11333,7 +11333,7 @@
      "by": "2027-09-01",
      "text": {
       "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
-      "en": "A bachelor's, done before you start"
+      "en": "You'll have finished your bachelor's before you start"
      },
      "quote": "Admission in a master’s degree of Université Paris-Saclay",
      "src": "main"
@@ -11353,11 +11353,11 @@
      "id": "first-france",
      "text": {
       "ar": "عمرك ما اتقيّدت في جامعة فرنسية",
-      "en": "You have never enrolled at a French university"
+      "en": "You've never enrolled at a French university"
      },
      "why": {
       "ar": "لأول مرة في فرنسا بس",
-      "en": "First time in France only"
+      "en": "Only for first-time students in France"
      },
      "quote": "First-time enrolment in France",
      "src": "main"
@@ -11385,7 +11385,7 @@
      "who": "pay",
      "text": {
       "ar": "من المنحة",
-      "en": "Out of the grant"
+      "en": "Paid out of your grant"
      },
      "quote": null,
      "src": "main"
@@ -11412,7 +11412,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -11462,7 +11462,7 @@
    ],
    "window": {
     "ar": "من نص أكتوبر لنص ديسمبر",
-    "en": "Mid October to mid December"
+    "en": "Mid-October to mid-December"
    },
    "rules": [
     {
@@ -11498,7 +11498,7 @@
      "id": "exam",
      "text": {
       "ar": "فيه امتحان تحريري وشفوي عن بعد",
-      "en": "There are written and spoken tests, from home"
+      "en": "You take written and spoken tests from home"
      },
      "quote": "then oral and written tests remotely for shortlisted candidates",
      "src": "main"
@@ -11519,7 +11519,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -11537,7 +11537,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -11553,7 +11553,7 @@
    },
    "what": {
     "ar": "سياسة وقانون وإعلام بمصاريف أقل",
-    "en": "Politics, law and policy for a lower fee"
+    "en": "Politics, law and policy with reduced tuition"
    },
    "name": {
     "ar": "منحة إميل بوتمي",
@@ -11595,7 +11595,7 @@
      "of": "nationality",
      "text": {
       "ar": "جنسيتك من برّه الاتحاد الأوروبي",
-      "en": "Your nationality is from outside the EU"
+      "en": "You're from outside the EU"
      },
      "out": [
       "AT",
@@ -11639,7 +11639,7 @@
      "by": "2028-09-01",
      "text": {
       "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
-      "en": "A bachelor's, done before you start"
+      "en": "You'll have finished your bachelor's before you start"
      },
      "quote": "who have been admitted to the Undergraduate or Master's programme",
      "src": "main"
@@ -11661,7 +11661,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -11670,7 +11670,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -11679,7 +11679,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -11704,7 +11704,7 @@
    },
    "what": {
     "ar": "منحة ماجستير ألمانيا للي برّه أوروبا",
-    "en": "Money for a master's in Germany, from outside Europe"
+    "en": "Funding for a master's in Germany, for students from outside Europe"
    },
    "name": {
     "ar": "منحة هاينريش بول",
@@ -11728,7 +11728,7 @@
    "opens": "2027-01-15",
    "length": {
     "ar": "مدة الماجستير",
-    "en": "The length of the master's"
+    "en": "For as long as the master's lasts"
    },
    "noHour": true,
    "rules": [
@@ -11738,7 +11738,7 @@
      "by": "2027-10-01",
      "text": {
       "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
-      "en": "A bachelor's, done before you start"
+      "en": "You'll have finished your bachelor's before you start"
      },
      "quote": "International students who have completed their first degree abroad can apply prior to starting a Master's degree program in Germany.",
      "src": "main"
@@ -11748,7 +11748,7 @@
      "id": "dac",
      "text": {
       "ar": "بلدك في قايمة الدول النامية بتاعتهم. مصر فيها",
-      "en": "Your country is on the development-aid list. Egypt is"
+      "en": "Your country is on the development-aid list, which includes Egypt"
      },
      "why": {
       "ar": "للدول اللي في القايمة",
@@ -11774,7 +11774,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -11783,7 +11783,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -11792,7 +11792,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -11801,7 +11801,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -11817,7 +11817,7 @@
    },
    "what": {
     "ar": "٨٠٠٠ يورو في السنة ومن غير مصاريف",
-    "en": "€8,000 a year and no fees"
+    "en": "€8,000 a year, with no tuition fees"
    },
    "name": {
     "ar": "منحة بادوفا للتميز",
@@ -11853,7 +11853,7 @@
      ],
      "text": {
       "ar": "مش إيطالي",
-      "en": "Not an Italian citizen"
+      "en": "You're not an Italian citizen"
      },
      "quote": "not hold Italian citizenship (unless they have dual citizenship)",
      "src": "main"
@@ -11864,7 +11864,7 @@
      "by": "2027-09-01",
      "text": {
       "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
-      "en": "A bachelor's, done before you start"
+      "en": "You'll have finished your bachelor's before you start"
      },
      "quote": "a foreign university degree (for applicants to Master's Degree Programmes)",
      "src": "main"
@@ -11874,7 +11874,7 @@
      "id": "automatic",
      "text": {
       "ar": "بتدخل المنحة لوحدك أول ما تقدّم على الكورس",
-      "en": "Applying for the course puts you in for the scholarship"
+      "en": "When you apply for the course, you're automatically considered for the scholarship"
      },
      "quote": "It is therefore not necessary to submit a specific application",
      "src": "main"
@@ -11896,7 +11896,7 @@
      "who": "pay",
      "text": {
       "ar": "من المنحة",
-      "en": "Out of the grant"
+      "en": "Paid out of your grant"
      },
      "quote": null,
      "src": "main"
@@ -11905,7 +11905,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -11939,7 +11939,7 @@
    },
    "what": {
     "ar": "هندسة وتصميم وعمارة من غير مصاريف",
-    "en": "Engineering, design and architecture without fees"
+    "en": "Engineering, design and architecture with no tuition fees"
    },
    "name": {
     "ar": "منح بوليتكنيكو ميلانو",
@@ -11982,7 +11982,7 @@
      "by": "2028-09-01",
      "text": {
       "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
-      "en": "A bachelor's, done before you start"
+      "en": "You'll have finished your bachelor's before you start"
      },
      "quote": "the most talented international candidates admitted to a Master of Science programme",
      "src": "main"
@@ -12010,7 +12010,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -12019,7 +12019,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -12028,7 +12028,7 @@
      "who": "part",
      "text": {
       "ar": "بعض المنح معاها فلوس",
-      "en": "Some come with money"
+      "en": "Some include a stipend"
      },
      "quote": "All scholarships include a full tuition-fee waiver",
      "src": "main"
@@ -12037,7 +12037,7 @@
      "who": "them",
      "text": {
       "ar": "المصاريف عليهم إلا ١٧٠ يورو",
-      "en": "Fees waived except about €170"
+      "en": "Tuition waived, except for about €170"
      },
      "quote": "Students obtaining a scholarship will have to pay only a non-refundable administrative fee",
      "src": "main"
@@ -12096,7 +12096,7 @@
      "by": "2027-09-01",
      "text": {
       "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
-      "en": "A bachelor's, done before you start"
+      "en": "You'll have finished your bachelor's before you start"
      },
      "quote": "offers scholarships in favour of foreign students and Italian citizens living abroad",
      "src": "main"
@@ -12122,7 +12122,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -12131,7 +12131,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -12140,7 +12140,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -12149,7 +12149,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -12165,7 +12165,7 @@
    },
    "what": {
     "ar": "ماجستير في قطر، والمصاريف أقل بكتير",
-    "en": "A master's in Qatar for much less"
+    "en": "A master's in Qatar at a big discount"
    },
    "name": {
     "ar": "منحة حمد بن خليفة",
@@ -12198,7 +12198,7 @@
      "by": "2027-09-01",
      "text": {
       "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
-      "en": "A bachelor's, done before you start"
+      "en": "You'll have finished your bachelor's before you start"
      },
      "quote": "Graduate student scholarships may include a tuition waiver applied to reduce the tuition costs for the students and a stipend",
      "src": "main"
@@ -12208,7 +12208,7 @@
      "id": "not-sure",
      "text": {
       "ar": "المنحة مش مضمونة مع القبول. اسألهم قبل ما تدفع حاجة",
-      "en": "A place does not promise the grant. Ask before you pay anything"
+      "en": "Getting a place doesn't guarantee the grant. Ask before you pay anything"
      },
      "ours": true,
      "src": "main"
@@ -12220,7 +12220,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -12229,7 +12229,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -12238,7 +12238,7 @@
      "who": "part",
      "text": {
       "ar": "٧٠٠٠ ريال في الشهر للي بيتقبل فيها",
-      "en": "QAR 7,000 a month for those chosen"
+      "en": "QAR 7,000 a month if you're selected"
      },
      "quote": "Stipends are awarded to full-time graduate students who are serving at the university as RA and/or TA",
      "src": "main"
@@ -12247,7 +12247,7 @@
      "who": "part",
      "text": {
       "ar": "خصم ٦٠٪ أو ٧٥٪ حسب البرنامج",
-      "en": "60% or 75% off, by programme"
+      "en": "60% or 75% off, depending on the programme"
      },
      "quote": "The table below outlines the various tuition waiver rates for HBKU-sponsored graduate students.",
      "src": "main"
@@ -12263,7 +12263,7 @@
    },
    "what": {
     "ar": "سياسة واقتصاد واجتماع بخصم ومصروف",
-    "en": "Politics, economics and society, with aid"
+    "en": "Politics, economics and society, with financial aid"
    },
    "name": {
     "ar": "دعم جامعة CEU",
@@ -12296,7 +12296,7 @@
      "by": "2027-09-01",
      "text": {
       "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
-      "en": "A bachelor's, done before you start"
+      "en": "You'll have finished your bachelor's before you start"
      },
      "quote": "Financial aid is granted on the basis of academic merit and is available for most of our programs",
      "src": "main"
@@ -12317,7 +12317,7 @@
      "id": "admission",
      "note": {
       "ar": "علّم على طلب الدعم في استمارة القبول",
-      "en": "Tick the aid question in the application form"
+      "en": "Tick the financial aid box in the application form"
      },
      "quote": "indicate your interest for financial aid in the CEU Application Form",
      "src": "main"
@@ -12328,7 +12328,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -12337,7 +12337,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -12415,7 +12415,7 @@
      "by": "2027-09-01",
      "text": {
       "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
-      "en": "A bachelor's, done before you start"
+      "en": "You'll have finished your bachelor's before you start"
      },
      "quote": "a degree equivalent to an MSc (or an exceptionally good BSc) in physics, mathematics",
      "src": "main"
@@ -12424,7 +12424,7 @@
      "kind": "major",
      "text": {
       "ar": "فيزيا أو رياضة أو قريب منهم",
-      "en": "Physics, maths or near them"
+      "en": "Physics, maths or a related field"
      },
      "yes": [
       "physics",
@@ -12451,7 +12451,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -12538,7 +12538,7 @@
      "by": "2028-09-01",
      "text": {
       "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
-      "en": "A bachelor's, done before you start"
+      "en": "You'll have finished your bachelor's before you start"
      },
      "quote": "you must apply to, be accepted by, and enroll in a full-time Stanford graduate degree program",
      "src": "main"
@@ -12559,7 +12559,7 @@
      "id": "admission",
      "note": {
       "ar": "بتقدّم على ستانفورد وعلى الزمالة سوا",
-      "en": "You apply to Stanford and to the scholars together"
+      "en": "You apply to Stanford and to the scholars programme at the same time"
      },
      "quote": "You must submit separate but concurrent applications",
      "src": "dates"
@@ -12570,7 +12570,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -12579,7 +12579,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -12588,7 +12588,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -12597,7 +12597,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحة الشروط مش كاتبة",
-      "en": "The rules page does not say"
+      "en": "The rules page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -12613,7 +12613,7 @@
    },
    "what": {
     "ar": "سنة ماجستير في أيرلندا للمتفوقين",
-    "en": "A year of master's in Ireland for strong students"
+    "en": "A one-year master's in Ireland for strong students"
    },
    "name": {
     "ar": "منحة حكومة أيرلندا",
@@ -12647,7 +12647,7 @@
    ],
    "window": {
     "ar": "إعلان ٢٠٢٧ لسه ما نزلش. تابع صفحتهم",
-    "en": "The 2027 call is not out yet. Watch their page"
+    "en": "The 2027 call isn't out yet. Keep an eye on their page"
    },
    "wants": [
     {
@@ -12663,7 +12663,7 @@
      "by": "2027-09-01",
      "text": {
       "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
-      "en": "A bachelor's, done before you start"
+      "en": "You'll have finished your bachelor's before you start"
      },
      "quote": "supports high-calibre international students who wish to study at National Framework of Qualifications (NFQ) levels 9 or 10",
      "src": "main"
@@ -12675,7 +12675,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -12684,7 +12684,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -12693,7 +12693,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -12702,7 +12702,7 @@
      "who": "unknown",
      "text": {
       "ar": "تفاصيل ٢٠٢٧ لسه ما نزلتش",
-      "en": "The 2027 details are not out yet"
+      "en": "The 2027 details aren't out yet"
      },
      "quote": null,
      "src": "main"
@@ -12718,7 +12718,7 @@
    },
    "what": {
     "ar": "ترم كامل تقود فيه مشروع لبلدك",
-    "en": "A term leading a project for your community"
+    "en": "Spend a term leading a project for your community"
    },
    "name": {
     "ar": "زمالة الألفية",
@@ -12777,7 +12777,7 @@
      "id": "eight",
      "text": {
       "ar": "لازم ٨ على الأقل من جامعتك. لمّ صحابك",
-      "en": "At least eight from your university. Bring friends"
+      "en": "You need at least eight people from your university, so bring friends"
      },
      "quote": "Each campus cohort must have at least 8 Millennium Fellows.",
      "src": "main"
@@ -12795,7 +12795,7 @@
      "who": "none",
      "text": {
       "ar": "مش محتاج، من بيتك",
-      "en": "Not needed, it is done from home"
+      "en": "Not needed, since you do it from home"
      },
      "quote": null,
      "src": "main"
@@ -12804,7 +12804,7 @@
      "who": "none",
      "text": {
       "ar": "مش محتاج، من بيتك",
-      "en": "Not needed, it is done from home"
+      "en": "Not needed, since you do it from home"
      },
      "quote": null,
      "src": "main"
@@ -12813,7 +12813,7 @@
      "who": "none",
      "text": {
       "ar": "مش محتاج، من بيتك",
-      "en": "Not needed, it is done from home"
+      "en": "Not needed, since you do it from home"
      },
      "quote": null,
      "src": "main"
@@ -12829,7 +12829,7 @@
    },
    "what": {
     "ar": "٣ أسابيع قيادة في كاليفورنيا، كله عليهم",
-    "en": "Three weeks of leadership in California, all paid"
+    "en": "Three weeks of leadership training in California, fully funded"
    },
    "name": {
     "ar": "معهد هانسن للقيادة",
@@ -12926,7 +12926,7 @@
      "who": "them",
      "text": {
       "ar": "التذكرة عليهم",
-      "en": "The flight is paid"
+      "en": "Your flight is covered"
      },
      "quote": "This includes international airfare, room and board, and all programmatic costs.",
      "src": "main"
@@ -12935,7 +12935,7 @@
      "who": "them",
      "text": {
       "ar": "الأكل عليهم",
-      "en": "Food is paid"
+      "en": "Food is covered"
      },
      "quote": "This includes international airfare, room and board, and all programmatic costs.",
      "src": "main"
@@ -12951,7 +12951,7 @@
    },
    "what": {
     "ar": "أسبوع مع أكبر علماء الرياضة والحاسبات",
-    "en": "A week with the greatest names in maths and computing"
+    "en": "A week with some of the biggest names in maths and computing"
    },
    "name": {
     "ar": "منتدى هايدلبرج",
@@ -13009,7 +13009,7 @@
      "kind": "major",
      "text": {
       "ar": "رياضة أو حاسبات أو قريب منهم",
-      "en": "Maths, computing or close to them"
+      "en": "Maths, computing or a related field"
      },
      "yes": [
       "maths",
@@ -13067,7 +13067,7 @@
      "who": "part",
      "text": {
       "ar": "فيه منحة سفر لو جامعتك مش هتدفع",
-      "en": "A travel grant if your university will not pay"
+      "en": "A travel grant if your university won't pay"
      },
      "quote": "you can apply for an HLFF travel grant to cover your travel costs",
      "src": "main"
@@ -13076,7 +13076,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -13092,7 +13092,7 @@
    },
    "what": {
     "ar": "٣ دقايق تشرح فيهم فكرتك، والفايز يروح برلين",
-    "en": "Three minutes for your idea. The winner goes to Berlin"
+    "en": "Three minutes to pitch your idea. The winner goes to Berlin"
    },
    "name": {
     "ar": "معمل فولينج وولز",
@@ -13127,7 +13127,7 @@
    ],
    "window": {
     "ar": "من فبراير لنص سبتمبر",
-    "en": "February to mid September"
+    "en": "February to mid-September"
    },
    "wants": [
     {
@@ -13154,11 +13154,11 @@
      "id": "near",
      "text": {
       "ar": "لقيت معمل قريب منك على خريطتهم",
-      "en": "You found a Lab near you on their map"
+      "en": "You've found a Lab near you on their map"
      },
      "why": {
       "ar": "كل بلد ليها ميعادها",
-      "en": "Each place has its own day"
+      "en": "Each location has its own date"
      },
      "quote": "Apply to the Falling Walls Lab that is closest to you.",
      "src": "main"
@@ -13170,7 +13170,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -13179,7 +13179,7 @@
      "who": "you",
      "text": {
       "ar": "عليك لحد المكان",
-      "en": "You pay to reach the Lab"
+      "en": "You pay your own way to the Lab"
      },
      "quote": "Falling Walls does NOT cover travel costs to/from Labs.",
      "src": "main"
@@ -13188,7 +13188,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -13204,7 +13204,7 @@
    },
    "what": {
     "ar": "فريق صغير وفكرة مشروع بتحل مشكلة",
-    "en": "A small team with a business that solves a problem"
+    "en": "Build a small team and a business that solves a real problem"
    },
    "name": {
     "ar": "جايزة هالت",
@@ -13262,7 +13262,7 @@
      },
      "why": {
       "ar": "مفيش تقديم لوحدك",
-      "en": "You cannot enter alone"
+      "en": "You can't enter alone"
      },
      "quote": "Teams must be between 2-4 members.",
      "src": "main"
@@ -13274,7 +13274,7 @@
      "who": "none",
      "text": {
       "ar": "مش محتاج، من بيتك",
-      "en": "Not needed, it is done from home"
+      "en": "Not needed, since you do it from home"
      },
      "quote": null,
      "src": "main"
@@ -13283,7 +13283,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -13292,7 +13292,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -13308,7 +13308,7 @@
    },
    "what": {
     "ar": "قمة شباب العالم، والسفر والفندق عليهم",
-    "en": "The young leaders' summit, travel and hotel paid"
+    "en": "The young leaders' summit, with travel and hotel covered"
    },
    "name": {
     "ar": "منح One Young World",
@@ -13352,7 +13352,7 @@
      "id": "which",
      "text": {
       "ar": "قريت شروط المنحة اللي فاتحة ولقيتها عليك",
-      "en": "You read the open scholarship's rules and they fit you"
+      "en": "You've read the rules of a scholarship that's open now, and you qualify"
      },
      "why": {
       "ar": "كل منحة ليها شروطها",
@@ -13368,7 +13368,7 @@
      "who": "them",
      "text": {
       "ar": "الفندق عليهم",
-      "en": "The hotel is paid"
+      "en": "Your hotel is covered"
      },
      "quote": "Hotel accommodation on a shared basis for the duration of the Summit.",
      "src": "main"
@@ -13377,7 +13377,7 @@
      "who": "them",
      "text": {
       "ar": "السفر عليهم",
-      "en": "Travel is paid"
+      "en": "Travel is covered"
      },
      "quote": "The cost of travel to and from the Summit location.",
      "src": "main"
@@ -13386,7 +13386,7 @@
      "who": "them",
      "text": {
       "ar": "الأكل عليهم",
-      "en": "Meals are paid"
+      "en": "Meals are covered"
      },
      "quote": "These fully funded leadership scholarships cover travel, accommodation, and meals",
      "src": "main"
@@ -13456,11 +13456,11 @@
      "id": "fulltime",
      "text": {
       "ar": "تقدر تتفرغ لها سنة كاملة",
-      "en": "You can give it a full year"
+      "en": "You can commit for a full year"
      },
      "why": {
       "ar": "الزمالة تفرغ كامل",
-      "en": "The fellowship is full time"
+      "en": "The fellowship is full-time"
      },
      "quote": "Ready to commit to a one-year full-time fellowship",
      "src": "main"
@@ -13470,7 +13470,7 @@
      "id": "service",
      "text": {
       "ar": "الولاد بيوضحوا موقفهم من التجنيد",
-      "en": "Men say where they stand with military service"
+      "en": "Men need to state their military service status"
      },
      "quote": "All Egyptian male applicants must identify their military service status",
      "src": "main"
@@ -13482,7 +13482,7 @@
      "who": "part",
      "text": {
       "ar": "بدل سكن للي من برّه القاهرة",
-      "en": "Housing money if you are from outside Cairo"
+      "en": "A housing allowance if you're from outside Cairo"
      },
      "quote": "Receive a monthly housing allowance or accommodation for fellows not based in Cairo",
      "src": "main"
@@ -13491,7 +13491,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -13516,7 +13516,7 @@
    },
    "what": {
     "ar": "٦ شهور قيادة لشباب أفريقيا الشغالين",
-    "en": "Six months of leadership for young Africans at work"
+    "en": "Six months of leadership training for young African professionals"
    },
    "name": {
     "ar": "قادة أوباما أفريقيا",
@@ -13550,7 +13550,7 @@
    ],
    "window": {
     "ar": "الدور ده قفل. الجديد في الخريف",
-    "en": "This round closed. The next one is in autumn"
+    "en": "This round has closed. The next one is in autumn"
    },
    "wants": [
     {
@@ -13565,11 +13565,11 @@
      "id": "working",
      "text": {
       "ar": "متخرج وبتشتغل على حاجة تفيد الناس",
-      "en": "You have graduated and work on something that helps people"
+      "en": "You've graduated and you work on something that helps people"
      },
      "why": {
       "ar": "شروط الدور الجديد لسه ما نزلتش",
-      "en": "The next round's rules are not out yet"
+      "en": "The next round's rules aren't out yet"
      },
      "quote": "Sign up to learn more about Leaders Africa including upcoming program opportunities.",
      "src": "main"
@@ -13581,7 +13581,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -13590,7 +13590,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -13599,7 +13599,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -13662,7 +13662,7 @@
      "of": "study",
      "text": {
       "ar": "بتدرس طب في مصر",
-      "en": "You study medicine in Egypt"
+      "en": "You're studying medicine in Egypt"
      },
      "why": {
       "ar": "لطلبة كليات الطب في مصر بس",
@@ -13722,7 +13722,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -13731,7 +13731,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -13771,7 +13771,7 @@
    },
    "length": {
     "ar": "حسب المكان",
-    "en": "Depends on the place"
+    "en": "Depends on the placement"
    },
    "rules": [
     {
@@ -13802,7 +13802,7 @@
      "id": "member",
      "text": {
       "ar": "عضو في اتحاد طلبة صيدلة تابع ليهم",
-      "en": "You belong to a pharmacy students' association of theirs"
+      "en": "You're a member of one of their pharmacy students' associations"
      },
      "why": {
       "ar": "التقديم عن طريق الاتحاد",
@@ -13831,7 +13831,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -13879,7 +13879,7 @@
    },
    "length": {
     "ar": "حسب المكان",
-    "en": "Depends on the place"
+    "en": "Depends on the placement"
    },
    "rules": [
     {
@@ -13915,7 +13915,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -13924,7 +13924,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -13933,7 +13933,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -14004,7 +14004,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -14013,7 +14013,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -14022,7 +14022,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -14067,7 +14067,7 @@
    },
    "how": {
     "ar": "كلّم مكتب مصر من صفحة البلاد، هو اللي بيرشّحك.",
-    "en": "Contact the Egypt committee from their countries page. It puts you forward."
+    "en": "Find the Egypt committee on their countries page and get in touch. They nominate you."
    },
    "rules": [
     {
@@ -14086,7 +14086,7 @@
      "id": "technical",
      "text": {
       "ar": "أغلب الأماكن هندسة وعلوم وحاسبات",
-      "en": "Most places are engineering, science and computing"
+      "en": "Most placements are in engineering, science and computing"
      },
      "ours": true,
      "src": "main"
@@ -14098,7 +14098,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "students"
@@ -14107,7 +14107,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "students"
@@ -14132,7 +14132,7 @@
    },
    "what": {
     "ar": "تدريب الملكية الفكرية، ومعاه مرتب وتذكرة",
-    "en": "Intellectual property, with pay and a flight"
+    "en": "Intellectual property, with a salary and a flight"
    },
    "name": {
     "ar": "تدريب الويبو",
@@ -14190,7 +14190,7 @@
      "who": "pay",
      "text": {
       "ar": "من المرتب",
-      "en": "Out of the stipend"
+      "en": "You cover it from your stipend"
      },
      "quote": null,
      "src": "main"
@@ -14287,7 +14287,7 @@
      "id": "vacancy",
      "text": {
       "ar": "لقيت إعلان تدريب مناسب عندهم",
-      "en": "You found an internship notice of theirs that fits"
+      "en": "You've found an internship notice that fits you"
      },
      "why": {
       "ar": "كل تدريب ليه إعلان",
@@ -14329,7 +14329,7 @@
      "who": "pay",
      "text": {
       "ar": "من المصروف",
-      "en": "Out of the stipend"
+      "en": "You cover it from your stipend"
      },
      "quote": null,
      "src": "main"
@@ -14386,7 +14386,7 @@
    },
    "length": {
     "ar": "حسب المكان",
-    "en": "Depends on the place"
+    "en": "Depends on the placement"
    },
    "rules": [
     {
@@ -14434,7 +14434,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -14443,7 +14443,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -14452,7 +14452,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -14468,7 +14468,7 @@
    },
    "what": {
     "ar": "تدريب ثقافة وتعليم وعلوم، من غير مرتب",
-    "en": "Culture, education and science, unpaid"
+    "en": "Culture, education and science (unpaid)"
    },
    "name": {
     "ar": "تدريب اليونسكو",
@@ -14491,7 +14491,7 @@
    },
    "length": {
     "ar": "حسب المكان",
-    "en": "Depends on the place"
+    "en": "Depends on the placement"
    },
    "rules": [
     {
@@ -14567,7 +14567,7 @@
    },
    "what": {
     "ar": "تدريب الأغذية والزراعة، والعربي بيتحسب",
-    "en": "Food and farming, and Arabic counts"
+    "en": "Food and farming, where Arabic is a plus"
    },
    "name": {
     "ar": "تدريب الفاو",
@@ -14630,11 +14630,11 @@
      "id": "residence",
      "text": {
       "ar": "ليك إقامة في بلد التدريب",
-      "en": "You may live in the country of the placement"
+      "en": "You have the right to live in the country where the placement is"
      },
      "why": {
       "ar": "محتاج إقامة هناك. مكتب القاهرة أسهل",
-      "en": "You need the right to stay there. Cairo is easier"
+      "en": "You need the right to live there. Cairo is easier"
      },
      "quote": "candidates should have appropriate residence or immigration status in the country of assignment",
      "src": "main"
@@ -14652,7 +14652,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -14661,7 +14661,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -14670,7 +14670,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -14829,11 +14829,11 @@
      "id": "one-year",
      "text": {
       "ar": "خلّصت سنة على الأقل من الماجستير",
-      "en": "You finished at least one year of the master's"
+      "en": "You've finished at least one year of your master's"
      },
      "why": {
       "ar": "محتاجين سنة ماجستير خلصانة",
-      "en": "They need one finished year of a master's"
+      "en": "You need to have finished one year of a master's"
      },
      "quote": "have completed his/her undergraduate studies in a relevant discipline",
      "src": "main"
@@ -14842,7 +14842,7 @@
      "kind": "major",
      "text": {
       "ar": "اقتصاد أو قانون أو سياسة أو قريب منهم",
-      "en": "Economics, law, politics or near them"
+      "en": "Economics, law, politics or a related field"
      },
      "yes": [
       "economics",
@@ -14868,7 +14868,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -14902,7 +14902,7 @@
    },
    "what": {
     "ar": "منحة تكنولوجيا مجانية، والسكن عليهم",
-    "en": "A free tech grant with housing"
+    "en": "Free tech training with housing"
    },
    "name": {
     "ar": "الرواد الرقميون",
@@ -14926,12 +14926,12 @@
    },
    "length": {
     "ar": "من ٤ شهور لسنة، حسب البرنامج",
-    "en": "Four months to a year, by programme"
+    "en": "Four months to a year, depending on the programme"
    },
    "blocked": true,
    "how": {
     "ar": "التسجيل على موقعهم بس، ومجاني.",
-    "en": "Register on their site only. It is free."
+    "en": "Only register on their official site. It's free."
    },
    "wants": [
     {
@@ -14946,7 +14946,7 @@
      "of": "nationality",
      "text": {
       "ar": "جنسيتك مصرية",
-      "en": "You hold Egyptian nationality"
+      "en": "You're an Egyptian citizen"
      },
      "in": [
       "EG"
@@ -14967,7 +14967,7 @@
      "by": "2027-09-30",
      "text": {
       "ar": "خريج، أو في آخر سنة",
-      "en": "A graduate, or in your final year"
+      "en": "You've graduated, or you're in your final year"
      },
      "quote": "التقديم في هذه المرحلة من المبادرة قاصر فقط على الخريجين وطلاب السنة النهائية بالمعاهد والجامعات.",
      "src": "main"
@@ -14977,11 +14977,11 @@
      "id": "fulltime",
      "text": {
       "ar": "تقدر تتفرغ لها بالكامل",
-      "en": "You can give it your full time"
+      "en": "You can do it full-time"
      },
      "why": {
       "ar": "التدريب محتاج تفرغ كامل",
-      "en": "The training needs your full time"
+      "en": "The training is full-time"
      },
      "quote": "يلتزم المقبولون بالمبادرة بالتفرغ الكامل للدراسة والإقامة الكاملة",
      "src": "main"
@@ -15001,7 +15001,7 @@
      "id": "service",
      "text": {
       "ar": "الولاد محتاجين ورقة موقفهم من التجنيد",
-      "en": "Men need the paper that shows their military service status"
+      "en": "Men need proof of their military service status"
      },
      "quote": "يشترط على حميع المتقدمين من الذكور، تقديم شهادة التجنيد",
      "src": "main"
@@ -15034,7 +15034,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -15043,7 +15043,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -15059,7 +15059,7 @@
    },
    "what": {
     "ar": "٩ شهور برمجة وتصميم، منحة كاملة",
-    "en": "Nine months of tech training, fully free"
+    "en": "Nine months of tech training, completely free"
    },
    "name": {
     "ar": "منحة ITI",
@@ -15114,7 +15114,7 @@
      "id": "egypt-degree",
      "text": {
       "ar": "شهادتك من جامعة مصرية أو معادلة ليها",
-      "en": "Your degree is Egyptian or equal to one"
+      "en": "Your degree is Egyptian or recognised as equivalent"
      },
      "why": {
       "ar": "لخريجي الجامعات المصرية",
@@ -15128,11 +15128,11 @@
      "id": "grade-good",
      "text": {
       "ar": "تقديرك العام جيد أو أعلى، أو هتدخل رسم وألعاب",
-      "en": "Your overall grade is Good or better, or you choose art and games"
+      "en": "Your overall grade is \"Good\" or higher, or you're choosing art and games"
      },
      "why": {
       "ar": "محتاجين تقدير جيد",
-      "en": "They need an overall grade of Good"
+      "en": "You need an overall grade of \"Good\""
      },
      "quote": "ان يكون حاصلا علي تقدير عام جيد علي الأقل",
      "src": "main"
@@ -15155,7 +15155,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -15164,7 +15164,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -15173,7 +15173,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -15198,7 +15198,7 @@
    },
    "what": {
     "ar": "تدريب رقمي مجاني جنب الدراسة",
-    "en": "Free digital training beside your studies"
+    "en": "Free digital training alongside your studies"
    },
    "name": {
     "ar": "رواد مصر الرقمية",
@@ -15233,7 +15233,7 @@
    ],
    "window": {
     "ar": "الدورة السادسة قربت تفتح. تابع موقعهم",
-    "en": "Round six opens soon. Watch their site"
+    "en": "Round six opens soon. Keep an eye on their site"
    },
    "blocked": true,
    "rules": [
@@ -15242,11 +15242,11 @@
      "id": "rules",
      "text": {
       "ar": "شروط الدورة الجديدة نزلت وماشية عليك",
-      "en": "The new round's rules are out and you meet them"
+      "en": "The new round's rules are out, and you meet them"
      },
      "why": {
       "ar": "شروط الدورة السادسة لسه ما اتكتبتش",
-      "en": "The sixth round's rules are not written yet"
+      "en": "The rules for round six aren't out yet"
      },
      "quote": "لتدريب الشباب المصري مجاناً على المهارات الرقمية",
      "src": "main"
@@ -15256,7 +15256,7 @@
      "id": "one-track",
      "text": {
       "ar": "بتختار مسار واحد، والامتحان ٤٥ دقيقة مرة واحدة",
-      "en": "You choose one track, and the 45-minute test is taken once"
+      "en": "You choose one track, and you only get one go at the 45-minute test"
      },
      "quote": "يمكنك اختيار مسار وظيفي واحد فقط في مرحلة التسجيل",
      "src": "guide"
@@ -15268,7 +15268,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -15277,7 +15277,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -15286,7 +15286,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -15311,7 +15311,7 @@
    },
    "what": {
     "ar": "صيف برمجة مع مشاريع مفتوحة، وبفلوس",
-    "en": "A summer of coding for open projects, paid"
+    "en": "A paid summer of coding for open-source projects"
    },
    "name": {
     "ar": "صيف جوجل للكود",
@@ -15399,7 +15399,7 @@
      "who": "none",
      "text": {
       "ar": "مش محتاج، من بيتك",
-      "en": "Not needed, it is done from home"
+      "en": "Not needed, since you do it from home"
      },
      "quote": null,
      "src": "main"
@@ -15408,7 +15408,7 @@
      "who": "none",
      "text": {
       "ar": "مش محتاج، من بيتك",
-      "en": "Not needed, it is done from home"
+      "en": "Not needed, since you do it from home"
      },
      "quote": null,
      "src": "main"
@@ -15494,11 +15494,11 @@
      "id": "under",
      "text": {
       "ar": "أنت من فئة قليلة أو مظلومة في شغل التكنولوجيا في بلدك",
-      "en": "Your group is few, or treated unfairly, in your country's tech work"
+      "en": "You belong to a group that's underrepresented or treated unfairly in your country's tech industry"
      },
      "why": {
       "ar": "المنحة معمولة للناس دي",
-      "en": "It is made for them"
+      "en": "The programme is made for them"
      },
      "quote": "We invite anyone from any background who faces under-representation, systemic bias, or discrimination in the technology industry of their country to apply.",
      "src": "main"
@@ -15508,11 +15508,11 @@
      "id": "fulltime",
      "text": {
       "ar": "تقدر تتفرغ لها بالكامل",
-      "en": "You can give it your full time"
+      "en": "You can do it full-time"
      },
      "why": {
       "ar": "التدريب محتاج تفرغ كامل",
-      "en": "The training needs your full time"
+      "en": "The training is full-time"
      },
      "quote": "You must be available for a full-time internship.",
      "src": "main"
@@ -15524,7 +15524,7 @@
      "who": "none",
      "text": {
       "ar": "مش محتاج، من بيتك",
-      "en": "Not needed, it is done from home"
+      "en": "Not needed, since you do it from home"
      },
      "quote": null,
      "src": "main"
@@ -15533,7 +15533,7 @@
      "who": "none",
      "text": {
       "ar": "مش محتاج، من بيتك",
-      "en": "Not needed, it is done from home"
+      "en": "Not needed, since you do it from home"
      },
      "quote": null,
      "src": "main"
@@ -15601,11 +15601,11 @@
      "id": "coding",
      "text": {
       "ar": "بتعرف تبرمج ومعاك كود يتشاف",
-      "en": "You can code and have work to show"
+      "en": "You can code, and you have work to show for it"
      },
      "why": {
       "ar": "بيختاروا على الكود اللي بتوريه",
-      "en": "They choose by the code you show"
+      "en": "They choose people based on their code"
      },
      "quote": "learn to collaborate on real open source projects with peers and engineers from top companies",
      "src": "main"
@@ -15617,7 +15617,7 @@
      "who": "none",
      "text": {
       "ar": "مش محتاج، من بيتك",
-      "en": "Not needed, it is done from home"
+      "en": "Not needed, since you do it from home"
      },
      "quote": null,
      "src": "main"
@@ -15626,7 +15626,7 @@
      "who": "none",
      "text": {
       "ar": "مش محتاج، من بيتك",
-      "en": "Not needed, it is done from home"
+      "en": "Not needed, since you do it from home"
      },
      "quote": null,
      "src": "main"
@@ -15635,7 +15635,7 @@
      "who": "them",
      "text": {
       "ar": "مصروف، والمبلغ مش مكتوب",
-      "en": "A stipend. The sum is not written"
+      "en": "A stipend, but they don't say how much"
      },
      "quote": "We offer fellows an educational stipend",
      "src": "main"
@@ -15651,7 +15651,7 @@
    },
    "what": {
     "ar": "إسعاف وإغاثة، وشهادة معترف بيها برّه",
-    "en": "First aid and relief, with a certificate known abroad"
+    "en": "First aid and relief work, with an internationally recognised certificate"
    },
    "name": {
     "ar": "الهلال الأحمر المصري",
@@ -15674,7 +15674,7 @@
    },
    "length": {
     "ar": "على قد وقتك",
-    "en": "As much as you can"
+    "en": "As much time as you can give"
    },
    "how": {
     "ar": "قريب من بيتك أو عن طريق جامعتك.",
@@ -15715,7 +15715,7 @@
      "who": "none",
      "text": {
       "ar": "مش محتاج، من بيتك",
-      "en": "Not needed, it is done from home"
+      "en": "Not needed, since you do it from home"
      },
      "quote": null,
      "src": "main"
@@ -15724,7 +15724,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -15733,7 +15733,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -15749,7 +15749,7 @@
    },
    "what": {
     "ar": "إطعام ومحو أمية ودروس تقوية",
-    "en": "Food, literacy and lessons for children"
+    "en": "Food aid, literacy classes and lessons for children"
    },
    "name": {
     "ar": "جمعية رسالة",
@@ -15772,7 +15772,7 @@
    },
    "length": {
     "ar": "على قد وقتك",
-    "en": "As much as you can"
+    "en": "As much time as you can give"
    },
    "rules": [
     {
@@ -15780,7 +15780,7 @@
      "id": "branch",
      "text": {
       "ar": "اختار الفرع القريب منك والنشاط اللي تحبه",
-      "en": "Choose the branch near you and the work you like"
+      "en": "Choose a branch near you and the work you'd like to do"
      },
      "ours": true,
      "src": "main"
@@ -15798,7 +15798,7 @@
      "who": "none",
      "text": {
       "ar": "مش محتاج، من بيتك",
-      "en": "Not needed, it is done from home"
+      "en": "Not needed, since you do it from home"
      },
      "quote": null,
      "src": "main"
@@ -15807,7 +15807,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -15816,7 +15816,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -15855,7 +15855,7 @@
    },
    "length": {
     "ar": "على قد وقتك",
-    "en": "As much as you can"
+    "en": "As much time as you can give"
    },
    "rules": [
     {
@@ -15863,7 +15863,7 @@
      "id": "certificate",
      "text": {
       "ar": "اسأل عن شهادة بعدد ساعات التطوع. هتنفعك في ورقك",
-      "en": "Ask for a certificate of your hours. It helps your papers"
+      "en": "Ask for a certificate of your hours. It'll help your applications"
      },
      "ours": true,
      "src": "main"
@@ -15881,7 +15881,7 @@
      "who": "none",
      "text": {
       "ar": "مش محتاج، من بيتك",
-      "en": "Not needed, it is done from home"
+      "en": "Not needed, since you do it from home"
      },
      "quote": null,
      "src": "main"
@@ -15890,7 +15890,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -15899,7 +15899,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -15915,7 +15915,7 @@
    },
    "what": {
     "ar": "تطوّع مع الأغذية والزراعة من ١٨ سنة",
-    "en": "Volunteer with the food agency from 18"
+    "en": "Volunteer with the UN's food agency from age 18"
    },
    "name": {
     "ar": "متطوعين الفاو",
@@ -15938,7 +15938,7 @@
    },
    "length": {
     "ar": "حسب المكان",
-    "en": "Depends on the place"
+    "en": "Depends on the placement"
    },
    "rules": [
     {
@@ -15963,11 +15963,11 @@
      "id": "residence",
      "text": {
       "ar": "ليك إقامة في بلد المكان",
-      "en": "You may live in the country of the place"
+      "en": "You have the right to live in the country where the role is"
      },
      "why": {
       "ar": "محتاج إقامة هناك. القاهرة أسهل",
-      "en": "You need the right to stay there. Cairo is easier"
+      "en": "You need the right to live there. Cairo is easier"
      },
      "quote": "candidates should have appropriate residence or immigration status in the country of assignment",
      "src": "main"
@@ -15985,7 +15985,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -15994,7 +15994,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"
@@ -16003,7 +16003,7 @@
      "who": "unknown",
      "text": {
       "ar": "صفحتهم مش كاتبة",
-      "en": "Their page does not say"
+      "en": "Their page doesn't say"
      },
      "quote": null,
      "src": "main"

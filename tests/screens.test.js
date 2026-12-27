@@ -88,7 +88,7 @@ describe('the station', () => {
   });
   test('the headline counts and the parked bus follow the choices below them', () => {
     const s = draw({ lang: 'en', card: PEOPLE.engineer, filters: { ...EMPTY_FILTERS, kinds: ['masters'] } }, 'station');
-    const said = [...s.match(/<div class="yard-t">.*?<\/div>/s)[0].matchAll(/(\d+) (?:ready|need|to ask)/g)].reduce((n, m) => n + Number(m[1]), 0);
+    const said = [...s.match(/<div class="yard-t">.*?<\/div>/s)[0].matchAll(/(\d+) (?:ready|need|worth asking)/g)].reduce((n, m) => n + Number(m[1]), 0);
     assert.equal(said, Number(s.match(/role="status"><strong>(\d+) of/)[1]));
     const bus = s.match(/data-key="yard-bus"/) && s.match(/class="yard-bus" href="#\/check\/([^"]+)"/)[1];
     if (bus) assert.equal(programmes.find((p) => p.id === bus).kind, 'masters');
@@ -156,8 +156,8 @@ describe('found by the review', () => {
     assert.match(s, /data-field="verdicts" data-value="ask"/);
   });
   test('a programme we could not re-check says so', () => {
-    assert.match(draw({ lang: 'en', card: PEOPLE.engineer }, 'check', 'nus-iris'), /could not open their page/i);
-    assert.ok(!/could not open their page/i.test(draw({ lang: 'en', card: PEOPLE.engineer }, 'check', 'cern-summer')));
+    assert.match(draw({ lang: 'en', card: PEOPLE.engineer }, 'check', 'nus-iris'), /couldn&#39;t open their page/i);
+    assert.ok(!/couldn&#39;t open their page/i.test(draw({ lang: 'en', card: PEOPLE.engineer }, 'check', 'cern-summer')));
   });
   test('every screen still draws when an undated call is over, between rounds or unclear', () => {
     for (const day of ['2027-04-10', '2027-09-03', '2028-01-10']) for (const lang of ['ar', 'en']) for (const p of programmes.filter((x) => x.window)) for (const screen of ['check', 'station', 'trips']) {
@@ -165,9 +165,9 @@ describe('found by the review', () => {
       assert.ok(!/undefined|null|NaN|1970/.test(String(screenOf(c)).replace(/data-none/g, '')), `${p.id} ${day} ${screen}`);
     }
   });
-  test('an unclear call is checked, not "get on now"', () => {
+  test('an unclear call is checked, not "hop on now"', () => {
     const c = makeContext({ state: { ...blank, lang: 'en', card: { ...PEOPLE.mastered, major: 'biology' }, mine: {} }, programmes, route: { screen: 'check', id: 'embl-phd' }, today: new Date('2027-06-01T12:00:00Z') });
-    assert.match(String(screenOf(c)), /Check it is still open/);
+    assert.match(String(screenOf(c)), /Check if it&#39;s still open/);
   });
   test('typing a grade before the programmes load does not break the window', async () => {
     const { counterText } = await import('../public/js/ui/ask.js');

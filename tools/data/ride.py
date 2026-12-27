@@ -5,8 +5,8 @@ T = lambda ar, en: {"ar": ar, "en": en}
 q = lambda s, src="main": {"quote": s, "src": src}
 OURS = {"ours": True, "src": "main"}
 R = lambda kind, quote, **k: dict(kind=kind, **k, **quote)
-SILENT = lambda src="main": dict(who="unknown", text=T("صفحتهم مش كاتبة", "Their page does not say"), **q(None, src))
-NONE = lambda src="main": dict(who="none", text=T("مش محتاج، من بيتك", "Not needed, it is done from home"), **q(None, src))
+SILENT = lambda src="main": dict(who="unknown", text=T("صفحتهم مش كاتبة", "Their page doesn't say"), **q(None, src))
+NONE = lambda src="main": dict(who="none", text=T("مش محتاج، من بيتك", "Not needed, since you do it from home"), **q(None, src))
 THEM = lambda ar, en, s, src="main": dict(who="them", text=T(ar, en), **q(s, src))
 PART = lambda ar, en, s, src="main": dict(who="part", text=T(ar, en), **q(s, src))
 YOU = lambda ar, en, s, src="main": dict(who="you", text=T(ar, en), **q(s, src))

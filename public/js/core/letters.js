@@ -3,6 +3,9 @@ import { MAJORS } from './majors.js';
 import { toHer } from './her.js';
 import { keyOf, isIntern } from './years.js';
 
+/** "Civil engineering" becomes "civil engineering" inside a sentence, and "AI and data science" stays. */
+const inside = (major) => (/^(?:\[|[A-Z]{2})/.test(major) ? major : major[0].toLowerCase() + major.slice(1));
+
 const date = (iso, lang) => new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso.slice(0, 10)));
 const YEAR_EN = { prep: 'preparatory', 1: 'first', 2: 'second', 3: 'third', 4: 'fourth', 5: 'fifth', 6: 'sixth' };
 const YEAR_AR = { prep: 'سنة إعدادي', 1: 'سنة أولى', 2: 'سنة تانية', 3: 'سنة تالتة', 4: 'سنة رابعة', 5: 'سنة خامسة', 6: 'سنة ساتة', intern: 'سنة الامتياز', intern1: 'أول سنة امتياز', intern2: 'تاني سنة امتياز' };
@@ -16,20 +19,20 @@ export function whoIs(card, lang) {
     if (card.level === 'mastered') return `معايا ماجستير، ${major}`;
     return `${major}، ${YEAR_AR[keyOf(card)] ?? 'سنة [سنتك]'}`;
   }
-  if (isIntern(card)) return `student in the compulsory internship year of ${major}`;
+  if (isIntern(card)) return `student in the compulsory internship year of ${inside(major)}`;
   const level = { master: "master's student", phd: 'PhD student', graduate: 'graduate', mastered: "master's graduate" }[card.level] ?? `${YEAR_EN[keyOf(card)] ?? '[your year]'}-year bachelor's student`;
-  return `${level} in ${major}`;
+  return `${level} in ${inside(major)}`;
 }
 
 function unclear(rule, card) {
   const major = MAJORS.get(card.major)?.en ?? '[your major]';
-  if (isIntern(card) && ['degree', 'level'].includes(rule.kind)) return 'I have finished the study years of my degree and I am now in the compulsory internship that follows them in Egypt. Do you accept applicants at this stage?';
+  if (isIntern(card) && ['degree', 'level'].includes(rule.kind)) return 'I have finished the taught years of my degree and I am now doing the compulsory internship that follows them in Egypt. Do you accept applicants at this stage?';
   return {
-    major: `My major is ${major}. Your page does not say clearly whether it is accepted. Am I eligible to apply?`,
+    major: `My major is ${inside(major)}, and I could not tell from your page whether it is accepted. Am I eligible to apply?`,
     gpa: `My grade is ${card.gpa ? `${card.gpa.value} out of ${card.gpa.scale}` : '[your grade]'}. Does it meet your minimum of ${rule.min} out of ${rule.scale}?`,
-    year: card.prep ? `My degree starts with a preparatory year, so this is my year ${card.year} at university although it is called ${YEAR_EN[keyOf(card)]} year. Does the preparatory year count towards your minimum of year ${rule.min}?` : '',
-    level: 'Could you tell me whether applicants at my stage of study are eligible?',
-    confirm: rule.text ? `I would like to check one point before I apply: "${rule.text.en}". Could you tell me exactly what you need from me or my university?` : '',
+    year: card.prep ? `My degree starts with a preparatory year, so this is my ${YEAR_EN[card.year]} year at university, although it is officially called ${YEAR_EN[keyOf(card)]} year. Does the preparatory year count towards your ${YEAR_EN[rule.min]}-year minimum?` : '',
+    level: 'Could you tell me whether students at my stage are eligible?',
+    confirm: rule.text ? `Before I apply, I would like to check one requirement: "${rule.text.en}". Could you tell me exactly what you need from me or my university?` : '',
   }[rule.kind] || 'Could you confirm whether I am eligible to apply?';
 }
 
@@ -52,7 +55,7 @@ function write(kind, { programme, card, paper, rule, lang }) {
     }
     return {
       subject: `Recommendation letter for ${name}`,
-      body: `Dear Professor [name],\n\nI am [your name], a ${whoIs(card, 'en')}. I took [course name] with you.\n\nI am applying to ${name} and need a recommendation letter${by ? ` by ${date(by, 'en')}` : ''}. Would you be willing to write one for me?\n\nTo make it easier, I have attached my CV and transcript. The programme page is here:\n${programme.apply}\n\nThings from my work with you that may help:\n1. [something you did]\n2. [something you did]\n3. [something you did]\n\nThank you for your time,\n[your name]`,
+      body: `Dear Professor [name],\n\nI am [your name], a ${whoIs(card, 'en')}. I took your [course name] course.\n\nI am applying to ${name}, and I was wondering whether you would be willing to write me a recommendation letter${by ? ` by ${date(by, 'en')}` : ''}.\n\nI have attached my CV and transcript. You can read about the programme here:\n${programme.apply}\n\nIn case it helps, here are a few things I did in your course:\n1. [something you did]\n2. [something you did]\n3. [something you did]\n\nThank you for your time,\n[your name]`,
     };
   }
   if (kind === 'university') {
@@ -64,7 +67,7 @@ function write(kind, { programme, card, paper, rule, lang }) {
     }
     return {
       subject: `Learning agreement with ${programme.host}`,
-      body: `Hello,\n\nI am [your name], a ${whoIs(card, 'en')}.\n\nI would like to apply to ${name}. It needs a learning agreement signed by our university.\n\nCould you tell me:\n1. Who signs it?\n2. Which papers do you need from me?\n3. How long does it take?\n\nThe programme page:\n${programme.apply}\n\nThank you,\n[your name]`,
+      body: `Hello,\n\nI am [your name], a ${whoIs(card, 'en')}.\n\nI would like to apply to ${name}, and the programme asks for a learning agreement signed by our university.\n\nCould you please tell me:\n1. Who can sign it?\n2. Which documents do you need from me?\n3. How long does it usually take?\n\nHere is the programme page:\n${programme.apply}\n\nThank you,\n[your name]`,
     };
   }
   return {
