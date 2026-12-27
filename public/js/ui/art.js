@@ -4,11 +4,21 @@ import { html } from './dom.js';
 const raw = (s) => html([s]);
 const PAINT = [['#FFD23F', '#D62718'], ['#FFFFFF', '#0B6E6D'], ['#D62718', '#FFD23F'], ['#FFFFFF', '#D62718']];
 
+/** A long name takes two lines on the sign, broken at the space nearest its middle, so no letter is cut off. */
+export function signLines(sign) {
+  const spaces = [...sign.matchAll(/ /g)].map((m) => m.index);
+  if (sign.length <= 14 || !spaces.length) return [sign];
+  const cut = spaces.reduce((a, b) => (Math.abs(b - sign.length / 2) < Math.abs(a - sign.length / 2) ? b : a));
+  return [sign.slice(0, cut), sign.slice(cut + 1)];
+}
 /** A microbus from the front: the sign says where, the plate says until when. */
 export function busFront({ sign, plate = '', lang = 'ar', paint = 0 }) {
   const [body, stripe] = PAINT[paint % 4];
-  const size = sign.length > 12 ? 24 : sign.length > 8 ? 32 : 42;
-  return html`<svg class="busfront" aria-hidden="true" viewBox="0 0 260 292"><rect x="36" y="252" width="40" height="38" rx="7"/><rect x="184" y="252" width="40" height="38" rx="7"/><rect x="0" y="86" width="22" height="50" rx="7"/><rect x="238" y="86" width="22" height="50" rx="7"/><path d="M18 246V66Q18 10 74 10H186Q242 10 242 66V246Q242 262 226 262H34Q18 262 18 246Z" fill="${body}" stroke="#000" stroke-width="5"/><rect x="46" y="22" width="168" height="52" rx="6"/><text class="flap" x="130" y="${lang === 'ar' ? 61 : 60}" text-anchor="middle" font-family="Rakkas" font-size="${size}" fill="#FFD23F">${sign}</text><path d="M44 84H216L226 158H34Z" fill="#CBEDEB" stroke="#000" stroke-width="5" stroke-linejoin="round"/><path d="M74 88H108L90 154H50Z" fill="#fff"/><path d="M92 156 124 122M160 156 192 122" stroke="#000" stroke-width="5" stroke-linecap="round"/><path d="M130 86v14" stroke="#000" stroke-width="2"/><circle cx="123" cy="106" r="7" fill="#0B6E6D"/><circle cx="137" cy="106" r="7" fill="#D62718"/><path d="M123 113v13M137 113v16" stroke="#000" stroke-width="2"/><rect x="20" y="172" width="220" height="16" fill="${stripe}"/><circle cx="52" cy="212" r="17" fill="#fff" stroke="#000" stroke-width="6"/><circle cx="208" cy="212" r="17" fill="#fff" stroke="#000" stroke-width="6"/><path d="M88 202H172M88 212H172M88 222H172" stroke="#000" stroke-width="5"/><rect x="8" y="238" width="244" height="20" rx="6"/><rect x="66" y="231" width="128" height="34" rx="4" fill="#fff" stroke="#000" stroke-width="4"/><text x="130" y="255" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="20">${plate}</text></svg>`;
+  const lines = signLines(sign);
+  const long = Math.max(...lines.map((l) => l.length));
+  const size = lines.length > 1 ? Math.min(24, Math.floor(330 / long)) : long > 12 ? 24 : long > 8 ? 32 : 42;
+  const base = lang === 'ar' ? 61 : 60;
+  return html`<svg class="busfront" aria-hidden="true" viewBox="0 0 260 292"><rect x="36" y="252" width="40" height="38" rx="7"/><rect x="184" y="252" width="40" height="38" rx="7"/><rect x="0" y="86" width="22" height="50" rx="7"/><rect x="238" y="86" width="22" height="50" rx="7"/><path d="M18 246V66Q18 10 74 10H186Q242 10 242 66V246Q242 262 226 262H34Q18 262 18 246Z" fill="${body}" stroke="#000" stroke-width="5"/><rect x="46" y="22" width="168" height="52" rx="6"/><text class="flap" x="130" y="${lines.length > 1 ? base - 17 : base}" text-anchor="middle" font-family="Rakkas" font-size="${size}" fill="#FFD23F">${lines.length > 1 ? lines.map((l, i) => html`<tspan x="130" dy="${i ? 21 : 0}">${l}</tspan>`) : sign}</text><path d="M44 84H216L226 158H34Z" fill="#CBEDEB" stroke="#000" stroke-width="5" stroke-linejoin="round"/><path d="M74 88H108L90 154H50Z" fill="#fff"/><path d="M92 156 124 122M160 156 192 122" stroke="#000" stroke-width="5" stroke-linecap="round"/><path d="M130 86v14" stroke="#000" stroke-width="2"/><circle cx="123" cy="106" r="7" fill="#0B6E6D"/><circle cx="137" cy="106" r="7" fill="#D62718"/><path d="M123 113v13M137 113v16" stroke="#000" stroke-width="2"/><rect x="20" y="172" width="220" height="16" fill="${stripe}"/><circle cx="52" cy="212" r="17" fill="#fff" stroke="#000" stroke-width="6"/><circle cx="208" cy="212" r="17" fill="#fff" stroke="#000" stroke-width="6"/><path d="M88 202H172M88 212H172M88 222H172" stroke="#000" stroke-width="5"/><rect x="8" y="238" width="244" height="20" rx="6"/><rect x="66" y="231" width="128" height="34" rx="4" fill="#fff" stroke="#000" stroke-width="4"/><text x="130" y="255" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="20">${plate}</text></svg>`;
 }
 
 /** The bus on its yellow sign: the same picture as the phone icon. */

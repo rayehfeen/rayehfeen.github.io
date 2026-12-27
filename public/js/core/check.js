@@ -8,6 +8,8 @@
 //   card   the student has not filled this in yet
 //   note   a reminder that never holds anyone back
 
+import { isIntern } from './years.js';
+
 const RANK = { on: 0, papers: 1, ask: 2, no: 3 };
 const SHARED_PAPERS = ['cv', 'transcript', 'enrolment', 'passport', 'english', 'diploma', 'photo'];
 
@@ -46,11 +48,16 @@ const nextMonth = (today, month) => today.getUTCFullYear() + (today.getUTCMonth(
 const isEmpty = (v) => v == null || v === '' || (Array.isArray(v) && v.length === 0);
 const pastFirstDegree = (card) => ['graduate', 'master', 'mastered', 'phd'].includes(card.level);
 
+/** Third year at university, but only when the preparatory year is counted. Their page does not say, so it is theirs to answer. */
+const onlyWithPrep = (rule, card) => card.prep === true && card.year - 1 < rule.min;
+
 const RULES = {
   level(rule, card, ctx) {
     if (isEmpty(card.level)) return 'card';
     if (rule.in.includes(card.level)) return 'met';
     if (rule.ask?.includes(card.level)) return 'ask';
+    // An intern has finished studying and is not a full graduate yet.
+    if (isIntern(card) && (rule.in.includes('graduate') || rule.graduateMonths)) return 'ask';
     if (!['graduate', 'mastered'].includes(card.level) || !rule.graduateMonths) return 'unmet';
     if (isEmpty(card.graduated)) return 'card';
     const [y, month] = card.graduated.split('-').map(Number);
@@ -63,7 +70,7 @@ const RULES = {
     if (isEmpty(card.level)) return 'card';
     if (pastFirstDegree(card)) return 'met';
     if (isEmpty(card.year)) return 'card';
-    if (card.year >= rule.min) return 'met';
+    if (card.year >= rule.min) return onlyWithPrep(rule, card) ? 'ask' : 'met';
     const short = rule.min - card.year;
     const dated = ctx.programme.deadline || ctx.programme.opens || ctx.programme.calls;
     return { state: 'unmet', back: dated ? callIn(ctx.programme, short) : { at: `${nextMonth(ctx.today, 9) + short - 1}-09`, how: 'in' } };
@@ -85,6 +92,7 @@ const RULES = {
     if (has.includes(card.level)) return 'met';
     if (rule.ask?.includes(card.level)) return 'ask';
     if (card.level !== rule.need) return 'unmet';
+    if (isIntern(card)) return 'ask';
     if (isEmpty(card.finish)) return 'card';
     const by = rule.by ? day(rule.by) : ctx.today;
     if (day(`${card.finish}-07-01`) <= by) return 'met';

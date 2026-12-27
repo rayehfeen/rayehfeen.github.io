@@ -1,8 +1,9 @@
 // The eight questions asked before anything is suggested. Used by the website's first page and by the app.
 import { KINDS, REGIONS, EMPTY_FILTERS, applyFilters, possible, sortBy } from './browse.js';
 import { cleanSaved } from './mine.js';
+import { follow } from './years.js';
 
-export const STEPS = ['goal', 'level', 'major', 'home', 'grade', 'languages', 'place', 'money'];
+export const STEPS = ['goal', 'major', 'level', 'home', 'grade', 'languages', 'place', 'money'];
 export const REQUIRED = ['goal', 'level', 'major'];
 
 const DONE = {
@@ -67,22 +68,23 @@ export function resume(state) {
 export function pickNationality(draft, code) {
   const { nationality, study, ...card } = draft.card;
   const place = draft.studySet ? study : code;
-  return { ...draft, card: { ...card, ...(code && { nationality: code }), ...(place && { study: place }) } };
+  return { ...draft, card: follow(draft.card, { ...card, ...(code && { nationality: code }), ...(place && { study: place }) }) };
 }
 
-const STEP_OF = { major: 'major', level: 'level', year: 'level', finish: 'level', graduated: 'level', gpa: 'grade', nationality: 'home', study: 'home', languages: 'languages' };
+const STEP_OF = { major: 'major', level: 'level', year: 'level', prep: 'level', finish: 'level', graduated: 'level', gpa: 'grade', nationality: 'home', study: 'home', languages: 'languages' };
 /** @param read what the CV said; the student's own answers stay as they are */
 export function fillFromCv(draft, read) {
   const { papers, about, ...fields } = read;
   const isEmpty = (v) => v == null || (Array.isArray(v) && !v.length);
   const added = Object.fromEntries(Object.entries(fields).filter(([k]) => isEmpty(draft.card[k])));
-  return { ...draft, studySet: draft.studySet || Boolean(added.study), card: { ...draft.card, ...added, papers: { ...draft.card.papers, ...papers } }, fromCv: [...new Set([...draft.fromCv, ...Object.keys(added).map((k) => STEP_OF[k]).filter(Boolean)])] };
+  const card = { ...draft.card, ...added, papers: { ...draft.card.papers, ...papers } };
+  return { ...draft, studySet: draft.studySet || Boolean(added.study), card: added.year ? follow(fields, card) : follow(draft.card, card), fromCv: [...new Set([...draft.fromCv, ...Object.keys(added).map((k) => STEP_OF[k]).filter(Boolean)])] };
 }
 
-const KEEPS = { bachelor: ['year', 'finish'], master: ['finish'], graduate: ['graduated'], mastered: ['graduated'], phd: [] };
+const KEEPS = { bachelor: ['year', 'prep', 'finish'], master: ['finish'], graduate: ['graduated'], mastered: ['graduated'], phd: [] };
 const cardOf = ({ card }) => {
   const out = { ...card, languages: card.languages ?? [], papers: { ...card.papers, letters: card.papers?.letters ?? 0 } };
-  for (const k of ['year', 'finish', 'graduated']) if (!(KEEPS[card.level] ?? []).includes(k)) delete out[k];
+  for (const k of ['year', 'prep', 'finish', 'graduated']) if (!(KEEPS[card.level] ?? []).includes(k)) delete out[k];
   return out;
 };
 const filtersOf = (d) => ({ ...EMPTY_FILTERS, kinds: d.goals.length === KINDS.length ? [] : [...d.goals], regions: d.anywhere ? [] : [...d.regions], money: d.money ?? 'any' });

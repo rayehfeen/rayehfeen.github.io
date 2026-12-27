@@ -21,11 +21,13 @@ const everything = (c) => [...open(c), ...alsoOnLine(c, EMPTY_FILTERS)];
 
 /* ---------- one ride ---------- */
 const act = (c, r, name, on, words, cls = '') => html`<button class="act ${cls}" data-do="${name}" data-id="${r.programme.id}" data-key="${name}-${r.programme.id}" aria-pressed="${String(on)}">${icon(name === 'save' ? 'save' : name, 20)}<span>${words[on ? 1 : 0]}</span><span class="sr">${cityOf(c, r)}</span></button>`;
+/** Rides this student has already opened, so a long list does not have to be read twice. */
+const been = (c, p) => Boolean(c.seen?.includes(p.id));
 function ride(c, r, lead) {
   const p = r.programme;
   const s = c.t.station;
   const m = c.mine[p.id] ?? {};
-  return html`<li class="ride ${r.verdict ?? ''} ${lead ? 'lead' : ''}" data-key="at-${p.id}"><a class="cover" href="#/check/${p.id}" data-key="ride-${p.id}" aria-label="${comma(c, [cityOf(c, r), text(c, p.what)])}">${scene(p.scene)}<span class="kind">${c.t.kinds[p.kind]}</span>${isNew(p, c.since) && html`<span class="fresh">${s.fresh}</span>`}</a><strong class="led">${cityOf(c, r)}</strong>
+  return html`<li class="ride ${r.verdict ?? ''} ${lead ? 'lead' : ''}" data-key="at-${p.id}"><a class="cover" href="#/check/${p.id}" data-key="ride-${p.id}" aria-label="${comma(c, [cityOf(c, r), text(c, p.what)])}">${scene(p.scene)}<span class="kind">${c.t.kinds[p.kind]}</span>${been(c, p) ? html`<span class="fresh been">${c.t.been}</span>` : isNew(p, c.since) && html`<span class="fresh">${s.fresh}</span>`}</a><strong class="led">${cityOf(c, r)}</strong>
     <div class="about"><p class="what">${text(c, p.what)}</p><p class="why">${say(c, reason(r, c.card, c.lang, c.her))}</p>
     ${lead && html`<ul class="perks">${['housing', 'travel', 'living', 'fees'].filter((k) => p.fare[k]).map((k) => html`<li class="who-${p.fare[k].who}">${k === 'fees' ? c.t.check.fees : c.w[k]}<b>${c.t.check.pays[p.fare[k].who]}</b></li>`)}<li>${c.w.length}<b>${text(c, p.length)}</b></li></ul>`}
     <div class="facts"><span class="pay ${money(p)}">${s.level[money(p)]}</span>${plateBox(c, r)}</div></div>
@@ -33,7 +35,7 @@ function ride(c, r, lead) {
 }
 function small(c, r, back) {
   const p = r.programme;
-  return html`<li class="small"><a href="#/check/${p.id}" data-key="small-${p.id}">${scene(p.scene)}<span><b>${cityOf(c, r)}</b><span class="k">${text(c, p.what).toLowerCase().includes(c.t.kinds[p.kind].toLowerCase()) ? text(c, p.what) : comma(c, [c.t.kinds[p.kind], text(c, p.what)])}</span><span class="why">${say(c, r.gone ? comma(c, [c.w.gone, plate(c, r).big]) : reason(r, c.card, c.lang, c.her))}</span></span></a>${back && html`<button class="textbtn" data-do="unhide" data-id="${p.id}" data-key="unhide-${p.id}">${c.t.station.unhide}</button>`}</li>`;
+  return html`<li class="small"><a href="#/check/${p.id}" data-key="small-${p.id}">${scene(p.scene)}<span><b>${cityOf(c, r)}${been(c, p) && html` <i class="been">${c.t.been}</i>`}</b><span class="k">${text(c, p.what).toLowerCase().includes(c.t.kinds[p.kind].toLowerCase()) ? text(c, p.what) : comma(c, [c.t.kinds[p.kind], text(c, p.what)])}</span><span class="why">${say(c, r.gone ? comma(c, [c.w.gone, plate(c, r).big]) : reason(r, c.card, c.lang, c.her))}</span></span></a>${back && html`<button class="textbtn" data-do="unhide" data-id="${p.id}" data-key="unhide-${p.id}">${c.t.station.unhide}</button>`}</li>`;
 }
 
 /* ---------- searching ---------- */
@@ -57,7 +59,7 @@ function finder(c) {
     ${seg('money', html`<div class="picks">${['full', 'some', 'any'].map((k) => pick(c, 'money', k, s.wish[k], pays.get(k) ?? 0, f.money === k))}</div>`)}
     ${seg('order', html`<label class="sort"><span>${s.sort}</span><select data-do="sort" data-key="sort">${Object.entries(s.sorts).map(([k, name]) => html`<option value="${k}" ${c.sort === k ? html`selected` : ''}>${name}</option>`)}</select></label>
       <label class="sort"><span>${s.only}</span><select data-do="verdict" data-key="verdict"><option value="">${s.onlyAll}</option>${VERDICTS.map((v) => html`<option value="${v}" ${f.verdicts.includes(v) ? html`selected` : ''}>${s.heads[v][0]} (${num(by.get(v) ?? 0, c.lang)})</option>`)}</select></label>`)}
-    <label class="seg seek"><small>${s.seg.text}</small><input type="search" id="find" data-key="find" autocomplete="off" placeholder="${s.find}" value="${f.text}">${icon('find')}</label></div>`;
+    <label class="seg seek"><small>${s.seg.text}</small><input type="search" id="find" data-key="find" autocomplete="off" placeholder="${s.find}" value="${f.text}">${icon('find')}<kbd class="slash" aria-hidden="true">/</kbd><button type="button" class="unsay" data-do="unsay" data-for="find" aria-label="${c.t.unsay}">${icon('x')}</button></label></div>`;
 }
 
 function chosenRow(c, shown, base) {
@@ -106,6 +108,13 @@ function bay(c, part, head, { cards, plain }, lead) {
 }
 const fold = (c, part, head) => html`<details class="fold f-${part.key}" data-key="fold-${part.key}"><summary data-key="sumf-${part.key}"><span>${head[0]}</span><b>${num(part.results.length, c.lang)}</b><small>${head[1]}</small></summary>${rows(c, part.results, part.key === 'hidden')}</details>`;
 
+/** The ride after this one, in the order and with the choices the student left on the station. */
+export function rideAfter(c, id) {
+  const list = applyFilters(open(c), c.filters);
+  const order = c.sort === 'fit' ? sections(sortBy(list, 'fit', c.today)).flatMap((p) => p.results) : sortBy(list, c.sort);
+  const at = order.findIndex((r) => r.programme.id === id);
+  return at < 0 ? null : order[at + 1] ?? null;
+}
 /** The part that changes while someone types in the search box. */
 export function stationResults(c) {
   const s = c.t.station;

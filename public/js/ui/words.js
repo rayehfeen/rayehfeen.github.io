@@ -4,6 +4,7 @@ import { countryName } from '../core/countries.js';
 import { toHer } from '../core/her.js';
 import { safeDay } from '../core/plan.js';
 import { writeDate, writeNumber } from '../core/format.js';
+import { yearsOf, isIntern } from '../core/years.js';
 
 export const num = (n, lang) => writeNumber(n, lang, { maximumFractionDigits: 2, useGrouping: n >= 10000 });
 const dayMonth = (d, lang, options) => writeDate(d, lang, { day: 'numeric', month: 'long', ...options });
@@ -24,9 +25,15 @@ export const monthYear = (at, lang) => (at.length === 4 ? num(Number(at), lang) 
 export const monthName = (m, lang) => writeDate(new Date(Date.UTC(2026, m - 1, 1)), lang, { month: 'long', timeZone: 'UTC' });
 export const comeBack = ({ at, how }, lang, her) => (lang === 'ar' ? `${her ? 'ارجعي' : 'ارجع'} ${how === 'in' ? 'في' : 'قبل'} ${monthYear(at, lang)}` : `Come back ${how} ${monthYear(at, lang)}`);
 
-const YEAR_AR = ['', 'أولى', 'تانية', 'تالتة', 'رابعة', 'خامسة', 'ساتة', 'سابعة'];
-const YEAR_EN = ['', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th'];
-export const yearName = (y, lang) => (lang === 'ar' ? `سنة ${YEAR_AR[y]}` : `${YEAR_EN[y]} year`);
+const YEARS = {
+  prep: ['إعدادي', 'Prep'], 1: ['أولى', '1st'], 2: ['تانية', '2nd'], 3: ['تالتة', '3rd'], 4: ['رابعة', '4th'], 5: ['خامسة', '5th'], 6: ['ساتة', '6th'],
+  intern: ['سنة الامتياز', 'Intern'], intern1: ['أول سنة امتياز', 'Intern 1'], intern2: ['تاني سنة امتياز', 'Intern 2'],
+};
+export const yearShort = (key, lang) => YEARS[key][lang === 'ar' ? 0 : 1];
+const LONG_EN = { prep: 'Preparatory year', intern: 'Internship year', intern1: '1st internship year', intern2: '2nd internship year' };
+export const yearLong = (key, lang) => (lang === 'en' ? LONG_EN[key] ?? `${yearShort(key, lang)} year` : /^\d$/.test(key) ? `سنة ${yearShort(key, lang)}` : yearShort(key, lang));
+/** A place in the years of this student's faculty; without a card, a plain first, second, third. */
+export const yearName = (y, lang, card) => yearLong((card && yearsOf(card)[y - 1]) ?? String(Math.min(y, 6)), lang);
 export const manyYears = (n, lang) => (lang === 'en' ? `${n} ${n === 1 ? 'year' : 'years'}` : n === 1 ? 'سنة' : n === 2 ? 'سنتين' : `${num(n, 'ar')} سنين`);
 export const manyPapers = (n, lang) => (lang === 'en' ? `${n} ${n === 1 ? 'paper' : 'papers'}` : n === 1 ? 'ورقة' : n === 2 ? 'ورقتين' : `${num(n, 'ar')} ورقات`);
 export const manyDays = (n, lang) => (lang === 'en' ? `${n} ${n === 1 ? 'day' : 'days'} left` : n === 1 ? 'فاضل يوم' : n === 2 ? 'فاضل يومين' : n <= 10 ? `فاضل ${num(n, 'ar')} أيام` : `فاضل ${num(n, 'ar')} يوم`);
@@ -120,7 +127,7 @@ export function ruleLine(r, card, lang, her) {
   const yours = {
     gpa: () => card.gpa && (card.gpa.scale === 100 ? `${num(card.gpa.value, lang)}${ar ? '٪' : '%'}` : num(card.gpa.value, lang)),
     major: () => MAJORS.get(card.major)?.[lang],
-    level: () => card.level && levelName(card.level, lang), year: () => card.year && yearName(card.year, lang), yearsDone: () => null, age: () => card.age && num(card.age, lang), country: () => card[rule.of === 'study' ? 'study' : 'nationality'] && countryName(card[rule.of === 'study' ? 'study' : 'nationality'], lang),
+    level: () => card.level && levelName(card.level, lang), year: () => card.year && yearName(card.year, lang, card), yearsDone: () => null, age: () => card.age && num(card.age, lang), country: () => card[rule.of === 'study' ? 'study' : 'nationality'] && countryName(card[rule.of === 'study' ? 'study' : 'nationality'], lang),
     degree: () => (r.back ? null : card.level && levelName(card.level, lang)), work: () => card.workYears != null && (card.workYears ? manyYears(card.workYears, lang) : ar ? 'من غير خبرة' : 'none'),
   }[rule.kind]?.();
   const good = ar ? 'تمام' : 'Yes';
@@ -154,6 +161,8 @@ export function reason(res, card, lang, her) {
     return ar ? `${her ? 'كمّلي' : 'كمّل'} الكارنيه: ${field?.[0] ?? 'بياناتك'}` : `Finish your card: ${field?.[1] ?? 'details'}`;
   }
   if (rule.why && !first.back) return rule.why[lang];
+  if (state === 'ask' && rule.kind === 'year') return ar ? `${her ? 'اسأليهم' : 'اسألهم'}: سنة إعدادي بتتحسب؟` : 'Ask them: does the preparatory year count?';
+  if (state === 'ask' && ['degree', 'level'].includes(rule.kind) && card && isIntern(card)) return ar ? `${her ? 'اسأليهم' : 'اسألهم'}: بتقبلوا سنة الامتياز؟` : 'Ask them: do you take interns?';
   if (state === 'ask') return ar ? `صفحتهم مش واضحة في ${FIELD[rule.kind]?.[0] ?? 'شرط'}` : `Their page is unclear about ${FIELD[rule.kind]?.[1] ?? 'one rule'}`;
   const line = ruleLine(first, card, lang, her);
   if (rule.kind === 'major') return ar ? `مش لتخصص ${MAJORS.get(card.major)[lang]}` : `Not for ${MAJORS.get(card.major)[lang].toLowerCase()} students`;

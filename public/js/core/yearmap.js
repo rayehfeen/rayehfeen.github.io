@@ -1,6 +1,7 @@
 // What opens for this student in each year until they graduate, and just after.
 // Programmes come back every year, so instead of guessing future dates we ask the same judge about the same student, some years older.
 import { judge, isShared, paperKey } from './check.js';
+import { yearsOf } from './years.js';
 
 const MOST = 3;
 /** The study year that is running: it ends in this summer. */
@@ -11,7 +12,7 @@ function older(card, k, today) {
   const age = card.age == null ? undefined : card.age + k;
   const left = card.finish == null ? Infinity : card.finish - endsIn(today) - k;
   if (!['bachelor', 'master'].includes(card.level)) return { ...card, age, ...(card.graduated && { graduated: `${Number(card.graduated.slice(0, 4)) - k}${card.graduated.slice(4)}` }) };
-  if (left >= 0) return { ...card, age, ...(card.year && { year: Math.min(7, card.year + k) }), ...(card.finish && { finish: card.finish - k }) };
+  if (left >= 0) return { ...card, age, ...(card.year && { year: Math.min(yearsOf(card).length, card.year + k) }), ...(card.finish && { finish: card.finish - k }) };
   const { year, finish, ...rest } = card;
   return { ...rest, age, level: card.level === 'master' ? 'mastered' : 'graduate', graduated: `${finish - k}-07` };
 }
@@ -19,7 +20,7 @@ function older(card, k, today) {
 function stagesOf(card, today) {
   if (card.level === 'bachelor' && card.year) {
     const left = card.finish == null ? 0 : Math.min(6, Math.max(0, card.finish - endsIn(today)));
-    const years = Array.from({ length: left + 1 }, (_, k) => ({ k, stage: Math.min(7, card.year + k) }));
+    const years = Array.from({ length: left + 1 }, (_, k) => ({ k, stage: Math.min(yearsOf(card).length, card.year + k) }));
     return card.finish == null ? years : [...years, { k: left + 1, stage: 'after' }];
   }
   if (card.level === 'master' && card.finish) { const left = Math.min(3, Math.max(0, card.finish - endsIn(today))); return [{ k: 0, stage: 'now' }, { k: left + 1, stage: 'after' }]; }

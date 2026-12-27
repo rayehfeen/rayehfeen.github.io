@@ -76,5 +76,7 @@ export function lineOf(results, filters, card) {
   const list = applyFilters(results, filters).sort(inOrder);
   const open = list.filter((r) => !r.gone);
   const fits = (r) => r.verdict !== 'no' && suits(r.programme, card) > 0;
-  return { known: Boolean(card?.major && card.major !== 'other'), fit: open.filter(fits), rest: open.filter((r) => !fits(r)), shut: list.filter((r) => r.gone) };
+  const others = open.filter((r) => !fits(r));
+  const near = (r) => suits(r.programme, card) > 0;
+  return { known: Boolean(card?.major && card.major !== 'other'), fit: open.filter(fits), rest: [...others.filter(near), ...others.filter((r) => !near(r))], shut: list.filter((r) => r.gone) };
 }

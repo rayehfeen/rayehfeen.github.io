@@ -1,10 +1,11 @@
 // The help for one ride, and the student card. Each takes the state and gives back HTML; nothing here changes anything.
 import { html } from './dom.js';
 import { title, say, text, cityOf, comma, icon } from './bits.js';
-import { num, shortDate, yearName, LANGS, LEVELS, langName, levelName, paperName, paperHelp, ruleLine, manyYears, monthYear, monthName } from './words.js';
+import { num, shortDate, yearName, yearLong, LANGS, LEVELS, langName, levelName, paperName, paperHelp, ruleLine, manyYears, monthYear, monthName } from './words.js';
 import { countryList, countryName } from '../core/countries.js';
 import { MAJORS, MAJOR_GROUPS } from '../core/majors.js';
 import { letterFor } from '../core/letters.js';
+import { yearsOf, keyOf, canSkipPrep, hasInternship } from '../core/years.js';
 import { busFront } from './art.js';
 
 /* ---------- help with one ride ---------- */
@@ -58,7 +59,7 @@ export function ridehelp(c) {
 export const cardTitle = (c) => {
   const k = c.card;
   const major = k.major && MAJORS.get(k.major)[c.lang];
-  const at = k.level === 'bachelor' && k.year ? yearName(k.year, c.lang) : k.level && levelName(k.level, c.lang);
+  const at = k.level === 'bachelor' && k.year ? yearName(k.year, c.lang, k) : k.level && levelName(k.level, c.lang);
   return [at, major].filter(Boolean).join(c.lang === 'ar' ? '، ' : ', ') || c.w.card;
 };
 export function cardRows(c) {
@@ -87,8 +88,8 @@ function form(c) {
   return html`<form class="fill" id="cardform" novalidate>
     <div class="q"><label for="f-major">${q.major}</label><select id="f-major" name="major" class="${hit('major')}">${option('', c.w.choose, d.major)}${MAJOR_GROUPS.map((g) => html`<optgroup label="${g[c.lang === 'ar' ? 0 : 1]}">${g[2].map(([id, ar, en]) => option(id, c.lang === 'ar' ? ar : en, d.major))}</optgroup>`)}</select></div>
     <fieldset id="f-level" tabindex="-1"><legend>${q.level}</legend><div class="chips">${Object.keys(LEVELS).map((l) => tick('radio', 'level', l, c.t.ask.level.options[l], d.level === l))}</div></fieldset>
-    <div class="q" id="q-year" ${d.level === 'bachelor' ? '' : html`hidden`}><label for="f-year">${q.year}</label><select id="f-year" name="year" class="${hit('year')}">${option('', c.w.choose, d.year)}${[1, 2, 3, 4, 5, 6, 7].map((y) => option(y, yearName(y, c.lang), d.year))}</select></div>
-    <div class="q" id="q-finish" ${['bachelor', 'master'].includes(d.level) ? '' : html`hidden`}><label for="f-finish">${c.t.card.finish}</label><select id="f-finish" name="finish" class="${hit('finish')}">${option('', c.w.choose, d.finish)}${span(now, now + 7).map((y) => option(y, num(y, c.lang), d.finish))}</select></div>
+    <div class="q" id="q-year" ${d.level === 'bachelor' ? '' : html`hidden`}><label for="f-year">${q.year}</label><select id="f-year" name="year" class="${hit('year')}">${option('', c.w.choose, d.year)}${yearsOf(d).map((k) => option(k, yearLong(k, c.lang), d.year && keyOf(d)))}</select>${canSkipPrep(d) && html`<div class="chips">${tick('checkbox', 'noprep', 'on', c.t.ask.level.noPrep, d.prep === false)}</div>`}</div>
+    <div class="q" id="q-finish" ${['bachelor', 'master'].includes(d.level) ? '' : html`hidden`}><label for="f-finish">${c.t.card.finish}${d.level === 'bachelor' && hasInternship(d) && html` <small>${c.t.ask.level.withIntern}</small>`}</label><select id="f-finish" name="finish" class="${hit('finish')}">${option('', c.w.choose, d.finish)}${span(now, now + 7).map((y) => option(y, num(y, c.lang), d.finish))}</select></div>
     <div class="q" id="q-graduated" ${['graduate', 'mastered'].includes(d.level) ? '' : html`hidden`}><label for="f-graduated">${c.t.card.graduated}</label><div class="two"><select id="f-graduated" name="graduated" class="${hit('graduated')}">${option('', c.w.choose, d.graduated)}${span(now - 25, now).reverse().map((y) => option(y, num(y, c.lang), d.graduated?.slice(0, 4)))}</select><select name="graduatedMonth" aria-label="${c.t.ask.level.month}">${option('', c.t.ask.level.monthShort, '')}${span(1, 12).map((m) => option(String(m).padStart(2, '0'), monthName(m, c.lang), d.graduated?.slice(5)))}</select></div></div>
     <div class="q"><label for="f-gpa">${q.gpa}</label><div class="two"><input type="text" inputmode="decimal" id="f-gpa" name="gpa" autocomplete="off" class="${hit('gpa')}" value="${d.gpa?.value ?? ''}" ${c.errors?.includes('gpa') ? html`aria-invalid="true" aria-describedby="bad-gpa"` : ''}><select name="scale" aria-label="${c.w.outOf}">${[[4, `${c.w.outOf} ${num(4, c.lang)}`], [5, `${c.w.outOf} ${num(5, c.lang)}`], [100, c.w.percent]].map(([v, n]) => option(v, n, d.gpa?.scale ?? 4))}</select></div>${bad('gpa')}</div>
     <div class="two"><label for="f-nationality">${q.nationality}${country('nationality')}</label><label for="f-study">${q.study}${country('study')}</label></div>

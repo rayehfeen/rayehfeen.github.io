@@ -5,7 +5,11 @@
 
 /* Christmas: a string of lights, a hat on the bus, bulbs that take turns */
 [data-feast] .topbar::after,[data-feast] .hero::before{content:'';position:absolute;z-index:3;inset-inline:0;height:2.1rem;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='34'%3E%3Cpath d='M0 3Q60 20 120 3T240 3' fill='none' stroke='%23000' stroke-width='3'/%3E%3Cg stroke='%23000' stroke-width='2.5'%3E%3Cpath d='M21 9l8 2-2 13q-5 5-9 0z' fill='%23D62718'/%3E%3Cpath d='M56 13h9l1 12q-5 6-11 0z' fill='%23FFD23F'/%3E%3Cpath d='M92 11l8-2 3 13q-4 6-10 1z' fill='%23fff'/%3E%3Cpath d='M141 9l8 2-2 13q-5 5-9 0z' fill='%2386D0F0'/%3E%3Cpath d='M176 13h9l1 12q-5 6-11 0z' fill='%23D62718'/%3E%3Cpath d='M212 11l8-2 3 13q-4 6-10 1z' fill='%23FFD23F'/%3E%3C/g%3E%3C/svg%3E") 0 0/240px 34px repeat-x}
-[data-feast] .topbar::after{top:100%}[data-feast] .hero::before{top:0}[data-feast] .hero .top{padding-top:2.2rem}[data-feast] .head h1{padding-top:.6rem}
+[data-feast] .topbar::after{top:100%}
+/* The bar stays while the page moves, so its lights go out as soon as the page leaves the top. */
+@supports (animation-timeline:scroll()){@media (min-width:64rem){[data-feast] .topbar::after{animation:lightsout linear both;animation-timeline:scroll(root);animation-range:0 4rem}}}@keyframes lightsout{to{opacity:0;visibility:hidden}}
+@supports not (animation-timeline:scroll()){[data-feast] .topbar{position:relative}}
+[data-feast] .hero::before{top:0}[data-feast] .hero .top{padding-top:2.2rem}[data-feast] .head h1{padding-top:.6rem}
 [data-feast] :is(.yard-bus,.busat:first-child)::before{content:'';position:absolute;z-index:1;top:0;translate:0 -74%;inset-inline-start:4%;width:44%;aspect-ratio:120/84;transform:rotate(-9deg);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 84'%3E%3Cg stroke='%23000' stroke-width='4' stroke-linejoin='round'%3E%3Cpath d='M12 62Q22 8 66 6Q100 6 106 40L92 34Q96 48 98 62Z' fill='%23D62718'/%3E%3Crect x='4' y='56' width='104' height='22' rx='11' fill='%23fff'/%3E%3Ccircle cx='106' cy='44' r='11' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 .busat{position:relative}[dir=rtl] :is(.yard-bus,.busat:first-child)::before{transform:scaleX(-1) rotate(-9deg)}
 
@@ -48,5 +52,5 @@
 @keyframes shake{25%{translate:-2px 1px}75%{translate:2px -1px}}
 .yard-bus:hover .busfront,.stub3:hover .s-name,.backbus:hover svg{animation:engine .16s linear infinite alternate}@keyframes engine{from{translate:0 0}to{translate:.6px 1.2px}}
 .btn:active,.act:active,.pick:active,.chip:active,.stub3:active,.square:active{translate:0 2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.btn:active,.act:active,.pick:active,.chip:active,.stub3:active,.square:active{translate:none}}
+@media (prefers-reduced-motion:reduce){[data-feast] .topbar{position:relative}*,*::before,*::after{animation:none!important}.btn:active,.act:active,.pick:active,.chip:active,.stub3:active,.square:active{translate:none}}
 @media print{.snowsky,.snowlie,.santa,.gift{display:none!important}[data-feast] .topbar::after{content:none}}

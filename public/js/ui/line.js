@@ -62,7 +62,9 @@ export function lineList(c) {
   const more = Math.min(STOPS, l.list.length - now.length);
   const far = new Set(c.line.all ? l.rest : []);
   const rest = c.line.all ? 0 : l.rest.length;
-  return html`${now.length ? html`<ol class="route">${now.map((r) => stop(c, r, far.has(r)))}</ol>` : html`<div class="arr-none"><p>${rest ? s.noneMine : s.none}</p>${rest > 0 && html`<button class="btn sign" data-do="line-scope" data-value="all" data-key="line-rest">${s.inRest(rest)}</button>`}</div>`}
+  // The student's own major can be on the line and still be a year too soon. That is not the same as nothing being there.
+  const early = l.known ? l.rest.filter((r) => r.programme.majors.includes(c.card.major) && r.rules.some((x) => x.rule.kind === 'degree' && x.state === 'unmet')).length : 0;
+  return html`${now.length ? html`<ol class="route">${now.map((r) => stop(c, r, far.has(r)))}</ol>` : html`<div class="arr-none"><p>${!rest ? s.none : early ? s.early(early) : s.noneMine}</p>${rest > 0 && html`<button class="btn sign" data-do="line-scope" data-value="all" data-key="line-rest">${s.inRest(rest)}</button>`}</div>`}
     ${more > 0 && html`<div class="arr-more"><button class="btn line" data-do="line-more" data-key="line-more">${c.t.arr.more(more)}</button><span>${c.t.arr.shown(now.length, l.list.length)}</span></div>`}
     ${l.shut.length > 0 && html`<details class="fold" data-key="fold-shut"><summary data-key="sum-shut"><span>${s.shut[0]}</span><b>${num(l.shut.length, c.lang)}</b><small>${s.shut[1]}</small></summary><ul class="srcs">${l.shut.map((r) => html`<li><a href="#/check/${r.programme.id}">${text(c, r.programme.what)}</a></li>`)}</ul></details>`}`;
 }
@@ -77,7 +79,7 @@ export function linePage(c) {
   const scope = (all, name, x) => html`<button data-do="line-scope" data-value="${all ? 'all' : ''}" data-key="ls-${all}" aria-pressed="${String(c.line.all === all)}">${name} <b>${num(x, c.lang)}</b></button>`;
   return html`${title(c, s.title, s.p, 'linehead')}<div class="wide arrfloor">
     <div class="arrbar linebar">${l.known ? html`<div class="scope" role="group" aria-label="${s.title}">${scope(false, s.mine, l.fit.length)}${scope(true, s.all, l.fit.length + l.rest.length)}</div>` : html`<p class="uncheck">${icon('ask', 26)}<span>${s.whole(l.fit.length)} <a href="#/card/major" data-key="line-tell">${s.tell}</a></span></p>`}
-      <label class="seek2"><span class="sr">${s.find}</span><input type="search" id="find-line" data-key="find-line" autocomplete="off" placeholder="${s.find}" value="${c.line.text}">${icon('find')}</label>
+      <label class="seek2"><span class="sr">${s.find}</span><input type="search" id="find-line" data-key="find-line" autocomplete="off" placeholder="${s.find}" value="${c.line.text}">${icon('find')}<kbd class="slash" aria-hidden="true">/</kbd><button type="button" class="unsay" data-do="unsay" data-for="find-line" aria-label="${c.t.unsay}">${icon('x')}</button></label>
       <label class="sort"><span>${s.country}</span><select data-do="line-country" data-key="line-country"><option value="">${s.anyCountry}</option>${list.map(([k, name, x]) => html`<option value="${k}" ${c.line.country === k ? html`selected` : ''}>${name} (${num(x, c.lang)})</option>`)}</select></label>
       ${kept.length > 0 && html`<div class="chosens">${kept.map(([field, value, name]) => html`<button class="chosen" data-do="filter" data-field="${field}" data-value="${value}" data-key="x-${field}-${value}" aria-label="${c.t.station.off(name)}">${name}${icon('x', 16)}</button>`)}</div>`}</div>
     <div id="line">${lineList(c)}</div>

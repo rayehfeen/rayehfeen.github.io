@@ -1,7 +1,7 @@
 // The ticket window: eight questions, one at a time. The same window stands on the website and in the app.
 import { html, draw } from './dom.js';
 import { talk } from './talk.js';
-import { LANGS, langName, num, shortDate, monthName } from './words.js';
+import { LANGS, langName, num, shortDate, monthName, yearShort } from './words.js';
 import { scene } from './scenes.js';
 import { busFront } from './art.js';
 import { STEPS, REQUIRED, isAnswered, canPass, nextStep, prevStep, finish, fillFromCv, stillPossible, signs, pickNationality } from '../core/ask.js';
@@ -9,6 +9,7 @@ import { KINDS, HIDDEN, REGIONS } from '../core/browse.js';
 import { MAJOR_GROUPS, MAJORS, findMajors } from '../core/majors.js';
 import { countryList, countryName } from '../core/countries.js';
 import { readNumber } from '../core/mine.js';
+import { yearsOf, keyOf, withYear, follow, canSkipPrep, hasInternship } from '../core/years.js';
 
 const NEAR = ['EG', 'SD', 'PS', 'SY', 'JO', 'SA', 'YE', 'MA'];
 const REGION_PICTURE = { europe: 'holland', arab: 'redsea', asia: 'tokyo', america: 'washington' };
@@ -37,10 +38,11 @@ const QUESTIONS = {
   level(c) {
     const { t, lang, draft: { card }, today } = c;
     const y = today.getUTCFullYear();
-    const chips = (label, name, list, now, say) => html`<fieldset><legend>${label}</legend><div class="tiles nums tight">${list.map((v) => tile(c, { type: 'radio', name, value: v, on: String(now) === String(v), title: say(v), cls: 'small' }))}</div></fieldset>`;
+    const chips = (label, name, list, now, say, more) => html`<fieldset><legend>${label}${more && html` <small>${more}</small>`}</legend><div class="tiles nums tight">${list.map((v) => tile(c, { type: 'radio', name, value: v, on: String(now) === String(v), title: say(v), cls: 'small' }))}</div></fieldset>`;
     return html`<div class="tiles">${Object.entries(t.level.options).filter(([k]) => !HIDDEN.includes(k) || card.level === k).map(([k, title]) => tile(c, { type: 'radio', name: 'level', value: k, on: card.level === k, title, cls: 'small' }))}</div>
-      ${card.level === 'bachelor' && chips(t.level.year, 'year', years(1, 7), card.year, (v) => t.level.years[v - 1])}
-      ${['bachelor', 'master'].includes(card.level) && chips(t.level.finish, 'finish', years(y + (today.getUTCMonth() > 6 ? 1 : 0), y + (card.level === 'master' ? 4 : 7)), card.finish, (v) => plainYear(v, lang))}
+      ${card.level === 'bachelor' && chips(t.level.year, 'year', yearsOf(card), keyOf(card), (k) => yearShort(k, lang))}
+      ${card.level === 'bachelor' && canSkipPrep(card) && tile(c, { name: 'noprep', value: 'on', on: card.prep === false, title: t.level.noPrep, cls: 'small wide' })}
+      ${['bachelor', 'master'].includes(card.level) && chips(t.level.finish, 'finish', years(y + (today.getUTCMonth() > 6 ? 1 : 0), y + (card.level === 'master' ? 4 : 7)), card.finish, (v) => plainYear(v, lang), card.level === 'bachelor' && hasInternship(card) && t.level.withIntern)}
       ${['graduate', 'mastered'].includes(card.level) && html`<label class="field"><span>${t.level.graduated}</span><select name="graduated" data-key="graduated"><option value="">${t.level.pick}</option>${years(y, y - 25).map((v) => html`<option value="${v}" ${card.graduated?.startsWith(String(v)) ? html`selected` : ''}>${plainYear(v, lang)}</option>`)}</select></label>`}
       ${['graduate', 'mastered'].includes(card.level) && card.graduated && html`<label class="field"><span>${t.level.month}</span><select name="graduatedMonth" data-key="graduatedMonth"><option value="">${t.level.anyMonth}</option>${years(1, 12).map((m) => { const v = String(m).padStart(2, '0'); return html`<option value="${v}" ${card.graduated.slice(5) === v ? html`selected` : ''}>${monthName(m, lang)}</option>`; })}</select></label>`}`;
   },
@@ -90,7 +92,7 @@ export function askView({ draft, lang, her, programmes, today, ui }) {
   const last = nextStep(draft, draft.step) === null;
   const reachable = (s) => STEPS.slice(0, STEPS.indexOf(s)).every((x) => canPass(x, draft));
   return html`<div class="booth" lang="${lang}"><div class="awning" aria-hidden="true"></div><p class="booth-name"><span>${t.booth}</span>${lang === 'ar' && html`<span class="voice" role="group" aria-label="${t.voice}">${[[false, t.him], [true, t.herS]].map(([v, name]) => html`<button type="button" data-ask="her" data-her="${String(v)}" data-key="her-${String(v)}" aria-pressed="${String(her === v)}">${name}</button>`)}</span>`}</p>
-  <ol class="stops">${STEPS.map((s, i) => html`<li class="${i === at ? 'now' : isAnswered(s, draft) ? 'done' : ''}"><button type="button" data-ask="go" data-step="${s}" data-key="stop-${s}" ${i === at ? html`aria-current="step"` : ''} ${reachable(s) ? '' : html`disabled`}><i aria-hidden="true"></i><span>${t.stops[s]}</span></button></li>`)}</ol>
+  <ol class="stops">${STEPS.map((s, i) => html`<li class="${i === at ? 'now' : isAnswered(s, draft) ? 'done' : ''}"><button type="button" data-ask="go" data-step="${s}" data-key="stop-${s}" aria-label="${t.stops[s]}" ${i === at ? html`aria-current="step"` : ''} ${reachable(s) ? '' : html`disabled`}><i aria-hidden="true"></i><span>${t.stops[s]}</span></button></li>`)}</ol>
   <form class="window" id="askform" novalidate><div class="window-in">
     <p class="nth">${t.of(at + 1, STEPS.length)}</p><h2 id="askq" tabindex="-1">${t[draft.step].q}</h2><p class="why">${t[draft.step].why}</p>
     ${QUESTIONS[draft.step](c)}
@@ -125,7 +127,7 @@ export function mountAsk(root, given) {
   const card = (changes) => {
     const next = { ...c.draft.card, ...changes };
     for (const k of Object.keys(changes)) if (changes[k] === undefined || changes[k] === '') delete next[k];
-    set({ ...c.draft, card: next });
+    set({ ...c.draft, card: follow(c.draft.card, next) });
   };
   const goTo = (step) => {
     Object.assign(c.ui, { find: '', gpa: null, scale: null, badGpa: false, group: null });
@@ -148,7 +150,8 @@ export function mountAsk(root, given) {
     goal(el) { const { goals } = c.draft; set({ ...c.draft, goals: KINDS.filter((k) => (k === el.value ? el.checked : goals.includes(k))) }); },
     'goal-all'(el) { set({ ...c.draft, goals: el.checked ? [...KINDS] : [] }); },
     level(el) { card({ level: el.value }); },
-    year(el) { card({ year: Number(el.value) }); },
+    year(el) { set({ ...c.draft, card: withYear(c.draft.card, el.value) }); },
+    noprep(el) { card({ prep: !el.checked }); },
     finish(el) { card({ finish: Number(el.value) }); },
     graduated(el) { const month = c.draft.card.graduated?.slice(5); card({ graduated: el.value && month ? `${el.value}-${month}` : el.value }); },
     graduatedMonth(el) { const y = c.draft.card.graduated.slice(0, 4); card({ graduated: el.value ? `${y}-${el.value}` : y }); },

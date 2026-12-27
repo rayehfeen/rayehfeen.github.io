@@ -14,11 +14,11 @@ function stop(c, s, i, all) {
   // One of each kind first, so four names say more than four of the same.
   const kinds = [...new Set(list.map((p) => p.kind))];
   const named = [...kinds.map((k) => list.find((p) => p.kind === k)), ...list].filter((p, j, a) => a.indexOf(p) === j);
-  const head = s.stage === 'now' ? w.now : s.stage === 'after' ? w.after : yearName(s.stage, c.lang);
+  const head = s.stage === 'now' ? w.now : s.stage === 'after' ? w.after : yearName(s.stage, c.lang, c.card);
   const rest = named.slice(NAMED);
-  return html`<li class="stopyear ${i ? '' : 'here'}" data-key="year-${s.stage}"><div class="sy-h"><h2>${head}</h2><p>${s.stage === 'after' || s.stage === 'now' ? num(s.from + (s.stage === 'after' ? 0 : 1), c.lang) : `${num(s.from, c.lang)}/${num(s.from + 1, c.lang)}`}</p></div>
+  return html`<li class="stopyear ${i ? '' : 'here'}" data-key="year-${s.from}"><div class="sy-h"><h2>${head}</h2><p>${s.stage === 'after' || s.stage === 'now' ? num(s.from + (s.stage === 'after' ? 0 : 1), c.lang) : `${num(s.from, c.lang)}/${num(s.from + 1, c.lang)}`}</p></div>
     <p class="sy-n">${i ? w.opens(s.opens.length) : w.open(s.opens.length)}</p><ul class="sy-list">${named.slice(0, NAMED).map((p) => row(c, p))}</ul>
-    ${rest.length > 0 && html`<details class="more" data-key="more-y${s.stage}"><summary data-key="summ-y${s.stage}">${c.t.picks.more(rest.length)}</summary><ul class="sy-list">${rest.map((p) => row(c, p))}</ul></details>`}
+    ${rest.length > 0 && html`<details class="more" data-key="more-y${s.from}"><summary data-key="summ-y${s.from}">${c.t.picks.more(rest.length)}</summary><ul class="sy-list">${rest.map((p) => row(c, p))}</ul></details>`}
     ${s.prepare.length > 0 && html`<div class="sy-bag"><p>${i ? w.before : w.today}</p><ul>${s.prepare.map((x) => html`<li><b>${paperName(x.paper, c.lang)}</b> ${w.asked(x.for)}</li>`)}</ul></div>`}</li>`;
 }
 

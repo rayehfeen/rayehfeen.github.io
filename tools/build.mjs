@@ -4,6 +4,8 @@ import { createHash } from 'node:crypto';
 import { SETTINGS as KEPT } from '../public/js/settings.js';
 import { homePage, privacyPage, lostPage, appPolicy } from './site.mjs';
 import { expand } from '../public/js/core/family.js';
+import { opening } from '../public/js/ui/opening.js';
+import { modulesOf, needs } from './needs.mjs';
 
 // The daily robot knows the public address before anyone has written it in the settings.
 const SETTINGS = { ...KEPT, url: KEPT.url ?? (process.env.SITE_URL || null) };
@@ -14,9 +16,10 @@ const fresh = JSON.parse(await readFile(at('data/fresh.json'), 'utf8').catch(() 
 const today = new Date();
 const rides = expand(programmes, JSON.parse(await readFile(at('data/families.json'), 'utf8').catch(() => '{}')).families, today);
 
+const asking = await modulesOf('js/start.js');
 for (const lang of ['ar', 'en']) {
   const dir = lang === 'ar' ? '' : 'en/';
-  await put(`${dir}index.html`, homePage({ lang, settings: SETTINGS, programmes, rides, updated, fresh, today }));
+  await put(`${dir}index.html`, homePage({ lang, settings: SETTINGS, programmes, rides, updated, fresh, today }).replace('</head>', () => `${needs(asking, ['data/programmes.json'], lang === 'ar' ? '' : '../')}</head>`));
   await put(`${dir}privacy/index.html`, privacyPage({ lang, settings: SETTINGS }));
 }
 await put('404.html', lostPage({ settings: SETTINGS }));
@@ -27,8 +30,11 @@ await put('manifest.webmanifest', `${JSON.stringify({
   icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'icons/mask-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }],
 }, null, 2)}\n`);
 
-// The app's own page carries the name before its code runs.
-const app = await readFile(at('app/index.html'), 'utf8');
+// The app's own page carries the name before its code runs, a bus to look at, and the list of everything it will need:
+// the browser then asks for all of it at once, not for one file after the other.
+const app = (await readFile(at('app/index.html'), 'utf8'))
+  .replace(/<!--need-->.*?<!--\/need-->\n?|(?=<\/head>)/s, `<!--need-->${needs(await modulesOf('js/app.js'), ['data/programmes.json', 'data/families.json'])}<!--/need-->\n`)
+  .replace(/<main class="opening">.*?<\/main>|(?=<\/div>\n<div class="toast")/s, () => opening().toString());
 await put('app/index.html', app.replace(/<title>.*?<\/title>/, `<title>${SETTINGS.name.ar}</title>`).replace(/(<meta http-equiv="Content-Security-Policy" content=")[^"]*/, (_, tag) => tag + appPolicy(SETTINGS.firebase, SETTINGS.url)));
 
 const KEEP = ['app', 'css', 'data', 'fonts', 'js'];

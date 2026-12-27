@@ -1,10 +1,11 @@
 // Ready emails, filled from the card. Names stay as blanks: the app does not know them and never asks.
 import { MAJORS } from './majors.js';
 import { toHer } from './her.js';
+import { keyOf, isIntern } from './years.js';
 
 const date = (iso, lang) => new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso.slice(0, 10)));
-const ORDINAL = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh'];
-const YEAR_AR = ['', 'أولى', 'تانية', 'تالتة', 'رابعة', 'خامسة', 'ساتة', 'سابعة'];
+const YEAR_EN = { prep: 'preparatory', 1: 'first', 2: 'second', 3: 'third', 4: 'fourth', 5: 'fifth', 6: 'sixth' };
+const YEAR_AR = { prep: 'سنة إعدادي', 1: 'سنة أولى', 2: 'سنة تانية', 3: 'سنة تالتة', 4: 'سنة رابعة', 5: 'سنة خامسة', 6: 'سنة ساتة', intern: 'سنة الامتياز', intern1: 'أول سنة امتياز', intern2: 'تاني سنة امتياز' };
 
 export function whoIs(card, lang) {
   const major = card.major && card.major !== 'other' ? MAJORS.get(card.major)[lang] : lang === 'ar' ? '[تخصصك]' : '[your major]';
@@ -13,17 +14,20 @@ export function whoIs(card, lang) {
     if (card.level === 'phd') return `طالب دكتوراه، ${major}`;
     if (card.level === 'graduate') return `خريج، ${major}`;
     if (card.level === 'mastered') return `معايا ماجستير، ${major}`;
-    return `${major}، سنة ${YEAR_AR[card.year] ?? '[سنتك]'}`;
+    return `${major}، ${YEAR_AR[keyOf(card)] ?? 'سنة [سنتك]'}`;
   }
-  const level = { master: "master's student", phd: 'PhD student', graduate: 'graduate', mastered: "master's graduate" }[card.level] ?? `${ORDINAL[card.year] ?? '[your year]'}-year bachelor's student`;
+  if (isIntern(card)) return `student in the compulsory internship year of ${major}`;
+  const level = { master: "master's student", phd: 'PhD student', graduate: 'graduate', mastered: "master's graduate" }[card.level] ?? `${YEAR_EN[keyOf(card)] ?? '[your year]'}-year bachelor's student`;
   return `${level} in ${major}`;
 }
 
 function unclear(rule, card) {
   const major = MAJORS.get(card.major)?.en ?? '[your major]';
+  if (isIntern(card) && ['degree', 'level'].includes(rule.kind)) return 'I have finished the study years of my degree and I am now in the compulsory internship that follows them in Egypt. Do you accept applicants at this stage?';
   return {
     major: `My major is ${major}. Your page does not say clearly whether it is accepted. Am I eligible to apply?`,
     gpa: `My grade is ${card.gpa ? `${card.gpa.value} out of ${card.gpa.scale}` : '[your grade]'}. Does it meet your minimum of ${rule.min} out of ${rule.scale}?`,
+    year: card.prep ? `My degree starts with a preparatory year, so this is my year ${card.year} at university although it is called ${YEAR_EN[keyOf(card)]} year. Does the preparatory year count towards your minimum of year ${rule.min}?` : '',
     level: 'Could you tell me whether applicants at my stage of study are eligible?',
     confirm: rule.text ? `I would like to check one point before I apply: "${rule.text.en}". Could you tell me exactly what you need from me or my university?` : '',
   }[rule.kind] || 'Could you confirm whether I am eligible to apply?';

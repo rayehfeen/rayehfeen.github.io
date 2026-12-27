@@ -13,11 +13,13 @@
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
+/* On a big monitor everything grows together, so nobody reads small letters in the middle of an empty wall. */
+@media (min-width:120rem){html{font-size:112.5%}}@media (min-width:150rem){html{font-size:131.25%}}@media (min-width:200rem){html{font-size:175%}}
 body{margin:0;background:#fff;color:var(--ink);font:500 1rem/1.6 var(--read)}
 h1,h2,h3{margin:0;font-family:var(--sign-face);font-weight:400;line-height:1.16;text-wrap:balance}
 p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
-button{cursor:pointer}
+button{cursor:pointer}input:placeholder-shown{text-overflow:ellipsis}
 a{color:inherit}
 :focus-visible{outline:4px solid var(--red);outline-offset:2px;box-shadow:0 0 0 2px #fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

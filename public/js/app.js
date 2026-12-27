@@ -24,6 +24,7 @@ import { expand } from './core/family.js';
 import { topicsOf, cardTitle, cardRows } from './ui/views.js';
 import { mountAsk, rankView } from './ui/ask.js';
 import { startPage } from './ui/startpage.js';
+import { opening } from './ui/opening.js';
 import { dressWinter, inSeason } from './ui/winter.js';
 import { linkTo, placesOf, newer } from './core/link.js';
 import { phone, download, printPage } from './ui/device.js';
@@ -101,13 +102,16 @@ async function openCafe(to) {
 let last = null;
 /** Where the station was scrolled to, so coming back from a ride lands on the same ride. */
 let stationAt = 0;
+/** The other screens are remembered too, for the browser's back button. */
+const leftAt = new Map();
+let cameBack = false;
 function render() {
   document.documentElement.dataset.sky = isNight() ? 'night' : 'day';
   document.documentElement.lang = state.lang;
   document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
   if (!programmes) {
     const w = words(state.lang, state.her);
-    draw(root, failed ? html`<main><div class="wide fail"><p class="warn">${w.loadFail}</p><div><button class="btn" data-do="again">${w.again}</button></div></div></main>` : html`<main></main>`);
+    draw(root, failed ? html`<main><div class="wide fail"><p class="warn">${w.loadFail}</p><div><button class="btn" data-do="again">${w.again}</button></div></div></main>` : opening(talk(state.lang, state.her).opening));
     return;
   }
   if (route().screen === 'checked') getChecked();
@@ -120,8 +124,9 @@ function render() {
   draw(root, screenOf(c));
   const place = `${c.screen}/${route().id ?? ''}`;
   if (place !== last) {
-    if (last) { scrollTo(0, c.screen === 'station' ? stationAt : 0); document.getElementById('main').focus({ preventScroll: true }); }
+    if (last) { scrollTo(0, c.screen === 'station' ? stationAt : cameBack ? leftAt.get(place) ?? 0 : 0); document.getElementById('main').focus({ preventScroll: true }); }
     last = place;
+    if (c.screen === 'check' && !state.seen.includes(c.result.programme.id)) { state = { ...state, seen: [...state.seen, c.result.programme.id].slice(-400) }; kept = save(state); }
     wasUp = false;
     wasVerdict = null;
     moment('enter', 1100);
@@ -203,6 +208,7 @@ const ACTIONS = {
   look() { keepTyping(); change({ ...state, look: isNight() ? 'day' : 'night' }); },
   her(el) { keepTyping(); change({ ...state, her: el.dataset.her === 'true' }); },
   again: () => getProgrammes(),
+  unsay(el) { const box = document.getElementById(el.dataset.for); box.value = ''; box.dispatchEvent(new Event('input', { bubbles: true })); box.focus(); },
   paper(el) {
     const { result } = context();
     const paper = result.papers.find((p) => p.key === el.dataset.paper);
@@ -385,6 +391,9 @@ function questionText() {
 }
 
 root.addEventListener('click', (e) => {
+  // Pressing the tab you are already on takes you back to its top, as phones do.
+  const tab = e.target.closest('.nav a, .brand');
+  if (tab && !e.ctrlKey && !e.metaKey && !e.shiftKey && tab.hash === (location.hash || '#/station')) { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
   const el = e.target.closest('[data-do]');
   if (!el || el.matches('select')) return;
   if (el.tagName === 'A' && (e.ctrlKey || e.metaKey || e.shiftKey)) return;
@@ -405,7 +414,8 @@ root.addEventListener('change', async (e) => {
     document.getElementById('q-year').hidden = el.value !== 'bachelor';
     document.getElementById('q-finish').hidden = !['bachelor', 'master'].includes(el.value);
     document.getElementById('q-graduated').hidden = !['graduate', 'mastered'].includes(el.value);
-  } else if (el.id === 'cvhere' && el.files[0]) await readAbout(el.files[0]);
+  } else if (['major', 'study', 'nationality', 'noprep'].includes(el.name) && el.form?.id === 'cardform') { keepTyping(); render(); }
+  else if (el.id === 'cvhere' && el.files[0]) await readAbout(el.files[0]);
   else if (el.id === 'cvfile' && el.files[0]) await takeCv(el.files[0]);
   else if (el.id === 'copyfile' && el.files[0]) await takeCopy(el.files[0]);
 });
@@ -425,12 +435,15 @@ root.addEventListener('input', ({ target }) => {
 const closePanels = (except) => { for (const d of root.querySelectorAll('.seg[open]')) if (d !== except) d.open = false; };
 addEventListener('pointerdown', (e) => closePanels(e.target.closest?.('.seg')));
 addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && e.target.type === 'search' && e.target.value) { e.preventDefault(); e.target.value = ''; e.target.dispatchEvent(new Event('input', { bubbles: true })); return; }
   if (e.key === 'Escape') { const open = root.querySelector('.seg[open]'); if (open) { open.open = false; open.querySelector('summary').focus(); } }
   const typing = e.target.closest?.('input, textarea, select');
   const box = document.getElementById('find') ?? document.getElementById('find-ad') ?? document.getElementById('find-line');
   if (e.key === '/' && !typing && box) { e.preventDefault(); box.focus(); box.select(); }
 });
-addEventListener('scroll', () => { if (route().screen === 'station' && last?.startsWith('station')) stationAt = scrollY; }, { passive: true });
+addEventListener('scroll', () => { if (!last) return; if (last.startsWith('station')) { if (route().screen === 'station') stationAt = scrollY; } else if (last === `${route().screen}/${route().id ?? ''}`) leftAt.set(last, scrollY); }, { passive: true });
+addEventListener('offline', () => toast(talk(state.lang, state.her).offline));
+addEventListener('online', () => toast(talk(state.lang, state.her).online));
 
 async function takeCv(file) {
   const { w } = context();
@@ -503,7 +516,11 @@ root.addEventListener('submit', (e) => {
   change(state);
 });
 
+history.replaceState({ here: true }, '');
 addEventListener('hashchange', (e) => {
+  // A page we have marked before was reached with the back or forward button, not with a link.
+  cameBack = Boolean(history.state?.here);
+  if (!cameBack) history.replaceState({ here: true }, '');
   const old = new URL(e.oldURL).hash;
   // Someone who left a ride to answer a question wants that ride back afterwards.
   if (['card', 'start'].includes(route().screen) && !/^#\/(card|start)/.test(old)) cameFrom = /^#\/(check|with)\//.test(old) ? old : '';

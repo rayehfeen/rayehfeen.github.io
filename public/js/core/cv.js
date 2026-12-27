@@ -1,6 +1,7 @@
 // Reads a CV's words on the student's own device and fills in what it is sure about.
 // It returns only the fields of the student card and short lines of what was done, so a name, email or phone number can never leave this file.
 import { MAJORS } from './majors.js';
+import { yearsOf, withYear } from './years.js';
 
 const digits = (s) => s
   .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/٪/g, '%')
@@ -69,6 +70,9 @@ const YEAR_WORDS = [
   /\b(?:sixth|6th)[- ]year\b|\byear 6\b|(?:الفرقة|السنة|سنة) (?:ال)?(?:سادسة|ساتة)/i,
 ];
 
+const PREP_YEAR = /\bpreparatory year\b|(?:الفرقة|السنة|سنة) (?:ال)?اعدادي/i;
+/** "امتياز" alone is also the best grade, so it needs its "سنة" or "طبيب". */
+const INTERN_YEAR = /\bhouse officer\b|\bintern(?:ship)? (?:doctor|physician|year)\b|(?:سنة|طبيب|طبيبة) (?:ال)?امتياز/i;
 const EDUCATION = /facult|bachelor|\bb\.?\s?sc|\bb\.?a\b|\bbeng\b|master|\bm\.?sc|ph\.?\s?d|degree|student|major|undergrad|mbb|college of|school of|كلية|بكالوريوس|ليسانس|طالب|تخصص|الفرقة/i;
 const NOW = /present|current|now|ongoing|expected|الان|حتى الان|حاليا/i;
 
@@ -171,17 +175,21 @@ export function readCv(raw, today = new Date()) {
   const start = (l) => { const m = l.match(/\b(20\d\d)\b[^\n]*?-\s*(.+)/); return m && NOW.test(m[2]) ? Number(m[1]) : null; };
   if (studying('ph\\.?\\s?d').test(joined) || /طالب دكتوراه/.test(joined)) out.level = 'phd';
   else if (studying("(?:master'?s?|m\\.?sc)").test(joined) || /طالب ماجستير/.test(joined) || education.some((l) => /master|\bm\.?sc/i.test(l) && start(l))) out.level = 'master';
-  else if (/bachelor|\bb\.?\s?sc|undergrad|mbb|بكالوريوس|ليسانس|الفرقة/i.test(joined) || YEAR_WORDS.some((re) => re.test(text))) out.level = 'bachelor';
+  else if (/bachelor|\bb\.?\s?sc|undergrad|mbb|بكالوريوس|ليسانس|الفرقة/i.test(joined) || [...YEAR_WORDS, PREP_YEAR, INTERN_YEAR].some((re) => re.test(text))) out.level = 'bachelor';
 
+  let key;
+  let place;
   if (!out.level || out.level === 'bachelor') {
     const named = YEAR_WORDS.findIndex((re) => re.test(text));
-    if (named >= 0) out.year = named + 1;
+    if (INTERN_YEAR.test(text)) key = 'intern1';
+    else if (PREP_YEAR.test(text)) key = 'prep';
+    else if (named >= 0) key = String(named + 1);
     else if (out.level) {
       const at = lines.findIndex((l) => EDUCATION.test(l));
       const began = lines.slice(Math.max(0, at), at + 4).map(start).find(Boolean);
       const schoolYear = today.getFullYear() - (today.getMonth() < 8 ? 1 : 0);
       const year = began ? schoolYear - began + 1 : 0;
-      if (year >= 1 && year <= 7) out.year = year;
+      if (year >= 1) place = year;
     }
   }
 
@@ -206,5 +214,7 @@ export function readCv(raw, today = new Date()) {
     const age = today.getFullYear() - Number(born[1]);
     if (age >= 15 && age <= 70) out.age = age;
   }
-  return out;
+  // Said last: which year it is depends on the faculty and the country.
+  key ??= yearsOf(out)[place - 1];
+  return key ? withYear(out, key) : out;
 }

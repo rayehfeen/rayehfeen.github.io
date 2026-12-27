@@ -9,7 +9,7 @@ const TODAY = new Date('2026-12-25T09:00:00+02:00');
 const empty = () => draftFrom({ card: null, filters: null });
 
 describe('the eight questions', () => {
-  test('eight, starting with what for', () => assert.deepEqual(STEPS, ['goal', 'level', 'major', 'home', 'grade', 'languages', 'place', 'money']));
+  test('eight, starting with what for', () => assert.deepEqual(STEPS, ['goal', 'major', 'level', 'home', 'grade', 'languages', 'place', 'money']));
   test('the first three cannot be passed empty, the rest can', () => {
     for (const s of STEPS) assert.equal(canPass(s, empty()), !REQUIRED.includes(s), s);
     assert.deepEqual(REQUIRED, ['goal', 'level', 'major']);
@@ -23,8 +23,8 @@ describe('the eight questions', () => {
   });
   test('it walks forward and back without losing an answer', () => {
     const d = { ...empty(), goals: ['masters'], card: { level: 'graduate' } };
-    assert.equal(nextStep(d, 'goal'), 'level');
-    assert.equal(prevStep(d, 'level'), 'goal');
+    assert.equal(nextStep(d, 'goal'), 'major');
+    assert.equal(prevStep(d, 'major'), 'goal');
     assert.equal(prevStep(d, 'goal'), null);
     assert.equal(nextStep(d, 'money'), null);
     assert.deepEqual(d.goals, ['masters']);

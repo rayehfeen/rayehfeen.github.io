@@ -7,6 +7,7 @@ import { scene } from './scenes.js';
 import { isShared, paperKey } from '../core/check.js';
 import { isNew } from '../core/mine.js';
 import { stagePicker } from './trips.js';
+import { rideAfter } from './station.js';
 
 const openPage = (c, p, src) => html`<a href="${p.sources[src] ?? p.apply}" target="_blank" rel="noopener">${c.w.openPage}</a>`;
 
@@ -75,6 +76,7 @@ export function checkpoint(c) {
   const left = plate(c, r);
   const fares = [['housing', c.w.housing], ['travel', c.w.travel], ['living', c.w.living], ['fees', s.fees]].filter(([k]) => p.fare[k]);
   const plain = { rules: [...p.rules, ...(p.tracks?.[0]?.rules ?? [])].map((rule) => ({ rule, state: 'note' })), papers: (p.papers ?? p.tracks[0].papers).map((x) => ({ ...x, key: paperKey(x), shared: isShared(x) })) };
+  const after = c.card && !p.of ? rideAfter(c, p.id) : null;
   const act = (name, on, words) => html`<button class="act" data-do="${name}" data-id="${p.id}" data-key="${name}-${p.id}" aria-pressed="${String(on)}">${icon(name, 20)}<span>${words[on ? 1 : 0]}</span></button>`;
   return html`<header class="gate ${r.verdict === 'on' && !r.gone ? 'open' : ''}"><div class="wide"><div class="gate-t"><a class="backlink" href="${p.of ? `#/line/${p.of}` : '#/station'}" data-key="back">${icon('back', 20)}<span>${p.of ? c.t.line.title : c.w.station}</span></a>
       <p class="kinds"><span>${c.t.kinds[p.kind]}</span><span>${placeText(c, p)}</span>${isNew(p, c.since) && html`<span class="new">${c.t.station.fresh}</span>`}</p><h1>${cityOf(c, r)}</h1>${p.of && c.lang === 'ar' && html`<p class="full">${text(c, p.what)}</p>`}<p class="full">${text(c, p.name)}</p>
@@ -94,5 +96,6 @@ export function checkpoint(c) {
       <section class="links">${r.verdict && r.papers.length > 0 && html`<button class="textbtn" data-do="story" data-key="story">${icon('share', 20)}${c.t.story.make}</button>`}<button class="textbtn" data-do="whatsapp" data-key="whatsapp">${icon('share', 20)}${s.share}</button><button class="textbtn" data-do="copy-link" data-key="copy-link">${s.copyLink}</button>${p.deadline && !r.gone && html`<button class="textbtn" data-do="calendar" data-id="${p.id}" data-key="cal">${icon('date', 20)}${c.w.oneCalendar}</button>`}<button class="textbtn" data-do="print" data-key="print">${icon('print', 20)}${s.print}</button></section>
       ${p.blocked && html`<p class="warn">${s.blocked(shortDate(p.checked, c.lang))}</p>`}
       <p class="quiet">${!p.blocked && `${c.w.checked(shortDate(p.checked, c.lang))}. `}${openPage(c, p, p.of ? 'own' : 'main')}. <button class="textbtn" data-do="wrong" data-key="wrong">${c.w.wrong}</button></p>
+      ${after && html`<a class="nextride" href="#/check/${after.programme.id}" data-key="next-ride">${scene(after.programme.scene)}<span><small>${c.t.nextRide}</small><b>${cityOf(c, after)}</b>${text(c, after.programme.what)}</span></a>`}
     </aside></div>`;
 }

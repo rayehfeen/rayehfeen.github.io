@@ -2,6 +2,7 @@
 import { MAJORS } from './majors.js';
 import { paperKey, isShared } from './check.js';
 import { stageOf } from './plan.js';
+import { withYear, settle } from './years.js';
 
 export { stageOf };
 
@@ -72,7 +73,7 @@ export function cardFrom(f) {
   const card = { languages: f.languages ?? [], papers: { ...Object.fromEntries((f.papers ?? []).map((p) => [p, true])), letters: Number(f.letters) || 0 } };
   const errors = [];
   for (const k of ['major', 'level', 'nationality', 'study', 'freeFrom', 'freeTo']) if (f[k]) card[k] = f[k];
-  if (f.level === 'bachelor' && f.year) card.year = Number(f.year);
+  if (f.level === 'bachelor' && (f.year || f.noprep)) Object.assign(card, withYear({ ...card, ...(f.noprep && { prep: false }) }, f.year));
   if (['graduate', 'mastered'].includes(f.level) && f.graduated) {
     const [y, m = f.graduatedMonth] = f.graduated.split('-');
     card.graduated = m ? `${y}-${m}` : y;
@@ -105,6 +106,7 @@ export function cleanSaved(data, programmeIds) {
   keep('major', (v) => MAJORS.has(v));
   keep('level', (v) => ['bachelor', 'graduate', 'master', 'mastered', 'phd'].includes(v));
   keep('year', (v) => Number.isInteger(v) && v >= 1 && v <= 7);
+  keep('prep', (v) => typeof v === 'boolean');
   keep('finish', isYear);
   keep('workYears', isWork);
   keep('graduated', (v) => /^\d{4}(-(0[1-9]|1[0-2]))?$/.test(v ?? ''));
@@ -119,7 +121,7 @@ export function cleanSaved(data, programmeIds) {
     const m = isObject(data.mine) ? data.mine[id] : null;
     if (isObject(m)) mine[id] = { ...flags({ saved: m.saved, applied: m.applied, hidden: m.hidden }), ...(STAGES.includes(m.stage) && { stage: m.stage }), ...(typeof m.note === 'string' && m.note && { note: m.note.slice(0, 500) }), papers: flags(m.papers), confirmed: flags(m.confirmed) };
   }
-  return { card, mine };
+  return { card: settle(card), mine };
 }
 
 /**

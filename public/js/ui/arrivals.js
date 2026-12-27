@@ -51,7 +51,7 @@ export function arrivalsPage(c) {
   return html`${title(c, s.title, f ? s.note(good) : '', 'arrhead')}<div class="wide arrfloor">
     <p class="uncheck">${icon('ask', 26)}<span>${s.unchecked}${old && html` <b>${s.old(shortDate(f.updated, c.lang))}</b>`}</span></p>
     ${f && html`<div class="arrbar"><div class="scope" role="group" aria-label="${s.title}">${scope(false, s.forYou)}${scope(true, s.all)}</div>
-      <label class="seek2"><span class="sr">${s.find}</span><input type="search" id="find-ad" data-key="find-ad" autocomplete="off" placeholder="${s.find}" value="${c.arr.text}">${icon('find')}</label>
+      <label class="seek2"><span class="sr">${s.find}</span><input type="search" id="find-ad" data-key="find-ad" autocomplete="off" placeholder="${s.find}" value="${c.arr.text}">${icon('find')}<kbd class="slash" aria-hidden="true">/</kbd><button type="button" class="unsay" data-do="unsay" data-for="find-ad" aria-label="${c.t.unsay}">${icon('x')}</button></label>
       <div class="picks"><button class="pick" data-do="arr-kind" data-value="" data-key="ak-any" aria-pressed="${String(!c.arr.kind)}">${s.any}</button>${kinds.map(([k, x]) => html`<button class="pick" data-do="arr-kind" data-value="${k}" data-key="ak-${k}" aria-pressed="${String(c.arr.kind === k)}">${s.kinds[k]} <b>${num(x, c.lang)}</b></button>`)}</div></div>`}
     <div id="arrivals">${arrivalList(c)}</div>
     <section class="further"><h2>${s.further}</h2><p>${s.furtherP}</p><ul>${elsewhere({ card: c.card, filters: c.filters }).map((x) => html`<li>${outside(x.url, html`${x.name}<small>${s.where[x.id]}</small>`, 'way', `way-${x.id}`)}</li>`)}</ul></section>
