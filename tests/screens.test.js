@@ -60,7 +60,7 @@ describe('the menu', () => {
     assert.match(nav(s), /nav-station" aria-current="page"/);
   });
   test('no page sends anyone to help without saying which ride', () => {
-    for (const f of ['public/js/core/roast.js', 'public/js/ui/checkpoint.js', 'public/js/ui/trips.js', 'public/js/ui/station.js']) assert.ok(!/'#\/ask'/.test(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')), f);
+    for (const f of ['public/js/ui/checkpoint.js', 'public/js/ui/trips.js', 'public/js/ui/station.js']) assert.ok(!/'#\/ask'/.test(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')), f);
   });
   test('the café is in the menu once sign-in is on', () => {
     assert.ok(nav(draw({ card: PEOPLE.engineer }, 'station', undefined, { ui: { signIn: ['google'] } })).includes('href="#/cafe"'));

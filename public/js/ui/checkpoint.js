@@ -8,6 +8,7 @@ import { isShared, paperKey } from '../core/check.js';
 import { isNew } from '../core/mine.js';
 import { stagePicker } from './trips.js';
 import { rideAfter } from './station.js';
+import { quip } from '../core/quip.js';
 
 const openPage = (c, p, src) => html`<a href="${p.sources[src] ?? p.apply}" target="_blank" rel="noopener">${c.w.openPage}</a>`;
 
@@ -72,6 +73,7 @@ export function checkpoint(c) {
   const m = c.mine[p.id] ?? {};
   const track = r.track && p.tracks.find((t) => t.id === r.track);
   const stamp = r.gone ? c.w.gone : c.w.stamp[r.verdict];
+  const joke = r.verdict === 'papers' && !r.gone && quip({ id: p.id, papers: r.papers.map((x) => x.id), missing: r.missing.map((x) => x.id), today: c.today, lang: c.lang, her: c.her });
   const when = closing(c, r);
   const left = plate(c, r);
   const fares = [['housing', c.w.housing], ['travel', c.w.travel], ['living', c.w.living], ['fees', s.fees]].filter(([k]) => p.fare[k]);
@@ -85,7 +87,7 @@ export function checkpoint(c) {
   <div class="wide split"><div class="sheet"><div class="pink"><h2>${c.w.check}</h2>
       <h3>${c.w.rules}${track && html`: ${track.name[c.lang]}`}</h3>${(r.verdict ? r.rules : plain.rules).map((x) => ruleRow(c, x))}
       <h3>${c.w.papers}</h3>${r.verdict ? (r.papers.length ? r.papers.map((x) => paperRow(c, x)) : html`<p>${c.w.noPapers}</p>`) : plain.papers.map((x) => html`<div class="line"><div class="flat"><span>${paperName(x, c.lang)}</span></div></div>`)}
-      ${stamp && html`<div class="stampbox" role="status"><div class="stamp">${stamp}</div></div>`}</div></div>
+      ${stamp && html`<div class="stampbox" role="status"><div class="stamp">${stamp}</div>${joke && html`<p class="quip">${joke}</p>`}</div>`}</div></div>
     <aside class="side">
       <section class="panelbox now">${r.clash && r.verdict !== 'no' && html`<p class="warn">${c.w.clash}</p>`}${mainAction(c)}
         ${c.card && html`<div class="acts-row">${act('save', Boolean(m.saved), [c.t.station.save, c.t.station.saved])}${act('compare', c.compare.includes(p.id), [c.t.station.compare, c.t.station.comparing])}${act('hide', Boolean(m.hidden), [c.t.station.hide, c.t.station.unhide])}</div>`}</section>

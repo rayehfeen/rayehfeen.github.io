@@ -17,7 +17,6 @@ import { words, shortDate, paperName } from './ui/words.js';
 import { talk } from './ui/talk.js';
 import { makeContext, screenOf } from './ui/context.js';
 import { stationResults } from './ui/station.js';
-import { roastOf, ROAST } from './ui/roast.js';
 import { arrivalList, ARR, STEP } from './ui/arrivals.js';
 import { lineList, LINE, STOPS } from './ui/line.js';
 import { expand } from './core/family.js';
@@ -43,11 +42,11 @@ let programmes = null;
 let main = null;
 let fresh = null;
 let failed = false;
-const ui = { editing: false, wiping: false, draft: {}, found: [], errors: [], status: '', question: '', reply: '', replied: false, server: false, installer: null, arr: { ...ARR }, line: { ...LINE }, roast: { ...ROAST }, signIn: SETTINGS.firebase?.with ?? null, cafe: null, saying: {}, adult: false, leaving: false };
+const ui = { editing: false, wiping: false, draft: {}, found: [], errors: [], status: '', question: '', reply: '', replied: false, server: false, installer: null, arr: { ...ARR }, line: { ...LINE }, signIn: SETTINGS.firebase?.with ?? null, cafe: null, saying: {}, adult: false, leaving: false };
 
 const route = () => {
   const [screen = 'station', id, topic] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
-  const known = ['station', 'arrivals', 'check', 'trips', 'compare', 'ask', 'card', 'roast', 'line', 'checked', 'map', 'with', 'cafe', 'start'].includes(screen) ? screen : 'station';
+  const known = ['station', 'arrivals', 'check', 'trips', 'compare', 'ask', 'card', 'line', 'checked', 'map', 'with', 'cafe', 'start'].includes(screen) ? screen : 'station';
   return { screen: needsAsking(known, state) ? 'start' : known, id, topic };
 };
 
@@ -117,7 +116,7 @@ function render() {
   if (route().screen === 'checked') getChecked();
   if (route().screen === 'cafe') openCafe(route().id ?? '');
   const c = context();
-  const names = { map: c.t.map.title, with: c.t.friend.title, cafe: c.t.cafe.title, start: c.t.ask.booth, arrivals: c.t.arr.title, roast: c.t.roast.title, line: c.t.line.title, checked: c.t.checked.title, check: c.screen === 'check' && c.result.programme.city[state.lang], trips: c.w.trips, compare: c.t.compare.title, ask: c.w.help, card: c.w.card };
+  const names = { map: c.t.map.title, with: c.t.friend.title, cafe: c.t.cafe.title, start: c.t.ask.booth, arrivals: c.t.arr.title, line: c.t.line.title, checked: c.t.checked.title, check: c.screen === 'check' && c.result.programme.city[state.lang], trips: c.w.trips, compare: c.t.compare.title, ask: c.w.help, card: c.w.card };
   document.title = names[c.screen] ? `${names[c.screen]} | ${SETTINGS.name[state.lang]}` : SETTINGS.name[state.lang];
   if (c.screen === 'start') { showQuestions(c); if (last && last !== 'start') scrollTo(0, 0); last = 'start'; return; }
   stopAsking();
@@ -228,20 +227,6 @@ const ACTIONS = {
     if (next === state) toast(talk(state.lang, state.her).station.max); else change(next);
   },
   snow() { snowing = winter.wear(!snowing); change({ ...state, snow: snowing }); },
-  heat(el) { ui.roast.heat = Number(el.dataset.value); render(); },
-  'roast-again'() { ui.roast.turn += 1; render(); moment('enter', 700); },
-  'roast-send'() { const c = context(); const r = roastOf(c); open(`https://wa.me/?text=${encodeURIComponent([r.open, ...r.lines.map((l) => l.text), `${c.t.roast.invite} ${homeLink()}`].join('\n\n'))}`, '_blank', 'noopener'); },
-  async 'roast-picture'() {
-    const c = context();
-    const r = roastOf(c);
-    try {
-      const { roastPicture } = await import('./ui/files.js');
-      const picture = await roastPicture({ open: r.open, lines: r.lines.map((l) => l.text), title: c.t.roast.title, brand: SETTINGS.name[state.lang], rtl: state.lang === 'ar' });
-      const file = new File([picture], 'roast.png', { type: 'image/png' });
-      if (!phone() && navigator.canShare?.({ files: [file] }) && matchMedia('(pointer: coarse)').matches) await navigator.share({ files: [file] });
-      else await download(picture, 'roast.png');
-    } catch (err) { if (err.name !== 'AbortError') { console.warn('No picture:', err); toast(c.w.loadFail); } }
-  },
   async 'friend-send'() {
     const c = context();
     const said = `${c.t.friend.msg} ${homeLink()}app/#/with/${friendCode(state.card)}`;

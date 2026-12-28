@@ -15,7 +15,6 @@ import { trips } from './trips.js';
 import { compare } from './compare.js';
 import { ridehelp, card } from './views.js';
 import { arrivalsPage, ARR } from './arrivals.js';
-import { roastPage, ROAST } from './roast.js';
 import { linePage, LINE } from './line.js';
 import { checkedPage } from './checked.js';
 
@@ -43,9 +42,9 @@ export function makeContext({ state, programmes, fresh = null, route, ui = {}, t
   return {
     rides, years: screen === 'map' ? yearMap(state.card, rides, today) : [], byId: (id) => rides.find((p) => p.id === id), friendId: route.id,
     draft: {}, found: [], errors: [], ...ui, ...state, compare: state.compare ?? [], filters: { ...EMPTY_FILTERS, ...state.filters }, sort: state.sort ?? 'fit',
-    ...(ui.draft && { draft: ui.draft }), w: words(lang, her), t: talk(lang, her), today, programmes: shown(programmes).filter((p) => !p.of).length, results, visible, lines, lineId: route.id, line: { ...LINE, ...ui.line }, hidden: results.filter(isHidden), result, screen, topic: route.topic, night, season, snowing, kept, notify, canInstall, fresh, arr: { ...ARR, ...ui.arr }, roast: { ...ROAST, ...ui.roast },
+    ...(ui.draft && { draft: ui.draft }), w: words(lang, her), t: talk(lang, her), today, programmes: shown(programmes).filter((p) => !p.of).length, results, visible, lines, lineId: route.id, line: { ...LINE, ...ui.line }, hidden: results.filter(isHidden), result, screen, topic: route.topic, night, season, snowing, kept, notify, canInstall, fresh, arr: { ...ARR, ...ui.arr },
   };
 }
 
-const SCREENS = { station, arrivals: arrivalsPage, check: checkpoint, trips, compare, ask: ridehelp, card, roast: roastPage, line: linePage, checked: checkedPage, map: mapPage, with: friendPage, cafe: cafePage };
-export const screenOf = (c) => html`${topBar(c, { check: 'station', compare: 'station', roast: 'station', ask: 'station', line: 'station', checked: 'station', map: 'station', with: 'station' }[c.screen] ?? c.screen)}<main id="main" tabindex="-1" class="on-${c.screen}">${SCREENS[c.screen](c)}</main>`;
+const SCREENS = { station, arrivals: arrivalsPage, check: checkpoint, trips, compare, ask: ridehelp, card, line: linePage, checked: checkedPage, map: mapPage, with: friendPage, cafe: cafePage };
+export const screenOf = (c) => html`${topBar(c, { check: 'station', compare: 'station', ask: 'station', line: 'station', checked: 'station', map: 'station', with: 'station' }[c.screen] ?? c.screen)}<main id="main" tabindex="-1" class="on-${c.screen}">${SCREENS[c.screen](c)}</main>`;

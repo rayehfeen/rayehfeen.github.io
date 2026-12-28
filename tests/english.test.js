@@ -8,9 +8,9 @@ import { TIPS } from '../public/js/core/winter.js';
 import { SETTINGS } from '../public/js/settings.js';
 
 const said = (x, at = '') => (typeof x === 'string' ? [[at, x]] : typeof x === 'function' ? [[at, String(x)]] : x && typeof x === 'object' ? Object.entries(x).flatMap(([k, v]) => said(v, `${at}.${k}`)) : []);
-const roast = readFileSync(new URL('../public/js/core/roast.js', import.meta.url), 'utf8');
+const quips = readFileSync(new URL('../public/js/core/quip.js', import.meta.url), 'utf8');
 const page = (path) => readFileSync(new URL(`../public/${path}`, import.meta.url), 'utf8').replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replaceAll('&#39;', "'").replace(/\s+/g, ' ');
-const ALL = [...said(TALK.EN, 'talk'), ...said(words('en', false), 'words'), ...said(TIPS.en, 'tips'), ['tagline', SETTINGS.tagline.en], ['roast', roast.split('\n').filter((l) => !l.startsWith('//')).join('\n')], ['home', page('en/index.html')], ['privacy', page('en/privacy/index.html')]];
+const ALL = [...said(TALK.EN, 'talk'), ...said(words('en', false), 'words'), ...said(TIPS.en, 'tips'), ['tagline', SETTINGS.tagline.en], ['quips', quips.split('\n').filter((l) => !l.startsWith('//')).join('\n')], ['home', page('en/index.html')], ['privacy', page('en/privacy/index.html')]];
 
 const never = (name, re) => test(name, () => { for (const [at, s] of ALL) assert.doesNotMatch(s, re, `${at}: ${s.match(re)?.[0]}`); });
 never('nobody talks without contractions', /\b(?:we (?:will|are|have (?!to\b)|do|did)|you will|do not|does not|did not|cannot|can not|will not|is not|are not|could not|let us)\b/i);

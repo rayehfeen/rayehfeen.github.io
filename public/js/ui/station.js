@@ -161,7 +161,7 @@ function rail(c) {
     <section class="idcard"><div class="id-top"><h2>${cardTitle(c)}</h2></div><dl>${cardRows(c).slice(0, 4).map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl><a class="btn line" href="#/start" data-key="change">${s.change}</a></section>
     ${saved.length > 0 && nextBox(c, saved)}
     ${lines.length > 0 && html`<section class="bagbox"><h2>${s.bag}</h2>${bestPaper(c, lines)}<p class="hint">${s.bagHint}</p><ul class="ticks">${lines.slice(0, 3).map((l) => bagRow(c, l))}</ul>${saved.length > 0 && html`<a href="#/trips" data-key="open-bag">${s.bagOpen}</a>`}</section>`}
-    <nav class="ways" aria-label="${c.t.ways.map}">${[['map', 'map', c.t.ways.map, c.t.ways.mapP], ['with', 'with', c.t.ways.friend, c.t.ways.friendP], ['roast', 'roastway', c.t.roast.card, c.t.roast.cardP]].map(([to, key, name, p]) => html`<a class="roastway" href="#/${to}" data-key="${key}"><b>${name}</b><span>${p}</span></a>`)}</nav>
+    <nav class="ways" aria-label="${c.t.ways.map}">${[['map', 'map', c.t.ways.map, c.t.ways.mapP], ['with', 'with', c.t.ways.friend, c.t.ways.friendP]].map(([to, key, name, p]) => html`<a class="wayto" href="#/${to}" data-key="${key}"><b>${name}</b><span>${p}</span></a>`)}</nav>
   </aside>`;
 }
 
