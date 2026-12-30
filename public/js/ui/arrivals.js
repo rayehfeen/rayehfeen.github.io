@@ -3,7 +3,7 @@ import { html } from './dom.js';
 import { title, icon, comma, say } from './bits.js';
 import { num, shortDate } from './words.js';
 import { countryName } from '../core/countries.js';
-import { arrivals, asksFor, elsewhere } from '../core/steer.js';
+import { arrivals, asks, asksFor, elsewhere } from '../core/steer.js';
 
 export const STEP = 6;
 export const ARR = Object.freeze({ kind: '', all: false, text: '', shown: STEP });
@@ -21,13 +21,16 @@ export function placeOfAd(c, x) {
 
 function row(c, { item: x, fits }) {
   const s = c.t.arr;
-  const { langs } = asksFor(x.title);
+  const lang = x.lang ?? asksFor(x.title).langs[0];
+  const at = x.at ?? x.country;
+  const where = at ? countryName(at, c.lang) : '';
   const saved = Boolean(c.links?.[x.id]);
   return html`<li class="arr k-${x.kind}"><div class="arr-k"><b>${s.kinds[x.kind]}</b><span>${s.ago(daysAgo(x.posted ?? x.seen, c.today))}</span></div>
     <div class="arr-m"><h2 dir="auto">${x.title}</h2><p class="org" dir="auto">${[x.org, placeOfAd(c, x)].filter(Boolean).join(' · ')}</p>
     ${fits?.why.length > 0 && html`<ul class="whys">${fits.why.map((k) => html`<li class="w-${k}">${s.why[k]}</li>`)}</ul>`}
-    ${langs.length > 0 && html`<p class="care">${s.tongue[langs[0]]}</p>`}${x.only && !fits?.why.includes('yours') && html`<p class="care">${s.only}</p>`}${fits?.visa && html`<p class="care">${s.visa}</p>`}</div>
-    <div class="arr-b">${x.closes && html`<span class="plate ${Date.parse(x.closes) - c.today < 7 * DAY ? 'hurry' : ''}">${shortDate(x.closes, c.lang)}<small>${s.last}</small></span>`}${outside(x.url, s.open, 'btn go', `arr-${x.id}`)}<button class="act" data-do="link" data-id="${x.id}" data-key="link-${x.id}" aria-pressed="${String(saved)}">${icon('save', 20)}<span>${saved ? c.t.station.saved : c.t.station.save}</span></button></div></li>`;
+    ${lang && html`<p class="care">${s.tongue[lang]}</p>`}${x.only && !fits?.why.includes('yours') && html`<p class="care">${s.only}</p>`}${(fits?.care ?? asks(x)).map((k) => html`<p class="care">${s.care[k](k === 'grad' || k === 'last' ? x[k] : where)}</p>`)}${fits?.visa && html`<p class="care">${s.visa}</p>`}
+    ${x.says && html`<p class="said">${s.says} <q lang="${x.lang ?? 'en'}" dir="ltr">${x.says}</q></p>`}</div>
+    <div class="arr-b">${x.closes && html`<span class="plate ${Date.parse(x.closes) - c.today < 7 * DAY ? 'hurry' : ''}">${shortDate(x.closes, c.lang)}<small>${s.last}</small></span>`}${outside(x.official ?? x.url, x.official ? s.official : s.open, 'btn go', `arr-${x.id}`)}<button class="act" data-do="link" data-id="${x.id}" data-key="link-${x.id}" aria-pressed="${String(saved)}">${icon('save', 20)}<span>${saved ? c.t.station.saved : c.t.station.save}</span></button>${x.official && outside(x.url, s.via, 'via', `via-${x.id}`)}</div></li>`;
 }
 
 /** The part that changes while someone types. */

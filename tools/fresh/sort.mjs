@@ -77,6 +77,7 @@ const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 const plainText = (s) => String(s ?? '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d))).replace(/&(amp|lt|gt|quot|apos|nbsp);/g, (_, n) => NAMED[n]);
 const items = (xml) => xml.split(/<item[\s>]/).slice(1).map((x) => x.split('</item>')[0]);
 const inside = (x, tag) => { const a = x.indexOf(`<${tag}>`); const b = x.indexOf(`</${tag}>`, a); return a < 0 || b < 0 ? '' : squeeze(plainText(x.slice(a + tag.length + 2, b))); };
+const whole = (x) => { const words = /<content:encoded>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/content:encoded>/.exec(x)?.[1] ?? ''; const home = /<link>\s*https?:\/\/([^/<]+)/.exec(x)?.[1] ?? ''; return words.length > 1500 && [...words.matchAll(/href=["']https?:\/\/([^/"']+)/g)].some(([, h]) => h !== home) ? { words } : {}; };
 const nice = (s) => (s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s-])\p{L}/gu, (m) => m.toUpperCase()) : s);
 const usDay = (s) => { const m = /(\d\d)\/(\d\d)\/(\d{4})/.exec(s ?? ''); return m ? `${m[3]}-${m[1]}-${m[2]}` : null; };
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([k, v]) => v !== undefined && v !== '' && (v !== null || k === 'country')));
@@ -86,8 +87,8 @@ const NOT_A_CALL = /^\W*(top\s|best\s|\d+\+?\s|how to|why |what |meet the|new sc
 export const readers = {
   greenhouse: (d, src) => d.jobs.map((j) => ({ title: squeeze(j.title), org: squeeze(j.company_name ?? src.org), place: squeeze(j.location?.name), country: null, url: j.absolute_url, posted: day(j.first_published ?? j.updated_at) })),
   smartrecruiters: (d, src) => d.content.map((j) => clean({ title: squeeze(j.name), org: squeeze(j.company?.name ?? src.org), place: squeeze(j.location?.fullLocation ?? j.location?.city), country: j.location?.country?.toUpperCase() ?? null, remote: j.location?.remote || undefined, url: `https://jobs.smartrecruiters.com/${j.company.identifier}/${j.id}`, posted: day(j.releasedDate) })),
-  lever: (d, src) => d.map((j) => clean({ title: squeeze(j.text), org: src.org, place: squeeze(j.categories?.location), country: j.country ?? null, remote: j.workplaceType === 'remote' || undefined, url: j.hostedUrl, posted: day(j.createdAt) })),
-  ashby: (d, src) => d.jobs.filter((j) => j.isListed !== false).map((j) => clean({ title: squeeze(j.title), org: src.org, place: squeeze([j.location, j.address?.postalAddress?.addressCountry].filter(Boolean).join(', ')), country: null, remote: j.isRemote || undefined, url: j.jobUrl, posted: day(j.publishedAt) })),
+  lever: (d, src) => d.map((j) => clean({ title: squeeze(j.text), org: src.org, place: squeeze(j.categories?.location), country: j.country ?? null, remote: j.workplaceType === 'remote' || undefined, url: j.hostedUrl, posted: day(j.createdAt), words: [j.descriptionPlain, ...(j.lists ?? []).map((l) => `${l.text}\n${l.content}`), j.additionalPlain].filter(Boolean).join('\n') })),
+  ashby: (d, src) => d.jobs.filter((j) => j.isListed !== false).map((j) => clean({ title: squeeze(j.title), org: src.org, place: squeeze([j.location, j.address?.postalAddress?.addressCountry].filter(Boolean).join(', ')), country: null, remote: j.isRemote || undefined, url: j.jobUrl, posted: day(j.publishedAt), words: j.descriptionHtml ?? j.descriptionPlain })),
   un(xml) {
     return items(xml).flatMap((x) => {
       const about = inside(x, 'description');
@@ -96,7 +97,8 @@ export const readers = {
       return [clean({ title: inside(x, 'title'), org: of('Department/Office') || 'United Nations', place: nice(of('Duty Station')), country: null, url: inside(x, 'link'), about: of('Job Family') || undefined, posted: usDay(of('Posted Date')) ?? undefined, closes: usDay(of('Deadline')) ?? undefined, kind: 'internship' })];
     });
   },
-  news: (xml, src) => items(xml).map((x) => ({ title: inside(x, 'title'), org: src.name, place: '', country: null, url: inside(x, 'link'), posted: day(inside(x, 'pubDate')), news: true })).filter((x) => x.title && !NOT_A_CALL.test(x.title)),
+  // Some blogs send the whole post with its links in the feed, so its page need not be opened.
+  news: (xml, src) => items(xml).map((x) => ({ title: inside(x, 'title'), org: src.name, place: '', country: null, url: inside(x, 'link'), posted: day(inside(x, 'pubDate')), news: true, ...whole(x) })).filter((x) => x.title && !NOT_A_CALL.test(x.title)),
 };
 
 /* ---------- the list people see ---------- */
@@ -128,7 +130,7 @@ export function tidy(raw, today) {
     if (n >= EACH) continue;
     perOrg.set(r.org, n + 1); seen.add(same).add(url);
     const where = squeeze(r.place).replace(/(,\s*)+,/g, ',').slice(0, 90);
-    out.push(clean({ id: createHash('sha256').update(url).digest('hex').slice(0, 12), kind, title, org: squeeze(r.org).slice(0, 90), place: NO_PLACE.test(where) ? undefined : where, country: r.country ?? countryOf(where) ?? countryOf(title, false), remote: r.remote || /\bremote\b/i.test(where) || undefined, news: r.news, only: onlyFor(title), fields: fieldsOf(`${title} ${r.about ?? ''}`), url, posted: r.posted ?? undefined, closes: r.closes, src: r.src }));
+    out.push(clean({ id: createHash('sha256').update(url).digest('hex').slice(0, 12), kind, title, org: squeeze(r.org).slice(0, 90), place: NO_PLACE.test(where) ? undefined : where, country: r.country ?? countryOf(where) ?? countryOf(title, false), remote: r.remote || /\bremote\b/i.test(where) || undefined, news: r.news, only: onlyFor(title), fields: fieldsOf(`${title} ${r.about ?? ''}`), url, posted: r.posted ?? undefined, closes: r.closes, src: r.src, words: r.words }));
   }
   return noTwins(out);
 }

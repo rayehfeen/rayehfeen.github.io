@@ -4,6 +4,7 @@ import { MAJOR_GROUPS, MAJORS } from './majors.js';
 import { regionOf, yours, HIDDEN } from './browse.js';
 import { money } from './money.js';
 import { plain } from './plain.js';
+import { yearsOf } from './years.js';
 
 const GROUP_FIELD = ['health', 'science', 'engineering', 'computing', 'agriculture', 'business', 'humanities'];
 // Majors that are at home in a second field.
@@ -31,16 +32,58 @@ const over = (item, today) => Boolean(item.closes) && item.closes < today.toISOS
 const WIDE = ['scholarship', 'masters', 'volunteer'];
 const GOALS = { scholarship: ['masters', 'fellowship'] };
 
-/** @returns { score, why, visa } or null when the ad itself rules the student out */
+/** The academic year ends in the summer, so a new one starts in September. */
+const endsIn = (today) => today.getUTCFullYear() + (today.getUTCMonth() >= 8 ? 1 : 0);
+/** Whole years still to go after this one, or null when the card does not say. */
+function yearsLeft(card, today) {
+  if (card.finish) return card.finish - endsIn(today);
+  return card.year && (card.study ?? card.nationality) === 'EG' ? yearsOf(card).length - card.year : null;
+}
+/** What the ad asks for in its own words, held against the card. @returns { why, care } or null when it is closed to this student. */
+function asked(item, card, today) {
+  const why = [];
+  const care = [];
+  const at = item.at ?? item.country;
+  if (item.need) {
+    const homes = { citizen: [card.nationality], local: [card.study], permit: [card.nationality, card.study] }[item.need].filter(Boolean);
+    if (at && homes.length && !homes.includes(at)) return null;
+    if (!homes.includes(at)) care.push(item.need);
+  }
+  if (item.student && ['graduate', 'mastered'].includes(card.level)) return null;
+  if (item.last && card.level === 'bachelor') {
+    const left = yearsLeft(card, today);
+    if (left !== null && left >= item.last) return null;
+    if (left === null) care.push('last');
+  }
+  if (item.grad) {
+    const [from, to] = item.grad;
+    if (!card.finish) care.push('grad');
+    else if (card.finish < (from ?? 0) || card.finish > (to ?? Infinity)) return null;
+    else why.push('grad');
+  }
+  if (item.pay === false) care.push('unpaid');
+  if (item.pay) why.push('paid');
+  for (const k of ['visa', 'housing']) if (item[k]) why.push(k);
+  return { why, care };
+}
+
+/** Everything an ad asks for, for someone looking at all of them. */
+export const asks = (item) => [item.need, item.last && 'last', item.grad && 'grad', item.pay === false && 'unpaid'].filter(Boolean);
+
+/** @returns { score, why, care, visa } or null when the ad itself rules the student out */
 export function fitOf(item, { card, filters, today = new Date() }) {
   if (!card) return null;
   const why = [];
   let score = 0;
   if (filters.kinds.length && !(GOALS[item.kind] ?? [item.kind]).some((k) => filters.kinds.includes(k))) return null;
   if (item.only && card.nationality && !item.only.includes(card.nationality)) return null;
-  const { langs, levels } = asksFor(item.title);
+  const title = asksFor(item.title);
+  const langs = item.lang ? [item.lang] : title.langs;
+  const levels = item.levels ?? title.levels;
   if (langs.length && !langs.some((l) => card.languages?.includes(l))) return null;
   if (['internship', 'research'].includes(item.kind) && levels.length && RANK[card.level] < Math.min(...levels.map((l) => NEED[l])) - (card.level === 'graduate' ? 0.5 : 0)) return null;
+  const words = asked(item, card, today);
+  if (!words) return null;
 
   const mine = fieldsFor(card.major);
   const at = mine.findIndex((x) => item.fields?.includes(x));
@@ -61,11 +104,13 @@ export function fitOf(item, { card, filters, today = new Date() }) {
   if (world) { score += 2; why.push('world'); }
   if (item.news) score += 2;
   if (item.only) { score += 3; why.push('yours'); }
-  const visa = !home && !world && !item.news && !(item.remote && !item.country);
+  const visa = !home && !world && !item.news && !item.visa && !words.care.includes('permit') && !(item.remote && !item.country);
   if (visa) score -= 1;
+  why.push(...words.why);
+  score += (item.pay ? 1 : 0) + (item.housing ? 1 : 0) + (item.visa ? 2 : 0) - (item.pay === false ? 2 : 0) - words.care.length / 2;
   if (item.closes) { score += 1; if (daysTo(item.closes, today) <= 10) why.push('closing'); }
   score -= Math.min(2, Math.max(0, -daysTo(item.posted ?? item.seen, today)) / 30);
-  return { score, why, visa };
+  return { score, why, care: words.care, visa };
 }
 
 /** At most two from one organisation in every six, as far as the list allows. */

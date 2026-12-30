@@ -285,7 +285,7 @@ const ACTIONS = {
     const { [id]: kept, ...links } = state.links;
     const x = fresh?.items.find((i) => i.id === id);
     if (kept) { change({ ...state, links }); toast(talk(state.lang, state.her).trips.removed(kept.title), () => ({ ...state, links: { ...state.links, [id]: kept } })); }
-    else if (x) change({ ...state, links: { ...links, [id]: { title: x.title, org: x.org, url: x.url, ...(x.closes && { closes: x.closes }) } } });
+    else if (x) change({ ...state, links: { ...links, [id]: { title: x.title, org: x.org, url: x.official ?? x.url, ...(x.closes && { closes: x.closes }) } } });
   },
   hide(el) {
     const { id } = el.dataset;

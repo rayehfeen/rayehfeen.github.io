@@ -111,3 +111,64 @@ describe('the rest of the world, one press away', () => {
     for (const x of links) assert.ok(x.url.startsWith('https://') && !/EG\b|2028|bachelor/.test(x.url), x.url);
   });
 });
+
+describe('what the ad itself says decides', () => {
+  const abroad = { ...card, study: 'DE' };
+  test('a place closed to anyone without local papers is not offered to someone from outside', () => {
+    assert.equal(fit(ad({ need: 'permit', says: 'No visas.' })), null);
+    assert.equal(fit(ad({ need: 'citizen', at: 'US', country: 'DE' }), abroad), null, 'studying there is not a passport');
+    assert.equal(fit(ad({ need: 'local' })), null);
+    assert.ok(fit(ad({ need: 'permit' }), abroad), 'a student there may have the right to work');
+    assert.ok(fit(ad({ need: 'local' }), abroad));
+    assert.ok(fit(ad({ need: 'citizen' }), { ...card, nationality: 'DE' }));
+    assert.equal(fit(ad({ need: 'local', at: 'IE' }), abroad), null, 'the country in the sentence counts, not the one on the ad');
+  });
+  test('without a nationality on the card nobody is turned away, but they are told', () => {
+    const { nationality, study, ...none } = card;
+    assert.ok(fit(ad({ need: 'permit' }), none).care.includes('permit'));
+  });
+  test('the degree and the year, from the ad and the card', () => {
+    assert.equal(fit(ad({ levels: ['phd'] })), null);
+    assert.equal(fit(ad({ levels: ['master', 'phd'] })), null);
+    assert.ok(fit(ad({ levels: ['bachelor', 'master'] })));
+    assert.equal(fit(ad({ grad: [2026, 2027] })), null, 'graduates in 2028');
+    assert.ok(fit(ad({ grad: [2027, 2028] })).why.includes('grad'));
+    assert.ok(fit(ad({ grad: [2028, null] })).why.includes('grad'));
+    const { finish, ...unsure } = card;
+    assert.ok(fit(ad({ grad: [2027, 2028] }), unsure).care.includes('grad'), 'no year on the card: say it, do not guess');
+  });
+  test('the final year only', () => {
+    assert.equal(fit(ad({ src: 'un', country: 'CH', last: 1 })), null, 'two years to go');
+    assert.ok(fit(ad({ src: 'un', country: 'CH', last: 1 }), { ...card, year: 4, finish: 2027 }));
+    assert.ok(fit(ad({ last: 2 })), 'finishes in 2028: the year before last');
+    const { finish, year, ...unsure } = card;
+    assert.ok(fit(ad({ last: 1 }), unsure).care.includes('last'));
+    assert.ok(fit(ad({ last: 1 }), { ...unsure, level: 'master' }).care.length === 0, 'a master’s student is past it');
+  });
+  test('the same day counts in the summer: the academic year ends with it', () => {
+    const july = (item, c) => fitOf(item, { card: c, filters: f(), today: new Date('2027-07-10T10:00:00Z') });
+    const october = (item, c) => fitOf(item, { card: c, filters: f(), today: new Date('2027-10-10T10:00:00Z') });
+    const c = { ...card, year: 3, finish: 2028 };
+    assert.equal(july(ad({ last: 1, posted: '2027-07-01' }), c), null);
+    assert.ok(october(ad({ last: 1, posted: '2027-10-01' }), c));
+  });
+  test('a place for students is not offered to someone who finished', () => {
+    const done = { ...card, level: 'graduate', year: undefined, finish: undefined };
+    assert.equal(fit(ad({ student: true }), done), null);
+    assert.ok(fit(ad(), done));
+  });
+  test('the language of the text counts, not only of the title', () => {
+    assert.equal(fit(ad({ lang: 'fr' })), null);
+    assert.ok(fit(ad({ lang: 'fr' }), { ...card, languages: ['ar', 'en', 'fr'] }));
+  });
+  test('money is said both ways, and unpaid goes down the list', () => {
+    const [paid, silent, unpaid] = [true, undefined, false].map((pay) => fit(ad({ pay })));
+    assert.ok(paid.why.includes('paid') && paid.score > silent.score);
+    assert.ok(unpaid.care.includes('unpaid') && unpaid.score < silent.score);
+  });
+  test('a company that brings people over is asked nothing about visas', () => {
+    assert.ok(fit(ad()).visa);
+    const good = fit(ad({ visa: true, housing: true }));
+    assert.ok(!good.visa && good.why.includes('visa') && good.why.includes('housing'));
+  });
+});

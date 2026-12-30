@@ -2,6 +2,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { SOURCES } from './fresh/sources.mjs';
 import { readers, tidy, merge } from './fresh/sort.mjs';
+import { pageOf, wordsOf, withFacts, remember, RULES } from './fresh/read.mjs';
 
 const FILE = new URL('../public/data/fresh.json', import.meta.url);
 const AT_ONCE = 6;
@@ -42,5 +43,38 @@ const before = await readFile(FILE, 'utf8').then(JSON.parse, () => ({ items: [] 
 const names = Object.fromEntries(SOURCES.map((s) => [s.id, s.name]));
 const out = merge(before, inOrder, today);
 out.sources = out.sources.map((s) => ({ ...s, name: names[s.id] }));
-await writeFile(FILE, `{"updated":${JSON.stringify(out.updated)},\n"sources":[\n${out.sources.map((s) => JSON.stringify(s)).join(',\n')}],\n"items":[\n${out.items.map((x) => JSON.stringify(x)).join(',\n')}]}\n`);
-console.log(`${out.items.length} rides from ${out.sources.filter((s) => s.ok).length} of ${out.sources.length} lists.`);
+
+/* ---------- every ad is opened and read in full, once a week ---------- */
+const GAP = { 'www.mladiinfo.eu': 20_000 }; // this site asks robots for 20 seconds between pages
+const MANY = 6; // pages from one hiring board at the same time; a blog gets one
+const SLOW = 4; // new pages a day from a site that asks for a gap
+const pause = (ms) => new Promise((done) => { setTimeout(done, ms); });
+const ads = remember(out.items, before, today);
+const waiting = new Map();
+ads.forEach((x, i) => {
+  if (x.read) return;
+  if (x.words) { ads[i] = withFacts(x, x.words, today); return; }
+  const page = pageOf(x);
+  if (!page) return;
+  const host = new URL(page).host;
+  waiting.set(host, [...(waiting.get(host) ?? []), { i, page }]);
+});
+let shut = 0;
+await Promise.all([...waiting].map(async ([host, list]) => {
+  const jobs = GAP[host] ? list.slice(0, SLOW) : [...list];
+  const one = async () => {
+    for (let job; (job = jobs.shift());) {
+      const ad = ads[job.i];
+      try {
+        const words = wordsOf(ad, await get(job.page));
+        if (words) ads[job.i] = withFacts(ad, words, today); else shut++;
+      } catch { shut++; }
+      if (GAP[host] && jobs.length) await pause(GAP[host]);
+    }
+  };
+  await Promise.all(Array.from({ length: ads[list[0].i].news ? 1 : MANY }, one));
+}));
+const items = ads.map(({ words, ...x }) => x).filter((x) => !x.closes || x.closes >= today);
+
+await writeFile(FILE, `{"updated":${JSON.stringify(out.updated)},"rules":${RULES},\n"sources":[\n${out.sources.map((s) => JSON.stringify(s)).join(',\n')}],\n"items":[\n${items.map((x) => JSON.stringify(x)).join(',\n')}]}\n`);
+console.log(`${items.length} rides from ${out.sources.filter((s) => s.ok).length} of ${out.sources.length} lists. ${items.filter((x) => x.read).length} read in full${shut ? `, ${shut} would not open` : ''}.`);

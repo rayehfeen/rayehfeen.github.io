@@ -47,6 +47,36 @@ describe('just arrived', () => {
   test('draws in Arabic for a woman without gaps', () => assert.doesNotMatch(page({ lang: 'ar', her: true }), /undefined|\[object|NaN/));
 });
 
+describe('what the robot read in the ad', () => {
+  const one = (over, state = {}, arr = {}) => page(state, { fresh: fresh([ad(1, { country: 'CH', place: 'Geneva', ...over })]), arr });
+  test('its own sentence is shown as its own, in its own language and direction', () => {
+    const s = one({ says: 'Applicants must be in the <final> year.' }, { lang: 'ar' });
+    assert.match(s, /<q lang="en" dir="ltr">Applicants must be in the &lt;final&gt; year\.<\/q>/);
+    assert.match(one({ says: 'Vous êtes étudiant.', lang: 'fr' }, { card: { ...card, languages: ['ar', 'en', 'fr'] } }), /<q lang="fr" dir="ltr">/);
+    assert.doesNotMatch(one({}), /<q /);
+  });
+  test('no salary is said before the student opens it', () => { assert.match(one({ pay: false }), /Unpaid/); assert.match(one({ pay: false }, { lang: 'ar' }), /من غير مرتب/); assert.match(one({ pay: true }), /<li class="w-paid">Paid/); });
+  test('in "everything", a closed door is written on it', () => {
+    const s = one({ need: 'permit', says: 'No visas.', src: 'greenhouse-x' }, {}, { all: true });
+    assert.match(s, /right to work there already \(Switzerland\)/);
+    assert.doesNotMatch(s, /ask about visas/, 'the answer is already there');
+    assert.match(one({ need: 'permit', src: 'greenhouse-x' }, { lang: 'ar' }, { all: true }), /حق الشغل في سويسرا/);
+  });
+  test('years are written out', () => {
+    assert.match(one({ grad: [2027, 2028], src: 'greenhouse-x' }, { card: { ...card, finish: undefined } }), /graduating in 2027 or 2028/);
+    assert.match(one({ grad: [2028, null], src: 'greenhouse-x' }, { lang: 'ar' }, { all: true }), /٢٠٢٨ أو بعدها/);
+    assert.match(one({ last: 1 }, { card: { ...card, finish: undefined, year: undefined } }), /Final year/);
+  });
+  test('a blog post opens the official page, and still says where it was found', () => {
+    const s = one({ news: true, src: 'ofa', official: 'https://uni.example/apply', url: 'https://blog.example/p', fields: [], kind: 'scholarship' });
+    assert.match(s, /class="btn go" href="https:\/\/uni\.example\/apply"[^>]*>Go to the official page/);
+    assert.match(s, /href="https:\/\/blog\.example\/p"/);
+  });
+  test('all of it draws in Arabic for a woman without gaps', () => {
+    for (const over of [{ need: 'citizen' }, { need: 'local', at: 'IE' }, { need: 'permit', country: null }, { last: 2 }, { grad: [null, 2028] }, { grad: [2028, 2028] }, { pay: false, housing: true, visa: true }]) assert.doesNotMatch(one({ ...over, says: 'x y z' }, { lang: 'ar', her: true }, { all: true }), /undefined|\[object|NaN|null/, JSON.stringify(over));
+  });
+});
+
 describe('saved ads', () => {
   const links = { a1: { title: 'Legal Intern 1', org: 'Org 1', url: 'https://x.org/1', closes: '2027-01-03' } };
   test('wait in applications, even with nothing else saved', () => {
