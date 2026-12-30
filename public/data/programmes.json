@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-30",
  "programmes": [
   {
    "id": "cern-summer",
@@ -18,7 +18,7 @@
    "host": "CERN",
    "country": "CH",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "apply": "https://careers.cern/jobs/cern-summer-student-programme-2026-member-and-non-member-state/",
    "sources": {
     "main": "https://careers.cern/jobs/cern-summer-student-programme-2026-member-and-non-member-state/"
@@ -93,22 +93,31 @@
     },
     {
      "kind": "note",
-     "id": "enrolled",
-     "text": {
-      "ar": "تفضل مقيّد في جامعتك طول الصيف",
-      "en": "Stay enrolled at your university all summer"
-     },
-     "quote": "You remain enrolled as a full-time student",
-     "src": "main"
-    },
-    {
-     "kind": "note",
      "id": "first-time",
      "text": {
       "ar": "ماتكونش اشتركت فيه قبل كده",
       "en": "You haven't taken part before"
      },
      "quote": "not previously participated in the Summer Student Programme at CERN",
+     "src": "main"
+    },
+    {
+     "kind": "confirm",
+     "id": "enrolled",
+     "still": "2027-08-13",
+     "text": {
+      "ar": "هتفضل مقيّد في جامعتك لآخر الصيف",
+      "en": "You'll still be enrolled when the summer ends"
+     },
+     "why": {
+      "ar": "لازم تفضل طالب لحد ما البرنامج يخلص",
+      "en": "You have to be a student until the programme ends"
+     },
+     "who": {
+      "ar": "شؤون الطلبة",
+      "en": "Student affairs"
+     },
+     "quote": "You remain enrolled as a full-time student",
      "src": "main"
     }
    ],
@@ -197,7 +206,7 @@
    "host": "NUS",
    "country": "SG",
    "email": null,
-   "checked": "2026-12-24",
+   "checked": "2026-12-30",
    "apply": "https://nusgs.nus.edu.sg/page/irisnus/",
    "sources": {
     "main": "https://nusgs.nus.edu.sg/page/irisnus/"
@@ -240,14 +249,14 @@
      "kind": "yearsDone",
      "min": 2,
      "by": "2027-05-24",
-     "quote": null,
+     "quote": "Undergraduate applicants must have completed at least two years of undergraduate study by the start of the IRIS program.",
      "src": "main"
     },
     {
      "kind": "gpa",
      "min": 3.5,
      "scale": 4,
-     "quote": null,
+     "quote": "Have a minimum overall or major GPA of 3.5 on a 4.0 scale.",
      "src": "main"
     },
     {
@@ -257,7 +266,7 @@
       "ar": "الأولوية لدول آسيان، وباقي الدول مسموح لها",
       "en": "ASEAN students get priority, but anyone can apply"
      },
-     "quote": null,
+     "quote": "Priority will be given to ASEAN",
      "src": "main"
     },
     {
@@ -269,12 +278,31 @@
      },
      "quote": "from ALL fields across ASEAN and around the world",
      "src": "main"
+    },
+    {
+     "kind": "confirm",
+     "id": "enrolled",
+     "still": "2027-10-29",
+     "text": {
+      "ar": "هتفضل مقيّد في جامعتك لحد ما البرنامج يخلص",
+      "en": "You'll still be enrolled at your university when the programme ends"
+     },
+     "why": {
+      "ar": "لازم تفضل طالب لحد ما البرنامج يخلص",
+      "en": "You have to be a student until the programme ends"
+     },
+     "who": {
+      "ar": "شؤون الطلبة",
+      "en": "Student affairs"
+     },
+     "quote": "maintain student status at your home university throughout the IRIS@NUS program",
+     "src": "main"
     }
    ],
    "papers": [
     {
      "id": "transcript",
-     "quote": null,
+     "quote": "Academic transcript.",
      "src": "main"
     },
     {
@@ -283,7 +311,7 @@
       "ar": "صفحتين بالكتير",
       "en": "Two pages max"
      },
-     "quote": null,
+     "quote": "A detailed CV with no more than two A4 pages.",
      "src": "main"
     },
     {
@@ -292,21 +320,21 @@
       "ar": "بحثك واهتماماتك",
       "en": "Your research and interests"
      },
-     "quote": null,
+     "quote": "A personal statement that outlines your previous academic and research experiences",
      "src": "main"
     },
     {
      "id": "letter",
      "n": 1,
      "by": "2027-01-15",
-     "quote": null,
+     "quote": "Two letters of recommendation, received by 15 January 2027.",
      "src": "main"
     },
     {
      "id": "letter",
      "n": 2,
      "by": "2027-01-15",
-     "quote": null,
+     "quote": "Two letters of recommendation, received by 15 January 2027.",
      "src": "main"
     }
    ],
@@ -337,6 +365,15 @@
      },
      "quote": null,
      "src": "main"
+    },
+    "fees": {
+     "who": "them",
+     "text": {
+      "ar": "مجاني، وكمان التقديم",
+      "en": "Free, and so is applying"
+     },
+     "quote": "Program and application are complimentary.",
+     "src": "main"
     }
    },
    "kind": "research",
@@ -360,7 +397,7 @@
    "host": "KAUST",
    "country": "SA",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "apply": "https://admissions.kaust.edu.sa/study/internships",
    "sources": {
     "main": "https://admissions.kaust.edu.sa/study/internships"
@@ -546,7 +583,7 @@
    "host": "CRG",
    "country": "ES",
    "email": "training@crg.eu",
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "apply": "https://www.crg.eu/en/content/training/undergraduates-and-masters",
    "sources": {
     "main": "https://www.crg.eu/en/content/training/undergraduates-and-masters"
@@ -681,7 +718,7 @@
    "host": "Vienna BioCenter",
    "country": "AT",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "apply": "https://training.vbc.ac.at/how-to-apply/",
    "sources": {
     "main": "https://training.vbc.ac.at/how-to-apply/",
@@ -1138,7 +1175,7 @@
    "host": "Aalto University",
    "country": "FI",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "apply": "https://www.aalto.fi/en/aalto-university-science-institute-asci/how-to-apply-for-the-asci-international-summer-research-programme",
    "sources": {
     "main": "https://www.aalto.fi/en/aalto-university-science-institute-asci/aalto-university-science-institute-international-summer-research-programme",
@@ -1292,7 +1329,7 @@
    "host": "RIKEN CBS",
    "country": "JP",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "apply": "https://cbs.riken.jp/en/summer/apply.html",
    "sources": {
     "main": "https://cbs.riken.jp/en/summer/",
@@ -1468,7 +1505,7 @@
    "host": "WHO",
    "country": null,
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "apply": "https://www.who.int/careers/internship-programme",
    "sources": {
     "main": "https://www.who.int/careers/internship-programme"
@@ -1633,7 +1670,7 @@
    "host": "UNICEF",
    "country": null,
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "apply": "https://www.unicef.org/careers/internships",
    "sources": {
     "main": "https://www.unicef.org/careers/internships"
@@ -1759,7 +1796,7 @@
    "host": "WFP",
    "country": null,
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "apply": "https://www.wfp.org/careers/contract-types",
    "sources": {
     "main": "https://www.wfp.org/careers/contract-types"
@@ -1885,7 +1922,7 @@
    "country": "SA",
    "scene": "redsea",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://admissions.kaust.edu.sa/how-to-apply",
    "sources": {
@@ -2090,7 +2127,7 @@
    "country": "SE",
    "scene": "stockholm",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
    "sources": {
@@ -2456,7 +2493,7 @@
    "country": "TR",
    "scene": "istanbul",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.turkiyeburslari.gov.tr/",
    "sources": {
@@ -2636,7 +2673,7 @@
    "country": "IT",
    "scene": "italy",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://investyourtalentapplication.esteri.it/",
    "sources": {
@@ -2852,7 +2889,7 @@
    "country": "NL",
    "scene": "holland",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
    "sources": {
@@ -3072,7 +3109,7 @@
    "country": "NL",
    "scene": "holland",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship/",
    "sources": {
@@ -3297,7 +3334,7 @@
    "country": "SE",
    "scene": "stockholm",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.kth.se/en/studies/master/admissions/scholarships/kth-scholarship-1.72827",
    "sources": {
@@ -3496,7 +3533,7 @@
    "country": "FI",
    "scene": "helsinki",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.aalto.fi/en/admission-services/apply-to-masters-programmes",
    "sources": {
@@ -3582,6 +3619,16 @@
      },
      "quote": "Scholarship must be applied during the application period.",
      "src": "money"
+    },
+    {
+     "kind": "note",
+     "id": "app-fee",
+     "text": {
+      "ar": "رسوم التقديم ١٠٠ يورو",
+      "en": "The application fee is €100"
+     },
+     "quote": "must pay a €100 application fee to apply for higher education in Finland",
+     "src": "main"
     }
    ],
    "papers": [
@@ -3656,7 +3703,7 @@
    "country": "FI",
    "scene": "helsinki",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-international-masters-programmes",
    "sources": {
@@ -3833,7 +3880,7 @@
    "country": null,
    "scene": "europe",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
    "sources": {
@@ -3950,7 +3997,7 @@
    "country": "CN",
    "scene": "beijing",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.schwarzmanscholars.org/admissions/",
    "sources": {
@@ -4147,7 +4194,7 @@
    "country": "SA",
    "scene": "redsea",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://admissions.kaust.edu.sa/how-to-apply",
    "sources": {
@@ -4235,7 +4282,7 @@
       "ar": "معاك بكالوريوس بس؟ عندهم ماجستير ودكتوراه مع بعض",
       "en": "Only a bachelor's? They have a joint master's and PhD"
      },
-     "quote": "Fall 2027 admission is open to MS, MS/PhD, and PhD applicants.",
+     "quote": "Fall 2027 admission is open to MS and PhD applicants",
      "src": "dates"
     }
    ],
@@ -4346,7 +4393,7 @@
    "country": "TR",
    "scene": "istanbul",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.turkiyeburslari.gov.tr/",
    "sources": {
@@ -4536,7 +4583,7 @@
    "country": "AT",
    "scene": "vienna",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://phd.pages.ista.ac.at/apply/",
    "sources": {
@@ -4706,7 +4753,7 @@
    "country": "AT",
    "scene": "vienna",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://training.vbc.ac.at/phd-programme/applications/",
    "sources": {
@@ -4880,7 +4927,7 @@
    "country": "CH",
    "scene": "alps",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.epfl.ch/education/phd/edic-computer-and-communication-sciences/edic-computer-and-communication-sciences/edic-how-to-apply/",
    "sources": {
@@ -5062,7 +5109,7 @@
    "country": "DE",
    "scene": "heidelberg",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.embl.org/about/info/embl-international-phd-programme/application/",
    "sources": {
@@ -5240,7 +5287,7 @@
    "country": "DE",
    "scene": "tubingen",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://imprs.is.mpg.de/application",
    "sources": {
@@ -5411,7 +5458,7 @@
    "country": "IT",
    "scene": "italy",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.eui.eu/en/services/academic-service/doctoral-programme",
    "sources": {
@@ -5716,7 +5763,7 @@
    "country": "DE",
    "scene": "hamburg",
    "email": "summie-org@desy.de",
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://summerstudents.desy.de/application/",
    "sources": {
@@ -5807,11 +5854,20 @@
      "src": "rules"
     },
     {
-     "kind": "note",
+     "kind": "confirm",
      "id": "enrolled",
+     "still": "2027-09-09",
      "text": {
-      "ar": "تفضل مقيّد في جامعتك طول الصيف",
-      "en": "Stay enrolled at your university all summer"
+      "ar": "هتفضل مقيّد في جامعتك لآخر الصيف",
+      "en": "You'll still be enrolled when the summer ends"
+     },
+     "why": {
+      "ar": "لازم تفضل طالب لحد ما البرنامج يخلص",
+      "en": "You have to be a student until the programme ends"
+     },
+     "who": {
+      "ar": "شؤون الطلبة",
+      "en": "Student affairs"
      },
      "quote": "enrolled at their university for the whole period",
      "src": "rules"
@@ -5913,7 +5969,7 @@
    "country": "JP",
    "scene": "okinawa",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.oist.jp/admissions/research-internship/apply-research-internship",
    "sources": {
@@ -5994,6 +6050,16 @@
      "other": "no",
      "quote": "physics, chemistry, mathematical and computational sciences, marine sciences, neuroscience, molecular, cellular, and developmental biology, and environmental and ecological science",
      "src": "fields"
+    },
+    {
+     "kind": "note",
+     "id": "app-fee",
+     "text": {
+      "ar": "رسوم التقديم ٥٠٠٠ ين ومابترجعش",
+      "en": "The application fee is JPY 5,000, and you don't get it back"
+     },
+     "quote": "The application fee for the Research Internship Program is 5,000 JPY",
+     "src": "main"
     }
    ],
    "papers": [
@@ -6095,7 +6161,7 @@
    "country": null,
    "scene": "washington",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.worldbank.org/ext/en/careers/talent-programs/wbg-pioneers",
    "sources": {
@@ -6271,7 +6337,7 @@
    "country": null,
    "scene": "un",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.undp.org/careers/people-programmes",
    "sources": {
@@ -6384,7 +6450,7 @@
    "country": "NL",
    "scene": "hague",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.icc-cpi.int/jobs/interns-eligibility",
    "sources": {
@@ -6521,7 +6587,7 @@
    "country": null,
    "scene": "europe",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://youth.europa.eu/solidarity/young-people/volunteering_en",
    "sources": {
@@ -6696,7 +6762,7 @@
    "country": null,
    "scene": "stadium",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://volunteer.fifa.com/",
    "sources": {
@@ -6930,7 +6996,7 @@
    "country": null,
    "scene": "farm",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.helpx.net/",
    "sources": {
@@ -7042,7 +7108,7 @@
    "country": null,
    "scene": "camp",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://sci.ngo/volunteer-with-us/",
    "sources": {
@@ -7146,7 +7212,7 @@
    "country": null,
    "scene": "camp",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.icye.org/volunteering/",
    "sources": {
@@ -7290,7 +7356,7 @@
    "country": null,
    "scene": "camp",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://aiesec.org/global-volunteer",
    "sources": {
@@ -7389,7 +7455,8 @@
    "added": "2026-12-25",
    "apply": "https://whc.unesco.org/en/whvolunteers/",
    "sources": {
-    "main": "https://whc.unesco.org/en/whvolunteers/"
+    "main": "https://whc.unesco.org/en/whvolunteers/",
+    "news": "https://whc.unesco.org/en/news/2946"
    },
    "deadline": null,
    "deadlineFrom": {
@@ -7428,6 +7495,16 @@
      },
      "quote": "Each action camp accommodates ten to thirty national and international volunteer participants",
      "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "not-yet",
+     "text": {
+      "ar": "معسكرات ٢٠٢٧ لسه ما اتعلنتش. المنظمات بتقدّم عليها لحد ٢٤ يناير",
+      "en": "The 2027 camps aren't listed yet. Organisations can still put theirs forward until 24 January"
+     },
+     "quote": "Please submit your application at the latest by 24 January 2027",
+     "src": "news"
     }
    ],
    "papers": [],
@@ -7565,7 +7642,7 @@
    "country": null,
    "scene": "home",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.zooniverse.org/get-involved/volunteer",
    "sources": {
@@ -7653,7 +7730,7 @@
    "country": null,
    "scene": "home",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://twbplatform.org/",
    "sources": {
@@ -7748,7 +7825,7 @@
    "country": "CH",
    "scene": "alps",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://openlab.cern/cern-openlab-summer-student-programme",
    "sources": {
@@ -7827,11 +7904,20 @@
      "src": "jobs"
     },
     {
-     "kind": "note",
+     "kind": "confirm",
      "id": "enrolled",
+     "still": "2027-08-27",
      "text": {
-      "ar": "تفضل مقيّد في جامعتك طول الصيف",
-      "en": "Stay enrolled at your university all summer"
+      "ar": "هتفضل مقيّد في جامعتك لآخر الصيف",
+      "en": "You'll still be enrolled when the summer ends"
+     },
+     "why": {
+      "ar": "لازم تفضل طالب لحد ما البرنامج يخلص",
+      "en": "You have to be a student until the programme ends"
+     },
+     "who": {
+      "ar": "شؤون الطلبة",
+      "en": "Student affairs"
      },
      "quote": "You remain enrolled as a full-time student for the full duration",
      "src": "jobs"
@@ -7913,7 +7999,7 @@
    "country": "US",
    "scene": "lab",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.cshl.edu/education/undergraduate-research-program/",
    "sources": {
@@ -7944,36 +8030,50 @@
    ],
    "rules": [
     {
+     "kind": "country",
+     "of": "study",
+     "in": [
+      "US"
+     ],
+     "text": {
+      "ar": "بتدرس في جامعة أمريكية، أو في جامعة ليها اتفاق مع المعمل",
+      "en": "You study at a US university, or at one that has an agreement with the lab"
+     },
+     "quote": "Foreign students are eligible only if they are currently enrolled full-time at a U.S. college or university on a student visa",
+     "src": "main"
+    },
+    {
      "kind": "level",
      "in": [
       "bachelor"
      ],
-     "quote": "Current sophomores and juniors are eligible.",
+     "quote": "Current sophomores and juniors, or the equivalent, are eligible.",
      "src": "main"
     },
     {
      "kind": "confirm",
      "id": "middle-years",
      "text": {
-      "ar": "لسه قدامك سنة دراسة على الأقل بعد الصيف",
-      "en": "You'll still have at least a year of study left after the summer"
+      "ar": "هترجع تكمّل البكالوريوس بعد الصيف",
+      "en": "You'll go back to your bachelor's after the summer"
      },
      "why": {
-      "ar": "بياخدوا سنة تانية وتالتة في نظام الأربع سنين",
-      "en": "They take second and third-year students on four-year degrees"
+      "ar": "محتاجين طالب لسه قدامه دراسة",
+      "en": "They want students who still have a year or more to go"
      },
      "who": {
       "ar": "شؤون الطلبة",
       "en": "Student affairs"
      },
-     "quote": "Current sophomores and juniors are eligible.",
-     "src": "main"
+     "quote": "Students must be returning to an undergraduate degree program following their URP summer research experience",
+     "src": "main",
+     "still": "2027-12-31"
     },
     {
      "kind": "major",
      "text": {
-      "ar": "بيولوجي وعلوم قريبة منها",
-      "en": "Biology and related sciences"
+      "ar": "بيولوجي أو كيميا أو هندسة أو حاسبات أو رياضة أو فيزيا",
+      "en": "Biology, chemistry, engineering, computing, maths or physics"
      },
      "yes": [
       "biology",
@@ -7984,7 +8084,16 @@
       "cs",
       "statistics",
       "maths",
-      "chemistry"
+      "chemistry",
+      "physics",
+      "electrical-eng",
+      "mechanical-eng",
+      "computer-eng",
+      "civil-eng",
+      "chemical-eng",
+      "biomedical-eng",
+      "industrial-eng",
+      "materials-eng"
      ],
      "ask": [
       "medicine",
@@ -7995,13 +8104,12 @@
       "medical-lab",
       "public-health",
       "vet",
-      "physics",
-      "biomedical-eng",
       "agriculture",
-      "psychology"
+      "psychology",
+      "information-systems"
      ],
      "other": "no",
-     "quote": "provides an opportunity for undergraduate scientists from around the world",
+     "quote": "students with engineering, chemistry, computer science, math, or physics backgrounds are also encouraged to apply",
      "src": "main"
     }
    ],
@@ -8086,7 +8194,7 @@
    "country": "DE",
    "scene": "lab",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.hzdr.de/db/Cms?pNid=2519&pOid=34387",
    "sources": {
@@ -8196,6 +8304,25 @@
      ],
      "quote": "You must be able to communicate effectively in English for scientific purposes.",
      "src": "faq"
+    },
+    {
+     "kind": "confirm",
+     "id": "enrolled",
+     "still": "2027-09-30",
+     "text": {
+      "ar": "هتفضل مقيّد لآخر سبتمبر ٢٠٢٧، أو اتقبلت تكمّل دراسة",
+      "en": "You'll be enrolled until the end of September 2027, or you've been accepted to keep studying"
+     },
+     "why": {
+      "ar": "لازم تفضل طالب لحد ما البرنامج يخلص",
+      "en": "You have to be a student until the programme ends"
+     },
+     "who": {
+      "ar": "شؤون الطلبة",
+      "en": "Student affairs"
+     },
+     "quote": "you must remain enrolled at the university until end of September 2027",
+     "src": "faq"
     }
    ],
    "papers": [
@@ -8274,7 +8401,7 @@
    "country": "US",
    "scene": "redsea",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/",
    "sources": {
@@ -8329,7 +8456,8 @@
       "en": "Student affairs"
      },
      "quote": "Students who will graduate before the fellowship begins are not eligible to apply.",
-     "src": "faq"
+     "src": "faq",
+     "still": "2027-08-31"
     },
     {
      "kind": "major",
@@ -8445,7 +8573,7 @@
    "country": "CH",
    "scene": "alps",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.psi.ch/en/summerstudents",
    "sources": {
@@ -8580,7 +8708,7 @@
    "country": "CA",
    "scene": "lab",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://perimeterinstitute.ca/undergraduate-summer-programs",
    "sources": {
@@ -8703,22 +8831,24 @@
    "country": "TW",
    "scene": "lab",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://tigpsip.apps.sinica.edu.tw/",
    "sources": {
     "main": "https://tigpsip.apps.sinica.edu.tw/",
-    "who": "https://as-dia.notion.site/TIIP-2027-Eligibility-Criteria-41d660c36c1980639903e2ead827bfff"
+    "who": "https://as-dia.notion.site/TIIP-2027-Eligibility-Criteria-41d660c36c1980639903e2ead827bfff",
+    "faq": "https://as-dia.notion.site/FAQ_2027-417660c36c19807fa1e9f87abd5e8feb",
+    "about": "https://tigp.sinica.edu.tw/pages/3127"
    },
    "deadline": "2027-01-15T23:59:00+08:00",
    "deadlineFrom": {
-    "quote": "December 28, 2026 (00:00) – January 15, 2027 (23:59) (Taiwan Time, UTC+8)",
+    "quote": "2026-12-28 00:00:00 ~ 2027-01-15 23:59:59 GMT+8",
     "src": "main"
    },
    "opens": "2026-12-28",
    "length": {
-    "ar": "الصيف",
-    "en": "The summer"
+    "ar": "شهرين، على ٣ دفعات من مايو لأغسطس",
+    "en": "Two months, in three batches between May and August"
    },
    "rules": [
     {
@@ -8734,9 +8864,11 @@
      "kind": "level",
      "in": [
       "bachelor",
-      "master"
+      "graduate",
+      "master",
+      "mastered"
      ],
-     "quote": "Students currently enrolled in a standalone Master's program",
+     "quote": "Individuals who have already graduated and hold a Bachelor's or Master's degree.",
      "src": "who"
     },
     {
@@ -8801,59 +8933,113 @@
      "other": "no",
      "quote": "Regardless of whether your university follows a 3-year, 4-year, 5-year, 6-year, or 7-year degree system (including Medicine, Pharmacy, Dentistry, or Engineering)",
      "src": "who"
+    },
+    {
+     "kind": "note",
+     "id": "first-time",
+     "text": {
+      "ar": "ماتكونش اشتركت فيه قبل كده",
+      "en": "You haven't taken part before"
+     },
+     "quote": "have attended the TIIP program before",
+     "src": "about"
     }
    ],
    "papers": [
     {
-     "id": "letter",
+     "id": "passport",
      "note": {
-      "ar": "كلّم الدكاترة من دلوقتي",
-      "en": "Ask your professors now"
+      "ar": "رقم الجواز مطلوب في الاستمارة",
+      "en": "The form asks for your passport number"
      },
-     "n": 1,
-     "quote": "contact referees in advance",
-     "src": "main"
+     "quote": "The passport No. is required on the online application form.",
+     "src": "faq"
+    },
+    {
+     "id": "cv",
+     "quote": "Complete your CV and Statement of Purpose",
+     "src": "faq"
+    },
+    {
+     "id": "statement",
+     "quote": "Complete your CV and Statement of Purpose",
+     "src": "faq"
+    },
+    {
+     "id": "transcript",
+     "quote": "Upload your official academic transcript",
+     "src": "faq"
     },
     {
      "id": "letter",
+     "n": 1,
      "note": {
-      "ar": "كلّم الدكاترة من دلوقتي",
-      "en": "Ask your professors now"
+      "ar": "الدكتور بيبعته بنفسه قبل الميعاد",
+      "en": "Your professor sends it in before the deadline"
      },
+     "quote": "submitted directly by your referees to the online recommendation portal before the deadline (Jan. 15th)",
+     "src": "faq"
+    },
+    {
+     "id": "letter",
      "n": 2,
-     "quote": "contact referees in advance",
-     "src": "main"
+     "note": {
+      "ar": "الدكتور بيبعته بنفسه قبل الميعاد",
+      "en": "Your professor sends it in before the deadline"
+     },
+     "quote": "submitted directly by your referees to the online recommendation portal before the deadline (Jan. 15th)",
+     "src": "faq"
+    },
+    {
+     "id": "english",
+     "optional": true,
+     "quote": "English proficiency tests such as TOEFL, IELTS are not compulsory, but they are strongly suggested",
+     "src": "faq"
     }
    ],
    "fare": {
     "housing": {
-     "who": "unknown",
+     "who": "pay",
      "text": {
-      "ar": "صفحتهم مش كاتبة",
-      "en": "Their page doesn't say"
+      "ar": "سكن جوه الأكاديمية بسعر معقول، من المرتب",
+      "en": "Campus housing at a fair price, paid from your stipend"
      },
-     "quote": null,
-     "src": "main"
+     "quote": "On-campus accommodation will be arranged with affordable price",
+     "src": "about"
     },
     "travel": {
-     "who": "unknown",
+     "who": "part",
      "text": {
-      "ar": "صفحتهم مش كاتبة",
-      "en": "Their page doesn't say"
+      "ar": "نص أرخص تذكرة رايح جاي، ١٥٠٠٠ دولار تايواني بالكتير",
+      "en": "Half the cheapest return ticket, up to NTD 15,000"
      },
-     "quote": null,
-     "src": "main"
+     "quote": "half of the cheapest route round-trip airfare of an economy class from the intern's hometown to Taipei",
+     "src": "about"
     },
     "living": {
-     "who": "unknown",
+     "who": "them",
      "text": {
-      "ar": "صفحتهم مش كاتبة",
-      "en": "Their page doesn't say"
+      "ar": "٣٠٠٠٠ دولار تايواني في الشهر قبل الضرايب",
+      "en": "NTD 30,000 a month before tax"
      },
-     "quote": null,
-     "src": "main"
+     "quote": "NTD 30,000/month stipend (before tax)",
+     "src": "about"
     }
-   }
+   },
+   "sessions": [
+    {
+     "start": "2027-05-01",
+     "end": "2027-06-30"
+    },
+    {
+     "start": "2027-06-01",
+     "end": "2027-07-31"
+    },
+    {
+     "start": "2027-07-01",
+     "end": "2027-08-31"
+    }
+   ]
   },
   {
    "id": "utokyo-utrip",
@@ -8874,7 +9060,7 @@
    "country": "JP",
    "scene": "tokyo",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.s.u-tokyo.ac.jp/en/utrip/apply-now/",
    "sources": {
@@ -8933,7 +9119,8 @@
       "en": "Student affairs"
      },
      "quote": "be expected to return to, at least another semester",
-     "src": "main"
+     "src": "main",
+     "still": "2028-12-31"
     },
     {
      "kind": "major",
@@ -9030,7 +9217,7 @@
    "country": "CH",
    "scene": "alps",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://eee.epfl.ch/",
    "sources": {
@@ -9132,6 +9319,25 @@
      },
      "quote": "You are among the top 10% of your class with a high GPA.",
      "src": "who"
+    },
+    {
+     "kind": "confirm",
+     "id": "enrolled",
+     "still": "2028-08-31",
+     "text": {
+      "ar": "هتفضل مقيّد في جامعتك لآخر الصيف",
+      "en": "You'll still be enrolled when the summer ends"
+     },
+     "why": {
+      "ar": "لازم تفضل طالب لحد ما البرنامج يخلص",
+      "en": "You have to be a student until the programme ends"
+     },
+     "who": {
+      "ar": "شؤون الطلبة",
+      "en": "Student affairs"
+     },
+     "quote": "you must have a student status at your home university",
+     "src": "faq"
     }
    ],
    "papers": [
@@ -9195,7 +9401,7 @@
    "country": "CH",
    "scene": "alps",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://summer.epfl.ch/",
    "sources": {
@@ -9309,7 +9515,7 @@
    "country": "CH",
    "scene": "alps",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.epfl.ch/schools/sv/education/summer-research-program/",
    "sources": {
@@ -9434,7 +9640,7 @@
    "country": "CH",
    "scene": "alps",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://inf.ethz.ch/studies/summer-research-fellowship/how-to-apply.html",
    "sources": {
@@ -9516,6 +9722,25 @@
      ],
      "quote": "the fellowship requires a good working knowledge of English",
      "src": "main"
+    },
+    {
+     "kind": "confirm",
+     "id": "graduates-later",
+     "still": "2028-12-31",
+     "text": {
+      "ar": "هتتخرج في ربيع ٢٠٢٩ أو بعده",
+      "en": "You'll graduate in spring 2029 or later"
+     },
+     "why": {
+      "ar": "لازم تفضل طالب لحد ما البرنامج يخلص",
+      "en": "You have to be a student until the programme ends"
+     },
+     "who": {
+      "ar": "شؤون الطلبة",
+      "en": "Student affairs"
+     },
+     "quote": "is earliest in spring the year after the fellowship",
+     "src": "main"
     }
    ],
    "papers": [
@@ -9588,7 +9813,7 @@
    "country": "DE",
    "scene": "tubingen",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.cis.mpg.de/internships/",
    "sources": {
@@ -9711,7 +9936,7 @@
    "country": null,
    "scene": "lab",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://amgenscholars.com/",
    "sources": {
@@ -9884,7 +10109,7 @@
    "country": "GB",
    "scene": "un",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.chevening.org/scholarship/egypt/",
    "sources": {
@@ -10016,7 +10241,7 @@
    "country": "FR",
    "scene": "europe",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
    "sources": {
@@ -10124,7 +10349,7 @@
    "country": null,
    "scene": "washington",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
    "sources": {
@@ -10263,7 +10488,7 @@
    "country": "CH",
    "scene": "alps",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
    "sources": {
@@ -10402,7 +10627,7 @@
    "country": "GB",
    "scene": "un",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.gatescambridge.org/apply/",
    "sources": {
@@ -10412,7 +10637,7 @@
    },
    "deadline": null,
    "deadlineFrom": {
-    "quote": "There are two possible application deadlines and these are based on the course to which you are applying.",
+    "quote": "usually either Tuesday 8th December 2026 or Wednesday 6th January 2027",
     "src": "dates"
    },
    "opens": "2026-09-11",
@@ -10423,7 +10648,7 @@
    "calls": [
     [
      "2026-09-11",
-     "2027-01-05"
+     "2027-01-06"
     ],
     [
      "2027-09-10",
@@ -10431,8 +10656,8 @@
     ]
    ],
    "window": {
-    "ar": "ديسمبر أو أول يناير، حسب الكورس",
-    "en": "December or early January, depending on the course"
+    "ar": "٨ ديسمبر أو ٦ يناير، حسب الكورس",
+    "en": "8 December or 6 January, depending on the course"
    },
    "wants": [
     {
@@ -10704,7 +10929,7 @@
    "country": "SE",
    "scene": "stockholm",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards/lund-university-global-scholarship",
    "sources": {
@@ -10865,7 +11090,7 @@
    "country": "SE",
    "scene": "stockholm",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.chalmers.se/en/education/application-and-admission/scholarships-for-fee-paying-students/",
    "sources": {
@@ -10973,7 +11198,7 @@
    "country": "NL",
    "scene": "holland",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.universiteitleiden.nl/en/scholarships/sea/leiden-university-excellence-scholarship-lexs",
    "sources": {
@@ -11143,7 +11368,7 @@
    "country": "NL",
    "scene": "holland",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.maastrichtuniversity.nl/studeren/toelating-inschrijving/financing-your-studies/scholarships/maastricht-university-nl-high",
    "sources": {
@@ -11223,6 +11448,29 @@
      },
      "quote": "who have been admitted to a master’s programme at UM",
      "src": "main"
+    },
+    {
+     "kind": "gpa",
+     "min": 7.5,
+     "scale": 10,
+     "quote": "We only accept applications with a GPA of 7.5 out of 10 or higher",
+     "src": "main"
+    },
+    {
+     "kind": "age",
+     "max": 35,
+     "quote": "You are not older than 35 years of age on 1 September 2027.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "no-master",
+     "text": {
+      "ar": "الأولوية للي مامعاهوش ماجستير",
+      "en": "People without a master's come first"
+     },
+     "quote": "Preference will be given to candidates who have not yet obtained a master's degree",
+     "src": "main"
     }
    ],
    "papers": [
@@ -11294,7 +11542,7 @@
    "country": "FR",
    "scene": "europe",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.universite-paris-saclay.fr/en/admission/bourses-et-aides-financieres/international-masters-scholarships-program",
    "sources": {
@@ -11438,7 +11686,7 @@
    "country": "FR",
    "scene": "europe",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.ens.psl.eu/en/une-formation-d-exception/admissions/international/international-selection",
    "sources": {
@@ -11471,16 +11719,23 @@
       "bachelor"
      ],
      "ask": [
-      "graduate"
+      "graduate",
+      "master"
      ],
-     "quote": "students to be enrolled in the 3rd year of bachelor (licence 3) or 1st year of master (master 1)",
+     "quote": "You may apply if you are currently in your 3rd year of studies.",
      "src": "main"
     },
     {
      "kind": "yearsDone",
      "min": 2,
-     "by": "2028-09-01",
-     "quote": "students to be enrolled in the 3rd year of bachelor (licence 3) or 1st year of master (master 1)",
+     "by": "2027-10-15",
+     "quote": "You may apply if you are currently in your 3rd year of studies.",
+     "src": "main"
+    },
+    {
+     "kind": "age",
+     "max": 25,
+     "quote": "be no older than 25 years of age as of the application opening date (must not have turned 26)",
      "src": "main"
     },
     {
@@ -11502,9 +11757,52 @@
      },
      "quote": "then oral and written tests remotely for shortlisted candidates",
      "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "once",
+     "text": {
+      "ar": "بتقدّم مرة واحدة بس في حياتك",
+      "en": "You can only ever apply once"
+     },
+     "quote": "must not have previously applied to the SI",
+     "src": "main"
     }
    ],
-   "papers": [],
+   "papers": [
+    {
+     "id": "cv",
+     "quote": "Curriculum vitae",
+     "src": "main"
+    },
+    {
+     "id": "motivation",
+     "note": {
+      "ar": "بالفرنساوي، من صفحة لـ٣",
+      "en": "In French, one to three pages"
+     },
+     "quote": "Motivation letter (1 to 3 pages long",
+     "src": "main"
+    },
+    {
+     "id": "proposal",
+     "note": {
+      "ar": "٣ صفحات بالكتير",
+      "en": "Three pages at most"
+     },
+     "quote": "Research project of 3 pages maximum",
+     "src": "main"
+    },
+    {
+     "id": "transcript",
+     "note": {
+      "ar": "كل السنين",
+      "en": "Every year so far"
+     },
+     "quote": "complete transcripts for all university coursework",
+     "src": "main"
+    }
+   ],
    "fare": {
     "housing": {
      "who": "them",
@@ -11563,7 +11861,7 @@
    "country": "FR",
    "scene": "europe",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.sciencespo.fr/students/en/fees-funding/bursaries-financial-aid/emile-boutmy-scholarship/",
    "sources": {
@@ -11714,7 +12012,7 @@
    "country": "DE",
    "scene": "heidelberg",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.boell.de/en/scholarships",
    "sources": {
@@ -11827,7 +12125,7 @@
    "country": "IT",
    "scene": "italy",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.unipd.it/en/padua-international-excellence-scholarship-programme",
    "sources": {
@@ -11949,7 +12247,7 @@
    "country": "IT",
    "scene": "italy",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.polimi.it/en/prospective-students/how-much-does-it-cost/scholarships",
    "sources": {
@@ -12063,7 +12361,7 @@
    "country": "IT",
    "scene": "italy",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.esteri.it/en/servizi-opportunita/opportunita/borse-di-studio/per-cittadini-stranieri/borsestudio_stranieri/",
    "sources": {
@@ -12175,17 +12473,18 @@
    "country": "QA",
    "scene": "redsea",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.hbku.edu.qa/en/scholarship",
    "sources": {
     "main": "https://www.hbku.edu.qa/en/scholarship",
-    "cis": "https://www.hbku.edu.qa/en/cis/admission-requirements"
+    "cis": "https://www.hbku.edu.qa/en/cis/admission-requirements",
+    "dates": "https://www.hbku.edu.qa/en/admissions"
    },
-   "deadline": null,
+   "deadline": "2027-02-01T23:59:00+03:00",
    "deadlineFrom": {
-    "quote": "This page outlines the financial support provided to graduate students at HBKU.",
-    "src": "main"
+    "quote": "Admission application deadline for international graduate applicants 01 Feb 2027",
+    "src": "dates"
    },
    "length": {
     "ar": "سنتين",
@@ -12212,6 +12511,16 @@
      },
      "ours": true,
      "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "app-fee",
+     "text": {
+      "ar": "رسوم التقديم ٢٥٠ ريال ومابترجعش",
+      "en": "The application fee is QAR 250, and you don't get it back"
+     },
+     "quote": "Non-refundable application fee (QAR 250)",
+     "src": "cis"
     }
    ],
    "papers": [],
@@ -12252,7 +12561,8 @@
      "quote": "The table below outlines the various tuition waiver rates for HBKU-sponsored graduate students.",
      "src": "main"
     }
-   }
+   },
+   "noHour": true
   },
   {
    "id": "ceu-aid",
@@ -12273,7 +12583,7 @@
    "country": "AT",
    "scene": "vienna",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.ceu.edu/admissions/financial-aid",
    "sources": {
@@ -12381,7 +12691,7 @@
    "country": "IT",
    "scene": "italy",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.ictp.it/opportunity/ictp-postgraduate-diploma-programme",
    "sources": {
@@ -12504,7 +12814,7 @@
    "country": "US",
    "scene": "washington",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://knight-hennessy.stanford.edu/admission/",
    "sources": {
@@ -12551,6 +12861,16 @@
       "en": "Open to any major"
      },
      "quote": "Knight-Hennessy Scholars has no restrictions based on age, college or university, field of study, or career aspiration.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "seven-years",
+     "text": {
+      "ar": "خلصت البكالوريوس من ٧ سنين بالكتير قبل ما تبدأ",
+      "en": "You finished your bachelor's no more than seven years before you start"
+     },
+     "quote": "more than seven years before your intended enrollment date",
      "src": "main"
     }
    ],
@@ -12623,7 +12943,7 @@
    "country": "IE",
    "scene": "europe",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://hea.ie/policy/internationalisation/goi-ies/",
    "sources": {
@@ -12728,23 +13048,22 @@
    "country": null,
    "scene": "un",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.millenniumfellows.org/apply",
    "sources": {
     "main": "https://www.millenniumfellows.org/apply",
     "home": "https://www.millenniumfellows.org/"
    },
-   "deadline": "2026-12-30T23:59:00-05:00",
+   "deadline": null,
    "deadlineFrom": {
-    "quote": "Apply by the next priority deadline on Wednesday, December 30, 2026.",
+    "quote": "The application for this round is reviewed on a rolling basis",
     "src": "main"
    },
    "length": {
     "ar": "من أغسطس لنوفمبر",
     "en": "August to November"
    },
-   "noHour": true,
    "wants": [
     {
      "id": "volunteering",
@@ -12818,6 +13137,16 @@
      "quote": null,
      "src": "main"
     }
+   },
+   "calls": [
+    [
+     "2026-12-30",
+     null
+    ]
+   ],
+   "window": {
+    "ar": "مفتوح، وبيراجعوا الطلبات أول بأول",
+    "en": "Open now. They read applications as they come in"
    }
   },
   {
@@ -12839,7 +13168,7 @@
    "country": "US",
    "scene": "barcelona",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://hansenleadershipinstitute.org/apply-now/",
    "sources": {
@@ -12961,7 +13290,7 @@
    "country": "DE",
    "scene": "heidelberg",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://application.heidelberg-laureate-forum.org/",
    "sources": {
@@ -13102,7 +13431,7 @@
    "country": null,
    "scene": "un",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://falling-walls.com/lab/apply",
    "sources": {
@@ -13214,7 +13543,7 @@
    "country": null,
    "scene": "un",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.hultprize.org/register",
    "sources": {
@@ -13318,7 +13647,7 @@
    "country": null,
    "scene": "un",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.oneyoungworld.com/scholarships",
    "sources": {
@@ -13412,7 +13741,7 @@
    "country": "EG",
    "scene": "heritage",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://business.aucegypt.edu/research/centers/gerhart/programs/civic-engagement/lazord-fellowship-program",
    "sources": {
@@ -13526,7 +13855,7 @@
    "country": null,
    "scene": "un",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.obama.org/programs/leaders/africa/",
    "sources": {
@@ -13625,7 +13954,7 @@
    "country": null,
    "scene": "health",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.ifmsa-egypt.org.eg/exchange/",
    "sources": {
@@ -13757,7 +14086,7 @@
    "country": null,
    "scene": "health",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.ipsf.org/about-sep",
    "sources": {
@@ -13780,8 +14109,8 @@
       "bachelor"
      ],
      "graduateMonths": 48,
-     "quote": "Pharmacy students and recent graduates who belong to an IPSF Member Organisation",
-     "src": "main"
+     "quote": "a recent graduate of their first pharmacy degree (up to four years after the date of their graduation)",
+     "src": "faq"
     },
     {
      "kind": "major",
@@ -13866,7 +14195,7 @@
    "country": null,
    "scene": "health",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.iads-web.org/exchange-board",
    "sources": {
@@ -13959,7 +14288,7 @@
    "country": null,
    "scene": "farm",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://ivsa.org/our-events/ivsa-exchange-program",
    "sources": {
@@ -14048,7 +14377,7 @@
    "country": null,
    "scene": "un",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://iaeste.org/students",
    "sources": {
@@ -14142,7 +14471,7 @@
    "country": "CH",
    "scene": "un",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.wipo.int/en/web/working-at-wipo/internship-program",
    "sources": {
@@ -14373,7 +14702,7 @@
    "country": "CH",
    "scene": "un",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://jobs.itu.int/content/Internships/?locale=en_GB",
    "sources": {
@@ -14478,7 +14807,7 @@
    "country": null,
    "scene": "heritage",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://careers.unesco.org/content/Internship-Programme/?locale=en_GB",
    "sources": {
@@ -14577,7 +14906,7 @@
    "country": null,
    "scene": "food",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.fao.org/employment/young-talent-programme/internship-programme/en",
    "sources": {
@@ -14696,7 +15025,7 @@
    "country": null,
    "scene": "un",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://jobs.ilo.org/content/Internships/?locale=en_GB",
    "sources": {
@@ -14796,7 +15125,7 @@
    "country": "CH",
    "scene": "un",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.wto.org/english/thewto_e/vacan_e/iypp_e.htm",
    "sources": {
@@ -14825,6 +15154,12 @@
      "src": "main"
     },
     {
+     "kind": "age",
+     "min": 21,
+     "quote": "be at least 21 years at the time of the internship",
+     "src": "main"
+    },
+    {
      "kind": "confirm",
      "id": "one-year",
      "text": {
@@ -14835,7 +15170,7 @@
       "ar": "محتاجين سنة ماجستير خلصانة",
       "en": "You need to have finished one year of a master's"
      },
-     "quote": "have completed his/her undergraduate studies in a relevant discipline",
+     "quote": "with at least one year completed",
      "src": "main"
     },
     {
@@ -14912,7 +15247,7 @@
    "country": "EG",
    "scene": "home",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.digilians.gov.eg/",
    "sources": {
@@ -15069,7 +15404,7 @@
    "country": "EG",
    "scene": "home",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://iti.gov.eg/iti/programs/details/9M",
    "sources": {
@@ -15208,48 +15543,81 @@
    "country": "EG",
    "scene": "home",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://depi.gov.eg/content/home",
    "sources": {
     "main": "https://depi.gov.eg/content/home",
-    "guide": "https://depi.gov.eg/StaticContent/Guidance"
+    "guide": "https://depi.gov.eg/StaticContent/Guidance",
+    "faq": "https://depi.gov.eg/content/faqs"
    },
    "deadline": null,
    "deadlineFrom": {
-    "quote": "ترقبوا فتح باب التسجيل لمبادرة رواد مصر الرقمية الدورة السادسة",
+    "quote": "تم فتح باب التسجيل للدورة السادسة - القبول بأولوية التسجيل - الأماكن محدودة",
     "src": "main"
    },
-   "opens": "2027-01-15",
    "length": {
     "ar": "حسب المسار",
     "en": "By track"
    },
    "calls": [
     [
-     "2027-01-15",
+     "2026-12-30",
      null
     ]
    ],
    "window": {
-    "ar": "الدورة السادسة قربت تفتح. تابع موقعهم",
-    "en": "Round six opens soon. Keep an eye on their site"
+    "ar": "مفتوح دلوقتي، والأولوية للي يسجّل الأول",
+    "en": "Open now, first come first served"
    },
    "blocked": true,
    "rules": [
     {
-     "kind": "confirm",
-     "id": "rules",
+     "kind": "country",
+     "of": "nationality",
+     "in": [
+      "EG"
+     ],
      "text": {
-      "ar": "شروط الدورة الجديدة نزلت وماشية عليك",
-      "en": "The new round's rules are out, and you meet them"
+      "ar": "مصري ومقيم في مصر",
+      "en": "Egyptian, and living in Egypt"
      },
-     "why": {
-      "ar": "شروط الدورة السادسة لسه ما اتكتبتش",
-      "en": "The rules for round six aren't out yet"
+     "quote": "مصري الجنسية ومقيم بجمهورية مصر العربية",
+     "src": "faq"
+    },
+    {
+     "kind": "country",
+     "of": "study",
+     "in": [
+      "EG"
+     ],
+     "text": {
+      "ar": "كليتك أو معهدك في مصر",
+      "en": "Your faculty or institute is in Egypt"
      },
-     "quote": "لتدريب الشباب المصري مجاناً على المهارات الرقمية",
-     "src": "main"
+     "quote": "طلاب وخريجو الكليـــات والمعاهد العليا المصرية",
+     "src": "faq"
+    },
+    {
+     "kind": "level",
+     "in": [
+      "bachelor",
+      "graduate",
+      "master",
+      "mastered"
+     ],
+     "quote": "طلاب وخريجو الكليـــات والمعاهد العليا المصرية",
+     "src": "faq"
+    },
+    {
+     "kind": "note",
+     "id": "tests",
+     "text": {
+      "ar": "فيه امتحان إنجليزي، المستوى الرابع على الأقل، وامتحان تأهيلي للمسار",
+      "en": "There's an English test, level four at least, and an entry test for your track"
+     },
+     "quote": "يشترط اجتياز اختبار اللغة الإنجليزية بمستوى لا يقل عن المستوى الرابع، كما تتطلب جميع المسارات اجتياز اختبار تأهيل تقني",
+     "src": "faq"
     },
     {
      "kind": "note",
@@ -15260,6 +15628,16 @@
      },
      "quote": "يمكنك اختيار مسار وظيفي واحد فقط في مرحلة التسجيل",
      "src": "guide"
+    },
+    {
+     "kind": "note",
+     "id": "service",
+     "text": {
+      "ar": "الولاد: خلصوا الجيش، أو معفيين، أو مأجلين لحد يونيو ٢٠٢٧",
+      "en": "Men must have finished military service, be exempt, or have it postponed until June 2027"
+     },
+     "quote": "للذكور: يجب أن يكون المتقدم قد أنهى فترة التجنيد أو معفي من التجنيد أو تم تأجيله للتجنيد حتى شهر يونيو 2027",
+     "src": "faq"
     }
    ],
    "papers": [],
@@ -15321,7 +15699,7 @@
    "country": null,
    "scene": "home",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://summerofcode.withgoogle.com/",
    "sources": {
@@ -15443,7 +15821,7 @@
    "country": null,
    "scene": "home",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.outreachy.org/apply/",
    "sources": {
@@ -15568,7 +15946,7 @@
    "country": null,
    "scene": "home",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://fellowship.mlh.com/",
    "sources": {
@@ -15661,7 +16039,7 @@
    "country": "EG",
    "scene": "health",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://ercvolunteers.org/",
    "sources": {
@@ -15759,7 +16137,7 @@
    "country": "EG",
    "scene": "children",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://resala.org/volunteering",
    "sources": {
@@ -15842,7 +16220,7 @@
    "country": "EG",
    "scene": "children",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.lifemakers.org/vol-become",
    "sources": {
@@ -15925,7 +16303,7 @@
    "country": null,
    "scene": "farm",
    "email": null,
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "added": "2026-12-25",
    "apply": "https://www.fao.org/employment/young-talent-programme/volunteer-programme/en",
    "sources": {

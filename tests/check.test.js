@@ -119,6 +119,19 @@ describe('rules', () => {
     assert.equal(state(rule, card(), { confirmed: { lab: true } }), 'met');
     assert.equal(state(rule, card(), { confirmed: { lab: false } }), 'unmet');
   });
+  test('still a student at the end of the summer: the graduation year answers it, and the student answers when that year is the same one', () => {
+    const rule = { kind: 'confirm', id: 'enrolled', still: '2027-08-31' };
+    const at = (over, mine) => state(rule, card(over), mine);
+    assert.equal(at({ finish: 2028 }), 'met');
+    assert.equal(at({ finish: 2027 }), 'ask', 'a master\'s may follow');
+    assert.equal(at({ finish: 2026 }), 'ask');
+    assert.equal(at({ finish: undefined }), 'card', 'a year that was skipped is asked for, never guessed');
+    assert.equal(at({ level: undefined, finish: undefined }), 'card');
+    assert.equal(at({ level: 'master', year: undefined, finish: 2028 }), 'met');
+    assert.equal(at({ level: 'graduate', year: undefined, finish: undefined }), 'ask');
+    assert.equal(at({ finish: 2028 }, { confirmed: { enrolled: false } }), 'unmet', 'what the student says comes first');
+    assert.equal(judge(prog({ rules: [rule] }), card({ finish: 2028 }), {}, TODAY).rules[0].known, true);
+  });
   test('a reminder is shown but does not hold anyone back', () => {
     const r = judge(prog({ rules: [{ kind: 'note', id: 'relatives' }] }), card(), {}, TODAY);
     assert.equal(r.verdict, 'on');

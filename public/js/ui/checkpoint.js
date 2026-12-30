@@ -16,6 +16,7 @@ const openPage = (c, p, src) => html`<a href="${p.sources[src] ?? p.apply}" targ
 export function fieldOf(rule, card) {
   if (rule.kind === 'level') return ['graduate', 'mastered'].includes(card.level) ? 'graduated' : 'level';
   if (rule.kind === 'degree') return !card.level || card.level === 'phd' ? 'level' : ['graduate', 'mastered'].includes(card.level) ? 'graduated' : 'finish';
+  if (rule.kind === 'confirm') return card.level ? 'finish' : 'level';
   if (rule.kind === 'country') return rule.of === 'study' || (rule.of === 'both' && card.nationality) ? 'study' : 'nationality';
   return { yearsDone: 'year', language: 'languages', work: 'workYears' }[rule.kind] ?? rule.kind;
 }
@@ -30,7 +31,7 @@ function ruleRow(c, r) {
   return html`<div class="line"><details data-key="rule-${key}"><summary data-key="sum-${key}"><span class="t">${say(c, what)}</span>${says && c.card && state !== 'card' && html`<span class="val ${state === 'unmet' ? 'bad' : soft ? 'soft' : ''}">${says}</span>`}</summary>
     <div class="src">${rule.ours ? html`${c.w.ours}. ` : rule.quote ? html`${c.w.from}:<q lang="en">${rule.quote}</q>` : html`${c.w.ownWords}. `}${openPage(c, p, rule.src)}</div></details>
     ${c.card && state === 'card' && html`<a class="val soft" href="#/card/${fieldOf(rule, c.card)}" data-key="fill-${key}">${c.t.check.answer}</a>`}
-    ${c.card && rule.kind === 'confirm' && html`<div class="choice" role="group" aria-label="${what}">${[[true, c.w.yes], [false, c.w.no]].map(([v, name]) => html`<button data-do="confirm" data-id="${rule.id}" data-answer="${String(v)}" data-key="c-${rule.id}-${String(v)}" aria-pressed="${String(answer === v)}">${name}</button>`)}</div>`}</div>`;
+    ${c.card && rule.kind === 'confirm' && state !== 'card' && !r.known && html`<div class="choice" role="group" aria-label="${what}">${[[true, c.w.yes], [false, c.w.no]].map(([v, name]) => html`<button data-do="confirm" data-id="${rule.id}" data-answer="${String(v)}" data-key="c-${rule.id}-${String(v)}" aria-pressed="${String(answer === v)}">${name}</button>`)}</div>`}</div>`;
 }
 
 function paperRow(c, p) {

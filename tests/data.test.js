@@ -69,9 +69,11 @@ describe('what a student can choose from', () => {
 
 describe('five made-up students get the answers the official pages give', () => {
   test('third-year engineer: Geneva yes, Vienna no', () => {
-    assert.equal(answer('cern-summer', student()).verdict, 'on');
-    assert.equal(answer('nus-iris', student()).verdict, 'papers');
-    assert.deepEqual(answer('nus-iris', student()).missing.map((p) => p.key), ['statement', 'letter2']);
+    const s = student({ finish: 2029 });
+    assert.equal(answer('cern-summer', s).verdict, 'on');
+    assert.equal(answer('cern-summer', student({ finish: 2027 })).verdict, 'ask', 'they want a student until the summer ends');
+    assert.equal(answer('nus-iris', s).verdict, 'papers');
+    assert.deepEqual(answer('nus-iris', s).missing.map((p) => p.key), ['statement', 'letter2']);
     assert.equal(answer('kaust-vsrp', student()).verdict, 'papers');
     assert.equal(answer('crg-internship', student()).verdict, 'ask');
     assert.equal(answer('vbc-summer', student()).verdict, 'no');

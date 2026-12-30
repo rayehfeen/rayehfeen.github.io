@@ -174,7 +174,7 @@ export function reason(res, card, lang, her) {
 }
 const FIELD = {
   major: ['تخصصك', 'your major'], gpa: ['المعدل', 'your GPA'], level: ['مرحلتك', 'your study level'], year: ['سنتك', 'your year'], yearsDone: ['سنتك', 'your year'],
-  degree: ['سنة تخرجك', 'your graduation year'], work: ['خبرة الشغل', 'your work experience'],
+  degree: ['سنة تخرجك', 'your graduation year'], confirm: ['سنة تخرجك', 'your graduation year'], work: ['خبرة الشغل', 'your work experience'],
   age: ['سنك', 'your age'], language: ['لغاتك', 'your languages'], country: ['بلدك', 'your country'],
 };
 export const fieldName = (kind, lang) => FIELD[kind]?.[lang === 'ar' ? 0 : 1];

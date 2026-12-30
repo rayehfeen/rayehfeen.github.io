@@ -138,8 +138,11 @@ const RULES = {
   },
   confirm(rule, card, ctx) {
     const answer = ctx.mine.confirmed?.[rule.id];
-    if (answer == null) return 'ask';
-    return answer ? 'met' : 'unmet';
+    if (answer != null) return answer ? 'met' : 'unmet';
+    if (!rule.still) return 'ask';
+    // Still enrolled on a certain day: surely yes for whoever finishes in a later year. Anyone else may be going on to a master's.
+    if (isEmpty(card.level) || (['bachelor', 'master'].includes(card.level) && isEmpty(card.finish))) return 'card';
+    return card.finish > Number(rule.still.slice(0, 4)) ? { state: 'met', known: true } : 'ask';
   },
   note: () => 'note',
 };
