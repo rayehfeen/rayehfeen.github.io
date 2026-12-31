@@ -1,6 +1,7 @@
 // One programme can be a whole line of them: Erasmus Mundus is 200 master's, each with its own page, day and papers.
 // Here each becomes a programme like any other, judged by the same checkpoint, and the line is put in order for one student.
 import { applyFilters } from './browse.js';
+import { day } from './check.js';
 
 const t = (ar, en) => ({ ar, en });
 const later = (iso, years) => `${Number(iso.slice(0, 4)) + years}${iso.slice(4)}`;
@@ -69,7 +70,7 @@ export function expand(programmes, families, today = new Date()) {
 export const suits = (p, card) => (!card?.major || card.major === 'other' ? 1 : p.majors.includes(card.major) ? 2 : 0);
 
 const unpaid = (r) => (['self', 'waiver'].includes(r.programme.pay) ? 1 : 0);
-const when = (r) => Date.parse(r.programme.deadline ?? r.programme.calls.at(-1)[1] ?? r.opens ?? '') || Infinity;
+const when = (r) => { const at = r.programme.deadline ?? r.programme.calls.at(-1)[1] ?? r.opens; return at ? day(at).getTime() : Infinity; };
 const inOrder = (a, b) => unpaid(a) - unpaid(b) || Number(!a.programme.deadline) - Number(!b.programme.deadline) || (when(a) === when(b) ? 0 : when(a) - when(b)) || a.programme.what.en.localeCompare(b.programme.what.en);
 /** The line for one student: what suits them, nearest day first; the rest of it; and what has closed. */
 export function lineOf(results, filters, card) {

@@ -1,6 +1,6 @@
 // What the student marks and types. Every change returns a new state and leaves the old one alone.
 import { MAJORS } from './majors.js';
-import { paperKey, isShared } from './check.js';
+import { paperKey, isShared, SHARED_PAPERS } from './check.js';
 import { stageOf } from './plan.js';
 import { withYear, settle } from './years.js';
 
@@ -8,6 +8,13 @@ export { stageOf };
 
 const at = (s, id) => ({ papers: {}, confirmed: {}, ...s.mine[id] });
 const withMine = (s, id, entry) => ({ ...s, mine: { ...s.mine, [id]: entry } });
+
+const ON_CARD = { school: ['transcript', 'enrolment', 'school-cert', 'birth', 'passport', 'english', 'sat', 'cv', 'photo'], other: ['cv', 'transcript', 'enrolment', 'diploma', 'passport', 'english', 'photo'] };
+/** The documents to offer on this card, and any it already has from a ride that asked for something else. */
+export function cardPapers({ level, papers } = {}) {
+  const usual = ON_CARD[level] ?? ON_CARD.other;
+  return [...usual, ...SHARED_PAPERS.filter((id) => papers?.[id] && !usual.includes(id))];
+}
 
 export function togglePaper(state, programmeId, paper, had) {
   if (isShared(paper)) return { ...state, card: { ...state.card, papers: { ...state.card.papers, [paper.id]: !had } } };
@@ -78,7 +85,7 @@ export function cardFrom(f) {
     const [y, m = f.graduatedMonth] = f.graduated.split('-');
     card.graduated = m ? `${y}-${m}` : y;
   }
-  if (['bachelor', 'master'].includes(f.level) && isYear(Number(f.finish))) card.finish = Number(f.finish);
+  if (['school', 'bachelor', 'master'].includes(f.level) && isYear(Number(f.finish))) card.finish = Number(f.finish);
   if (String(f.workYears ?? '').trim() && isWork(Number(f.workYears))) card.workYears = Number(f.workYears);
   if (String(f.gpa ?? '').trim()) {
     const gpa = { value: readNumber(f.gpa), scale: Number(f.scale) };
@@ -93,7 +100,6 @@ export function cardFrom(f) {
 }
 
 const LANGS = ['ar', 'en', 'fr', 'de', 'es', 'it', 'tr'];
-const PAPERS = ['cv', 'transcript', 'enrolment', 'passport', 'english', 'diploma', 'photo'];
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const flags = (o, ok = () => true) => Object.fromEntries(Object.entries(isObject(o) ? o : {}).filter(([k, v]) => typeof v === 'boolean' && ok(k)));
 
@@ -104,7 +110,7 @@ export function cleanSaved(data, programmeIds) {
   const card = {};
   const keep = (k, ok) => { if (ok(from[k])) card[k] = from[k]; };
   keep('major', (v) => MAJORS.has(v));
-  keep('level', (v) => ['bachelor', 'graduate', 'master', 'mastered', 'phd'].includes(v));
+  keep('level', (v) => ['school', 'bachelor', 'graduate', 'master', 'mastered', 'phd'].includes(v));
   keep('year', (v) => Number.isInteger(v) && v >= 1 && v <= 7);
   keep('prep', (v) => typeof v === 'boolean');
   keep('finish', isYear);
@@ -115,12 +121,13 @@ export function cleanSaved(data, programmeIds) {
   keep('age', (v) => Number.isInteger(v) && v >= 14 && v <= 90);
   for (const k of ['freeFrom', 'freeTo']) keep(k, (v) => /^\d{4}-\d{2}-\d{2}$/.test(v ?? ''));
   card.languages = Array.isArray(from.languages) ? LANGS.filter((l) => from.languages.includes(l)) : [];
-  card.papers = { ...flags(from.papers, (k) => PAPERS.includes(k)), letters: Math.min(3, Math.max(0, Math.trunc(Number(from.papers?.letters)) || 0)) };
+  card.papers = { ...flags(from.papers, (k) => SHARED_PAPERS.includes(k)), letters: Math.min(3, Math.max(0, Math.trunc(Number(from.papers?.letters)) || 0)) };
   const mine = {};
   for (const id of programmeIds) {
     const m = isObject(data.mine) ? data.mine[id] : null;
     if (isObject(m)) mine[id] = { ...flags({ saved: m.saved, applied: m.applied, hidden: m.hidden }), ...(STAGES.includes(m.stage) && { stage: m.stage }), ...(typeof m.note === 'string' && m.note && { note: m.note.slice(0, 500) }), papers: flags(m.papers), confirmed: flags(m.confirmed) };
   }
+  if (card.level === 'school') delete card.major;
   return { card: settle(card), mine };
 }
 

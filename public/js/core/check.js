@@ -7,13 +7,18 @@
 //   ask    the official page is unclear, or only the student or someone else can say
 //   card   the student has not filled this in yet
 //   note   a reminder that never holds anyone back
+//
+// A pupil still at school has no year, major or degree. A page that says nothing about pupils is a question for them, not a yes.
 
 import { isIntern } from './years.js';
 
 const RANK = { on: 0, papers: 1, ask: 2, no: 3 };
-const SHARED_PAPERS = ['cv', 'transcript', 'enrolment', 'passport', 'english', 'diploma', 'photo'];
+/** One copy of these does for every ride. The rest are written or filled in for one place. */
+export const SHARED_PAPERS = ['cv', 'transcript', 'enrolment', 'passport', 'id-card', 'english', 'diploma', 'photo', 'school-cert', 'birth', 'sat', 'courses'];
 
-const day = (s) => new Date(s.length === 10 ? `${s}T00:00:00Z` : s);
+// The same few hundred days are read thousands of times for each screen, so each is worked out once.
+const days = new Map();
+export const day = (s) => days.get(s) ?? days.set(s, new Date(s.length === 10 ? `${s}T00:00:00Z` : s)).get(s);
 
 /** Any grade as a number out of 4. Exact on a scale of 4, an estimate on the others. */
 export function toFour({ value, scale }) {
@@ -46,10 +51,11 @@ function callIn(programme, years, by) {
 const nextMonth = (today, month) => today.getUTCFullYear() + (today.getUTCMonth() + 1 >= month ? 1 : 0);
 
 const isEmpty = (v) => v == null || v === '' || (Array.isArray(v) && v.length === 0);
+const atSchool = (card) => card.level === 'school';
 const pastFirstDegree = (card) => ['graduate', 'master', 'mastered', 'phd'].includes(card.level);
 
-/** Third year at university, but only when the preparatory year is counted. Their page does not say, so it is theirs to answer. */
-const onlyWithPrep = (rule, card) => card.prep === true && card.year - 1 < rule.min;
+/** Fits one way of counting the preparatory year and not the other. Their page does not say, so it is theirs to answer. */
+const prepDecides = (rule, card) => card.prep === true && (card.year - 1 < rule.min || card.year > (rule.max ?? Infinity));
 
 const RULES = {
   level(rule, card, ctx) {
@@ -66,17 +72,30 @@ const RULES = {
     if (inTime(month || 1)) return 'met';
     return inTime(month || 12) ? 'card' : 'unmet';
   },
+  /** The class a pupil finishes school with. */
+  finish(rule, card, ctx) {
+    if (isEmpty(card.level)) return 'card';
+    if (isEmpty(card.finish)) return 'card';
+    if (rule.max && card.finish > rule.max) return { state: 'unmet', back: callIn(ctx.programme, card.finish - rule.max, ctx.today) };
+    return rule.min && card.finish < rule.min ? 'unmet' : 'met';
+  },
   year(rule, card, ctx) {
     if (isEmpty(card.level)) return 'card';
-    if (pastFirstDegree(card)) return 'met';
+    if (atSchool(card)) return 'unmet';
+    if (pastFirstDegree(card)) return rule.max ? 'unmet' : 'met';
     if (isEmpty(card.year)) return 'card';
-    if (card.year >= rule.min) return onlyWithPrep(rule, card) ? 'ask' : 'met';
-    const short = rule.min - card.year;
+    // In Egypt they mean the year written on the student's papers, where the preparatory year stands outside the count.
+    const written = card.year - (card.prep === true ? 1 : 0);
+    const year = ctx.programme.country === 'EG' && written ? written : card.year;
+    if (rule.max && written > rule.max) return 'unmet';
+    if (year >= rule.min) return (year === card.year && prepDecides(rule, card)) ? 'ask' : 'met';
+    const short = rule.min - year;
     const dated = ctx.programme.deadline || ctx.programme.opens || ctx.programme.calls;
     return { state: 'unmet', back: dated ? callIn(ctx.programme, short) : { at: `${nextMonth(ctx.today, 9) + short - 1}-09`, how: 'in' } };
   },
   yearsDone(rule, card, ctx) {
     if (isEmpty(card.level)) return 'card';
+    if (atSchool(card)) return 'unmet';
     if (pastFirstDegree(card)) return 'met';
     if (isEmpty(card.year)) return 'card';
     const by = rule.by ? day(rule.by) : ctx.today;
@@ -105,6 +124,7 @@ const RULES = {
     return card.workYears >= rule.min ? 'met' : 'unmet';
   },
   major(rule, card) {
+    if (atSchool(card)) return 'note';
     if (isEmpty(card.major)) return 'card';
     if (card.major === 'other') return rule.other === 'yes' ? 'met' : 'ask';
     if (rule.yes?.includes(card.major)) return 'met';
@@ -169,12 +189,30 @@ function checkPaper(paper, card, mine) {
   return { ...paper, key, state };
 }
 
+/** Kinds of rule that settle whether a pupil may come. */
+const SETTLES = ['level', 'finish', 'year', 'yearsDone', 'degree', 'age'];
+const PUPILS = {
+  kind: 'level', id: 'pupils', in: ['school'], quote: null, ours: true,
+  text: { ar: 'بياخدوا طلبة ثانوي؟', en: 'Do they take high school students?' },
+  why: { ar: 'صفحتهم مش كاتبة لو بياخدوا طلبة ثانوي', en: "Their page doesn't say if high school students can join" },
+};
+/** Said when a page never lists its documents. A student who has seen the list and has them all can say so. "No" only keeps the question open. */
+const UNLISTED = {
+  kind: 'confirm', id: 'their-papers', quote: null, ours: true,
+  text: { ar: 'شفت الورق اللي طالبينه، وكله معاك', en: "You've seen the documents they ask for, and you have them all" },
+  why: { ar: 'صفحتهم مش كاتبة الورق المطلوب', en: "Their page doesn't list the documents you need" },
+};
+/** The class a pupil finishes with is nobody else's business. */
+const forThem = (rule, card) => rule.kind !== 'finish' || isEmpty(card.level) || atSchool(card);
+
 function judgeTrack(programme, track, card, mine, ctx) {
-  const rules = [...(programme.rules ?? []), ...(track?.rules ?? [])].map((r) => checkRule(r, card, ctx));
+  const rules = [...(programme.rules ?? []), ...(track?.rules ?? [])].filter((r) => forThem(r, card)).map((r) => checkRule(r, card, ctx));
+  if (atSchool(card) && !rules.some((r) => SETTLES.includes(r.rule.kind))) rules.push({ rule: PUPILS, state: 'ask' });
   // A track for certain students stays a question until we know whether this is one of them.
   for (const rule of unsaid(track, card)) if (!rules.some((r) => r.state === 'card' && r.rule.kind === rule.kind && r.rule.of === rule.of)) rules.push({ rule, state: 'card' });
   const papers = (track?.papers ?? programme.papers ?? []).map((p) => checkPaper(p, card, mine));
   const missing = papers.filter((p) => p.state === 'missing');
+  if (!papers.length && !programme.paperless) rules.push({ rule: UNLISTED, state: mine.confirmed?.[UNLISTED.id] ? 'met' : 'ask' });
   const has = (...states) => rules.some((r) => states.includes(r.state));
   let verdict = 'on';
   if (has('unmet')) verdict = 'no';
@@ -203,10 +241,26 @@ function sessionsOf(programme, track, card) {
   return { sessions, clash: sessions.length > 0 && !sessions.some(fits) };
 }
 
+const lastMinute = (to) => `${to}T23:59:00+02:00`;
+/**
+ * A programme with several dated rounds, seen from one day: the round that is running, else the next one, else the last one there was.
+ * One whose page only gives rough dates has words for them (`window`) and stays as it is. With `exact` the words are only for a round that has no last day yet.
+ */
+export function thisRound(programme, today) {
+  const { calls, window: words, round, exact } = programme;
+  if (!calls || round || (words && !exact)) return programme;
+  const [opens, to] = calls.find(([, end]) => !end || today <= day(lastMinute(end))) ?? calls.at(-1);
+  return to ? { ...programme, calls: undefined, window: undefined, opens, deadline: lastMinute(to), noHour: true } : programme;
+}
+
 const MONTH = 30 * 86400e3;
-/** Where today falls among a programme's calls. A call with no known closing day is a question after its first month. */
+/**
+ * Where today falls among a programme's calls. A call with no known closing day is a question after its first month.
+ * `round` is for pages that give no day at all: 'undated' is a question every day, and 'shut' is a round their own page calls closed.
+ */
 function callOn(programme, today) {
-  const { calls, deadline, opens } = programme;
+  const { calls, deadline, opens, round } = programme;
+  if (round) return { gone: round === 'shut', notOpenYet: false, unsure: round === 'undated', opens: null };
   if (!calls) {
     const early = Boolean(opens) && today < day(opens);
     return { gone: Boolean(deadline) && today > day(deadline), notOpenYet: early, unsure: false, opens: early ? opens : null };
@@ -218,11 +272,12 @@ function callOn(programme, today) {
 }
 
 /**
- * @param programme one entry of data/programmes.json
+ * @param entry     one entry of data/programmes.json
  * @param card      the student card, or null when it is not filled in yet
  * @param mine      what this student marked on this programme: { papers, confirmed }
  */
-export function judge(programme, card, mine, today = new Date()) {
+export function judge(entry, card, mine, today = new Date()) {
+  const programme = thisRound(entry, today);
   const base = { programme, ...callOn(programme, today) };
   if (!card) return { ...base, verdict: null, track: null, rules: [], papers: [], missing: [], sessions: [], clash: false };
   const ctx = { today, mine: mine ?? {}, programme };

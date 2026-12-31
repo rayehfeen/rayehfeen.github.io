@@ -14,7 +14,7 @@ function stop(c, s, i, all) {
   // One of each kind first, so four names say more than four of the same.
   const kinds = [...new Set(list.map((p) => p.kind))];
   const named = [...kinds.map((k) => list.find((p) => p.kind === k)), ...list].filter((p, j, a) => a.indexOf(p) === j);
-  const head = s.stage === 'now' ? w.now : s.stage === 'after' ? w.after : yearName(s.stage, c.lang, c.card);
+  const head = { now: w.now, after: w.after, uni: w.uni }[s.stage] ?? (/^school/.test(s.stage) ? c.t.ask.level.classes[s.stage.slice(6)] : yearName(s.stage, c.lang, c.card));
   const rest = named.slice(NAMED);
   return html`<li class="stopyear ${i ? '' : 'here'}" data-key="year-${s.from}"><div class="sy-h"><h2>${head}</h2><p>${s.stage === 'after' || s.stage === 'now' ? num(s.from + (s.stage === 'after' ? 0 : 1), c.lang) : `${num(s.from, c.lang)}/${num(s.from + 1, c.lang)}`}</p></div>
     <p class="sy-n">${i ? w.opens(s.opens.length) : w.open(s.opens.length)}</p><ul class="sy-list">${named.slice(0, NAMED).map((p) => row(c, p))}</ul>

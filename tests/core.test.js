@@ -6,6 +6,7 @@ import { calendarFile } from '../public/js/core/ics.js';
 import { nextStep, dueReminders, daysLeft } from '../public/js/core/plan.js';
 import { letterFor, questionForAi } from '../public/js/core/letters.js';
 import { docxText } from '../public/js/core/docx.js';
+import { makeContext } from '../public/js/ui/context.js';
 import zlib from 'node:zlib';
 
 const TODAY = new Date('2026-12-25T09:00:00+02:00');
@@ -147,4 +148,18 @@ test('a closing day without an hour is a whole day in the calendar', () => {
   const file = calendarFile([{ id: 'kth', title: 'x', at: '2027-01-15T23:59:00+01:00', allDay: true, url: 'https://example.org' }], new Date('2026-12-25'));
   assert.match(file, /DTSTART;VALUE=DATE:20270115\r\nDTEND;VALUE=DATE:20270116/);
   assert.ok(!/DTSTART:/.test(file));
+});
+
+describe('answers are kept while nothing changed', () => {
+  const p = { id: 'x', kind: 'internship', city: { ar: 'أ', en: 'A' }, what: { ar: 'و', en: 'w' }, name: { ar: 'ن', en: 'n' }, host: 'h', country: 'CH', deadline: '2027-01-21T12:00:00Z', rules: [], papers: [{ id: 'cv' }, { id: 'motivation' }] };
+  const state = { lang: 'en', her: false, card: { level: 'bachelor', papers: { cv: true } }, mine: {}, filters: null };
+  const at = (s, today = '2027-01-21T11:59:10Z') => makeContext({ state: s, programmes: [p], route: { screen: 'station' }, today: new Date(today) }).results[0];
+  test('drawing again does not ask again', () => assert.equal(at(state), at({ ...state, lang: 'ar' }, '2027-01-21T11:59:50Z')));
+  test('a new card, a new mark or a passed deadline asks again', () => {
+    assert.equal(at(state).verdict, 'papers');
+    assert.equal(at({ ...state, mine: { x: { papers: { motivation: true } } } }).verdict, 'on');
+    assert.equal(at({ ...state, card: { ...state.card, papers: {} } }).missing.length, 2);
+    assert.equal(at(state).gone, false);
+    assert.equal(at(state, '2027-01-21T12:00:30Z').gone, true);
+  });
 });

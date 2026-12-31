@@ -136,7 +136,7 @@ describe('who pays', () => {
     }
   });
   test('rules without a sentence exist only on the page we could not re-check', () => {
-    for (const p of programmes) if (!p.blocked) for (const f of quotesOf(p)) if (!f.quote) assert.match(f.where, /^fare/, `${p.id}: ${f.where}`);
+    for (const p of programmes) if (!p.blocked) for (const f of quotesOf(p)) if (!f.quote) assert.ok(/^fare/.test(f.where) || (f.where === 'deadline' && p.round === 'undated'), `${p.id}: ${f.where}`);
   });
 });
 
@@ -154,8 +154,8 @@ describe('calls without an exact closing day', () => {
     assert.deepEqual(at('embl-phd', '2027-02-10'), [false, false, false, null]);
     assert.deepEqual(at('embl-phd', '2027-06-01'), [false, false, true, null]);
   });
-  test('every such programme says when its calls are', () => {
-    for (const p of programmes) if (p.window) assert.ok(p.calls?.length, p.id);
+  test('every such programme says when its calls are, or that its page gives no day', () => {
+    for (const p of programmes) if (p.window) assert.ok(p.calls?.length || p.round, p.id);
   });
 });
 

@@ -7,6 +7,7 @@ import { EMPTY_FILTERS } from '../public/js/core/browse.js';
 import { makeContext, screenOf } from '../public/js/ui/context.js';
 import { expand } from '../public/js/core/family.js';
 import { SHOWN } from '../public/js/ui/station.js';
+import { words } from '../public/js/ui/words.js';
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL(`../public/data/${f}`, import.meta.url), 'utf8'));
 const main = read('programmes.json').programmes;
@@ -56,7 +57,8 @@ describe('the station when it opens', () => {
     }
   });
   test('twelve is one "فرصة", ten are many "فرص"', () => {
-    assert.match(page(PEOPLE.coder), /<h1>[^<]*<\/h1><p>١[١-٩] فرصة جاهزة/);
+    const { ready } = words('ar', false);
+    assert.deepEqual([1, 2, 10, 12].map(ready), ['فرصة واحدة جاهزة', 'فرصتين جاهزين', '١٠ فرص جاهزة', '١٢ فرصة جاهزة']);
   });
   test('the rest is one press away, and nothing is lost', () => {
     const whole = page(PEOPLE.pharmacist);
@@ -65,7 +67,7 @@ describe('the station when it opens', () => {
   });
   test('every line has a door with its number, and pressing it shows that line', () => {
     const seen = closed(page(PEOPLE.pharmacist));
-    for (const k of ['internship', 'research', 'masters', 'fellowship', 'volunteer']) assert.match(seen, new RegExp(`data-do="filter" data-field="kinds" data-value="${k}"`), k);
+    for (const k of ['internship', 'research', 'exchange', 'course', 'contest', 'masters', 'fellowship', 'volunteer']) assert.match(seen, new RegExp(`data-do="filter" data-field="kinds" data-value="${k}"`), k);
   });
   test('a student who picked one line meets only that line', () => {
     const seen = page(PEOPLE.coder, { filters: { ...EMPTY_FILTERS, kinds: ['research'] } });

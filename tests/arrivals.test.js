@@ -91,7 +91,7 @@ describe('the station does not pile up', () => {
   test('three picks, each with its reason', () => {
     const s = String(stationResults(st()));
     assert.equal(count(s, /class="pickcard /g), 3);
-    for (const x of ['Your easiest win', 'The dream', 'Just in']) assert.ok(s.includes(x), x);
+    for (const x of ['Closest to ready', 'The dream', 'Just in']) assert.ok(s.includes(x), x);
   });
   test('no picks while searching by words', () => assert.equal(count(String(stationResults(st({ filters: { ...EMPTY_FILTERS, text: 'geneva' } }))), /pickcard/g), 0));
   test('six cards for the whole page, the rest in rows, and nothing is lost', () => {

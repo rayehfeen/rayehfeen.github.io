@@ -396,9 +396,11 @@ root.addEventListener('change', async (e) => {
     if (el.value === 'accepted') toast(talk(state.lang, state.her).trips.hooray(programmes.find((p) => p.id === el.dataset.id).city[state.lang]));
   }
   else if (el.name === 'level' && el.form?.id === 'cardform') {
-    document.getElementById('q-year').hidden = el.value !== 'bachelor';
-    document.getElementById('q-finish').hidden = !['bachelor', 'master'].includes(el.value);
-    document.getElementById('q-graduated').hidden = !['graduate', 'mastered'].includes(el.value);
+    const was = ui.draft.level;
+    keepTyping();
+    // The year someone finishes school is not the year they finish university.
+    if ([was, el.value].includes('school') && was !== el.value) delete ui.draft.finish;
+    render();
   } else if (['major', 'study', 'nationality', 'noprep'].includes(el.name) && el.form?.id === 'cardform') { keepTyping(); render(); }
   else if (el.id === 'cvhere' && el.files[0]) await readAbout(el.files[0]);
   else if (el.id === 'cvfile' && el.files[0]) await takeCv(el.files[0]);

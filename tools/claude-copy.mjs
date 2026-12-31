@@ -21,7 +21,7 @@ async function change(file, pairs) {
 }
 const byName = [/((?:href|data-app)=")((?:\.\.?\/)*(?:[a-z]+\/)*)([?#][^"]*)?"/g, (all, a, dir, rest = '') => (dir ? `${a}${dir.replace(/^\.\//, '')}index.html${rest}"` : all)];
 const page = [byName, [/<meta http-equiv="Content-Security-Policy"[^>]*>\n?/g, ''], [/<link rel="manifest"[^>]*>/g, '']];
-const about = 'A free Arabic and English station for students. Answer eight questions, then see which internships, degrees and volunteering you can really get, and which papers are missing. Drawn like an Egyptian microbus station: teal, sign yellow, thick black outlines, and snow you can brush away in winter. Also: opportunity finder, scholarship checklist.';
+const about = 'A free Arabic and English station for students. Answer a few questions, then see which scholarships, internships, exchanges, contests and volunteering you can really get, and which papers are missing. For high school, university and graduates. Drawn like an Egyptian microbus station: teal, sign yellow, thick black outlines, and snow you can brush away in winter. Also: opportunity finder, scholarship checklist.';
 await change('index.html', [...page, [/<\/title>/g, `</title><meta name="claude:search" content="${about}">`]]);
 for (const f of ['en/index.html', 'privacy/index.html', 'en/privacy/index.html', 'app/index.html']) await change(f, f === 'app/index.html' ? [page[1], [/<link rel="manifest"[^>]*>/g, '']] : page);
 await change('js/ui/startpage.js', [["? '' : 'en/'}\"", "? '' : 'en/'}index.html\""]]);

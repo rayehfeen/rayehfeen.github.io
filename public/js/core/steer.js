@@ -17,20 +17,22 @@ const TONGUE = {
   es: /\b(becari[oa]s?|prácticas|pasante|practicante)\b/i, pt: /\b(estagi[aá]ri[oa]s?|estágio|volunt[aá]ri[oa]s?)\b/i, it: /\b(tirocini?o?|stagista)\b/i, tr: /\bstajyer\b/i, zh: /[\u4e00-\u9fff]/,
 };
 /** What the title itself asks for: the language it is written in, and the degree it names. */
-export function asksFor(title) {
+const titles = new Map();
+export const asksFor = (title) => titles.get(title) ?? titles.set(title, readTitle(title)).get(title);
+function readTitle(title) {
   const has = (re) => re.test(title);
   const levels = [has(/\b(b\.?s\.?c?|bachelor'?s?|undergrad\w*)\b/i) && 'bachelor', has(/\b(m\.?s\.?c?|master'?s?|mba)\b/i) && 'master', has(/\b(ph\.?d|doctoral)\b/i) && 'phd'].filter(Boolean);
   return { langs: Object.keys(TONGUE).filter((k) => has(TONGUE[k])).slice(0, 1), levels };
 }
-const RANK = { bachelor: 0, graduate: 0.5, master: 1, mastered: 1.5, phd: 2 };
-const NEED = { bachelor: 0, master: 1, phd: 2 };
+const RANK = { school: -1, bachelor: 0, graduate: 0.5, master: 1, mastered: 1.5, phd: 2 };
+const NEED = { school: -1, bachelor: 0, master: 1, phd: 2 };
 
 const DAY = 86400e3;
 const daysTo = (iso, today) => Math.ceil((Date.parse(iso) - today) / DAY);
 const over = (item, today) => Boolean(item.closes) && item.closes < today.toISOString().slice(0, 10);
 /** Kinds that take every major when their title names none. */
-const WIDE = ['scholarship', 'masters', 'volunteer'];
-const GOALS = { scholarship: ['masters', 'fellowship'] };
+const WIDE = ['scholarship', 'bachelor', 'masters', 'volunteer', 'exchange', 'contest'];
+const GOALS = { scholarship: ['masters', 'fellowship', 'bachelor'] };
 
 /** The academic year ends in the summer, so a new one starts in September. */
 const endsIn = (today) => today.getUTCFullYear() + (today.getUTCMonth() >= 8 ? 1 : 0);
@@ -81,6 +83,8 @@ export function fitOf(item, { card, filters, today = new Date() }) {
   const langs = item.lang ? [item.lang] : title.langs;
   const levels = item.levels ?? title.levels;
   if (langs.length && !langs.some((l) => card.languages?.includes(l))) return null;
+  // Ads for pupils name them, and an ad for pupils alone is for nobody else.
+  if (card.level === 'school' ? !levels.includes('school') : levels.length && levels.every((l) => l === 'school')) return null;
   if (['internship', 'research'].includes(item.kind) && levels.length && RANK[card.level] < Math.min(...levels.map((l) => NEED[l])) - (card.level === 'graduate' ? 0.5 : 0)) return null;
   const words = asked(item, card, today);
   if (!words) return null;
@@ -149,7 +153,7 @@ export function picks(results, fresh) {
   return [easy && { why: 'easy', result: easy }, dream && { why: 'dream', result: dream }, fresh[0] && { why: 'new', ...fresh[0] }].filter(Boolean);
 }
 
-const WHAT = { internship: 'internship', research: 'undergraduate research internship', masters: "master's scholarship", fellowship: 'fellowship for students', volunteer: 'volunteer' };
+const WHAT = { internship: 'internship', research: 'undergraduate research internship', masters: "master's scholarship", fellowship: 'fellowship for students', volunteer: 'volunteer', bachelor: "bachelor's scholarship for international students", exchange: 'exchange programme for students', course: 'free online course', contest: 'competition for students' };
 /** Ready-made searches on sites a robot may not read. They get the subject, never the student. */
 export function elsewhere({ card, filters }) {
   const major = card?.major && card.major !== 'other' ? MAJORS.get(card.major).en : '';

@@ -3,21 +3,24 @@ import { plain } from './plain.js';
 import { judge, sortStation } from './check.js';
 import { money, moneyFits } from './money.js';
 import { countryName } from './countries.js';
+import { KINDS } from './lines.js';
 
-export const KINDS = ['internship', 'research', 'masters', 'fellowship', 'volunteer'];
+export { KINDS };
 /** Kept in the data and not shown: students come first. Take a kind out of here, and give it back to KINDS, to bring its line back. */
 export const HIDDEN = ['phd'];
 export const shown = (programmes) => programmes.filter((p) => !HIDDEN.includes(p.kind));
 export const VERDICTS = ['on', 'papers', 'ask'];
-export const REGIONS = ['europe', 'arab', 'asia', 'america'];
+export const REGIONS = ['europe', 'arab', 'asia', 'america', 'africa'];
 export const EMPTY_FILTERS = Object.freeze({ kinds: [], regions: [], countries: [], money: 'any', verdicts: [], text: '' });
 
 const REGION = {
   arab: 'EG SD SA JO PS SY LB IQ YE LY TN DZ MA AE KW QA BH OM MR SO DJ KM',
-  asia: 'JP SG CN KR HK TW MY TH IN ID VN PH AU NZ',
-  america: 'US CA MX BR AR CL CO PE',
+  asia: 'JP SG CN KR HK TW MY TH IN ID VN PH AU NZ BN PK BD LK NP KH LA MM MN KZ UZ KG TJ TM AZ MO',
+  america: 'US CA MX BR AR CL CO PE EC UY PY BO VE CR PA GT CU DO JM TT',
+  africa: 'ZA KE ET GH NG RW SN CI CM UG TZ ZW ZM BW NA MU MZ AO MW ML NE BF BJ TG GM GN SL LR CD CG GA TD SS ER BI MG',
 };
-export const regionOf = (code) => (/^[A-Z]{2}$/.test(code) ? Object.keys(REGION).find((r) => REGION[r].split(' ').includes(code)) ?? 'europe' : null);
+const HOME_OF = new Map(Object.entries(REGION).flatMap(([r, codes]) => codes.split(' ').map((c) => [c, r])));
+export const regionOf = (code) => (/^[A-Z]{2}$/.test(code) ? HOME_OF.get(code) ?? 'europe' : null);
 
 /** Where a programme happens: a country code, a region when it crosses several countries, 'home' when nobody travels, or 'world'. */
 export const placeOf = (p) => p.country ?? p.region ?? 'world';
@@ -31,6 +34,10 @@ function wordsOf(p) {
   return known.get(p);
 }
 
+// The words in the search box, split once and not once for each ride.
+let last = { text: '', words: [] };
+const typed = (text) => (last.text === text ? last : (last = { text, words: plain(text).split(/\s+/) })).words;
+
 const TESTS = {
   kinds: (r, f) => !f.kinds.length || f.kinds.includes(r.programme.kind),
   places(r, f) {
@@ -41,7 +48,7 @@ const TESTS = {
   },
   money: (r, f) => moneyFits(money(r.programme), f.money),
   verdicts: (r, f) => !f.verdicts.length || f.verdicts.includes(r.verdict),
-  text: (r, f) => plain(f.text).split(/\s+/).every((w) => wordsOf(r.programme).includes(w)),
+  text: (r, f) => !f.text || typed(f.text).every((w) => wordsOf(r.programme).includes(w)),
 };
 const FIELDS = Object.keys(TESTS);
 const without = (f, field) => ({ ...f, ...(field === 'places' ? { regions: [], countries: [] } : { [field]: EMPTY_FILTERS[field] }) });

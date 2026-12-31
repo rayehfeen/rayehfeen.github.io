@@ -9,6 +9,12 @@ const VARIES = new Set(['other', 'public-health']);
 const inEgypt = (card) => (card.study ?? card.nationality ?? 'EG') === 'EG';
 const upTo = (n) => Array.from({ length: n }, (_, i) => String(i + 1));
 
+/** The years a pupil can finish school in: the class that has just finished, then the three behind it. The year ends in June. */
+export function schoolYears(today) {
+  const last = today.getUTCFullYear() - (today.getUTCMonth() >= 6 ? 0 : 1);
+  return [last, last + 1, last + 2, last + 3];
+}
+
 export const canSkipPrep = (card) => inEgypt(card) && PREP.has(card.major);
 
 /** @returns the names of the years in order: 'prep', '1' to '6', 'intern', 'intern1', 'intern2' */

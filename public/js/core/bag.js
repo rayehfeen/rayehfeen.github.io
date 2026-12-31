@@ -1,5 +1,5 @@
 // One bag for all saved programmes: which papers are ready, and which missing one opens the most doors.
-const SAME_FOR_ALL = ['cv', 'transcript', 'enrolment', 'passport', 'english', 'diploma', 'photo', 'letter'];
+const SAME_FOR_ALL = ['cv', 'transcript', 'enrolment', 'passport', 'id-card', 'english', 'diploma', 'photo', 'letter'];
 
 /** @returns [{ key, paper, needs, done, opens }] needs/done/opens are programme ids; opens: this paper is the only thing left */
 export function bag(results) {

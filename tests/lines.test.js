@@ -1,9 +1,10 @@
-// Students first: five lines on every screen, and PhDs put away until the owner wants them back.
+// Every line has a name, a door and enough rides, each stage meets only its own, and PhDs are put away until the owner wants them back.
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { KINDS, HIDDEN, shown, cleanFilters, EMPTY_FILTERS } from '../public/js/core/browse.js';
-import { cleanDraft, draftFrom } from '../public/js/core/ask.js';
+import { LINES } from '../public/js/core/lines.js';
+import { cleanDraft, draftFrom, pickStand } from '../public/js/core/ask.js';
 import { arrivals, elsewhere } from '../public/js/core/steer.js';
 import { kindOf } from '../tools/fresh/sort.mjs';
 import { TALK, talk } from '../public/js/ui/talk.js';
@@ -19,26 +20,28 @@ const fresh = read('fresh.json');
 const checked = read('checked.json');
 const TODAY = new Date('2026-12-25T09:00:00+02:00');
 const card = { major: 'physics', level: 'mastered', graduated: '2026-07', nationality: 'EG', study: 'EG', age: 24, languages: ['ar', 'en'], papers: {} };
-const FIVE = ['internship', 'research', 'masters', 'fellowship', 'volunteer'];
+const NINE = ['bachelor', 'internship', 'research', 'exchange', 'course', 'contest', 'fellowship', 'volunteer', 'masters'];
 const PHD = /دكتوراه|\bph\.?d/i;
 const draw = (screen, { id, topic, lang = 'ar', state = {}, ui = {} } = {}) => String(screenOf(makeContext({ state: { lang, her: false, card, mine: {}, filters: null, ...state }, programmes, fresh, route: { screen, id, topic }, ui, today: TODAY })));
 
-describe('five lines', () => {
+describe('nine lines', () => {
   test('in this order, with a name and a line of help in both languages', () => {
-    assert.deepEqual(KINDS, FIVE);
-    for (const t of Object.values(TALK)) for (const k of FIVE) assert.ok(t.kinds[k] && t.ask.goal.notes[k], k);
+    assert.deepEqual(KINDS, NINE);
+    for (const t of Object.values(TALK)) for (const k of NINE) assert.ok(t.kinds[k] && t.ask.goal.notes[k], k);
   });
   test('each line has at least eight rides, and each ride a picture', () => {
-    for (const k of FIVE) assert.ok(programmes.filter((p) => p.kind === k).length >= 8, `${k}: ${programmes.filter((p) => p.kind === k).length}`);
+    for (const k of NINE) assert.ok(programmes.filter((p) => p.kind === k).length >= 8, `${k}: ${programmes.filter((p) => p.kind === k).length}`);
     for (const p of programmes) assert.ok(SCENES.includes(p.scene), `${p.id}: ${p.scene}`);
   });
   test('research summers stand on the research line, not among the internships', () => {
     for (const id of ['cern-summer', 'kaust-vsrp', 'nus-iris', 'desy-summer', 'crg-internship', 'riken-cbs']) assert.equal(programmes.find((p) => p.id === id).kind, 'research', id);
   });
-  test('the front page sells the five lines and counts only them', () => {
+  test('the front page sells each stage its own lines, and never a PhD', () => {
     for (const lang of ['ar', 'en']) {
       const page = homePage({ lang, settings: SETTINGS, programmes, rides: [], updated, fresh, today: TODAY });
-      assert.equal((page.match(/data-goal="/g) ?? []).length, 5);
+      const sold = [...page.matchAll(/data-goal="(\w+)" data-stand="(\w+)"/g)].map(([, k, stand]) => [stand, k]);
+      assert.deepEqual(sold, Object.entries(LINES).flatMap(([stand, kinds]) => kinds.map((k) => [stand, k])));
+      assert.ok(![...page.matchAll(/data-goal=[^>]*>.*?<b>([^<]+)<\/b>/g)].some(([, n]) => ['0', '٠'].includes(n)), 'no line without a ride');
       assert.doesNotMatch(page, PHD);
     }
   });
@@ -62,7 +65,7 @@ describe('PhDs are put away, not thrown away', () => {
   });
   test('the questions do not offer one', () => {
     for (const lang of ['ar', 'en']) for (const step of ['goal', 'level']) {
-      const view = String(askView({ draft: { ...draftFrom({ card: null }), step }, lang, her: false, programmes: null, today: TODAY, ui: freshUi() }));
+      const view = String(askView({ draft: { ...pickStand(draftFrom({ card: null }), 'done'), step }, lang, her: false, programmes: null, today: TODAY, ui: freshUi() }));
       assert.doesNotMatch(view, PHD, step);
     }
   });
@@ -93,7 +96,7 @@ describe('what we checked and left out', () => {
     for (const r of checked.rows) {
       assert.ok(r.page.startsWith('https://'), r.name);
       assert.match(r.read, /^\d{4}-\d{2}-\d{2}$/);
-      assert.ok(RESULTS.includes(r.result) && FIVE.includes(r.kind), r.name);
+      assert.ok(RESULTS.includes(r.result) && NINE.includes(r.kind), r.name);
       assert.ok(r.why.ar && r.why.en, r.name);
     }
     assert.equal(new Set(checked.rows.map((r) => r.name)).size, checked.rows.length, 'each name once');

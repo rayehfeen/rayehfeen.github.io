@@ -10,7 +10,7 @@ import { friendCode, readFriend } from '../public/js/core/friend.js';
 import { whoIs, letterFor } from '../public/js/core/letters.js';
 import { readCv } from '../public/js/core/cv.js';
 import { yearMap } from '../public/js/core/yearmap.js';
-import { yearName } from '../public/js/ui/words.js';
+import { yearName, ruleLine } from '../public/js/ui/words.js';
 import { askView, freshUi } from '../public/js/ui/ask.js';
 
 const TODAY = new Date('2026-12-27T12:00:00Z');
@@ -87,6 +87,36 @@ describe('the rules', () => {
     assert.equal(state({ kind: 'degree', need: 'master' }, intern), 'unmet');
     assert.equal(state({ kind: 'level', in: ['graduate'] }, intern), 'ask');
     assert.equal(state({ kind: 'level', in: ['graduate'] }, withYear(at('medicine'), '5')), 'unmet');
+  });
+});
+
+describe('a rule that stops at a certain year', () => {
+  const upTo3 = { kind: 'year', min: 1, max: 3 };
+  const near = (rule, card, country = 'EG') => judge({ ...prog(rule), country }, card, {}, TODAY).rules[0].state;
+  test('up to third year takes a third year and turns a fourth away', () => {
+    assert.deepEqual(['1', '3', '4'].map((k) => near(upTo3, withYear(at('accounting'), k))), ['met', 'met', 'unmet']);
+    assert.equal(near(upTo3, at('accounting', { level: 'graduate' })), 'unmet');
+    assert.equal(near(upTo3, withYear(at('medicine'), 'intern1')), 'unmet');
+  });
+  test('in Egypt an engineer is in the year written on their papers', () => {
+    const second = { kind: 'year', min: 2, max: 3 };
+    assert.deepEqual(['prep', '1', '2', '3', '4'].map((k) => near(second, withYear(at('civil-eng'), k))), ['unmet', 'unmet', 'met', 'met', 'unmet']);
+    assert.equal(near(upTo3, withYear(at('civil-eng'), 'prep')), 'ask', 'nobody said whether the preparatory year is a first year');
+  });
+  test('abroad, an engineer who only fits without the preparatory year has to ask', () => {
+    assert.equal(near(upTo3, withYear(at('civil-eng'), '3'), 'DE'), 'ask');
+    assert.equal(near(upTo3, withYear(at('civil-eng'), '2'), 'DE'), 'met');
+    assert.equal(near(upTo3, withYear(at('civil-eng'), '4'), 'DE'), 'unmet');
+  });
+  test('it is said in words', () => {
+    const say = (rule, lang) => ruleLine({ rule, state: 'met' }, at('accounting'), lang).what;
+    assert.deepEqual([say(upTo3, 'ar'), say(upTo3, 'en')], ['من سنة أولى لحد تالتة', '1st to 3rd year']);
+    assert.deepEqual([say({ kind: 'year', min: 2, max: 3 }, 'ar'), say({ kind: 'year', min: 2, max: 3 }, 'en')], ['سنة تانية أو تالتة', '2nd or 3rd year']);
+  });
+  test('and the letter asks about the right end of it', () => {
+    const body = letterFor('programme', { programme: { name: { ar: 'س', en: 'X' }, apply: 'https://x.org' }, card: withYear(at('civil-eng'), '3'), rule: upTo3, lang: 'en' }).body;
+    assert.match(body, /preparatory year/);
+    assert.ok(!/first-year minimum/.test(body) && /up to third year/.test(body), body);
   });
 });
 

@@ -11,8 +11,8 @@ const NOUN = {
   en: { coding: 'coding', projects: 'real projects', research: 'research', lab: 'lab work', leadership: 'leadership', volunteering: 'volunteering', awards: 'awards', languages: 'languages', skills: 'practical tools', experience: 'work experience' },
 };
 const LINE = {
-  ar: { internship: 'التدريب', research: 'البحث العلمي', masters: 'الماجستير', fellowship: 'الزمالات', volunteer: 'التطوّع', phd: 'الدكتوراه' },
-  en: { internship: 'internships', research: 'research programmes', masters: "a master's", fellowship: 'fellowships', volunteer: 'volunteering', phd: 'a PhD' },
+  ar: { bachelor: 'منح البكالوريوس', internship: 'التدريب', research: 'البحث العلمي', exchange: 'برامج التبادل', course: 'الكورسات', contest: 'المسابقات', masters: 'الماجستير', fellowship: 'الزمالات', volunteer: 'التطوّع', phd: 'الدكتوراه' },
+  en: { bachelor: "bachelor's scholarships", internship: 'internships', research: 'research programmes', exchange: 'exchange programmes', course: 'courses', contest: 'contests', masters: "a master's", fellowship: 'fellowships', volunteer: 'volunteering', phd: 'a PhD' },
 };
 /** What to do about something the CV does not show. One small step each. */
 const FIX = {

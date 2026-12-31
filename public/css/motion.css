@@ -49,7 +49,7 @@
 .enter .bay:first-of-type .ride{animation:print .5s .15s cubic-bezier(.2,.8,.3,1) both}
 .enter .stamp,.restamp .stamp{animation:thump .45s .25s cubic-bezier(.2,.9,.3,1.2) both}.restamp .stamp{animation-delay:0s}.restamp .sheet{animation:shake .25s .2s}
 @keyframes shake{25%{translate:-2px 1px}75%{translate:2px -1px}}
-.yard-bus:hover .busfront,.stub3:hover .s-name,.backbus:hover svg{animation:engine .16s linear infinite alternate}@keyframes engine{from{translate:0 0}to{translate:.6px 1.2px}}
-.btn:active,.act:active,.pick:active,.chip:active,.stub3:active,.square:active{translate:0 2px}
-@media (prefers-reduced-motion:reduce){[data-feast] .topbar{position:relative}*,*::before,*::after{animation:none!important}.btn:active,.act:active,.pick:active,.chip:active,.stub3:active,.square:active{translate:none}}
+.yard-bus:hover .busfront,.backbus:hover svg{animation:engine .16s linear infinite alternate}@keyframes engine{from{translate:0 0}to{translate:.6px 1.2px}}
+.btn:active,.act:active,.pick:active,.chip:active,.s-lines button:active,.square:active{translate:0 2px}
+@media (prefers-reduced-motion:reduce){[data-feast] .topbar{position:relative}*,*::before,*::after{animation:none!important}.btn:active,.act:active,.pick:active,.chip:active,.s-lines button:active,.square:active{translate:none}}
 @media print{.snowsky,.snowlie,.santa,.gift{display:none!important}[data-feast] .topbar::after{content:none}}

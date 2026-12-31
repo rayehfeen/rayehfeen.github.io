@@ -98,7 +98,7 @@ describe('five made-up students get the answers the official pages give', () => 
     const s = student({ major: 'law', year: 2, gpa: { value: 82, scale: 100 } });
     assert.equal(answer('cern-summer', s).verdict, 'no');
     assert.equal(answer('kaust-vsrp', s).verdict, 'no');
-    assert.equal(answer('unicef-internship', s, { confirmed: { vacancy: true } }).verdict, 'on');
+    assert.equal(answer('unicef-internship', s, { confirmed: { vacancy: true, 'their-papers': true } }).verdict, 'on');
   });
 });
 

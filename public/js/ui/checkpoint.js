@@ -51,12 +51,12 @@ function mainAction(c) {
   }
   if (r.verdict === 'papers') return html`<a class="btn" href="#/ask/${p.id}/${r.missing[0].key}" data-key="main">${c.w.fixPaper(paperName(r.missing[0], c.lang))}</a>`;
   if (r.notOpenYet) return html`<button class="btn go" disabled>${p.window ? p.window[c.lang] : c.w.opensOn(shortDate(r.opens, c.lang))}</button>`;
-  if (r.unsure) return html`<p class="invite">${c.t.check.unsure}</p><a class="btn" href="${p.apply}" target="_blank" rel="noopener" data-key="main">${c.t.check.checkOpen}</a>`;
+  if (r.unsure) return html`<p class="invite">${p.round ? c.t.check.undated : c.t.check.unsure}</p><a class="btn" href="${p.apply}" target="_blank" rel="noopener" data-key="main">${p.round ? c.t.check.askDate : c.t.check.checkOpen}</a>`;
   return html`<a class="btn go" href="${p.apply}" target="_blank" rel="noopener" data-do="applying" data-key="main">${c.w.apply}</a>`;
 }
 
 /** The closing day in full. A page that gives no hour never gets one from us. */
-function closing(c, r) {
+export function closing(c, r) {
   const p = r.programme;
   if (r.gone) return { line: `${c.w.gone}: ${p.deadline ? shortDate(p.deadline, c.lang) : p.window[c.lang]}` };
   if (p.window && (r.notOpenYet || !p.deadline)) return { line: p.window[c.lang] };
@@ -87,7 +87,7 @@ export function checkpoint(c) {
     <div class="barrier" id="gate">${scene(p.scene)}<span class="arm"></span><span class="post"></span></div></div></header>
   <div class="wide split"><div class="sheet"><div class="pink"><h2>${c.w.check}</h2>
       <h3>${c.w.rules}${track && html`: ${track.name[c.lang]}`}</h3>${(r.verdict ? r.rules : plain.rules).map((x) => ruleRow(c, x))}
-      <h3>${c.w.papers}</h3>${r.verdict ? (r.papers.length ? r.papers.map((x) => paperRow(c, x)) : html`<p>${c.w.noPapers}</p>`) : plain.papers.map((x) => html`<div class="line"><div class="flat"><span>${paperName(x, c.lang)}</span></div></div>`)}
+      <h3>${c.w.papers}</h3>${r.verdict ? (r.papers.length ? r.papers.map((x) => paperRow(c, x)) : html`<p>${p.paperless ? c.w.noPapers : c.w.unlisted}</p>`) : plain.papers.map((x) => html`<div class="line"><div class="flat"><span>${paperName(x, c.lang)}</span></div></div>`)}
       ${stamp && html`<div class="stampbox" role="status"><div class="stamp">${stamp}</div>${joke && html`<p class="quip">${joke}</p>`}</div>`}</div></div>
     <aside class="side">
       <section class="panelbox now">${r.clash && r.verdict !== 'no' && html`<p class="warn">${c.w.clash}</p>`}${mainAction(c)}

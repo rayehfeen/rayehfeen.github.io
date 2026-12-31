@@ -2,13 +2,13 @@
 import { html } from './dom.js';
 import { title, text, cityOf, icon, say } from './bits.js';
 import { MAJORS } from '../core/majors.js';
-import { levelName, reason, yearName } from './words.js';
+import { className, levelName, reason, yearName } from './words.js';
 import { friendCode, readFriend, both } from '../core/friend.js';
 import { busFront } from './art.js';
 import { scene } from './scenes.js';
 
 const FIRST = 8;
-const who = (c, f) => `${f.year ? yearName(f.year, c.lang, f) : levelName(f.level, c.lang)}${c.lang === 'ar' ? '، ' : ', '}${MAJORS.get(f.major)[c.lang]}`;
+const who = (c, f) => (f.level === 'school' ? className(f.finish, c.t.ask.level.classes, c.today) ?? levelName(f.level, c.lang) : `${f.year ? yearName(f.year, c.lang, f) : levelName(f.level, c.lang)}${c.lang === 'ar' ? '، ' : ', '}${MAJORS.get(f.major)[c.lang]}`);
 const row = (c, { mine: r, theirs }) => html`<li class="small"><a href="#/check/${r.programme.id}" data-key="b-${r.programme.id}">${scene(r.programme.scene)}<span><b>${cityOf(c, r)}</b><span class="k">${c.t.kinds[r.programme.kind]}${c.lang === 'ar' ? '، ' : ', '}${text(c, r.programme.what)}</span><span class="why">${c.t.friend.you}: ${say(c, reason(r, c.card, c.lang, c.her))}</span>${theirs.verdict === 'ask' && html`<span class="why ask">${c.t.friend.they}</span>`}</span></a></li>`;
 
 const send = (c, first) => (friendCode(c.card) ? html`<button class="btn ${first ? '' : 'sign'}" data-do="friend-send" data-key="friend-send">${icon('share', 20)}${c.t.friend.send}</button>` : html`<a class="btn" href="#/card/major" data-key="friend-card">${c.w.finishCard}</a>`);

@@ -63,3 +63,14 @@ describe('before the code runs', () => {
   test('there is a bus on the screen from the start', () => assert.match(read('app/index.html'), /<div id="app">.*<main class="opening">/s));
   test('every question stop has a name, also where its word is hidden', () => assert.match(read('js/ui/ask.js'), /data-key="stop-\$\{s\}" aria-label=/));
 });
+
+test('a style that stands alone is never also the name of a variant on the same page', () => {
+  const pages = { app: ['base', 'app', 'start', 'motion'], front: ['base', 'site', 'start', 'motion'] };
+  const clashes = [];
+  for (const [page, files] of Object.entries(pages)) {
+    const css = files.map((f) => read(`css/${f}.css`)).join('\n');
+    const alone = new Set([...css.matchAll(/(?:^|[},])\s*\.([a-z][\w-]*)(?=\s*[{,:])/gm)].map((m) => m[1]));
+    for (const [, base, variant] of css.matchAll(/\.(tile|ride|door|btn)\.([a-z][\w-]*)/g)) if (variant !== base && alone.has(variant)) clashes.push(`${page}: .${variant} and .${base}.${variant}`);
+  }
+  assert.deepEqual([...new Set(clashes)], []);
+});

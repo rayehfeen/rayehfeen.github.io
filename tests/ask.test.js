@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { STEPS, REQUIRED, isAnswered, canPass, nextStep, prevStep, finish, draftFrom, fillFromCv, needsAsking, stillPossible, signs, cleanDraft, resume, pickNationality } from '../public/js/core/ask.js';
 import { KINDS, EMPTY_FILTERS } from '../public/js/core/browse.js';
+import { judge } from '../public/js/core/check.js';
 
 const { programmes } = JSON.parse(fs.readFileSync(new URL('../public/data/programmes.json', import.meta.url), 'utf8'));
 const TODAY = new Date('2026-12-25T09:00:00+02:00');
 const empty = () => draftFrom({ card: null, filters: null });
 
-describe('the eight questions', () => {
-  test('eight, starting with what for', () => assert.deepEqual(STEPS, ['goal', 'major', 'level', 'home', 'grade', 'languages', 'place', 'money']));
+describe('the questions', () => {
+  test('eight, starting with where and what for', () => assert.deepEqual(STEPS, ['goal', 'major', 'level', 'home', 'grade', 'languages', 'place', 'money']));
   test('the first three cannot be passed empty, the rest can', () => {
     for (const s of STEPS) assert.equal(canPass(s, empty()), !REQUIRED.includes(s), s);
     assert.deepEqual(REQUIRED, ['goal', 'level', 'major']);
@@ -88,8 +89,8 @@ describe('nothing is suggested before asking', () => {
   test('the live count follows every answer, places and money too', () => {
     const count = (d) => stillPossible(programmes, d, TODAY).length;
     const all = { ...empty(), goals: [...KINDS], card: { level: 'graduate', major: 'cs' } };
-    assert.equal(count(empty()), programmes.length);
-    assert.ok(count({ ...all, goals: ['phd'] }) < count(all));
+    assert.equal(count(empty()), programmes.filter((p) => KINDS.includes(p.kind) && !judge(p, null, {}, TODAY).gone).length, 'before the first answer only the closed ones are out');
+    assert.ok(count({ ...all, goals: ['fellowship'] }) < count(all));
     assert.ok(count({ ...all, regions: ['asia'] }) < count(all));
     assert.ok(count({ ...all, money: 'full' }) < count(all));
   });
@@ -101,7 +102,9 @@ describe('questions left half way', () => {
   const left = (state) => JSON.parse(JSON.stringify({ ...draftFrom(state), step: 'grade' }));
   test('they go on where they stopped while nothing else changed', () => {
     assert.equal(resume({ ...saved, draft: left(saved) }).step, 'grade');
-    assert.equal(resume({ card: null, filters: null, draft: { goals: ['phd'], card: {}, step: 'level' } }).step, 'level');
+    assert.equal(resume({ card: null, filters: null, draft: { goals: ['masters'], card: { level: 'graduate' }, step: 'level' } }).step, 'level');
+    assert.equal(resume({ card: null, filters: null, draft: { goals: ['masters'], card: {}, step: 'level' } }).step, 'goal', 'an old visit that never said a stage starts from the first question');
+    assert.equal(resume({ card: null, filters: null, draft: { goals: ['course'], card: { level: 'school' }, step: 'major' } }).step, 'goal', 'and a pupil is never left at a question pupils do not get');
   });
   test('they never bring back an older card', () => {
     const later = { ...saved, card: { ...card, gpa: { value: 3.7, scale: 4 }, papers: { cv: true, transcript: true, letters: 0 } }, draft: left(saved) };

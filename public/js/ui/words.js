@@ -4,7 +4,7 @@ import { countryName } from '../core/countries.js';
 import { toHer } from '../core/her.js';
 import { safeDay } from '../core/plan.js';
 import { writeDate, writeNumber } from '../core/format.js';
-import { yearsOf, isIntern } from '../core/years.js';
+import { yearsOf, isIntern, schoolYears } from '../core/years.js';
 
 export const num = (n, lang) => writeNumber(n, lang, { maximumFractionDigits: 2, useGrouping: n >= 10000 });
 const dayMonth = (d, lang, options) => writeDate(d, lang, { day: 'numeric', month: 'long', ...options });
@@ -45,7 +45,7 @@ export const LANGS = { ar: ['عربي', 'Arabic'], en: ['إنجليزي', 'Engli
 export const langName = (k, lang) => LANGS[k][lang === 'ar' ? 0 : 1];
 const either = (list, lang) => (lang === 'ar' || list.length < 3 ? list.join(lang === 'ar' ? ' أو ' : ' or ') : `${list.slice(0, -1).join(', ')} or ${list.at(-1)}`);
 
-export const LEVELS = { bachelor: ['بكالوريوس', 'Bachelor'], graduate: ['خريج', 'Graduate'], master: ['في الماجستير', 'Doing a master\'s'], mastered: ['بعد الماجستير', 'Finished a master\'s'], phd: ['دكتوراه', 'PhD'] };
+export const LEVELS = { school: ['ثانوي', 'High school'], bachelor: ['بكالوريوس', 'Bachelor'], graduate: ['خريج', 'Graduate'], master: ['في الماجستير', 'Doing a master\'s'], mastered: ['بعد الماجستير', 'Finished a master\'s'], phd: ['دكتوراه', 'PhD'] };
 const STUDYING = { bachelor: "bachelor's", master: "master's", phd: 'PhD' };
 export const levelName = (k, lang) => LEVELS[k][lang === 'ar' ? 0 : 1];
 
@@ -56,12 +56,16 @@ export function tagOf(verdict, lang, her) {
 }
 
 const PAPERS = {
-  cv: ['CV', 'CV'], transcript: ['بيان الدرجات', 'Transcript'], enrolment: ['إثبات القيد', 'Proof of enrolment'], passport: ['جواز السفر', 'Passport'],
+  entry: ['المشروع نفسه', 'The project itself'],
+  essays: ['أسئلة مقالية', 'Essay questions'], sat: ['امتحان SAT أو ACT', 'SAT or ACT'], 'school-report': ['تقرير من مدرستك', 'School report'], 'graded-paper': ['موضوع كتبته واتصحّح', 'A graded school paper'],
+  'school-cert': ['شهادة الثانوية', 'School-leaving certificate'], birth: ['شهادة الميلاد', 'Birth certificate'], courses: ['قايمة المواد اللي درستها', 'List of your courses'], referee: ['بيانات حد يزكّيك', 'Contact details for one referee'],
+  'english-test': ['امتحان إنجليزي', 'English test'], income: ['إثبات دخل الأسرة', 'Proof of family income'],
+  cv: ['CV', 'CV'], transcript: ['بيان الدرجات', 'Transcript'], enrolment: ['إثبات القيد', 'Proof of enrolment'], passport: ['جواز السفر', 'Passport'], 'id-card': ['صورة البطاقة', 'A copy of your ID card'],
   english: ['شهادة إنجليزي', 'English certificate'], 'english-proof': ['إثبات إنجليزي', 'Proof of English'], statement: ['خطاب شخصي', 'Personal statement'], motivation: ['خطاب الدافع', 'Motivation letter'],
   project: ['وصف مشروع التدريب', 'Internship project plan'], funding: ['طلب الدعم المادي', 'Funding request letter'], form: ['استمارة البرنامج', 'Application form'],
   referees: ['بيانات اتنين يزكّوك', 'Contact details for two referees'], 'enrolment-next': ['إثبات القيد للسنة الجاية', "Proof of next year's enrolment"],
   referees3: ['بيانات ٣ يزكّوك', 'Contact details for three referees'], diploma: ['شهادة التخرج', 'Degree certificate'], photo: ['صورة شخصية', 'Photo'], 'work-proof': ['إثبات خبرة الشغل', 'Proof of work experience'],
-  italian: ['إيطالي، أو تعهد تتعلمه', 'Italian certificate, or a pledge to learn it'], video: ['فيديو ٥٩ ثانية', '59-second video'], admission: ['جواب قبول الماجستير', 'Admission letter'], essay: ['مقال القيادة', 'Leadership essay'],
+  italian: ['إيطالي، أو تعهد تتعلمه', 'Italian certificate, or a pledge to learn it'], video: ['فيديو قصير', 'A short video'], admission: ['جواب قبول الماجستير', 'Admission letter'], essay: ['مقال القيادة', 'Leadership essay'],
   proposal: ['فكرة البحث', 'Research proposal'], sample: ['نموذج من كتابتك البحثية', 'Research writing sample'], gre: ['امتحان GRE', 'GRE test'],
 };
 export function paperName(p, lang) {
@@ -71,13 +75,26 @@ export function paperName(p, lang) {
 }
 
 /** Who gives each paper, and how to get it. */
-export function paperHelp(p, lang, her) {
+export function paperHelp(p, lang, her, pupil = false) {
   const H = {
+    entry: ['إنت وفريقك', 'You and your team', ['اقرا إزاي بيدّوا الدرجات قبل ما تبدأ.', 'جرّب فكرتك على ناس حقيقية، واكتب قالوا إيه.', 'سلّمه قبل آخر يوم. الموقع بيزحم.'], ['Read how they score it before you start.', 'Try your idea on real people and write down what they said.', 'Send it before the last day, when the site gets busy.']],
+    video: ['إنت بتصوّره', 'You film it', ['موبايلك كفاية، بس الصوت لازم يبقى واضح.', 'التزم بالمدة اللي كاتبينها، ثانية زيادة ممكن تطلّعك برّه.', 'ماتستخدمش أغاني أو لقطات مش بتاعتك.'], ['Your phone is fine, but the sound has to be clear.', 'Keep to their time limit. One second over can disqualify you.', "Don't use music or clips you don't own."]],
+    essays: ['إنت بتكتبها', 'You write them', ['اكتب إجاباتك في ملف عندك الأول، وبعدين انقلها للاستمارة.', 'حكاية حصلتلك بجد أحسن من كلام كبير.', 'خلّي حد يقراها قبل ما تبعتها.'], ['Write your answers in your own file first, then paste them into the form.', 'Tell a true story about yourself instead of using big words.', 'Have someone read them before you send them.']],
+    sat: ['مركز امتحانات معتمد', 'An approved test centre', ['اختار واحد من الاتنين، مش محتاج الاتنين.', 'شوف أقرب ميعاد ومركز على موقع الامتحان نفسه.', 'النتيجة بتاخد وقت، فاحجز بدري.'], ["Pick one. You don't need both.", "Find the nearest date and centre on the test's own website.", 'Results take a while, so book early.']],
+    'school-report': ['مدرستك', 'Your school', ['المدرسة هي اللي بتملاه وتبعته، مش إنت.', 'مافيش مرشد أكاديمي عندكم؟ المدير أو مدرس يملاه.', 'ابعت لهم اللينك بدري، ممكن تكون أول مرة يملوه.'], ['Your school fills it in and sends it, not you.', 'No school counselor? Your principal or a teacher can do it.', 'Send them the link early. It might be their first time.']],
+    'graded-paper': ['من شغلك في المدرسة', 'From your schoolwork', ['موضوع عليه درجة المدرس وملاحظاته.', 'صوّر كل الصفحات بوضوح.'], ["A piece of writing with your teacher's grade and comments on it.", 'Scan every page clearly.']],
+    'school-cert': ['مدرستك، أو الإدارة التعليمية', 'Your school or the education office', ['لسه في تالتة؟ بتقدّمها بعد ما النتيجة تطلع.', 'شوف صفحتهم عايزة أنهي ختم، ومحتاجة ترجمة ولا لأ.'], ['Still in your final year? You hand it in once your results are out.', 'Check which stamps they want and whether you need a translation.']],
+    birth: ['السجل المدني', 'The civil registry', ['اطلب نسخة كمبيوتر جديدة.'], ['Ask for a new computer-printed copy.']],
+    courses: ['إنت بتكتبها', 'You write it', ['كل سنة والمواد اللي أخدتها فيها، بالإنجليزي.'], ['List the courses you took each year, in English.']],
+    referee: ['دكتور أو حد أشرف عليك', 'A professor or someone who supervised you', ['استأذنه قبل ما تكتب بياناته.', 'محتاج اسمه ووظيفته وإيميل الشغل.'], ["Ask if they're happy to be contacted before you share their details.", "You'll need their name, job title and work email."]],
+    income: ['أهلك', 'Your family', ['اطلب مفردات مرتب من شغل والدك أو والدتك. ولو شغلهم حر، ورق الضرايب.', 'لو الورق بالعربي، شوف صفحتهم عايزة ترجمة ولا لأ.', 'ابدأ بدري، عشان بيتجمّع من أكتر من مكان.'], ["Get a salary statement from your parents' work, or tax papers if they work for themselves.", "If the papers are in Arabic, check whether you'll need a translation.", 'Start early, because they come from more than one place.']],
+    'english-test': ['البرنامج نفسه', 'The programme itself', ['الامتحان أونلاين وعندهم، فمش محتاج مركز امتحانات.', 'جرّب النت والسماعة قبل ما تبدأ.'], ["It's online and they run it, so you don't need a test centre.", 'Check your internet and headphones before you start.']],
     cv: ['إنت بتكتبه', 'You write it', ['صفحة أو صفحتين، من غير صورة ومن غير رقم بطاقة.', 'ابدأ بدراستك ودرجاتك، وبعدها أي بحث أو مشروع.', 'اكتب نتيجة شغلك بالأرقام لو عندك.'], ['Keep it to one or two pages, with no photo or ID number.', 'Start with your degree and grades, then research and projects.', 'Use numbers to show results wherever you can.']],
     transcript: ['شؤون الطلبة في كليتك', 'Student affairs at your faculty', ['اطلبه بالإنجليزي ومختوم.', 'اسأل بياخد كام يوم قبل ما تعتمد على ميعاد.', 'لو نظام الدرجات مش مكتوب عليه، اطلب ورقة تشرحه.'], ['Ask for a stamped copy in English.', 'Find out how many days it takes so you can plan around it.', "If it doesn't show the grading scale, ask for a page that explains it."]],
     enrolment: ['شؤون الطلبة في كليتك', 'Student affairs at your faculty', ['اطلب شهادة قيد بالإنجليزي للسنة دي.', 'الكارنيه مش كفاية.'], ["Ask for this year's proof of enrolment, in English.", "A student ID card won't be enough."]],
     'enrolment-next': ['شؤون الطلبة في كليتك', 'Student affairs at your faculty', ['لو لسه ما طلعتش، ارفع ورقة قصيرة تشرح إن القيد بيتجدد في سبتمبر.'], ["If it's not ready yet, upload a short note saying enrolment renews in September."]],
     passport: ['مصلحة الجوازات في بلدك', 'The passport office in your country', ['اتأكد إنه ساري ٦ شهور على الأقل بعد البرنامج.', 'لو هتجدده ابدأ دلوقتي، ده أطول ورقة.'], ["Make sure it's valid for at least 6 months after the programme ends.", 'Need to renew it? Start now, because this takes the longest.']],
+    'id-card': ['معاك', 'You have it', ['صوّر الوشين وهي سارية.', 'أقل من ١٦؟ غالبًا هياخدوا شهادة الميلاد بدالها.'], ['Photograph both sides, and check it hasn\'t expired.', 'Under 16? They\'ll usually take your birth certificate instead.']],
     english: ['مركز امتحانات معتمد', 'An approved test centre', ['شوف البرنامج بيقبل أنهي امتحان قبل ما تحجز.', 'النتيجة بتاخد وقت، فاحجز بدري.'], ['Check which tests the programme accepts before you book one.', 'Results take a while, so book early.']],
     'english-proof': ['امتحان، أو جامعتك', 'A test, or your university', ['لو مامعكش امتحان: اطلب جواب من جامعتك إن دراستك بالإنجليزي.', 'أو ارفع بحث كتبته بالإنجليزي في الكلية.'], ['No test score? Ask your university for a letter saying you study in English.', "Or upload something you've written in English for a class."]],
     letter: ['دكتور درّسلك وفاكر شغلك', 'A professor who taught you and knows your work', ['اطلبه قبل الميعاد بأسبوعين على الأقل.', 'ابعت معاه الـCV، ولينك البرنامج، وتلات حاجات عملتها معاه.', 'فكّره بلطف قبل الميعاد بأربع أيام.'], ['Ask at least two weeks before the deadline.', 'Send them your CV, the programme link and three things you did in their class.', 'Send a friendly reminder four days before the deadline.']],
@@ -85,12 +102,11 @@ export function paperHelp(p, lang, her) {
     statement: ['إنت بتكتبه', 'You write it', ['ابدأ بسؤال أو مشكلة عايز تشتغل عليها.', 'بعدها حاجة واحدة عملتها تثبت إنك جد.', 'اختم بليه المكان ده بالذات.'], ['Open with a question or problem you care about.', "Then share one thing you've done that proves it.", 'Finish with why you want this place and not another.']],
     project: ['إنت، بعد ما تكلّم رئيس المعمل', 'You, after contacting the lab head', ['اختار معمل واحد واقرا آخر بحثين ليه.', 'اكتب هدف واحد ينفع يخلص في شهرين.', 'قول أنهي طرق اشتغلت بيها قبل كده.'], ['Pick one lab and read its two most recent papers.', 'Set one goal you can reach in two months.', "Mention the methods you've already used."]],
     funding: ['إنت بتكتبه', 'You write it', ['قول إنك مامعكش مرتب ولا تمويل تاني.', 'قدّمه مع الورق، مابيتقبلش بعدين.'], ["Explain that you don't have a salary or other funding.", "Send it with your application, because they won't take it later."]],
-    form: ['من صفحة البرنامج', "On the programme's page", ['نزّلها دلوقتي وشوف أسئلتها قبل ما تبدأ.', 'احفظ نسخة قبل ما ترفعها.'], ['Download it now and read every question before you start.', 'Save a copy before you upload it.']],
+    form: ['من صفحة البرنامج', "On the programme's page", ['افتحها دلوقتي وشوف أسئلتها قبل ما تبدأ.', 'احفظ نسخة من إجاباتك قبل ما تبعتها.'], ['Open it now and read every question before you start.', 'Keep a copy of your answers before you send it.']],
     diploma: ['شؤون الخريجين في كليتك', 'Graduate affairs at your faculty', ['اطلبها بالإنجليزي ومختومة.', 'لسه ما اتخرجتش؟ اطلب شهادة إنك في آخر سنة وميعاد تخرجك.'], ['Ask for a stamped copy in English.', "Haven't graduated yet? Ask for a letter with your expected graduation date."]],
     photo: ['أي استوديو، أو موبايلك', 'Any photo shop, or your phone', ['خلفية بيضا، ووشك باين، ومتاخدة قريب.', 'شوف المقاس اللي الصفحة طالباه قبل ما ترفعها.'], ['Use a recent photo with a white background and your face clearly visible.', 'Check what size they want before you upload it.']],
     'work-proof': ['مكان شغلك', 'Your workplace', ['نزّل النموذج من صفحتهم، ورقة لكل مكان اشتغلت فيه.', 'لازم إمضا وختم، فابدأ بدري.', 'اكتب عدد الساعات مش السنين بس.'], ["Download their template and fill one in for each place you've worked.", "It has to be signed and stamped, so start early.", 'Include your hours, not just the years.']],
     italian: ['إنت، أو مركز لغة', 'You, or a language centre', ['مامعكش شهادة؟ التعهد إنك هتدرس إيطالي كفاية.'], ['No certificate? A signed pledge to study Italian is enough.']],
-    video: ['إنت بتصوّره', 'You film it', ['أقل من دقيقة، وإضاءة كويسة وصوت واضح.', 'قول إنت مين، وليه الماجستير ده، وهتعمل بيه إيه.'], ['Keep it under a minute, with good light and clear sound.', "Say who you are, why you chose this course and what you'll do with it."]],
     admission: ['مكتب القبول في الجامعة نفسها', 'The admissions office of that university', ['قدّم على الماجستير الأول، القبول بياخد أسابيع.', 'أول ما الجواب يوصل ارفعه في استمارة المنحة.'], ['Apply for the course first, because admission takes weeks.', 'Upload the letter to your scholarship application as soon as you get it.']],
     essay: ['إنت بتكتبه', 'You write it', ['موقف واحد حقيقي قدت فيه ناس، مش خمسة.', 'قول المشكلة، وإنت عملت إيه، والنتيجة.'], ['Pick one real time you led people, not five.', 'Explain the problem, what you did and what changed.']],
     proposal: ['إنت، ومعاك دكتور يراجعها', 'You write it, and a professor checks it', ['سؤال واحد واضح، وليه مهم، وهتجاوبه إزاي.', 'اكتب أهم ٥ أبحاث اتعملت قبلك في الموضوع.'], ['One clear question, why it matters and how you will answer it.', 'List the five most important papers already written on the topic.']],
@@ -99,9 +115,34 @@ export function paperHelp(p, lang, her) {
   };
   H.motivation = H.statement;
   H.referees3 = H.referees;
-  const [whoAr, whoEn, ar, en] = H[p.id];
+  const S = {
+    cv: ['إنت بتكتبه', 'You write it', ['صفحة واحدة كفاية: مدرستك، ودرجاتك، وأي نشاط أو مسابقة.', 'اكتب الحاجة اللي عملتها بإيدك، مش أسماء الكورسات بس.'], ['One page is enough: your school, your grades, and any activities or contests.', "Write about things you've done yourself, not only courses you took."]],
+    transcript: ['شؤون الطلبة في مدرستك', 'Your school office', ['شوف صفحتهم عايزة درجات كام سنة، واطلبها كلها مرة واحدة.', 'لو بالعربي، ترجمها عند مترجم معتمد.', 'اسأل بياخد كام يوم قبل ما تعتمد على ميعاد.'], ['Check how many years of grades they want and ask for them all at once.', "If they're in Arabic, get a certified translation.", 'Find out how many days it takes so you can plan around it.']],
+    enrolment: ['شؤون الطلبة في مدرستك', 'Your school office', ['اطلب إثبات قيد للسنة دي.', 'الكارنيه مش كفاية.'], ["Ask for this year's proof of enrolment.", "A student ID card won't be enough."]],
+    letter: ['مدرس درّسلك وفاكر شغلك', 'A teacher who taught you and knows your work', ['اطلبه قبل الميعاد بأسبوعين على الأقل.', 'ابعت معاه لينك البرنامج، وتلات حاجات عملتها في الفصل.', 'لو مش هيكتبه بالإنجليزي، اسأل البرنامج بيقبل ترجمة ولا لأ.'], ['Ask at least two weeks before the deadline.', 'Send them the programme link and three things you did in their class.', "If they won't write it in English, ask the programme if a translation is fine."]],
+    referees: ['مدرس أو حد أشرف عليك', 'A teacher or someone who supervised you', ['استأذنهم قبل ما تكتب بياناتهم.', 'محتاج الاسم والوظيفة والإيميل.'], ["Ask if they're happy to be contacted before you share their details.", "You'll need their name, job title and email."]],
+    diploma: ['مدرستك، أو الإدارة التعليمية', 'Your school or the education office', ['لسه ما خلصتش؟ شوف صفحتهم بتقبل درجات آخر سنة لحد ما النتيجة تطلع ولا لأ.', 'لو بالعربي، ترجمها عند مترجم معتمد.'], ["Haven't finished yet? Check if they'll take last year's grades until your results come out.", "If it's in Arabic, get a certified translation."]],
+  };
+  S.referees3 = S.referees;
+  const [whoAr, whoEn, ar, en] = (pupil && S[p.id]) || H[p.id];
   const say = her ? toHer : (x) => x;
   return lang === 'ar' ? { who: say(whoAr), steps: ar.map(say) } : { who: whoEn, steps: en };
+}
+
+/** The classes a programme takes, by the year they finish school. */
+function finishes({ min, max }, lang) {
+  const y = (v) => num(v, lang);
+  if (lang === 'ar') return min && max ? (min === max ? `تخلص ثانوي سنة ${y(min)}` : max === min + 1 ? `تخلص ثانوي سنة ${y(min)} أو ${y(max)}` : `تخلص ثانوي بين ${y(min)} و${y(max)}`) : min ? `تخلص ثانوي سنة ${y(min)} أو بعدها` : `تخلص ثانوي لحد ${y(max)}`;
+  return min && max ? (min === max ? `Finishing school in ${min}` : max === min + 1 ? `Finishing school in ${min} or ${max}` : `Finishing school between ${min} and ${max}`) : min ? `Finishing school in ${min} or later` : `Finishing school by ${max}`;
+}
+/** "Grade 12" for the class someone finishes school with. */
+export const className = (finish, names, today) => (finish ? names[finish - schoolYears(today)[0]] : undefined);
+
+/** "2nd or 3rd year", "1st to 3rd year". */
+function yearSpan({ min, max }, lang) {
+  const [from, to] = [min, max].map((y) => yearShort(String(y), lang));
+  if (lang === 'ar') return max - min === 1 ? `سنة ${from} أو ${to}` : `من سنة ${from} لحد ${to}`;
+  return `${from} ${max - min === 1 ? 'or' : 'to'} ${to} year`;
 }
 
 /** One rule as a line on the sheet: what they ask, and where the student stands. */
@@ -111,13 +152,14 @@ export function ruleLine(r, card, lang, her) {
   const levels = () => {
     if (ar) return either([...rule.in.map((l) => levelName(l, lang)), ...(rule.graduateMonths ? ['خريج جديد'] : [])], lang);
     const at = rule.in.filter((l) => STUDYING[l]).map((l) => STUDYING[l]);
-    const line = either([at.length && `${either(at, lang)} students`, rule.in.includes('graduate') && 'graduates', rule.in.includes('mastered') && "people with a master's", rule.graduateMonths && 'recent graduates'].filter(Boolean), lang);
+    const line = either([rule.in.includes('school') && 'high school students', at.length && `${either(at, lang)} students`, rule.in.includes('graduate') && 'graduates', rule.in.includes('mastered') && "people with a master's", rule.graduateMonths && 'recent graduates'].filter(Boolean), lang);
     return line[0].toUpperCase() + line.slice(1);
   };
   const by = rule.by ? (ar ? ` قبل ${shortDate(rule.by, lang)}` : ` by ${shortDate(rule.by, lang)}`) : '';
   const what = {
-    level: () => levels(),
-    year: () => (ar ? `${yearName(rule.min, lang)} أو أكبر` : `${yearName(rule.min, lang)} or later`),
+    level: () => rule.text?.[lang] ?? levels(),
+    finish: () => rule.text?.[lang] ?? finishes(rule, lang),
+    year: () => (rule.max ? yearSpan(rule, lang) : ar ? `${yearName(rule.min, lang)} أو أكبر` : `${yearName(rule.min, lang)} or later`),
     yearsDone: () => (ar ? `${manyYears(rule.min, lang)} دراسة خلصوا` : `${manyYears(rule.min, lang)} of study completed`),
     major: () => (rule.text ? rule.text[lang] : ar ? 'التخصص' : 'Major'),
     gpa: () => (ar ? `معدل ${num(rule.min, lang)} من ${num(rule.scale, lang)}` : `GPA of ${rule.min} out of ${rule.scale} or higher`),
@@ -130,7 +172,7 @@ export function ruleLine(r, card, lang, her) {
   const yours = {
     gpa: () => card.gpa && (card.gpa.scale === 100 ? `${num(card.gpa.value, lang)}${ar ? '٪' : '%'}` : num(card.gpa.value, lang)),
     major: () => MAJORS.get(card.major)?.[lang],
-    level: () => card.level && levelName(card.level, lang), year: () => card.year && yearName(card.year, lang, card), yearsDone: () => null, age: () => card.age && num(card.age, lang), country: () => card[rule.of === 'study' ? 'study' : 'nationality'] && countryName(card[rule.of === 'study' ? 'study' : 'nationality'], lang),
+    level: () => card.level && levelName(card.level, lang), finish: () => card.finish && (ar ? `دفعة ${num(card.finish, lang)}` : card.finish), year: () => card.year && yearName(card.year, lang, card), yearsDone: () => null, age: () => card.age && num(card.age, lang), country: () => card[rule.of === 'study' ? 'study' : 'nationality'] && countryName(card[rule.of === 'study' ? 'study' : 'nationality'], lang),
     degree: () => (r.back ? null : card.level && levelName(card.level, lang)), work: () => card.workYears != null && (card.workYears ? manyYears(card.workYears, lang) : ar ? 'من غير خبرة' : 'none'),
   }[rule.kind]?.();
   const good = ar ? 'تمام' : 'Yes';
@@ -173,6 +215,7 @@ export function reason(res, card, lang, her) {
   return ar ? `لازم ${line.what}` : `Needs: ${line.what}`;
 }
 const FIELD = {
+  finish: ['هتخلص ثانوي سنة كام', 'the year you finish school'],
   major: ['تخصصك', 'your major'], gpa: ['المعدل', 'your GPA'], level: ['مرحلتك', 'your study level'], year: ['سنتك', 'your year'], yearsDone: ['سنتك', 'your year'],
   degree: ['سنة تخرجك', 'your graduation year'], confirm: ['سنة تخرجك', 'your graduation year'], work: ['خبرة الشغل', 'your work experience'],
   age: ['سنك', 'your age'], language: ['لغاتك', 'your languages'], country: ['بلدك', 'your country'],
@@ -187,8 +230,8 @@ export function words(lang, her) {
     noCard: g('املا الكارنيه، ونقولك تركب إيه.', 'املي الكارنيه، ونقولك تركبي إيه.'), noCardBtn: g('املا الكارنيه', 'املي الكارنيه'),
     ready: (n) => (n === 1 ? 'فرصة واحدة جاهزة' : n === 2 ? 'فرصتين جاهزين' : `${num(n, 'ar')} ${n <= 10 ? 'فرص' : 'فرصة'} جاهزة`), needPapers: (n) => (n === 1 ? 'واحدة ناقصها ورق' : n === 2 ? 'اتنين ناقصهم ورق' : `${num(n, 'ar')} ناقصهم ورق`),
     toAsk: (n) => (n === 1 ? 'واحدة محتاجة سؤال' : n === 2 ? 'اتنين محتاجين سؤال' : `${num(n, 'ar')} محتاجين سؤال`), noneNow: 'مفيش حاجة على خطّك دلوقتي. بص على الأسباب تحت.',
-    more: 'الماجستير والدكتوراه والتطوع بيفتحوا لما يبقى فيه ١٠ فرص متراجعة من كل نوع.', gone: 'طلعت خلاص',
-    rules: 'الشروط', papers: 'ورقك', have: 'معايا', missing: 'ناقص', later: 'بعد القبول', optional: 'اختياري', noPapers: 'صفحتهم مش طالبة ورق دلوقتي.',
+    gone: 'طلعت خلاص',
+    rules: 'الشروط', papers: 'ورقك', have: 'معايا', missing: 'ناقص', later: 'بعد القبول', optional: 'اختياري', noPapers: 'صفحتهم مش طالبة ورق دلوقتي.', unlisted: 'صفحتهم مش كاتبة الورق المطلوب. شوفه في استمارة التقديم.',
     stamp: { on: 'ورقك كامل', papers: 'ورقك ناقص', ask: g('اسأل الأول', 'اسألي الأول'), no: 'مش خطّك' },
     yes: 'أيوه', no: 'لأ', from: 'من صفحتهم الرسمية', ownWords: 'من صفحتهم الرسمية، بكلامنا', ours: 'نصيحة من عندنا، مش شرط مكتوب عندهم', openPage: g('افتح صفحتهم', 'افتحي صفحتهم'), checked: (d) => `اتراجعت يوم ${d}`,
     fare: 'الأجرة على مين؟', housing: 'السكن', travel: 'السفر', living: 'المصروف', length: 'المدة', by: (d) => `لحد ${d}`,
@@ -209,8 +252,8 @@ export function words(lang, her) {
     other: 'عربي', back: 'Back', station: 'Station', trips: 'Applications', help: 'Emails and steps', toRide: 'Back to the ride', card: 'Profile', check: 'Checkpoint',
     noCard: "Fill in your profile and we'll tell you what you can apply for.", noCardBtn: 'Fill in my profile',
     ready: (n) => `${n} ready to go`, needPapers: (n) => `${n} ${n === 1 ? 'needs' : 'need'} documents`, toAsk: (n) => `${n} worth asking about`, noneNow: "Nothing on your route right now. Here's why.",
-    more: "Master's, PhDs and volunteering each open once we've checked 10 of them.", gone: 'Closed',
-    rules: 'Requirements', papers: 'Your documents', have: 'Got it', missing: 'Missing', later: 'After you get in', optional: 'Optional', noPapers: "Their page doesn't ask for any documents yet.",
+    gone: 'Closed',
+    rules: 'Requirements', papers: 'Your documents', have: 'Got it', missing: 'Missing', later: 'After you get in', optional: 'Optional', noPapers: "Their page doesn't ask for any documents yet.", unlisted: "Their page doesn't list the documents. Look for them in the application form.",
     stamp: { on: 'Good to go', papers: 'Missing docs', ask: 'Ask first', no: 'Not your route' },
     yes: 'Yes', no: 'No', from: 'From their official page', ownWords: 'From their official page, in our words', ours: 'Our advice, not one of their rules', openPage: 'Open their page', checked: (d) => `Checked on ${d}`,
     fare: "Who's paying?", housing: 'Housing', travel: 'Travel', living: 'Living costs', length: 'Length', by: (d) => `by ${d}`,

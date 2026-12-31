@@ -43,7 +43,7 @@ describe('the line on the station', () => {
     assert.ok(s.slice(s.indexOf('data-key="fold-no"')).includes('#/check/erasmus-mundus'));
   });
   test('it follows what was chosen above the rides', () => {
-    assert.ok(!draw({ card: engineer, filters: { ...EMPTY_FILTERS, kinds: ['phd'] } }, 'station').includes(LINE));
+    assert.ok(!draw({ card: engineer, filters: { ...EMPTY_FILTERS, kinds: ['volunteer'] } }, 'station').includes(LINE));
     const italy = draw({ card: engineer, filters: { ...EMPTY_FILTERS, countries: ['IT'] } }, 'station');
     assert.ok(italy.includes(LINE));
     assert.match(italy, /data-field="countries" data-value="IT"[^>]*aria-pressed="true"/);
@@ -126,9 +126,12 @@ describe('one master\'s at the checkpoint', () => {
   test('can be put beside another ride', () => assert.ok(draw(toggleCompare(toggleCompare({ ...blank, card: engineer }, dated.id), 'kaust-ms'), 'compare').includes(dated.city.en)));
 });
 
-test('every ride and the line draw for everyone, in both languages', () => {
-  for (const card of [null, engineer, first, { major: 'other', level: 'graduate', papers: {} }, { major: 'physics', level: 'phd' }]) for (const lang of ['ar', 'en']) for (const her of [false, true]) {
-    for (const screen of ['line', 'station']) if (card) clean(draw({ card, lang, her }, screen, 'erasmus-mundus'), `${screen} ${lang}`);
-    if (!her) for (const p of rides) clean(draw({ card, lang }, 'check', p.id), `${p.id} ${lang}`);
-  }
+describe('every ride and the line draw for everyone', () => {
+  const people = { nobody: null, engineer, newcomer: first, graduate: { major: 'other', level: 'graduate', papers: {} }, physicist: { major: 'physics', level: 'phd' } };
+  for (const [who, card] of Object.entries(people)) for (const lang of ['ar', 'en']) test(`line drawn in ${lang} for ${who}`, () => {
+    for (const her of [false, true]) {
+      for (const screen of ['line', 'station']) if (card) clean(draw({ card, lang, her }, screen, 'erasmus-mundus'), `${screen} ${lang}`);
+      if (!her) for (const p of rides) clean(draw({ card, lang }, 'check', p.id), `${p.id} ${lang}`);
+    }
+  });
 });

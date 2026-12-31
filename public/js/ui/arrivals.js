@@ -7,7 +7,7 @@ import { arrivals, asks, asksFor, elsewhere } from '../core/steer.js';
 
 export const STEP = 6;
 export const ARR = Object.freeze({ kind: '', all: false, text: '', shown: STEP });
-const KIND_ORDER = ['internship', 'research', 'scholarship', 'masters', 'volunteer'];
+const KIND_ORDER = ['bachelor', 'internship', 'research', 'scholarship', 'exchange', 'course', 'contest', 'masters', 'volunteer'];
 const DAY = 86400e3;
 const daysAgo = (iso, today) => Math.max(0, Math.floor((today - Date.parse(iso)) / DAY));
 

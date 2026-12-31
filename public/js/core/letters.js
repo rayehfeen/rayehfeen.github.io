@@ -11,6 +11,7 @@ const YEAR_EN = { prep: 'preparatory', 1: 'first', 2: 'second', 3: 'third', 4: '
 const YEAR_AR = { prep: 'سنة إعدادي', 1: 'سنة أولى', 2: 'سنة تانية', 3: 'سنة تالتة', 4: 'سنة رابعة', 5: 'سنة خامسة', 6: 'سنة ساتة', intern: 'سنة الامتياز', intern1: 'أول سنة امتياز', intern2: 'تاني سنة امتياز' };
 
 export function whoIs(card, lang) {
+  if (card.level === 'school') return lang === 'ar' ? 'طالب في ثانوي' : 'high school student';
   const major = card.major && card.major !== 'other' ? MAJORS.get(card.major)[lang] : lang === 'ar' ? '[تخصصك]' : '[your major]';
   if (lang === 'ar') {
     if (card.level === 'master') return `طالب ماجستير، ${major}`;
@@ -24,13 +25,15 @@ export function whoIs(card, lang) {
   return `${level} in ${inside(major)}`;
 }
 
+const NO_LIST = 'their-papers';
 function unclear(rule, card) {
+  if (rule.id === NO_LIST) return 'I could not find a list of documents on your page. Which ones do I need to send, and do they have to be in English?';
   const major = MAJORS.get(card.major)?.en ?? '[your major]';
   if (isIntern(card) && ['degree', 'level'].includes(rule.kind)) return 'I have finished the taught years of my degree and I am now doing the compulsory internship that follows them in Egypt. Do you accept applicants at this stage?';
   return {
     major: `My major is ${inside(major)}, and I could not tell from your page whether it is accepted. Am I eligible to apply?`,
     gpa: `My grade is ${card.gpa ? `${card.gpa.value} out of ${card.gpa.scale}` : '[your grade]'}. Does it meet your minimum of ${rule.min} out of ${rule.scale}?`,
-    year: card.prep ? `My degree starts with a preparatory year, so this is my ${YEAR_EN[card.year]} year at university, although it is officially called ${YEAR_EN[keyOf(card)]} year. Does the preparatory year count towards your ${YEAR_EN[rule.min]}-year minimum?` : '',
+    year: card.prep ? `My degree starts with a preparatory year, so this is my ${YEAR_EN[card.year]} year at university, although it is officially called ${YEAR_EN[keyOf(card)]} year. ${rule.max && card.year > rule.max ? `You take students up to ${YEAR_EN[rule.max]} year. Which of the two do you go by?` : `Does the preparatory year count towards your ${YEAR_EN[rule.min]}-year minimum?`}` : '',
     level: 'Could you tell me whether students at my stage are eligible?',
     confirm: rule.text ? `Before I apply, I would like to check one requirement: "${rule.text.en}". Could you tell me exactly what you need from me or my university?` : '',
   }[rule.kind] || 'Could you confirm whether I am eligible to apply?';
@@ -45,17 +48,18 @@ export function letterFor(kind, about) {
 
 function write(kind, { programme, card, paper, rule, lang }) {
   const name = programme.name[lang];
+  const pupil = card.level === 'school';
   if (kind === 'recommendation') {
     const by = paper?.by ?? programme.deadline;
     if (lang === 'ar') {
       return {
         subject: `طلب جواب توصية: ${programme.name.en}`,
-        body: `دكتور [اسم الدكتور]، السلام عليكم،\n\nأنا [اسمك]، ${whoIs(card, 'ar')}، ودرست مع حضرتك [اسم المادة].\n\nبقدّم على ${name}، ومحتاج جواب توصية${by ? ` قبل ${date(by, 'ar')}` : ''}. هل حضرتك تقدر تكتبه؟\n\nعشان أسهّل على حضرتك، مرفق الـCV وبيان الدرجات، وده لينك البرنامج:\n${programme.apply}\n\nوحاجات عملتها مع حضرتك ممكن تفيد في الجواب:\n١. [حاجة عملتها]\n٢. [حاجة عملتها]\n٣. [حاجة عملتها]\n\nشكرًا لوقت حضرتك،\n[اسمك]`,
+        body: `${pupil ? 'أستاذ [اسم المدرس]' : 'دكتور [اسم الدكتور]'}، السلام عليكم،\n\nأنا [اسمك]، ${whoIs(card, 'ar')}، ودرست مع حضرتك [اسم المادة].\n\nبقدّم على ${name}، ومحتاج جواب توصية${by ? ` قبل ${date(by, 'ar')}` : ''}. هل حضرتك تقدر تكتبه؟\n\nعشان أسهّل على حضرتك، مرفق الـCV وبيان الدرجات، وده لينك البرنامج:\n${programme.apply}\n\nوحاجات عملتها مع حضرتك ممكن تفيد في الجواب:\n١. [حاجة عملتها]\n٢. [حاجة عملتها]\n٣. [حاجة عملتها]\n\nشكرًا لوقت حضرتك،\n[اسمك]`,
       };
     }
     return {
       subject: `Recommendation letter for ${name}`,
-      body: `Dear Professor [name],\n\nI am [your name], a ${whoIs(card, 'en')}. I took your [course name] course.\n\nI am applying to ${name}, and I was wondering whether you would be willing to write me a recommendation letter${by ? ` by ${date(by, 'en')}` : ''}.\n\nI have attached my CV and transcript. You can read about the programme here:\n${programme.apply}\n\nIn case it helps, here are a few things I did in your course:\n1. [something you did]\n2. [something you did]\n3. [something you did]\n\nThank you for your time,\n[your name]`,
+      body: `Dear ${pupil ? "[teacher's name]" : 'Professor [name]'},\n\nI am [your name], a ${whoIs(card, 'en')}. ${pupil ? 'You teach me [subject]' : 'I took your [course name] course'}.\n\nI am applying to ${name}, and I was wondering whether you would be willing to write me a recommendation letter${by ? ` by ${date(by, 'en')}` : ''}.\n\nI have attached my CV and transcript. You can read about the programme here:\n${programme.apply}\n\nIn case it helps, here are a few things I did in your ${pupil ? 'class' : 'course'}:\n1. [something you did]\n2. [something you did]\n3. [something you did]\n\nThank you for your time,\n[your name]`,
     };
   }
   if (kind === 'university') {
@@ -71,7 +75,7 @@ function write(kind, { programme, card, paper, rule, lang }) {
     };
   }
   return {
-    subject: `Question about eligibility: ${programme.name.en}`,
+    subject: `Question about ${rule?.id === NO_LIST ? 'documents' : 'eligibility'}: ${programme.name.en}`,
     body: `Hello,\n\nMy name is [your name]. I am a ${whoIs(card, 'en')}${card.study ? `, studying in ${new Intl.DisplayNames('en', { type: 'region' }).of(card.study)}` : ''}.\n\nI would like to apply to ${programme.name.en}. ${unclear(rule ?? {}, card)}\n\nThank you for your help,\n[your name]`,
   };
 }

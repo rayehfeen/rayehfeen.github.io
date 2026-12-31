@@ -7,7 +7,7 @@ import { toFour } from './check.js';
 import { daysLeft, slowness } from './plan.js';
 
 /** What this kind of ride turns on when its page does not say. Said as our opinion, never as theirs. */
-const BY_KIND = { internship: ['projects'], research: ['research'], fellowship: ['leadership'], volunteer: ['volunteering'], masters: [] };
+const BY_KIND = { internship: ['projects'], research: ['research'], fellowship: ['leadership'], volunteer: ['volunteering'], masters: [], bachelor: ['leadership'], exchange: ['volunteering'], contest: ['projects'], course: [] };
 const LEADS = /\b(?:lead(?:er|ing)?|led|president|vice|head|chair\w*|founder|co-?founder|captain|coordinator|organi[sz]er|manager)\b|قائد|رئيس|مؤسس|منسق|مسؤول|مسئول|نائب/i;
 const LABS = /\blab\b|laborator|معمل|مختبر/i;
 const STUDIES = /research|بحث|أبحاث|thesis|رسالة/i;

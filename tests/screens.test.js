@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { SCENES, scene } from '../public/js/ui/scenes.js';
 import { makeContext, screenOf } from '../public/js/ui/context.js';
 import { EMPTY_FILTERS } from '../public/js/core/browse.js';
+import { judge, thisRound } from '../public/js/core/check.js';
 import { setStage, setNote, toggleCompare, mark } from '../public/js/core/mine.js';
 
 const { programmes } = JSON.parse(fs.readFileSync(new URL('../public/data/programmes.json', import.meta.url), 'utf8'));
@@ -95,7 +96,7 @@ describe('the station', () => {
   });
   test('sorted by closing day, all rides stand in one line, whatever is missing', () => {
     const s = draw({ lang: 'en', card: PEOPLE.engineer, sort: 'deadline' }, 'station');
-    const order = [...s.slice(0, s.indexOf('data-key="fold-no"')).matchAll(/data-key="ride-([^"]+)"/g)].map((m) => programmes.find((p) => p.id === m[1]).deadline ?? '9999');
+    const order = [...s.slice(0, s.indexOf('data-key="fold-no"')).matchAll(/data-key="ride-([^"]+)"/g)].map((m) => thisRound(programmes.find((p) => p.id === m[1]), today).deadline ?? '9999');
     assert.ok(order.length > 3);
     assert.deepEqual(order.map((d) => Date.parse(d) || Infinity), order.map((d) => Date.parse(d) || Infinity).sort((a, b) => a - b));
   });
@@ -172,8 +173,8 @@ describe('found by the review', () => {
   test('typing a grade before the programmes load does not break the window', async () => {
     const { counterText } = await import('../public/js/ui/ask.js');
     const { draftFrom } = await import('../public/js/core/ask.js');
-    const draft = { ...draftFrom({ card: null, filters: null }), goals: ['phd'] };
+    const draft = { ...draftFrom({ card: null, filters: null }), goals: ['research'] };
     assert.equal(counterText({ draft, lang: 'en', her: false, programmes: null, today }), '');
-    assert.match(counterText({ draft, lang: 'en', her: false, programmes, today }), /^8 /);
+    assert.match(counterText({ draft, lang: 'en', her: false, programmes, today }), new RegExp(`^${programmes.filter((p) => p.kind === 'research' && !judge(p, null, {}, today).gone).length} `));
   });
 });

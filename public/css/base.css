@@ -10,6 +10,8 @@
 @font-face{font-family:'Reem Kufi';font-weight:700;src:url(../fonts/reem-kufi-arabic-700-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:'Reem Kufi';font-weight:700;src:url(../fonts/reem-kufi-latin-700-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0000-00FF}
 :root{color-scheme:light;--teal:#0B6E6D;--sign:#FFD23F;--red:#D62718;--ink:#000;--road:#DFEBE9;--pink:#FFC9D6;--violet:#4B1FA6;--night:#1E1440;--sign-face:Rakkas,serif;--read:Cairo,'Segoe UI',Tahoma,sans-serif;--paper:'Noto Naskh Arabic',serif;--stamp:'Reem Kufi',sans-serif}
+/* Each line has one colour everywhere: its door, its ticket and its question. Both degrees share teal, and no stage has the two. */
+.k-bachelor,.k-masters{--line:var(--teal);--on:#fff}.k-internship{--line:var(--sign);--on:#000}.k-research{--line:var(--violet);--on:#fff}.k-exchange{--line:#9ED0F5;--on:#000}.k-course{--line:#A9DDB4;--on:#000}.k-contest{--line:#F6A86B;--on:#000}.k-fellowship{--line:var(--red);--on:#fff}.k-volunteer{--line:var(--night);--on:#fff}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}

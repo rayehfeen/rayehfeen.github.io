@@ -26,7 +26,7 @@ describe('the front page', () => {
     const today = new Date('2026-12-25T09:00:00Z');
     const { families } = JSON.parse(readFileSync(new URL('./families-2026.json', import.meta.url), 'utf8'));
     const rides = expand(programmes, families, today);
-    const masters = (rides) => Number(String(homePage({ lang: 'en', settings: SETTINGS, programmes, rides, updated, fresh: null, today })).match(/data-goal="masters"[\s\S]*?<b>(\d+) programmes/)[1]);
+    const masters = (rides) => Number(String(homePage({ lang: 'en', settings: SETTINGS, programmes, rides, updated, fresh: null, today })).match(/data-goal="masters" data-stand="done"[^>]*, (\d+) programmes"/)[1]);
     const open = rides.filter((p) => judge(p, null, {}, today).gone === false).length;
     assert.ok(open > 150);
     assert.equal(masters(rides), masters([]) - 1 + open);

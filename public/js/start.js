@@ -37,7 +37,7 @@ const ask = mountAsk(booth, {
 });
 drawRank(draft);
 
-for (const el of document.querySelectorAll('[data-goal]')) el.addEventListener('click', () => { ask.goal(el.dataset.goal); booth.scrollIntoView({ block: 'center' }); });
+for (const el of document.querySelectorAll('[data-goal]')) el.addEventListener('click', () => { ask.goal(el.dataset.goal, el.dataset.stand); booth.scrollIntoView({ block: 'center' }); });
 
 // The winter dress, and the button that takes it off.
 const note = document.getElementById('toast');

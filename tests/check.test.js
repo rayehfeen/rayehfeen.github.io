@@ -11,7 +11,7 @@ const engineer = {
 };
 const card = (over = {}) => ({ ...engineer, ...over });
 const prog = (over = {}) => ({
-  id: 'p', deadline: '2027-01-21T23:59:00+01:00', rules: [], papers: [], ...over,
+  id: 'p', deadline: '2027-01-21T23:59:00+01:00', rules: [], papers: [], paperless: { quote: 'No documents are needed.', src: 'main' }, ...over,
 });
 const verdict = (p, c, mine) => judge(prog(p), c, mine, TODAY).verdict;
 
