@@ -6071,7 +6071,7 @@
      "id": "app-fee",
      "text": {
       "ar": "رسوم التقديم ٥٠٠٠ ين ومابترجعش",
-      "en": "The application fee is JPY 5,000, and you don't get it back"
+      "en": "The application fee is ¥5,000, and you don't get it back"
      },
      "quote": "The application fee for the Research Internship Program is 5,000 JPY",
      "src": "main"
@@ -6914,7 +6914,7 @@
     "en": "You arrange it with the farmer"
    },
    "how": {
-    "ar": "مافيش ميعاد. اختار البلد، سجّل، وكلّم المزرعة.",
+    "ar": "مفيش ميعاد. اختار البلد، سجّل، وكلّم المزرعة.",
     "en": "No deadline. Choose a country, sign up and message a farm."
    },
    "rules": [
@@ -8744,7 +8744,7 @@
      "kind": "confirm",
      "id": "compulsory",
      "text": {
-      "ar": "لو مش أوروبي: التدريب إجباري في كليتك، ومعاك ما يثبت",
+      "ar": "لو مش أوروبي: التدريب إجباري في كليتك، ومعاك ورقة تثبت ده",
       "en": "If you're not from the EU: your degree requires an internship, and you can prove it"
      },
      "why": {
@@ -11964,7 +11964,7 @@
     "travel": {
      "who": "part",
      "text": {
-      "ar": "لحد ٩٠٠ يورو للسفر والتأشيرة",
+      "ar": "لحد ٩٠٠ يورو للسفر والفيزا",
       "en": "Up to €900 for travel and visa"
      },
      "quote": "A yearly flat fee of up to 900 euros supporting travel and visa costs",
@@ -12886,7 +12886,7 @@
      "id": "app-fee",
      "text": {
       "ar": "رسوم التقديم ٢٥٠ ريال ومابترجعش",
-      "en": "The application fee is QAR 250, and you don't get it back"
+      "en": "The application fee is 250 riyals, and you don't get it back"
      },
      "quote": "Non-refundable application fee (QAR 250)",
      "src": "cis"
@@ -17854,8 +17854,8 @@
     "en": "Egypt"
    },
    "what": {
-    "ar": "جامعة خاصة كاملة لأوائل المدارس الحكومية",
-    "en": "A full degree at a top Egyptian university for public school high achievers"
+    "ar": "كلية كاملة في واحدة من ٥ جامعات مصرية، لأوائل المدارس الحكومية",
+    "en": "A full degree at one of five Egyptian universities, for top public school students"
    },
    "name": {
     "ar": "منحة ساويرس للتميّز",
@@ -18022,7 +18022,7 @@
     "en": "United States"
    },
    "what": {
-    "ar": "هارفارد أو MIT أو ستانفورد، بكالوريوس كامل",
+    "ar": "بكالوريوس كامل في هارفارد أو MIT أو ستانفورد أو بنسلفانيا أو شيكاغو",
     "en": "A full degree at Harvard, MIT, Stanford, Penn or Chicago"
    },
    "name": {
@@ -18546,7 +18546,7 @@
     "en": "Princeton, USA"
    },
    "what": {
-    "ar": "برينستون، والمنحة ما بترجّعهاش",
+    "ar": "برينستون، والمنحة مابترجّعهاش",
     "en": "Princeton, with grants you never pay back"
    },
    "name": {
@@ -20941,7 +20941,7 @@
     "en": "Johannesburg"
    },
    "what": {
-    "ar": "سنتين ثانوي مع شباب من أفريقيا كلها، و٩٧٪ معاهم منحة",
+    "ar": "سنتين ثانوي مع شباب من أفريقيا كلها، و٩٧٪ منهم بياخدوا دعم",
     "en": "Two years of school with students from all over Africa. 97% get aid"
    },
    "name": {
@@ -21639,7 +21639,7 @@
     "en": "Geneva, Hamburg or Bonn"
    },
    "what": {
-    "ar": "صمّم تجربة فيزيا مع صحابك، والفايزين يعملوها على مسرّع جسيمات",
+    "ar": "صمّم تجربة فيزيا مع صحابك، والفايزين يعملوها على معجّل جسيمات",
     "en": "Design a physics experiment with friends. Winners run it on a real particle beam"
    },
    "name": {
@@ -21985,7 +21985,7 @@
     {
      "id": "birth",
      "note": {
-      "ar": "أو الباسبور",
+      "ar": "أو الجواز",
       "en": "Or your passport"
      },
      "quote": "An official government-issued document such as a birth certificate, state ID, country ID, or passport document verifying your age and nationality.",
@@ -23355,7 +23355,7 @@
     {
      "id": "id-card",
      "note": {
-      "ar": "أو الباسبور، والاسم زي الاستمارة بالظبط",
+      "ar": "أو الجواز، والاسم زي الاستمارة بالظبط",
       "en": "Or your passport, with the name exactly as on the form"
      },
      "quote": "all applicants are required to upload a valid, clear, and accessible government-issued ID that displays their date of birth and photo",
@@ -24072,8 +24072,8 @@
     "en": "From home"
    },
    "what": {
-    "ar": "كورسات IBM في الذكاء الاصطناعي والبيانات والأمن، بشارات معتمدة",
-    "en": "IBM courses in AI, data and security, with badges employers know"
+    "ar": "كورسات IBM في الذكاء الاصطناعي والبيانات والأمن، بشارات من IBM",
+    "en": "IBM courses in AI, data and security, with badges from IBM"
    },
    "name": {
     "ar": "IBM SkillsBuild",
@@ -25454,8 +25454,8 @@
       "en": "You work in your field, or you're studying for a higher degree"
      },
      "why": {
-      "ar": "اللي مش بيشتغل والفريلانسر مش بيقدّموا",
-      "en": "Unemployed people and freelancers can't apply"
+      "ar": "مش بتشتغل، أو فريلانسر؟ ماينفعش تقدّم، إلا لو لسه بتدرس",
+      "en": "Unemployed people and freelancers can't apply, unless they're still studying"
      },
      "quote": "Unemployed or freelancers cannot apply except a student of Bachelor, Master or Doctoral courses.",
      "src": "main"
@@ -26461,7 +26461,7 @@
      "kind": "note",
      "id": "extended",
      "text": {
-      "ar": "كان لحد ١٨ يونيو ومدّوه لـ٢٢ يوليو. ما تعتمدش على كده",
+      "ar": "كان لحد ١٨ يونيو ومدّوه لـ٢٢ يوليو. ماتعتمدش على كده",
       "en": "It was due on 18 June, then moved to 22 July. Don't count on that again"
      },
      "quote": "حتى 18 يونيو 2026",
@@ -26686,7 +26686,7 @@
     {
      "id": "english",
      "note": {
-      "ar": "آيلتس ٦، أو ٥٥٠ في امتحان جامعة مصرية",
+      "ar": "IELTS 6، أو ٥٥٠ في امتحان جامعة مصرية",
       "en": "IELTS 6.0, or 550 in an Egyptian university test"
      },
      "quote": "Minimum TOEFL ITP (550); TOEFL iBT (79); IELTS (6.0); Duolingo (105); or an English Proficiency Test from Egyptian Universities (550)",
@@ -26936,7 +26936,7 @@
     {
      "id": "english",
      "note": {
-      "ar": "آيلتس ٦٫٥، أو ٥٥٠ في امتحان جامعة مصرية",
+      "ar": "IELTS 6.5، أو ٥٥٠ في امتحان جامعة مصرية",
       "en": "IELTS 6.5, or 550 in an Egyptian university test"
      },
      "quote": "Academic or General IELTS – minimum overall score of 6.5",
@@ -27175,7 +27175,7 @@
      "kind": "note",
      "id": "easy-english",
      "text": {
-      "ar": "إنجليزي أسهل من باقي المنح: آيلتس ٥ يكفي",
+      "ar": "إنجليزي أسهل من باقي المنح: IELTS 5 يكفي",
       "en": "Easier English than their other grants: IELTS 5.0 is enough"
      },
      "quote": "Academic or General IELTS – minimum overall score of 5.0",
@@ -27201,7 +27201,7 @@
     {
      "id": "english",
      "note": {
-      "ar": "آيلتس ٥، أو ٤٥٠ في امتحان جامعة مصرية",
+      "ar": "IELTS 5، أو ٤٥٠ في امتحان جامعة مصرية",
       "en": "IELTS 5.0, or 450 in an Egyptian university test"
      },
      "quote": "minimum TOEFL (ITP) score of 450; TOEFL iBT (45); IELTS (5.0); Duolingo (75); or an English Proficiency Test from Egyptian Universities (450)",
@@ -27583,7 +27583,7 @@
      "kind": "note",
      "id": "course-first",
      "text": {
-      "ar": "لازم تخلص كورس ICANN Learn قبل ما تقدّم، والإ مش هيقروا طلبك",
+      "ar": "لازم تخلص كورس ICANN Learn قبل ما تقدّم، وإلا مش هيقروا طلبك",
       "en": "Finish the ICANN Learn course first, or they won't read your application"
      },
      "quote": "Selection Committee will only review applications of candidates that have completed mandatory ICANN Learn course(s)",
@@ -28220,7 +28220,7 @@
     "housing": {
      "who": "them",
      "text": {
-      "ar": "أوضة لوحدك عليهم",
+      "ar": "أوضة لوحدك، على حسابهم",
       "en": "Your own room, free"
      },
      "quote": "along with housing and meals provided at no cost during their residential stay",
@@ -28254,7 +28254,7 @@
     "en": "St. Louis"
    },
    "what": {
-    "ar": "١٠ أسابيع بحث هندسة في أمريكا، و٣٠٠٠ دولار وسكن",
+    "ar": "١٠ أسابيع بحث هندسي في أمريكا، و٣٠٠٠ دولار وسكن",
     "en": "Ten weeks of engineering research in the US, with $3,000 and housing"
    },
    "name": {
@@ -28951,7 +28951,7 @@
     "housing": {
      "who": "them",
      "text": {
-      "ar": "سكن مشترك عليهم",
+      "ar": "سكن مشترك، على حسابهم",
       "en": "Shared housing, paid"
      },
      "quote": "the program provides paid accommodation for all interns in Munich, usually in shared bedrooms",
@@ -29146,7 +29146,7 @@
    "id": "khalifa-research",
    "kind": "research",
    "city": {
-    "ar": "أبو ظبي",
+    "ar": "أبوظبي",
     "en": "Abu Dhabi"
    },
    "what": {
@@ -29261,7 +29261,7 @@
     {
      "id": "english",
      "note": {
-      "ar": "آيلتس ٦ أو ما يساويه",
+      "ar": "IELTS 6 أو اللي يساويه",
       "en": "IELTS 6.0 or equivalent"
      },
      "quote": "Minimum CGPA of 3.5 and an IELTS score of at least 6.0 (or equivalent).",
@@ -29421,7 +29421,7 @@
      "who": "you",
      "text": {
       "ar": "٥٠٠ جنيه اشتراك",
-      "en": "500 EGP to register"
+      "en": "EGP 500 to register"
      },
      "quote": "رسوم التسجيل هي 500 جنيه مصري",
      "src": "main"
@@ -29549,7 +29549,7 @@
      "kind": "note",
      "id": "no-second",
      "text": {
-      "ar": "ما ينفعش معاها منحة تانية",
+      "ar": "ماينفعش معاها منحة تانية",
       "en": "You can't hold another grant with it"
      },
      "quote": "ألا يكون الطالب قد حصل على منحة أخرى ممولة من جهة أخرى بالتوازي مع المنحة المقررة بموجب هذا البروتوكول.",
@@ -29678,7 +29678,7 @@
       "en": "Your SAT score is 1350 or higher"
      },
      "why": {
-      "ar": "أقل من كده ما تقدرش تقدّم",
+      "ar": "أقل من كده ماتقدرش تقدّم",
       "en": "You can't apply with less"
      },
      "quote": "A minimum SAT score of 1350 is required to apply.",
@@ -29757,7 +29757,7 @@
     {
      "id": "english",
      "note": {
-      "ar": "٦٠ في STEP، أو ما يساويها في آيلتس أو توفل",
+      "ar": "٦٠ في STEP، أو اللي يساويها في IELTS أو TOEFL",
       "en": "60 in STEP, or the same level in IELTS or TOEFL"
      },
      "quote": "the university requires that the student submit a minimum score of 60 in the STEP English language test or its equivalent in the TOEFL or IELTS test",
@@ -29886,7 +29886,7 @@
      "kind": "note",
      "id": "scores",
      "text": {
-      "ar": "ممكن يبصوا على IELTS أو TOEFL أو SAT وهما بيختاروا",
+      "ar": "ممكن يبصوا على IELTS أو TOEFL أو SAT وهم بيختاروا",
       "en": "They may look at IELTS, TOEFL or SAT scores when choosing"
      },
      "quote": "the scholarship committee may consider the applicant’s standard test scores in English (IELTS or TOEFL) and in Mathematics (SAT, ACT, QU Math Placer)",
@@ -29906,7 +29906,7 @@
      "kind": "note",
      "id": "no-second",
      "text": {
-      "ar": "ما ينفعش معاها منحة تانية",
+      "ar": "ماينفعش معاها منحة تانية",
       "en": "You can't hold another grant with it"
      },
      "quote": "Applicant should not get benefit from this scholarship and another sponsorship/scholarship simultaneously.",
@@ -30120,7 +30120,7 @@
      "kind": "note",
      "id": "fee",
      "text": {
-      "ar": "رسوم التقديم ١٥٠ يورو وما بترجعش",
+      "ar": "رسوم التقديم ١٥٠ يورو ومابترجعش",
       "en": "The €150 application fee isn't refunded"
      },
      "quote": "the 150 euros application fees are non refundable",
@@ -30302,7 +30302,7 @@
      "kind": "note",
      "id": "local-date",
      "text": {
-      "ar": "بلدك ممكن تقفل قبل المجر. اسأل عن معادها الأول",
+      "ar": "بلدك ممكن تقفل قبل المجر. اسأل عن ميعادها الأول",
       "en": "Your country may close earlier than Hungary. Ask for its date first"
      },
      "quote": "comply with your Sending Partner's separate local deadline",
@@ -30476,7 +30476,7 @@
      "kind": "note",
      "id": "local-date",
      "text": {
-      "ar": "بلدك ممكن تقفل قبل المجر. اسأل عن معادها الأول",
+      "ar": "بلدك ممكن تقفل قبل المجر. اسأل عن ميعادها الأول",
       "en": "Your country may close earlier than Hungary. Ask for its date first"
      },
      "quote": "comply with your Sending Partner's separate local deadline",
@@ -30729,7 +30729,7 @@
     {
      "id": "english",
      "note": {
-      "ar": "آيلتس ٦ أو توفل ٦٨",
+      "ar": "IELTS 6 أو TOEFL 68",
       "en": "IELTS 6 or TOEFL iBT 68"
      },
      "quote": "Official TOEFL (DI Code-8943) /IELTS score report or other evidence of English proficiency",
@@ -30920,7 +30920,7 @@
     {
      "id": "letter",
      "note": {
-      "ar": "هما اللي بيرفعوه، لحد ٣١ يناير",
+      "ar": "هم اللي بيرفعوه، لحد ٣١ يناير",
       "en": "They upload it themselves, by 31 January"
      },
      "n": 1,
@@ -30930,7 +30930,7 @@
     {
      "id": "letter",
      "note": {
-      "ar": "هما اللي بيرفعوه، لحد ٣١ يناير",
+      "ar": "هم اللي بيرفعوه، لحد ٣١ يناير",
       "en": "They upload it themselves, by 31 January"
      },
      "n": 2,
@@ -30951,7 +30951,7 @@
     "travel": {
      "who": "part",
      "text": {
-      "ar": "لحد ٢٠٠٠ يورو للطيران والتأشيرة",
+      "ar": "لحد ٢٠٠٠ يورو للطيران والفيزا",
       "en": "Up to €2,000 for the flight and visa"
      },
      "quote": "First-time international students also receive a flat-rate allowance of up to €2,000",
@@ -31062,7 +31062,7 @@
      "kind": "note",
      "id": "fee",
      "text": {
-      "ar": "رسوم التقديم ١٠٠ فرنك وما بترجعش",
+      "ar": "رسوم التقديم ١٠٠ فرنك ومابترجعش",
       "en": "The 100-franc application fee isn't refunded"
      },
      "quote": "A non-refundable CHF 100 admission fee is due within a week of submitting",
@@ -31476,7 +31476,7 @@
       "en": "You're in your second-to-last year right now"
      },
      "why": {
-      "ar": "أي سنة تانية ما بيبصوش عليها",
+      "ar": "أي سنة تانية مابيبصوش عليها",
       "en": "They don't look at any other year"
      },
      "quote": "applications from non-prefinal students and students in a PhD course are not considered",
@@ -31557,7 +31557,7 @@
     {
      "id": "letter",
      "note": {
-      "ar": "لازم يوصلوا قبل نفس المعاد",
+      "ar": "لازم يوصلوا قبل نفس الميعاد",
       "en": "They have to arrive by the same deadline"
      },
      "n": 1,
@@ -31567,7 +31567,7 @@
     {
      "id": "letter",
      "note": {
-      "ar": "لازم يوصلوا قبل نفس المعاد",
+      "ar": "لازم يوصلوا قبل نفس الميعاد",
       "en": "They have to arrive by the same deadline"
      },
      "n": 2,
@@ -31586,7 +31586,7 @@
      "who": "you",
      "text": {
       "ar": "حوالي ٧٠ ألف ين للمدة كلها",
-      "en": "About 70,000 yen for the whole stay"
+      "en": "About ¥70,000 for the whole stay"
      },
      "quote": "Accommodation fee (approx. 70,000 JPY for 39 nights per person) for NIG Guest House",
      "src": "main"
@@ -31595,7 +31595,7 @@
      "who": "part",
      "text": {
       "ar": "لحد ٢٠٠ ألف ين من الطيران، وتأمين السفر",
-      "en": "Up to 200,000 yen of the flight, plus travel insurance"
+      "en": "Up to ¥200,000 of the flight, plus travel insurance"
      },
      "quote": "The round-trip airfare between the intern’s place of residence (location of school) and Japan (actual expenses up to 200,000 JPY)",
      "src": "main"
@@ -32030,7 +32030,7 @@
     "travel": {
      "who": "them",
      "text": {
-      "ar": "الطيران والتأشيرة عليهم",
+      "ar": "الطيران والفيزا عليهم",
       "en": "They pay for flights and the visa"
      },
      "quote": "Travel covered and J-1 visa covered if needed",
@@ -32169,7 +32169,7 @@
      "kind": "note",
      "id": "departments",
      "text": {
-      "ar": "كل قسم ليه معاد: اللغة ٣١ يناير، وبعده ٣١ مارس",
+      "ar": "كل قسم ليه ميعاد: اللغة ٣١ يناير، وبعده ٣١ مارس",
       "en": "Each department has its own date. Language is 31 January, then 31 March"
      },
      "quote": "Language department deadlines are January 31 for spring/summer, March 31 for summer/autumn, June 30 for autumn/winter, and October 31 for winter/spring.",
@@ -32298,7 +32298,7 @@
      "kind": "note",
      "id": "no-visa-help",
      "text": {
-      "ar": "مش بيساعدوا في التأشيرة",
+      "ar": "مش بيساعدوا في الفيزا",
       "en": "They don't help with the visa"
      },
      "quote": "Maalesef vize işlemleri konusunda destek sağlanamamaktadır.",
@@ -32329,7 +32329,7 @@
     "travel": {
      "who": "you",
      "text": {
-      "ar": "الطيران والتأشيرة عليك",
+      "ar": "الطيران والفيزا عليك",
       "en": "Flights and the visa are on you"
      },
      "quote": "Bu adayların gerekli vize işlemlerini yürütmeleri ve vize ile seyahat masraflarını kendilerinin karşılamaları gerekmektedir.",
@@ -32913,7 +32913,7 @@
     {
      "id": "id-card",
      "note": {
-      "ar": "البطاقة أو الباسبور",
+      "ar": "البطاقة أو الجواز",
       "en": "Your ID card or your passport"
      },
      "quote": "National ID and passport are the accepted forms of ID for your application.",
@@ -32922,7 +32922,7 @@
     {
      "id": "english",
      "note": {
-      "ar": "آيلتس أو توفل أو دولينجو",
+      "ar": "IELTS أو TOEFL أو Duolingo",
       "en": "IELTS, TOEFL or Duolingo"
      },
      "quote": "All non-native English speakers must submit at least one valid score report from one of the following examinations: IELTS, TOEFL or the Duolingo English Test (DET).",
@@ -33260,7 +33260,7 @@
     "travel": {
      "who": "them",
      "text": {
-      "ar": "التذاكر والمساعدة في التأشيرة",
+      "ar": "التذاكر والمساعدة في الفيزا",
       "en": "Flights and help with the visa"
      },
      "quote": "Flights and visa support for international students.",
