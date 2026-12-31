@@ -56,8 +56,15 @@ const T = {
 };
 
 /** What the app's page may talk to. Nothing but this site, until the owner turns sign-in on. */
-export const appPolicy = (firebase, url) => ["default-src 'self'", firebase && "script-src 'self' https://www.gstatic.com https://apis.google.com", firebase && `frame-src https://${firebase.authDomain}`, "img-src 'self' blob: data:", "style-src 'self' 'unsafe-inline'", "worker-src 'self' blob:",
-  `connect-src 'self'${url ? ` ${new URL(url).origin}` : ''}${firebase ? ' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com' : ''}`, "object-src 'none'", "base-uri 'none'", "form-action 'none'"].filter(Boolean).join('; ');
+export const appPolicy = (firebase, url, counter) => ["default-src 'self'", firebase && "script-src 'self' https://www.gstatic.com https://apis.google.com", firebase && `frame-src https://${firebase.authDomain}`, "img-src 'self' blob: data:", "style-src 'self' 'unsafe-inline'", "worker-src 'self' blob:",
+  `connect-src 'self'${url ? ` ${new URL(url).origin}` : ''}${firebase ? ' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com' : ''}${counter ? ` https://${counter}.goatcounter.com` : ''}`, "object-src 'none'", "base-uri 'none'", "form-action 'none'"].filter(Boolean).join('; ');
+
+/** Said only while visits are counted, in place of the promise that they are not. */
+const COUNTED = {
+  ar: ['عدّاد الزوار', 'بنعدّ كل صفحة اتفتحت كام مرة، والناس جاية منين (تيك توك مثلًا)، وكام واحد خلّص الأسئلة أو فتح الموقع الرسمي لفرصة. العدّاد اسمه GoatCounter، ومابيستخدمش كوكيز ومابيحفظش الـIP بتاعك. بيسجّل مع الأعداد نوع المتصفح والجهاز واللغة والبلد. إجاباتك وورقك والـCV مابيوصلوش ليه. ولو متصفحك بيطلب من المواقع ماتتبعكش، مابنعدّكش. وتطبيق أندرويد مفيهوش عدّاد، ومفيش عندنا إعلانات بتتابعك.'],
+  en: ['How we count visits', "We count how many times each page is opened, which app or site people came from (TikTok, for example), and how many finish the questions or open an official page. The counter is called GoatCounter. It uses no cookies and doesn't store your IP address. With the totals it keeps the browser, system, language and country. It never gets your answers, documents or CV. If your browser asks sites not to track you, we don't count you. The Android app has no counter, and we have no ads that follow you around."],
+};
+const UNCOUNTED = ['من غير تتبّع', 'No tracking'];
 
 /** Said only while sign-in is on. */
 const SIGNED = {
@@ -71,7 +78,7 @@ export function shell({ lang, settings, title, about, up, other, body, script, p
   const name = settings.name[lang];
   const abs = (path) => settings.url && `${settings.url.replace(/\/$/, '')}/${path}`;
   return `<!doctype html>\n${html`<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; ${settings.counter && `connect-src 'self' https://${settings.counter}.goatcounter.com; `}img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>${title}</title><meta name="description" content="${about}"><meta name="theme-color" content="#0B6E6D">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${about}"><meta property="og:type" content="website">${abs('') && html`<meta property="og:image" content="${abs(`icons/${picture}-${lang}.png`)}"><meta name="twitter:card" content="summary_large_image">`}
 ${path && abs('') ? html`<link rel="canonical" href="${abs(path[lang])}"><meta property="og:url" content="${abs(path[lang])}"><link rel="alternate" hreflang="ar" href="${abs(path.ar)}"><link rel="alternate" hreflang="en" href="${abs(path.en)}"><link rel="alternate" hreflang="x-default" href="${abs(path.ar)}">` : other && html`<link rel="alternate" hreflang="${lang === 'ar' ? 'en' : 'ar'}" href="${other}">`}<link rel="icon" href="${up}icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${up}icons/icon-180.png"><link rel="manifest" href="${up}manifest.webmanifest">
@@ -122,7 +129,7 @@ export function privacyPage({ lang, settings }) {
   const t = T[lang];
   const up = lang === 'ar' ? '../' : '../../';
   const other = lang === 'ar' ? '../en/privacy/' : '../../privacy/';
-  const body = html`<header class="hero small">${topBar(lang, settings, '../', other, html`<a href="../">${t.home}</a>`)}<div class="wrap"><h1>${t.privacy}</h1></div></header><main class="wrap text">${[...t.policy, ...(settings.firebase ? SIGNED[lang] : [])].map(([h, p]) => html`<h2>${h}</h2><p>${p}</p>`)}</main>`;
+  const body = html`<header class="hero small">${topBar(lang, settings, '../', other, html`<a href="../">${t.home}</a>`)}<div class="wrap"><h1>${t.privacy}</h1></div></header><main class="wrap text">${[...t.policy.map((x) => (settings.counter && UNCOUNTED.includes(x[0]) ? COUNTED[lang] : x)), ...(settings.firebase ? SIGNED[lang] : [])].map(([h, p]) => html`<h2>${h}</h2><p>${p}</p>`)}</main>`;
   return shell({ lang, settings, title: `${t.privacy} | ${settings.name[lang]}`, about: t.note, up, other, path: { ar: 'privacy/', en: 'en/privacy/' }, body });
 }
 

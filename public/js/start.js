@@ -1,4 +1,5 @@
 // The website's first page. It asks before it suggests anything, on the student's own device.
+import { count } from './count.js';
 import { load, save } from './ui/store.js';
 import { draw } from './ui/dom.js';
 import { mountAsk, rankView } from './ui/ask.js';
@@ -14,6 +15,7 @@ const rank = document.getElementById('rank');
 let state = { ...load(), lang };
 const keep = (changes) => { state = { ...state, ...changes }; save(state); };
 save(state);
+count.page();
 
 let programmes = null;
 let last = '';
@@ -33,7 +35,7 @@ const ask = mountAsk(booth, {
   onDraft(d) { keep({ draft: d }); drawRank(d); },
   onHer(her) { keep({ her }); },
   onAbout(about) { keep({ about }); },
-  onDone({ card, filters }) { keep({ card, filters, draft: null }); location.href = `${app}#/station`; },
+  onDone({ card, filters }) { count.did('questions'); keep({ card, filters, draft: null }); location.href = `${app}#/station`; },
 });
 drawRank(draft);
 

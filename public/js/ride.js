@@ -2,7 +2,9 @@
 import { tick, wind } from './ui/clock.js';
 import { leftWords } from './ui/words.js';
 import { plain } from './core/plain.js';
+import { count } from './count.js';
 
+count.page();
 const { lang } = document.documentElement;
 const hours = new Date().getHours();
 if (hours >= 18 || hours < 6) document.documentElement.dataset.sky = 'night';

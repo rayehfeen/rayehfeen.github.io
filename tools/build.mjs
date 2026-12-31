@@ -43,7 +43,7 @@ const app = (await readFile(at('app/index.html'), 'utf8'))
   .replace(/<main class="opening">.*?<\/main>|(?=<\/div>\n<div class="toast")/s, () => opening().toString());
 // What a message shows when somebody sends the app's own link.
 const card = `<meta name="description" content="${SETTINGS.tagline.ar}"><meta property="og:title" content="${after('ar', SETTINGS.tagline.ar)}"><meta property="og:description" content="${SETTINGS.tagline.en}">${SETTINGS.url ? `<meta property="og:image" content="${SETTINGS.url.replace(/\/$/, '')}/icons/share-ar.png"><meta name="twitter:card" content="summary_large_image">` : ''}`;
-await put('app/index.html', app.replace(/<!--card-->.*?<!--\/card-->\n?|(?=<!--need-->)/s, () => `<!--card-->${card}<!--/card-->\n`).replace(/<title>.*?<\/title>/, `<title>${SETTINGS.name.ar}</title>`).replace(/(<meta http-equiv="Content-Security-Policy" content=")[^"]*/, (_, tag) => tag + appPolicy(SETTINGS.firebase, SETTINGS.url)));
+await put('app/index.html', app.replace(/<!--card-->.*?<!--\/card-->\n?|(?=<!--need-->)/s, () => `<!--card-->${card}<!--/card-->\n`).replace(/<title>.*?<\/title>/, `<title>${SETTINGS.name.ar}</title>`).replace(/(<meta http-equiv="Content-Security-Policy" content=")[^"]*/, (_, tag) => tag + appPolicy(SETTINGS.firebase, SETTINGS.url, SETTINGS.counter)));
 
 const KEEP = ['app', 'css', 'data', 'fonts', 'js'];
 const files = (await Promise.all(KEEP.map(async (d) => (await readdir(at(d), { recursive: true, withFileTypes: true })).filter((f) => f.isFile()).map((f) => `${f.parentPath}/${f.name}`.replaceAll('\\', '/').split('/public/').pop()))))

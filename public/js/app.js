@@ -27,6 +27,7 @@ import { opening } from './ui/opening.js';
 import { tick, wind } from './ui/clock.js';
 import { dressWinter, inSeason } from './ui/winter.js';
 import { linkTo, placesOf, newer } from './core/link.js';
+import { count } from './count.js';
 import { phone, download, printPage } from './ui/device.js';
 import { showDue, shareWithWorker, notifyState, askToNotify, forget } from './ui/reminders.js';
 
@@ -71,7 +72,7 @@ function showQuestions(c) {
     onDraft(d) { keep({ draft: d }); drawRank(d); },
     onHer(her) { keep({ her }); },
     onAbout(about) { keep({ about }); },
-    onDone({ card, filters }) { stopAsking(); state = { ...state, card, filters, draft: null }; location.hash = afterQuestions(location.hash, cameFrom); change(state); },
+    onDone({ card, filters }) { count.did('questions'); stopAsking(); state = { ...state, card, filters, draft: null }; location.hash = afterQuestions(location.hash, cameFrom); change(state); },
   });
   drawRank(draft);
 }
@@ -119,13 +120,14 @@ function render() {
   const c = context();
   const names = { map: c.t.map.title, times: c.t.times.title, with: c.t.friend.title, cafe: c.t.cafe.title, start: c.t.ask.booth, arrivals: c.t.arr.title, line: c.t.line.title, checked: c.t.checked.title, check: c.screen === 'check' && c.result.programme.city[state.lang], trips: c.w.trips, compare: c.t.compare.title, ask: c.w.help, card: c.w.card };
   document.title = names[c.screen] ? `${names[c.screen]} | ${SETTINGS.name[state.lang]}` : SETTINGS.name[state.lang];
-  if (c.screen === 'start') { showQuestions(c); if (last && last !== 'start') scrollTo(0, 0); last = 'start'; return; }
+  if (c.screen === 'start') { showQuestions(c); if (last !== 'start') count.screen('start'); if (last && last !== 'start') scrollTo(0, 0); last = 'start'; return; }
   stopAsking();
   draw(root, screenOf(c));
   const place = `${c.screen}/${route().id ?? ''}`;
   if (place !== last) {
     if (last) { scrollTo(0, c.screen === 'station' ? stationAt : cameBack ? leftAt.get(place) ?? 0 : 0); document.getElementById('main').focus({ preventScroll: true }); }
     last = place;
+    count.screen(c.screen, c.screen === 'check' ? c.result.programme.id : '');
     if (c.screen === 'check' && !state.seen.includes(c.result.programme.id)) { state = { ...state, seen: [...state.seen, c.result.programme.id].slice(-400) }; kept = save(state); }
     wasUp = false;
     wasVerdict = null;

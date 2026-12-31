@@ -51,8 +51,8 @@ function mainAction(c) {
   }
   if (r.verdict === 'papers') return html`<a class="btn" href="#/ask/${p.id}/${r.missing[0].key}" data-key="main">${c.w.fixPaper(paperName(r.missing[0], c.lang))}</a>`;
   if (r.notOpenYet) return html`<button class="btn go" disabled>${p.window ? p.window[c.lang] : c.w.opensOn(shortDate(r.opens, c.lang))}</button>`;
-  if (r.unsure) return html`<p class="invite">${p.round ? c.t.check.undated : c.t.check.unsure}</p><a class="btn" href="${p.apply}" target="_blank" rel="noopener" data-key="main">${p.round ? c.t.check.askDate : c.t.check.checkOpen}</a>`;
-  return html`<a class="btn go" href="${p.apply}" target="_blank" rel="noopener" data-do="applying" data-key="main">${c.w.apply}</a>`;
+  if (r.unsure) return html`<p class="invite">${p.round ? c.t.check.undated : c.t.check.unsure}</p><a class="btn" href="${p.apply}" target="_blank" rel="noopener" data-official="${p.id}" data-key="main">${p.round ? c.t.check.askDate : c.t.check.checkOpen}</a>`;
+  return html`<a class="btn go" href="${p.apply}" target="_blank" rel="noopener" data-do="applying" data-official="${p.id}" data-key="main">${c.w.apply}</a>`;
 }
 
 /** The closing day in full. A page that gives no hour never gets one from us. */
