@@ -9,7 +9,7 @@ export const SETTINGS = {
   // Counting visits, without cookies and without anything about the person: https://rayehfeen.goatcounter.com. This is the first word of that address, and it is public.
   // To turn it off, write null and run npm run build: nothing is then counted or sent anywhere, and the privacy page says so by itself. Links that tell which app someone came from: ?from=tiktok, instagram, youtube, facebook, whatsapp, telegram, linkedin or x.
   counter: 'rayehfeen',
-  google: null, // the code inside the "HTML tag" line of Google Search Console. It proves the site is yours, and it is public.
+  google: 'duPJe8_c4m4L5SCaK0l-cQede5fqtf3tj8cuxmoO81E', // the code inside the "HTML tag" line of Google Search Console. It proves the site is yours, and it is public.
   // Optional sign-in and the café. While this is null there is no sign-in button anywhere and the site never contacts Google.
   // To turn it on, follow cafe/README.md. These four values are public by design: the rules in cafe/firestore.rules do the guarding.
   // { apiKey: '…', authDomain: '….firebaseapp.com', projectId: '…', appId: '…', with: ['google'] }   with: google, facebook, x
