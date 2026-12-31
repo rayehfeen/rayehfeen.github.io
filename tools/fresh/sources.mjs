@@ -18,6 +18,7 @@ const smart = board('smartrecruiters', (id) => `https://api.smartrecruiters.com/
 const news = [
   ['opportunitydesk', 'Opportunity Desk', 'https://opportunitydesk.org/feed/'], ['ofa', 'Opportunities for Africans', 'https://www.opportunitiesforafricans.com/feed/'], ['scholars4dev', 'scholars4dev', 'https://www.scholars4dev.com/feed/'],
   ['circle', 'Opportunities Circle', 'https://www.opportunitiescircle.com/feed/'], ['corner', 'Scholarships Corner', 'https://scholarshipscorner.website/feed/'], ['profellow', 'ProFellow', 'https://www.profellow.com/feed/'], ['mladiinfo', 'Mladiinfo', 'https://www.mladiinfo.eu/feed/'],
+  ['oyaop', 'OYA Opportunities', 'https://oyaop.com/feed/'], ['corners', 'Opportunities Corners', 'https://opportunitiescorners.com/feed/'], ['union', 'Scholarship Union', 'https://scholarshipunion.com/feed/'],
 ].map(([id, name, url]) => ({ id, name, reader: 'news', url, pages: 3 }));
 
 export const SOURCES = [

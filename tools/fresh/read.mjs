@@ -122,13 +122,41 @@ const UNPAID = /\bunpaid\b|\bnot\b[^.]{0,20}\b(remunerated|compensated|paid)\b|\
 const PAID = /\bpaid (summer |full-time )?(internship|traineeship|placement)\b|\b(hourly|monthly|base|starting|annual)( base)? (rate|pay|salary|range|wage)\b|\b(pay|salary) range\b|\bsalary for this\b|[$€£] ?[\d.,]+( ?-[^.]{0,14})? ?(USD|EUR|GBP)?\/ ?(per |an? )?(h(ou)?r|month|year|week)\b/i;
 const PERK = /\b(leave|lunch\w*|coffee|fertility|wellness|child|revenue|sales of)\b/i;
 
+// Only in a blog's post. On a company's own page these words are a warning about cheats.
+const SUM = '(?:(?:US|HK|CA|AU|NT|S|A|C)?\\$|€|£|¥|(?:USD|EUR|GBP|CNY|RMB|JPY|HKD|CHF|CAD|AUD|TWD) ?)\\d(?:[\\d,.]*\\d)?|\\d(?:[\\d,.]*\\d)? ?(?:USD|EUR|GBP|CNY|RMB|JPY|HKD|CHF|yen|euros?|dollars)';
+const FEE = /(?<!\bvisa )\b(application|registration|entry|submission) fees?\b/i;
+const FEE_SUM = new RegExp(`(${SUM})\\b[^.]{0,20}?\\b(?:application|registration|entry|submission) fee|\\b(?:application|registration|entry|submission) fees?\\b(?: of| is|:)? ?(${SUM})`, 'i');
+const NO_FEE = /\b(no|not|never|without|waive\w*|cover\w*)\b[^.]{0,70}\bfees?\b|\bfees?\b[^.]{0,20}\b(waive\w*|not required|covered)\b|\?$/i;
+const MUST_PAY = /\b(pay|paid|payment|charge[ds]?|requires?|required|non-?refundable|appl(y|ies)|proof of)\b/i;
+const MUST_BUY = /\brequired\b[^.]{0,30}\bpurchase\b/i;
+/** @returns the amount as the post writes it, true when it names none, or undefined when no money is asked for the application */
+function feeOf(all) {
+  const about = all.filter((s) => FEE.test(s) && !NO_FEE.test(s));
+  const sum = about.map((s) => FEE_SUM.exec(s)).find(Boolean);
+  if (sum) return (sum[1] ?? sum[2]).trim();
+  return about.some((s) => MUST_PAY.test(s)) || all.some((s) => MUST_BUY.test(s)) || undefined;
+}
+
+/* ---------- which ages ---------- */
+const AGES = /\b(\d\d)\s?(?:–|-|to|and)\s?(\d\d)\b/;
+const ABOUT_AGE = /\b(aged?|ages|years? old|years of age)\b/i;
+const NOT_THEIRS = /\b(children|people|pupils|adults|participants) aged\b|\b(priority|generally|typically|usually|preferably|experience|work(ing)? with)\b/i;
+/** @returns [from, to] when the post gives both ends for the one who applies */
+function agesOf(all) {
+  for (const s of all) {
+    const m = ABOUT_AGE.test(s) && !NOT_THEIRS.test(s) && AGES.exec(s);
+    if (m && Number(m[1]) >= 10 && Number(m[1]) < Number(m[2]) && Number(m[2]) <= 70) return [Number(m[1]), Number(m[2])];
+  }
+  return undefined;
+}
+
 /* ---------- which years ---------- */
 const FINAL = /\bfinal (academic )?year of (a|the|an|your) (first|bachelor|undergrad)|\b(final|last)[- ]year (bachelor|undergrad|student)/i;
 const NEAR_FINAL = /\bpenultimate\b|\b3rd (or|and) (4th|final|last)[- ]?year\b|\bthird (or|and) (fourth|final)[- ]year\b|\blast two years\b/i;
 
 /** @param world an organisation of all countries: a word about visas there is advice, not a closed door
  *  @param blog someone writing about the place, not the place itself
- *  @returns what the ad itself says, and only that: { need, at, says, visa, housing, pay, levels, student, last, grad, closes, lang } */
+ *  @returns what the ad itself says, and only that: { need, at, says, visa, housing, pay, levels, student, last, grad, closes, lang, fee, ages } */
 export function factsOf(text, { country, today, world = false, blog = false }) {
   const all = sentences(text);
   const door = world ? undefined : doorOf(all, blog);
@@ -140,17 +168,19 @@ export function factsOf(text, { country, today, world = false, blog = false }) {
     visa: (!door && all.some((s) => SPONSORS.test(s) && !new RegExp(`\\b(${NO})\\b`, 'i').test(s))) || undefined,
     housing: all.some((s) => HOUSING.test(s) && !/reasonable|disabilit|\bmay be eligible\b/i.test(s) && !new RegExp(`\\b(${NO}|no)\\b`, 'i').test(s)) || undefined,
     pay: all.some((s) => UNPAID.test(s) && !PERK.test(s)) ? false : all.some((s) => PAID.test(s) && !PERK.test(s)) || undefined,
-    levels: who && levelsOf(who), last: near(NEAR_FINAL) ? 2 : near(FINAL) ? 1 : undefined, grad: gradOf(all), closes: day?.day, lang: langOf(text, all),
+    fee: blog ? feeOf(all) : undefined, ages: blog ? agesOf(all) : undefined, levels: who && levelsOf(who), last: near(NEAR_FINAL) ? 2 : near(FINAL) ? 1 : undefined, grad: gradOf(all), closes: day?.day, lang: langOf(text, all),
     student: (who && /\b(currently|must be)\b[^.]{0,30}\b(pursuing|enrolled|studying)\b/i.test(who) && !/recent|completed|graduated|or (a )?graduate\b/i.test(who)) || undefined,
   };
   return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined));
 }
 
 /* ---------- from a blog post to the official page ---------- */
-const NOT_OFFICIAL = /(^|\.)(facebook|twitter|x|t|telegram|whatsapp|wa|youtube|youtu|instagram|linkedin|pinterest|reddit|tiktok|google|bit|tinyurl|amazon|doubleclick|wp|wordpress|gravatar|opportunitiesforafricans|opportunitydesk|scholars4dev|opportunitiescircle|scholarshipscorner|profellow|mladiinfo|opportunitiesforyouth|scholarshipsads|afterschoolafrica)\.(com|org|net|me|be|ly|eu|website|co)$/i;
+const NOT_OFFICIAL = /(^|\.)(facebook|twitter|x|t|telegram|whatsapp|wa|youtube|youtu|instagram|linkedin|pinterest|reddit|tiktok|google|bit|tinyurl|amazon|doubleclick|wp|wordpress|gravatar|opportunitiesforafricans|opportunitydesk|scholars4dev|opportunitiescircle|scholarshipscorner|profellow|mladiinfo|opportunitiesforyouth|scholarshipsads|afterschoolafrica|oyaop|oyaschool|opportunitiescorners|scholarshipunion)\.(com|org|net|me|be|ly|eu|website|co)$/i;
 const ON_IT = [[/\bofficial\b/i, 5], [/\bapply (now|here|online|link)|\bapplication (form|portal|link|page)|\bclick here to apply\b|^\W*apply\W*$/i, 4], [/\bwebsite\b|\bvisit\b|\bmore (information|details)\b|\blearn more\b/i, 2]];
 const BEFORE_IT = [[/\bofficial (\w+ ){0,2}(website|web ?page|page|site|link)\W*$/i, 5], [/\b(apply|visit|website|web ?page|more (information|details))\b( here| at| on| via| the| through| see)*\W*$/i, 3]];
 const HREF = /<a\b[^>]*?href=["']([^"']+)["'][^>]*>([\s\S]{0,300}?)<\/a>/gi;
+// A link that pays the blog, not the page of the place itself.
+const PAID_LINK = /\/(aff|affiliates?|ref|refer)\/|[?&](ref|aff|affiliate)(_?id)?=/i;
 /** @returns the official page a post points to, or null when it is not clear */
 export function officialLink(html, from) {
   const page = String(html);
@@ -158,7 +188,7 @@ export function officialLink(html, from) {
   let best = null;
   for (const m of page.matchAll(HREF)) {
     let u; try { u = new URL(decode(m[1]), from); } catch { continue; }
-    if (u.protocol !== 'https:' || u.hostname.replace(/^www\./, '') === home || NOT_OFFICIAL.test(u.hostname)) continue;
+    if (u.protocol !== 'https:' || u.hostname.replace(/^www\./, '') === home || NOT_OFFICIAL.test(u.hostname) || PAID_LINK.test(u.href)) continue;
     const before = plainPage(page.slice(Math.max(0, m.index - 400), m.index).replace(/^[^<]*>/, ' ')).split('\n').at(-1).slice(-80);
     const score = Math.max(ON_IT.find(([re]) => re.test(plainPage(m[2])))?.[1] ?? 0, BEFORE_IT.find(([re]) => re.test(before))?.[1] ?? 0);
     if (score > (best?.score ?? 0)) best = { score, url: u.href };
@@ -167,9 +197,9 @@ export function officialLink(html, from) {
 }
 
 /* ---------- from day to day ---------- */
-export const RULES = 1; // raise it when the reading gets better: every ad is then read again
+export const RULES = 2; // raise it when the reading gets better: every ad is then read again
 const WEEK = 7;
-const FACTS = ['need', 'at', 'says', 'visa', 'housing', 'pay', 'levels', 'student', 'last', 'grad', 'lang', 'official', 'closes', 'read'];
+const FACTS = ['need', 'at', 'says', 'visa', 'housing', 'pay', 'levels', 'student', 'last', 'grad', 'lang', 'fee', 'ages', 'official', 'closes', 'read'];
 
 /** @returns the address with the full words of an ad, or null when its list already brought them */
 export function pageOf({ src, url, news }) {
@@ -185,8 +215,8 @@ export function pageOf({ src, url, news }) {
 }
 
 // A blog page also carries other posts with their own last days, so only the article itself is read.
-const ARTICLE = /<(?:div|section|article)[^>]*class=["'][^"']*\b(?:entry-content|post-content|td-post-content|article-content|single-content)\b/i;
-const AFTER = /class=["'][^"']*\b(?:related|sharedaddy|jp-relatedposts|comments?-area|author-box|post-tags|nav-links|navigation|elementor-widget-(?:posts|loop|nav))|<\/article>|<footer/i;
+const ARTICLE = /<(?:div|section|article)[^>]*class=["'][^"']*\b(?:entry-content|post-content|td-post-content|article-content|single-content)\b|<div[^>]*id=["']opportunity-text["']/i;
+const AFTER = /class=["'][^"']*\b(?:at-below-post|related|sharedaddy|jp-relatedposts|comments?-area|author-box|post-tags|nav-links|navigation|elementor-widget-(?:posts|loop|nav))|<\/article>|<footer/i;
 export function articleOf(html) {
   const at = html.search(ARTICLE);
   if (at < 0) return '';

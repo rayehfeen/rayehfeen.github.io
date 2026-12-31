@@ -15,6 +15,7 @@ const T = {
   ar: {
     guide: 'كل الفرص بالاسم', guideP: 'كل فرصة راجعناها، باسمها. مش عارف تبدأ منين؟ جاوب على كام سؤال وهنوريك اللي ينفعك بس.', guideAbout: (n) => `${num(n, 'ar')} فرصة راجعناها من صفحاتها الرسمية: منح وتدريب وبحث علمي وتبادل ومسابقات وتطوّع. كل واحدة بشروطها وورقها وآخر ميعاد ليها.`,
     ask: 'جاوب على الأسئلة', find: 'اسم أو بلد أو جامعة', none: 'مفيش عندنا فرصة بالاسم ده.',
+    more: 'مالقيتش اللي في بالك؟', moreP: 'دي قوايم رسمية لدول كاملة. إحنا ما راجعناش كل اللي فيها، فاقرا الشروط هناك كويس.', freshP: 'إعلانات بنجمعها كل يوم من مواقع كتير',
     title: (name) => `${name}: الشروط والورق وآخر ميعاد`, about: (what, when) => `${what}. ${when}. الشروط والورق المطلوب ومين بيدفع إيه، من صفحتهم الرسمية.`,
     check: 'شوف تنفعك ولا لأ', official: 'افتح صفحتهم الرسمية', whole: 'افتح أي شرط وهتلاقي الجملة زي ما هي مكتوبة عندهم.', papers: 'الورق المطلوب', when: 'المواعيد', left: 'فاضل', closes: (d, h, on) => (on ? `آخر ميعاد ${d}. بيقفل يوم ${on} الساعة ${h} بتوقيت القاهرة` : `آخر ميعاد ${d}، ${h} بتوقيت القاهرة`),
     gone: 'العربية دي طلعت. سايبين الصفحة عشان لو فتحت تاني تلاقي الشروط والورق قدامك.', send: 'ابعتها على واتساب', copied: 'اتنسخ',
@@ -23,6 +24,7 @@ const T = {
   en: {
     guide: 'Every opportunity, by name', guideP: "Everything we've checked, by name. Not sure where to start? Answer a few questions and we'll only show you what fits.", guideAbout: (n) => `${n} opportunities checked against their official pages: scholarships, internships, research, exchanges, contests and volunteering. Each one with its requirements, documents and deadline.`,
     ask: 'Answer the questions', find: 'Name, country or university', none: "We don't have an opportunity by that name.",
+    more: "Didn't find what you had in mind?", moreP: "These are official lists covering whole countries. We haven't checked everything on them, so read the requirements there carefully.", freshP: 'Listings we collect every day from many sites',
     title: (name) => `${name}: who can apply, documents and deadline`, about: (what, when) => `${what}. ${when}. Requirements, documents and who pays, from their official page.`,
     check: 'See if you can apply', official: 'Open their official page', whole: 'Open any requirement to read the sentence from their page.', papers: 'Documents you need', when: 'Dates', left: 'Time left:', closes: (d, h, on) => (on ? `Closes ${d}. That's ${h} on ${on} in Cairo` : `Closes ${d} at ${h}, Cairo time`),
     gone: "This one has left. We're keeping the page so the requirements and documents are here if it opens again.", send: 'Send on WhatsApp', copied: 'Copied',
@@ -30,6 +32,15 @@ const T = {
   },
 };
 
+/** Official lists of a whole country, for what we do not have. The weekly check opens them too. */
+export const ELSEWHERE = [
+  ['FR', 'https://campusbourses.campusfrance.org/', { ar: 'منح الدراسة والبحث، وقدام كل واحدة آخر ميعاد', en: 'Study and research grants, each with its deadline' }],
+  ['CA', 'https://www.educanada.ca/scholarships-bourses/non_can/index.aspx?lang=eng', { ar: 'منح للطلبة اللي من برّه كندا', en: 'Scholarships for students from outside Canada' }],
+  ['JP', 'https://www.studyinjapan.go.jp/en/planning/scholarships/', { ar: 'منح الحكومة وJASSO وغيرهم', en: 'Government, JASSO and other scholarships' }],
+  ['KR', 'https://www.studyinkorea.go.kr/ko/plan/scholarship.do', { ar: 'منح الحكومة والشركات والجامعات', en: 'Scholarships from the government, companies and universities' }],
+  ['SE', 'https://studyinsweden.se/scholarships/', { ar: 'منح الدراسة في السويد', en: 'Scholarships to study in Sweden' }],
+  ['AT', 'https://grants.at/en/', { ar: 'أكتر من ١٢٠٠ منحة للطلبة والخريجين والباحثين', en: 'More than 1,200 grants for students, graduates and researchers' }],
+];
 const KINDS = ['bachelor', 'masters', 'fellowship', 'research', 'internship', 'exchange', 'course', 'contest', 'volunteer'];
 const folder = (lang, id = '') => `${lang === 'en' ? 'en/' : ''}ride/${id && `${id}/`}`;
 const upFrom = (path) => '../'.repeat(path.split('/').length - 1);
@@ -115,7 +126,8 @@ function guidePage(c, results, settings) {
   const group = (title, kind, list) => list.length > 0 && html`<details class="g-part k-${kind}"><summary><h2>${title}</h2><b>${num(list.length, lang)}</b></summary><ul>${list.sort(sooner).map(line)}</ul></details>`;
   const body = html`<header class="hero small">${topBar(lang, settings, home, `${up}${path[lang === 'ar' ? 'en' : 'ar']}`, html`<a href="${up}app/?lang=${lang}">${c.w.station}</a>`)}<div class="wrap g-top"><h1>${t.guide}</h1><p class="lede">${t.guideP}</p><div class="ctas"><a class="btn sign" href="${home}">${t.ask}</a></div></div></header>
   <main class="wrap g-list"><input type="search" id="find" hidden aria-label="${t.find}" placeholder="${t.find}" autocomplete="off"><p id="none" role="status" hidden>${t.none}</p>
-  ${KINDS.map((k) => group(c.t.kinds[k], k, results.filter((r) => r.programme.kind === k && !r.programme.of)))}${group(c.t.line.title, 'masters', results.filter((r) => r.programme.of))}</main>`;
+  ${KINDS.map((k) => group(c.t.kinds[k], k, results.filter((r) => r.programme.kind === k && !r.programme.of)))}${group(c.t.line.title, 'masters', results.filter((r) => r.programme.of))}
+  <section class="g-more"><h2>${t.more}</h2><ul><li><a href="${up}app/?lang=${lang}#/arrivals"><b>${c.t.arr.title}</b><span>${t.freshP}</span></a></li></ul><p>${t.moreP}</p><ul>${ELSEWHERE.map(([at, url, what]) => html`<li><a href="${url}" target="_blank" rel="noopener"><b>${countryName(at, lang)}</b><span>${what[lang]}</span></a></li>`)}</ul></section></main>`;
   return shell({ lang, settings, title: `${t.guide} | ${settings.name[lang]}`, about: t.guideAbout(results.length), up, path, body, look: ['ride'], run: ['ride'] });
 }
 

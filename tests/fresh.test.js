@@ -1,13 +1,13 @@
 // The robot that reads other sites' lists. It must never guess, never repeat itself, and never lose yesterday's list.
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { kindOf, fieldsOf, countryOf, onlyFor, readers, tidy, merge } from '../tools/fresh/sort.mjs';
+import { kindOf, fieldsOf, countryOf, onlyFor, readers, tidy, merge, oneEach } from '../tools/fresh/sort.mjs';
 
 describe('what kind of place it is', () => {
   const cases = {
     internship: ['Software Engineer Intern (Summer 2027)', 'Marketing Internship', 'Working Student - HR', 'Werkstudent (m/w/d) IT', 'Technical Studentship - Mechanical Engineering 2027-2', 'Product Manager Intern', 'Stage - Assistant Chef de Projet H/F', 'Finance Trainee', 'Interns on Environmental Affairs'],
     research: ['PhD Research Intern, Robotics', 'Undergraduate Research Internship'],
-    phd: ['Doctoral Student Programme 2027-2', 'PhD Position in Ecology', 'Bocconi University PhD Fellowships for International Students'],
+    phd: ['LSE PhD Studentships for International Students', 'Doctoral Student Programme 2027-2', 'PhD Position in Ecology', 'Bocconi University PhD Fellowships for International Students'],
     masters: ["Think Big Scholarships 2027 for Master's at University of Bristol", 'MSc Scholarships in Denmark', 'EPFL Excellence Fellowships for Bachelor’s and Master’s Students'],
     // The level is not in the title, so we do not name one.
     scholarship: ['Think Big Scholarships 2027 at University of Bristol', 'Stanford University AI Governance Policy Fellowship 2027 in USA'],
@@ -15,6 +15,46 @@ describe('what kind of place it is', () => {
   };
   for (const [kind, titles] of Object.entries(cases)) for (const t of titles) test(`${kind}: ${t}`, () => assert.equal(kindOf(t), kind));
   for (const t of ['Internal Auditor', 'International Sales Manager', 'Internship Program Manager', 'Senior Recruiter, Interns', 'Volunteer Coordinator', 'Research Scientist (PhD)', 'Stage Manager', 'Student Success Lead', 'Human Resources Officer- For Internal and External Candidates', 'Mechanical Engineer - High Field Magnet (TE-MSC-SMT-2026-278-GRAE)', 'ASEAN Undergraduate Scholarships at National University of Singapore']) test(`not a student place: ${t}`, () => assert.equal(kindOf(t), null));
+});
+
+describe('what the scholarship sites write about, beyond scholarships', () => {
+  const cases = {
+    bachelor: ['Birmingham High Fliers Undergraduate Scholarship 2027 in UK', 'ASEAN Undergraduate Scholarships at National University of Singapore', 'Scholarships for Bachelor’s Students in Qatar 2027'],
+    exchange: ['GIGA International Summer School 2027 in Germany | Fully Funded', 'AYFN Japan Spring Culture Camp 2027 (Fully Funded)', 'Young Economic Forum 2027 in Dubai (Fully Funded)', 'Global Youth Summit 2027 in Bali', 'Youth Exchange Program in the USA 2027'],
+    contest: ['The Queen’s Commonwealth Essay Competition 2027', 'Goi Peace Essay Contest 2027 for Young People', 'Global Youth Science Olympiad 2027', 'Student Hackathon 2027 in Spain'],
+    course: ['St Andrews Blue Carbon Summer Course 2027 in Scotland (Fully Funded)'],
+    research: ['FuSEP Summer Research Program 2027 in China (Fully Funded)'],
+    masters: ['Scholarships for Bachelor’s and Master’s Students in Italy'],
+    scholarship: ['NL MPP Scholarship 2027 in Netherlands | Fully Funded'],
+  };
+  for (const [kind, titles] of Object.entries(cases)) for (const t of titles) test(`${kind}: ${t}`, () => assert.equal(kindOf(t, true), kind));
+  test('a hiring board that says such words means a job', () => { for (const t of ['Undergraduate Scholarship Marketing', 'Hackathon Producer', 'Summer Camp Chef']) assert.equal(kindOf(t), null, t); });
+  test('they reach the list, and lists of twenty still do not', () => {
+    const item = (t, i) => `<item><title>${t}</title><link>https://x.org/${i}</link><pubDate>Wed, 23 Dec 2026 10:04:40 +0000</pubDate></item>`;
+    const raw = readers.news(`<rss>${['Goi Peace Essay Contest 2027', 'St Andrews Summer Course 2027 in Scotland', 'Top 20 Fully Funded Undergraduate Scholarships', 'Free Online Courses with Certificates', 'K-12 Formative Education Grant Competition 2027 (up to $40,000 in grants)', 'Full Tuition MBA Scholarships and Fellowships'].map(item).join('')}</rss>`, { id: 's', name: 'Src' });
+    assert.deepEqual(tidy(raw, '2026-12-25').map((x) => x.kind).sort(), ['contest', 'course']);
+  });
+});
+
+describe('the same thing told by several sites', () => {
+  const ad = (title, i, over = {}) => ({ title, org: `o${i}`, url: `https://s${i}.org/`, posted: '2026-12-20', src: `s${i}`, news: true, ...over });
+  const left = (...titles) => tidy(titles.map((t, i) => ad(t, i)), '2026-12-25').length;
+  test('one line is enough', () => {
+    assert.equal(left('GLF Landscape Leadership Camp 2027 in Africa, Kenya | Apply Now', 'Global Landscapes Forum (GLF) Landscape Leadership Camp in Africa 2027', 'The Global Landscapes Forum (GLF) Landscape Leadership Camp 2027 for emerging Environmental Leaders (Fully-funded)'), 1);
+    assert.equal(left('MATS Summer Research Fellowship 2027 in the USA and UK | Fully Funded', 'MATS Summer 2027 Fellowship – Fully Funded AI Research'), 1);
+  });
+  test('two universities with the same kind of programme are two', () => {
+    assert.equal(left('HKU Summer Research Programme 2027 in Hong Kong | Fully Funded', 'CUHK Summer Research Programme 2027 in Hong Kong | Fully Funded'), 2);
+    assert.equal(left('Aalto University Excellence Scholarship 2027 in Finland', 'Aalto University Master’s Scholarships 2027 in Finland – Study in Europe'), 2);
+  });
+  test('two titles that lead to one official page are one, and the one that knows its last day stays', () => {
+    const a = { id: 'a', kind: 'internship', news: true, title: 'OECD Internship 2027 in Paris', official: 'https://www.oecd.org/careers/internship.html?utm_source=x' };
+    const b = { id: 'b', kind: 'internship', news: true, title: 'Organisation for Economic Co-operation Internships', official: 'https://www.oecd.org/careers/internship.html', closes: '2027-01-31' };
+    assert.deepEqual(oneEach([a, b]).map((x) => x.id), ['b']);
+    assert.equal(oneEach([a, { ...b, kind: 'scholarship' }]).length, 2);
+    assert.equal(oneEach([{ ...a, official: 'https://www.csc.edu.cn/' }, { ...b, official: 'https://www.csc.edu.cn' }]).length, 2, 'a front page is shared by many scholarships');
+    assert.equal(oneEach([{ ...a, news: undefined, official: undefined }, { ...b, news: undefined, official: undefined }]).length, 2);
+  });
 });
 
 test('the field comes from words in the title only', () => {
@@ -41,6 +81,8 @@ test('a call for one nationality says so', () => {
   assert.ok(!onlyFor('Ruth First Scholarship for Southern Africans at Durham University').includes('EG'));
   assert.equal(onlyFor('Think Big Scholarships 2027 for International Students'), undefined);
   assert.equal(onlyFor('Egyptian Museum Internship'), undefined);
+  const asean = onlyFor('ASEAN Undergraduate Scholarships at National University of Singapore');
+  assert.ok(asean.includes('VN') && !asean.includes('EG'), 'ASEAN is ten or so countries, and Egypt is not one');
 });
 
 describe('each list is read as it is written', () => {

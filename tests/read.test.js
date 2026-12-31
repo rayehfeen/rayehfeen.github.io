@@ -1,7 +1,7 @@
 // What the robot understands from the full words of an ad. Every sentence here was in a real ad on 30 December 2026.
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { factsOf, officialLink, plainPage, pageOf, remember, withFacts, RULES } from '../tools/fresh/read.mjs';
+import { factsOf, officialLink, plainPage, pageOf, articleOf, remember, withFacts, RULES } from '../tools/fresh/read.mjs';
 
 const TODAY = '2026-12-30';
 const read = (text, over = {}) => factsOf(text, { title: 'Software Intern', country: 'US', today: TODAY, ...over });
@@ -216,4 +216,46 @@ describe('what is kept from day to day', () => {
     assert.deepEqual([x.url, x.official, x.closes, x.read], ['https://blog.example/post/', 'https://uni.example/apply', '2027-01-08', TODAY]);
   });
   test('the long text itself is never kept', () => assert.equal(withFacts(ad({ words: 'x'.repeat(900) }), 'Hello there, this is the ad.', TODAY).words, undefined));
+});
+
+test('a site that keeps its article under a name of its own is still read, and only the article', () => {
+  const page = '<h1>Camp</h1><div class="px-1 py-2" id="opportunity-text"><p>The application deadline is 11 January 2027.</p><p>The camp brings young people from the whole continent together for two weeks of training, with travel, food and a place to stay paid for everyone who is chosen, and a small grant for what they do at home afterwards.</p></div><div class="at-below-post x"></div><p>Another camp closes 1 May 2027.</p>';
+  assert.match(articleOf(page), /11 January 2027/);
+  assert.doesNotMatch(articleOf(page), /1 May 2027/);
+});
+
+describe('money asked for the application itself', () => {
+  const fee = (text, blog = true) => factsOf(text, { today: '2026-12-25', blog }).fee;
+  test('is read with its amount', () => {
+    assert.equal(fee('The HK$300 application fee is non-refundable.'), 'HK$300');
+    assert.equal(fee('An application fee of $18 is charged by the organisers.'), '$18');
+    assert.equal(fee('Pay the non-refundable application fee of 5,000 JPY.'), '5,000 JPY');
+    assert.equal(fee('A USD 50 application fee is required.\nPay the application fee and follow the instructions.'), 'USD 50');
+    assert.equal(fee('However, the application fee generally applies.\nApplicants from outside the EU generally need to pay a €100 application fee, unless exempt.'), '€100');
+  });
+  test('is said without an amount when the post gives none', () => {
+    assert.equal(fee('Register on the system and pay the application fee.'), true);
+    assert.equal(fee('The required e-book purchase is non-refundable.'), true);
+    assert.equal(fee('Documents: passport, photo.\nProof of application fee.'), true);
+  });
+  test('is not made up', () => {
+    for (const t of ['There is no application fee.', 'Is there an application fee?', 'The official page does not list an application fee.', 'Waived registration fees.', 'The application fee is waived for applicants from Africa.', 'Visa application fees up to USD 100 are covered.', 'It covers tuition fees of $20,000.']) assert.equal(fee(t), undefined, t);
+    assert.equal(fee('We never ask for an application fee of $50.', false), undefined, 'a company warning about cheats is not a fee');
+  });
+});
+
+test('a link that pays the blog for each click is not the official page', () => {
+  const page = '<p>Apply here: <a href="https://camp.org/store/aff/26/">official website</a></p><p><a href="https://camp.org/japan-2027/">Apply now</a></p>';
+  assert.equal(officialLink(page, 'https://blog.org/x'), 'https://camp.org/japan-2027/');
+  assert.equal(officialLink('<a href="https://camp.org/?ref=blog">Official website</a>', 'https://blog.org/x'), null);
+});
+
+test('the ages it is open to, when the post gives both ends', () => {
+  const ages = (text) => factsOf(text, { today: '2026-12-25', blog: true }).ages;
+  assert.deepEqual(ages('Applicants must be aged 17–40 years old.'), [17, 40]);
+  assert.deepEqual(ages('Be 15–17 years old at the start of the exchange.'), [15, 17]);
+  assert.deepEqual(ages('Applicants must be between 16 and 45 years old.'), [16, 45]);
+  assert.deepEqual(ages('Eligible Age 18-35 years'), [18, 35]);
+  assert.deepEqual(ages('17 – 35 Years old for scholarship applicants.'), [17, 35]);
+  for (const t of ['Priority is given to applicants within the age range of focus: 32-45 years of age.', 'All fellows work on issues relevant to children aged 10-14.', 'You need one combined PDF under 10 MB.', 'The programme runs 15–17 July.', 'Master’s applicants must be under 35 years old.', 'Experience of working with people aged 18-25 is a plus.']) assert.equal(ages(t), undefined, t);
 });

@@ -1,6 +1,7 @@
 // Opens every official page and confirms that each quoted sentence is still on it.
 // Run with: npm run check-data (or npm run check-data -- cshl-urp psi-summer for a few)
 import fs from 'node:fs';
+import { ELSEWHERE } from './ride.mjs';
 import { quotesOf, pageText, holds, shut } from './quotes.mjs';
 
 const file = new URL('../public/data/programmes.json', import.meta.url);
@@ -30,4 +31,5 @@ const answers = [];
 let next = 0;
 await Promise.all(Array.from({ length: 8 }, async () => { while (next < programmes.length) { const i = next++; answers[i] = await check(programmes[i]); } }));
 for (const a of answers) for (const line of a.lines) console.log(line);
+if (!only.length) for (const [, url] of ELSEWHERE) if (!(await open(url))) console.log(`SHUT  the list page sends people to ${url}`);
 process.exitCode = answers.some((a) => a.bad) ? 1 : 0;

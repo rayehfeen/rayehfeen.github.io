@@ -115,6 +115,15 @@ describe('the list of them all', () => {
     assert.doesNotMatch(page, /<details[^>]* open/);
     assert.match(page, /type="search"/);
   });
+  test('ends with where else to look: today\'s new ones, then official lists of whole countries, and says we have not checked those', () => { for (const lang of ['ar', 'en']) {
+    const page = pages.get(`${lang === 'en' ? 'en/' : ''}ride/index.html`);
+    const part = page.slice(page.indexOf('class="g-more"'));
+    assert.ok(page.indexOf('class="g-more"') > page.lastIndexOf('class="g-part'));
+    assert.match(part, /app\/\?lang=(ar|en)#\/arrivals/);
+    const out = [...part.matchAll(/href="(https:[^"]+)" target="_blank" rel="noopener"/g)].map((m) => m[1]);
+    assert.ok(out.length >= 5 && new Set(out).size === out.length);
+    assert.match(part, lang === 'ar' ? /ما راجعناش/ : /haven(’|'|&#39;)t checked/);
+  } });
   test('the front page has a quiet link to it, at the bottom', () => {
     const page = homePage({ lang: 'ar', settings, programmes, rides, updated, fresh: null, today });
     assert.ok(page.lastIndexOf('href="ride/"') > page.indexOf('<footer'));

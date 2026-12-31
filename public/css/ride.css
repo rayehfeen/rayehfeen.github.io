@@ -29,6 +29,10 @@
 .g-part ul{list-style:none;margin:0;padding:0}.g-part li+li{border-top:2px dashed #000}
 .g-part a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem 1.2rem;align-items:baseline;padding:.65rem 1.2rem;min-height:3rem;text-decoration:none}.g-part a:hover{background:var(--sign)}
 .g-part a b{font-weight:800;font-size:1.08rem}.g-part a span{font-weight:700}.g-part a small{grid-column:1/-1;font-size:1rem}
+.g-more{margin-top:1.6rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem}.g-more h2{font-size:2rem;line-height:1.3}.g-more p{max-width:44rem}
+.g-more ul{list-style:none;margin:0;padding:0;border:4px solid #000}.g-more li+li{border-top:2px dashed #000}
+.g-more a{display:grid;grid-template-columns:minmax(0,1fr);gap:.1rem 1.2rem;align-items:baseline;padding:.65rem 1.2rem;min-height:3rem;text-decoration:none}.g-more a:hover{background:var(--sign)}
+.g-more a b{font-weight:800;font-size:1.08rem}@media (min-width:52rem){.g-more a{grid-template-columns:14rem minmax(0,1fr)}}
 @media (min-width:52rem){.g-part a{grid-template-columns:minmax(0,1fr) 14rem 15rem}.g-part a small{grid-column:auto}}
 @media (max-width:51.99rem){.g-part a{grid-template-columns:minmax(0,1fr) auto}.g-part a b{grid-column:1/-1}.g-part a small{grid-column:auto}}
 @media print{.top,.ctas,.t-scene,.t-send,.foot{display:none!important}.hero,.t-pink{background:#fff!important;color:#000}.ticket h1{color:#000}.t-sheet::before,.t-sheet::after{display:none}.t-split,.t-top{display:block}}

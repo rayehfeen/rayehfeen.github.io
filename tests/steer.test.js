@@ -2,7 +2,7 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { fitOf, arrivals, picks, asksFor, elsewhere } from '../public/js/core/steer.js';
+import { fitOf, arrivals, picks, asks, asksFor, elsewhere } from '../public/js/core/steer.js';
 import { EMPTY_FILTERS, possible } from '../public/js/core/browse.js';
 import { MAJORS } from '../public/js/core/majors.js';
 
@@ -170,5 +170,39 @@ describe('what the ad itself says decides', () => {
     assert.ok(fit(ad()).visa);
     const good = fit(ad({ visa: true, housing: true }));
     assert.ok(!good.visa && good.why.includes('visa') && good.why.includes('housing'));
+  });
+});
+
+describe('a scholarship for a first degree', () => {
+  const pupil = { level: 'school', finish: 2027, nationality: 'EG', study: 'EG', languages: ['ar', 'en'], papers: {} };
+  const one = ad({ kind: 'bachelor', title: 'High Fliers Undergraduate Scholarship 2027 in UK', news: true, fields: [], country: 'GB' });
+  test('is for someone finishing school, though its title never says "high school"', () => assert.ok(fit(one, pupil)));
+  test('is not put in front of someone already in university', () => assert.equal(fit(one), null));
+  test('keeps to the nationality it names', () => assert.equal(fit({ ...one, only: ['NG'] }, pupil), null));
+});
+
+test('an ad that asks for money to apply says so, to everyone who sees it', () => {
+  const one = ad({ kind: 'scholarship', news: true, fields: [], fee: 'HK$300' });
+  assert.ok(fit(one).care.includes('fee'));
+  assert.ok(asks(one).includes('fee'));
+  assert.ok(!asks(ad()).includes('fee'));
+});
+
+describe('an ad that gives its ages', () => {
+  const pupil = { level: 'school', finish: 2027, nationality: 'EG', study: 'EG', languages: ['ar', 'en'], papers: {} };
+  const camp = (over = {}) => ad({ kind: 'exchange', title: 'Culture Camp 2027', news: true, fields: [], ages: [17, 40], ...over });
+  test('reaches someone still in high school when they are old enough', () => {
+    assert.ok(fit(camp(), { ...pupil, age: 17 }));
+    assert.ok(fit(camp(), pupil), 'most are seventeen in their last year');
+    assert.equal(fit(camp(), { ...pupil, age: 15 }), null);
+    assert.equal(fit(camp({ ages: [18, 35] }), pupil), null);
+    assert.equal(fit(camp({ ages: undefined }), pupil), null, 'an ad that names neither ages nor high school stays a maybe');
+    assert.equal(fit(camp({ kind: 'internship', fields: ['computing'] }), pupil), null, 'a job is not for pupils because of an age');
+  });
+  test('is closed to whoever is outside them, and says them to whoever gave no age', () => {
+    assert.equal(fit(camp({ ages: [15, 17] }), { ...card, age: 21 }), null);
+    assert.ok(!fit(camp(), { ...card, age: 21 }).care.includes('ages'));
+    assert.ok(fit(camp()).care.includes('ages'));
+    assert.ok(asks(camp()).includes('ages'));
   });
 });

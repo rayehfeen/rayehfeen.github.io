@@ -1,7 +1,7 @@
 // npm run collect: visits every list once, politely, and writes public/data/fresh.json.
 import { readFile, writeFile } from 'node:fs/promises';
 import { SOURCES } from './fresh/sources.mjs';
-import { readers, tidy, merge } from './fresh/sort.mjs';
+import { readers, tidy, merge, oneEach } from './fresh/sort.mjs';
 import { pageOf, wordsOf, withFacts, remember, RULES } from './fresh/read.mjs';
 
 const FILE = new URL('../public/data/fresh.json', import.meta.url);
@@ -74,7 +74,7 @@ await Promise.all([...waiting].map(async ([host, list]) => {
   };
   await Promise.all(Array.from({ length: ads[list[0].i].news ? 1 : MANY }, one));
 }));
-const items = ads.map(({ words, ...x }) => x).filter((x) => !x.closes || x.closes >= today);
+const items = oneEach(ads.map(({ words, ...x }) => x)).filter((x) => !x.closes || x.closes >= today);
 
 await writeFile(FILE, `{"updated":${JSON.stringify(out.updated)},"rules":${RULES},\n"sources":[\n${out.sources.map((s) => JSON.stringify(s)).join(',\n')}],\n"items":[\n${items.map((x) => JSON.stringify(x)).join(',\n')}]}\n`);
 console.log(`${items.length} rides from ${out.sources.filter((s) => s.ok).length} of ${out.sources.length} lists. ${items.filter((x) => x.read).length} read in full${shut ? `, ${shut} would not open` : ''}.`);

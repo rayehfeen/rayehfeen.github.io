@@ -32,6 +32,9 @@ const daysTo = (iso, today) => Math.ceil((Date.parse(iso) - today) / DAY);
 const over = (item, today) => Boolean(item.closes) && item.closes < today.toISOString().slice(0, 10);
 /** Kinds that take every major when their title names none. */
 const WIDE = ['scholarship', 'bachelor', 'masters', 'volunteer', 'exchange', 'contest'];
+/** Kinds a pupil may join by age alone. */
+const BY_AGE = ['volunteer', 'exchange', 'contest', 'course', 'scholarship'];
+const LAST_YEAR = 17; // how old someone in high school is taken to be until they say
 const GOALS = { scholarship: ['masters', 'fellowship', 'bachelor'] };
 
 /** The academic year ends in the summer, so a new one starts in September. */
@@ -64,13 +67,18 @@ function asked(item, card, today) {
     else why.push('grad');
   }
   if (item.pay === false) care.push('unpaid');
+  if (item.fee) care.push('fee');
+  if (item.ages) {
+    if (!card.age) care.push('ages');
+    else if (card.age < item.ages[0] || card.age > item.ages[1]) return null;
+  }
   if (item.pay) why.push('paid');
   for (const k of ['visa', 'housing']) if (item[k]) why.push(k);
   return { why, care };
 }
 
 /** Everything an ad asks for, for someone looking at all of them. */
-export const asks = (item) => [item.need, item.last && 'last', item.grad && 'grad', item.pay === false && 'unpaid'].filter(Boolean);
+export const asks = (item) => [item.need, item.last && 'last', item.grad && 'grad', item.pay === false && 'unpaid', item.fee && 'fee', item.ages && 'ages'].filter(Boolean);
 
 /** @returns { score, why, care, visa } or null when the ad itself rules the student out */
 export function fitOf(item, { card, filters, today = new Date() }) {
@@ -83,8 +91,9 @@ export function fitOf(item, { card, filters, today = new Date() }) {
   const langs = item.lang ? [item.lang] : title.langs;
   const levels = item.levels ?? title.levels;
   if (langs.length && !langs.some((l) => card.languages?.includes(l))) return null;
-  // Ads for pupils name them, and an ad for pupils alone is for nobody else.
-  if (card.level === 'school' ? !levels.includes('school') : levels.length && levels.every((l) => l === 'school')) return null;
+  // Ads for pupils name them, and an ad for pupils alone is for nobody else. A scholarship for a first degree is theirs without saying so.
+  const young = item.ages && BY_AGE.includes(item.kind) && item.ages[0] <= (card.age ?? LAST_YEAR);
+  if (item.kind === 'bachelor') { if (card.level !== 'school') return null; } else if (card.level === 'school' ? !levels.includes('school') && !young : levels.length && levels.every((l) => l === 'school')) return null;
   if (['internship', 'research'].includes(item.kind) && levels.length && RANK[card.level] < Math.min(...levels.map((l) => NEED[l])) - (card.level === 'graduate' ? 0.5 : 0)) return null;
   const words = asked(item, card, today);
   if (!words) return null;

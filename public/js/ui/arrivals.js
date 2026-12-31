@@ -28,7 +28,7 @@ function row(c, { item: x, fits }) {
   return html`<li class="arr k-${x.kind}"><div class="arr-k"><b>${s.kinds[x.kind]}</b><span>${s.ago(daysAgo(x.posted ?? x.seen, c.today))}</span></div>
     <div class="arr-m"><h2 dir="auto">${x.title}</h2><p class="org" dir="auto">${[x.org, placeOfAd(c, x)].filter(Boolean).join(' · ')}</p>
     ${fits?.why.length > 0 && html`<ul class="whys">${fits.why.map((k) => html`<li class="w-${k}">${s.why[k]}</li>`)}</ul>`}
-    ${lang && html`<p class="care">${s.tongue[lang]}</p>`}${x.only && !fits?.why.includes('yours') && html`<p class="care">${s.only}</p>`}${(fits?.care ?? asks(x)).map((k) => html`<p class="care">${s.care[k](k === 'grad' || k === 'last' ? x[k] : where)}</p>`)}${fits?.visa && html`<p class="care">${s.visa}</p>`}
+    ${lang && html`<p class="care">${s.tongue[lang]}</p>`}${x.only && !fits?.why.includes('yours') && html`<p class="care">${s.only}</p>`}${(fits?.care ?? asks(x)).map((k) => html`<p class="care">${s.care[k](['grad', 'last', 'fee', 'ages'].includes(k) ? x[k] : where)}</p>`)}${fits?.visa && html`<p class="care">${s.visa}</p>`}
     ${x.says && html`<p class="said">${s.says} <q lang="${x.lang ?? 'en'}" dir="ltr">${x.says}</q></p>`}</div>
     <div class="arr-b">${x.closes && html`<span class="plate ${Date.parse(x.closes) - c.today < 7 * DAY ? 'hurry' : ''}">${shortDate(x.closes, c.lang)}<small>${s.last}</small></span>`}${outside(x.official ?? x.url, x.official ? s.official : s.open, 'btn go', `arr-${x.id}`)}<button class="act" data-do="link" data-id="${x.id}" data-key="link-${x.id}" aria-pressed="${String(saved)}">${icon('save', 20)}<span>${saved ? c.t.station.saved : c.t.station.save}</span></button>${x.official && outside(x.url, s.via, 'via', `via-${x.id}`)}</div></li>`;
 }

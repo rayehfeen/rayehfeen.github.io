@@ -11,7 +11,7 @@ const daysApart = (a, b) => (Date.parse(b) - Date.parse(a)) / 86400e3;
 const STAFF = /\b(interns?(hips?)?|students?|graduates?|volunteers?|trainees?|scholarships?)\b\W+(program(me)?s?\W+)?(manager|coordinator|recruiter|lead|supervisor|advisor|adviser|officer|success|specialist|director)\b|\b(recruiter|manager|head|director|coordinator|supervisor|responsible)\b.*\b(interns|internships?|graduates|trainees|students|volunteers)\b/i;
 const KIND = [
   ['research', /\b(?<!market )(?<!user )research (summer )?(interns?(hips?)?|trainee(ship)?s?|studentships?)\b|\b(summer|undergraduate) research\b(?! (analyst|associate|manager))/i],
-  ['internship', /\b(interns?|internships?|working students?|werkstudent\w*|praktikum|praktikant\w*|trainees?|traineeships?|studentships?|stagiaires?|apprentic\w+|co-?op|new grads?|alternance|becari[oa]s?)\b|^stage\b(?! manager)/i],
+  ['internship', /\b(interns?|internships?|working students?|werkstudent\w*|praktikum|praktikant\w*|trainees?|traineeships?|(?<!ph\.?d )studentships?|stagiaires?|apprentic\w+|co-?op|new grads?|alternance|becari[oa]s?)\b|^stage\b(?! manager)/i],
   ['phd', /\b(ph\.?\s?d\.?\s+(positions?|students?|candidates?|fellowships?|scholarships?|studentships?|programme?s?)|doctoral\s+(students?|candidates?|researchers?|programme?s?|positions?|fellowships?)|doktorand\w*|phd (in|at))\b|sciences? phd\b/i],
   ['volunteer', /\b(volunteers?|volunteering|volontaires?|voluntari[oa]s?)\b/i],
   ['masters', /\b(master['’]?s|MSc|M\.Sc|MBA|LL\.?M)\b/],
@@ -19,12 +19,20 @@ const KIND = [
   // A scholarship whose title names no level stays without one: calling it a master's would be a guess.
   ['scholarship', /\b(scholarships?|fellowships?)\b/i],
 ];
-const BACHELOR_ONLY = /\b(undergraduate|bachelor['’]?s?)\b.*\bscholarships?\b/i;
+const BACHELOR = /\b(undergraduates?|bachelor['’]?s?)\b.*\bscholarships?\b|\bscholarships?\b.*\b(undergraduates?|bachelor['’]?s?)\b/i;
+// Only the scholarship sites use these words for something to apply to. On a hiring board a "camp" needs a cook.
+const NEWS_KIND = [
+  ['bachelor', BACHELOR],
+  ['contest', /\b(competitions?|contests?|olympiads?|hackathons?)\b/i],
+  ['exchange', /\bexchange (program(me)?s?|scholarships?)\b|\b(summer|winter|spring|autumn) schools?\b|\b(youth|young|student|culture|leadership|summer|winter)\b.*\b(camps?|summits?|forums?|conferences?)\b/i],
+  ['course', /\b(summer|short) courses?\b/i],
+];
 /** @returns the kind, or null when this is not a place for a student */
-export function kindOf(title) {
+export function kindOf(title, news = false) {
   if (STAFF.test(title)) return null;
   const kind = KIND.find(([, test]) => test.test(title))?.[0] ?? null;
-  return kind === 'scholarship' && BACHELOR_ONLY.test(title) ? null : kind;
+  if (kind && kind !== 'scholarship') return kind;
+  return news ? NEWS_KIND.find(([, test]) => test.test(title))?.[0] ?? kind : BACHELOR.test(title) ? null : kind;
 }
 
 /* ---------- which field, by the groups of majors ---------- */
@@ -44,8 +52,10 @@ export const fieldsOf = (title) => (PRESS.test(title) ? ['humanities'] : Object.
 /* ---------- who may apply, when the title itself says so ---------- */
 const AFRICA = 'DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW'.split(' ');
 const PEOPLE = { Nigerian: ['NG'], 'South African': ['ZA'], Ugandan: ['UG'], Kenyan: ['KE'], Ghanaian: ['GH'], Tanzanian: ['TZ'], Rwandan: ['RW'], Ethiopian: ['ET'], Zambian: ['ZM'], Zimbabwean: ['ZW'], Cameroonian: ['CM'], Senegalese: ['SN'], Namibian: ['NA'], Egyptian: ['EG'], Sudanese: ['SD'], Moroccan: ['MA'], Tunisian: ['TN'], Algerian: ['DZ'], Jordanian: ['JO'], Lebanese: ['LB'], Palestinian: ['PS'], Syrian: ['SY'], Indian: ['IN'], Pakistani: ['PK'], Bangladeshi: ['BD'], Nepali: ['NP'], Filipino: ['PH'], Indonesian: ['ID'], Vietnamese: ['VN'], 'Southern African': 'AO BW LS MG MW MZ NA SZ ZA ZM ZW'.split(' '), 'West African': 'BJ BF CV CI GM GH GN GW LR ML MR NE NG SN SL TG'.split(' '), 'East African': 'BI DJ ER ET KE RW SO SS TZ UG'.split(' '), African: AFRICA };
+const ASEAN = 'BN ID KH LA MM MY PH SG TH TL VN'.split(' ');
 /** @returns the nationalities a title like "for young Nigerian graduates" is meant for, or undefined */
 export function onlyFor(title) {
+  if (/^ASEAN\b/.test(title)) return ASEAN;
   const after = /\bfor\b(.*)$/i.exec(title)?.[1] ?? '';
   return PEOPLE[Object.keys(PEOPLE).sort((a, b) => b.length - a.length).find((p) => new RegExp(`\\b${p}s?\\b`).test(after))];
 }
@@ -82,7 +92,7 @@ const nice = (s) => (s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s-])\
 const usDay = (s) => { const m = /(\d\d)\/(\d\d)\/(\d{4})/.exec(s ?? ''); return m ? `${m[3]}-${m[1]}-${m[2]}` : null; };
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([k, v]) => v !== undefined && v !== '' && (v !== null || k === 'country')));
 // Lists of lists, adverts and advice are not a place to apply to.
-const NOT_A_CALL = /^\W*(top\s|best\s|\d+\+?\s|how to|why |what |meet the|new scholarships|upcoming|deadline|list of|tips)|\b(sale|% off|course|courses|webinar|winners?|announced|recipients|on finding|startups?|entrepreneurs?|mid-?career|professionals|job opportunities|mistakes|guide|essay contest|template)\b/i;
+const NOT_A_CALL = /^\W*(top\s|best\s|\d+\+?\s|how to|why |what |meet the|new scholarships|upcoming|deadline|list of|tips)|\b(sale|% off|(?<!summer |short )courses?|webinar|winners?|announced|recipients|on finding|startups?|entrepreneurs?|mid-?career|professionals|job opportunities|mistakes|guide|template|k-12|scholarships and fellowships)\b/i;
 
 export const readers = {
   greenhouse: (d, src) => d.jobs.map((j) => ({ title: squeeze(j.title), org: squeeze(j.company_name ?? src.org), place: squeeze(j.location?.name), country: null, url: j.absolute_url, posted: day(j.first_published ?? j.updated_at) })),
@@ -108,8 +118,13 @@ const safeUrl = (u) => { try { const x = new URL(u); return x.protocol === 'http
 
 // What is left of a title once the words every scholarship blog adds are gone.
 const NOISE = new Set("the a an and of in at for to on by with study fully funded funding paid partially apply now open international students student scholarship scholarships fellowship fellowships internship internships program programme program's stipend tuition fee waiver university deadline announced young up merit based".split(' '));
-const heart = (title) => new Set(title.toLowerCase().split('|')[0].replace(/\(.*?\)/g, ' ').split(/[^\p{L}]+/u).filter((w) => w.length > 1 && !NOISE.has(w)).map((w) => w.replace(/s$/, '')));
-const alike = (a, b) => { const both = [...a].filter((w) => b.has(w)).length; return both > 0 && both / (a.size + b.size - both) >= 0.6; };
+// What stands in brackets is left out, unless it is the short name: "(GLF)".
+const heart = (title) => new Set(title.split('|')[0].replace(/\((?![A-Z]{2,8}\)).*?\)/g, ' ').toLowerCase().split(/[^\p{L}]+/u).filter((w) => w.length > 1 && !NOISE.has(w)).map((w) => w.replace(/s$/, '')));
+// Words that many programmes share: the country, the season, the level.
+const COMMON = new Set([...NAMES.flatMap(([n]) => n.toLowerCase().split(/[^\p{L}]+/u)), ...'usa uk africa europe asia summer winter spring autumn research graduate undergraduate postgraduate bachelor master phd doctoral student course'.split(' ')].map((w) => w.replace(/s$/, '')));
+const own = (a, b) => [...a].some((w) => !b.has(w) && !COMMON.has(w));
+/** Mostly the same words, and not a name of its own on each side: one university's summer programme is not another's. */
+const alike = (a, b) => { const both = [...a].filter((w) => b.has(w)).length; return both > 0 && (both / (a.size + b.size - both) >= 0.6 || (both >= 3 && both / Math.min(a.size, b.size) >= 0.75)) && !(own(a, b) && own(b, a)); };
 const NO_PLACE = /^(in-?office|hybrid|remote|distributed|n\/?a|multiple locations|various)$/i;
 
 export function tidy(raw, today) {
@@ -119,7 +134,7 @@ export function tidy(raw, today) {
   for (const r of [...raw].sort((a, b) => (b.posted ?? '').localeCompare(a.posted ?? ''))) {
     const url = safeUrl(r.url);
     const title = squeeze(r.title).slice(0, 160);
-    const kind = r.kind ?? kindOf(title);
+    const kind = r.kind ?? kindOf(title, r.news);
     // On a hiring page a "fellowship" is a job for someone who finished; only the scholarship sites mean students.
     if (!url || !kind || !title || (kind === 'scholarship' && !r.news)) continue;
     if (r.closes && r.closes < today) continue;
@@ -141,10 +156,23 @@ function noTwins(list) {
   return list.filter((x) => {
     if (!x.news) return true;
     const h = heart(x.title);
-    if (told.some((t) => alike(t, h))) return false;
-    told.push(h);
-    return true;
+    const again = told.some((t) => alike(t, h));
+    told.push(h); // a repeat is remembered too: the third post may sound like the second, not the first
+    return !again;
   });
+}
+
+const pageKey = (u) => { try { const x = new URL(u); const path = x.pathname.replace(/\/+$/, ''); return path && x.host.replace(/^www\./, '') + path; } catch { return ''; } };
+/** Once the posts are read: two that lead to the same official page tell of one thing. The one that knows its last day stays. */
+export function oneEach(list) {
+  const kept = new Map();
+  for (const x of list) {
+    const key = x.news && pageKey(x.official) ? `${x.kind}|${pageKey(x.official)}` : x.id;
+    const old = kept.get(key);
+    if (!old || (x.closes && !old.closes)) kept.set(key, x);
+  }
+  const stay = new Set(kept.values());
+  return list.filter((x) => stay.has(x));
 }
 
 const REST = 7; // days a silent site keeps its last list
