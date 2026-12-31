@@ -1,5 +1,5 @@
 {
- "read": "2026-12-25",
+ "read": "2026-12-31",
  "rows": [
   {
    "name": "Mitacs Globalink (Canada)",
@@ -156,17 +156,6 @@
    "read": "2026-12-25"
   },
   {
-   "name": "NTI summer training",
-   "kind": "internship",
-   "result": "no-answer",
-   "why": {
-    "ar": "صفحتهم مش كاتبة شروط ولا مواعيد",
-    "en": "Their page doesn't list any rules or dates"
-   },
-   "page": "https://www.nti.sci.eg/",
-   "read": "2026-12-25"
-  },
-  {
    "name": "Sprints",
    "kind": "internship",
    "result": "no-answer",
@@ -277,17 +266,6 @@
    "read": "2026-12-25"
   },
   {
-   "name": "Stipendium Hungaricum",
-   "kind": "masters",
-   "result": "no-answer",
-   "why": {
-    "ar": "الصفحة الرسمية مش شغالة دلوقتي",
-    "en": "The official page isn't working right now"
-   },
-   "page": "https://stipendiumhungaricum.hu/apply/",
-   "read": "2026-12-25"
-  },
-  {
    "name": "Korean Government Scholarship (GKS)",
    "kind": "masters",
    "result": "no-answer",
@@ -318,17 +296,6 @@
     "en": "Their page doesn't list any rules or dates"
    },
    "page": "https://studyinromania.gov.ro/",
-   "read": "2026-12-25"
-  },
-  {
-   "name": "Fulbright Egypt",
-   "kind": "masters",
-   "result": "no-answer",
-   "why": {
-    "ar": "صفحتهم مش كاتبة شروط ولا مواعيد",
-    "en": "Their page doesn't list any rules or dates"
-   },
-   "page": "https://fulbright-egypt.org/",
    "read": "2026-12-25"
   },
   {
@@ -429,6 +396,160 @@
    },
    "page": "https://watson.is/",
    "read": "2026-12-25"
+  },
+  {
+   "name": "Eric Bleumink Fellowship (Groningen)",
+   "kind": "masters",
+   "result": "not-egypt",
+   "why": {
+    "ar": "مصر مش في قايمة البلاد بتاعتهم",
+    "en": "Egypt isn't on their list of countries"
+   },
+   "page": "https://www.rug.nl/education/scholarships/eric-bleumink-fellowship",
+   "read": "2026-12-31"
+  },
+  {
+   "name": "E-JUST (Egypt-Japan University)",
+   "kind": "masters",
+   "result": "no-answer",
+   "why": {
+    "ar": "صفحات الشروط والمواعيد عندهم مش شغالة. هنرجع لها",
+    "en": "Their pages for rules and dates aren't working. We'll check again later"
+   },
+   "page": "https://www.ejust.edu.eg/ug-admission",
+   "read": "2026-12-31"
+  },
+  {
+   "name": "Eisenhower Fellowships",
+   "kind": "fellowship",
+   "result": "not-students",
+   "why": {
+    "ar": "للي عندهم من ٣٢ لـ٤٥ سنة",
+    "en": "For people aged 32 to 45"
+   },
+   "page": "https://www.efworld.org/apply-now/",
+   "read": "2026-12-31"
+  },
+  {
+   "name": "EUI Policy Leader Fellowship",
+   "kind": "fellowship",
+   "result": "not-students",
+   "why": {
+    "ar": "للي اشتغلوا سنين في السياسات العامة",
+    "en": "For people with years of work in public policy"
+   },
+   "page": "https://www.eui.eu/en/academic-units/school-of-transnational-governance/stg-fellowships/stg-policy-leader-fellowship/about-the-policy-leader-fellowship",
+   "read": "2026-12-31"
+  },
+  {
+   "name": "Mohamed Ali Foundation Fellowship",
+   "kind": "fellowship",
+   "result": "not-students",
+   "why": {
+    "ar": "للي خلصوا الدكتوراه",
+    "en": "For people who have finished a PhD"
+   },
+   "page": "https://opportunitydesk.org/2026/08/20/mohamed-ali-foundation-fellowship-programme-2027/",
+   "read": "2026-12-31"
+  },
+  {
+   "name": "VOIS Explore (Vodafone Egypt)",
+   "kind": "internship",
+   "result": "closed",
+   "why": {
+    "ar": "الدور ده قفل ومفيش ميعاد جديد مكتوب",
+    "en": "This round has closed, and there's no new date yet"
+   },
+   "page": "https://opportunities.vodafone.com/job/Cairo-VOIS-EG-Explore-Program-Technology/1411530733/",
+   "read": "2026-12-31"
+  },
+  {
+   "name": "Stanford Cancer Institute internship",
+   "kind": "research",
+   "result": "not-egypt",
+   "why": {
+    "ar": "لطلبة ستانفورد نفسها بس",
+    "en": "Only for Stanford's own students"
+   },
+   "page": "https://oncodaily.com/grant/stanford-cancer-institute-658814",
+   "read": "2026-12-31"
+  },
+  {
+   "name": "P&G Egypt internships",
+   "kind": "internship",
+   "result": "no-answer",
+   "why": {
+    "ar": "صفحتهم مش كاتبة شروط ولا مواعيد",
+    "en": "Their page doesn't list any rules or dates"
+   },
+   "page": "https://www.pgcareers.com/mea/en/internships",
+   "read": "2026-12-31"
+  },
+  {
+   "name": "Unilever Egypt internship (ULIP)",
+   "kind": "internship",
+   "result": "no-answer",
+   "why": {
+    "ar": "صفحتهم مش كاتبة شروط ولا مواعيد",
+    "en": "Their page doesn't list any rules or dates"
+   },
+   "page": "https://careers.unilever.com/en/egypt-early-careers-unilever-leadership-internship-programme",
+   "read": "2026-12-31"
+  },
+  {
+   "name": "ISTernship (ISTA, Austria)",
+   "kind": "research",
+   "result": "closed",
+   "why": {
+    "ar": "واقف في ٢٠٢٦ و٢٠٢٧",
+    "en": "Paused for 2026 and 2027"
+   },
+   "page": "https://phd.pages.ist.ac.at/isternship/",
+   "read": "2026-12-31"
+  },
+  {
+   "name": "Max Planck Physics of Complex Systems internship",
+   "kind": "research",
+   "result": "closed",
+   "why": {
+    "ar": "الدور ده قفل ومفيش ميعاد جديد مكتوب",
+    "en": "This round has closed, and there's no new date yet"
+   },
+   "page": "https://www.pks.mpg.de/de/biophys-internship",
+   "read": "2026-12-31"
+  },
+  {
+   "name": "Goi Peace Essay Contest",
+   "kind": "contest",
+   "result": "closed",
+   "why": {
+    "ar": "البرنامج وقف",
+    "en": "The programme has ended"
+   },
+   "page": "https://www.goipeace.or.jp/en/work/essay-contest/",
+   "read": "2026-12-31"
+  },
+  {
+   "name": "Wege Prize",
+   "kind": "contest",
+   "result": "closed",
+   "why": {
+    "ar": "دور ٢٠٢٧ قفل، واللي بعده بيفتح في خريف ٢٠٢٧",
+    "en": "The 2027 round has closed. The next one opens in autumn 2027"
+   },
+   "page": "https://www.wegeprize.org/",
+   "read": "2026-12-31"
+  },
+  {
+   "name": "Sakura Science (Japan)",
+   "kind": "exchange",
+   "result": "no-answer",
+   "why": {
+    "ar": "مش بتقدّم بنفسك. مدرسة أو جامعة يابانية هي اللي بترشحك",
+    "en": "You can't apply yourself. A school or university in Japan has to invite you"
+   },
+   "page": "https://ssp.jst.go.jp/en/",
+   "read": "2026-12-31"
   }
  ]
 }

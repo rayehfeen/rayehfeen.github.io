@@ -29303,6 +29303,3969 @@
      "src": "main"
     }
    }
+  },
+  {
+   "id": "imo-egypt",
+   "kind": "contest",
+   "city": {
+    "ar": "مصر",
+    "en": "Egypt"
+   },
+   "what": {
+    "ar": "امتحان رياضيات أونلاين، وأحسن ٦ يمثلوا مصر في المجر",
+    "en": "An online maths test. The best six go to Hungary for Egypt"
+   },
+   "name": {
+    "ar": "فريق مصر لأولمبياد الرياضيات",
+    "en": "Egypt's Maths Olympiad Team"
+   },
+   "host": "E-JUST",
+   "country": "EG",
+   "scene": "podium",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://imo.ejust.edu.eg/imo-website-ar.html",
+   "sources": {
+    "main": "https://imo.ejust.edu.eg/imo-website-ar.html"
+   },
+   "deadline": "2027-01-22T23:59:00+02:00",
+   "deadlineFrom": {
+    "quote": "رسوم التسجيل هي 500 جنيه مصري، ويبدأ التسجيل في 1 ديسمبر 2026 ويستمر حتى 22 يناير 2027.",
+    "src": "main"
+   },
+   "length": {
+    "ar": "الامتحان يوم ٢ فبراير، والأولمبياد من ١٦ لـ٢٦ يوليو",
+    "en": "The test is on 2 February. The Olympiad runs 16–26 July"
+   },
+   "noHour": true,
+   "rules": [
+    {
+     "kind": "level",
+     "in": [
+      "school"
+     ],
+     "quote": "يُسمح لطلاب المرحلة الابتدائية والإعدادية والثانوية بالتقدم، بشرط استيفاء الشروط المذكورة.",
+     "src": "main"
+    },
+    {
+     "kind": "age",
+     "max": 19,
+     "quote": "تاريخ الميلاد: أن يكون الطالب مولودًا في أو بعد 1 يوليو 2007.",
+     "src": "main"
+    },
+    {
+     "kind": "country",
+     "of": "study",
+     "text": {
+      "ar": "مدرستك في مصر",
+      "en": "Your school is in Egypt"
+     },
+     "in": [
+      "EG"
+     ],
+     "quote": "متاح لجميع الطلاب في جميع أنحاء مصر ممن يستوفون شروط الأهلية الرسمية للأولمبياد الدولي للرياضيات",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "two-tests",
+     "text": {
+      "ar": "أول امتحان اختيار من متعدد. أحسن ٣٠ يمتحنوا تاني في الجامعة، تحريري",
+      "en": "The first test is multiple choice. The top 30 sit a written one at the university"
+     },
+     "quote": "يتأهل أفضل 30 طالبًا إلى الجولة النهائية للاختيار.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "arabic",
+     "text": {
+      "ar": "تقدر تمتحن بالعربي أو بالإنجليزي",
+      "en": "You can take it in Arabic or English"
+     },
+     "quote": "سيكون الاختباران متاحين باللغتين العربية والإنجليزية.",
+     "src": "main"
+    }
+   ],
+   "papers": [],
+   "fare": {
+    "housing": {
+     "who": "none",
+     "text": {
+      "ar": "مش محتاج، من بيتك",
+      "en": "Not needed, since you do it from home"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "travel": {
+     "who": "none",
+     "text": {
+      "ar": "أول امتحان من بيتك",
+      "en": "The first test is done from home"
+     },
+     "quote": "يُعقد عبر الإنترنت، بما يتيح المشاركة من جميع أنحاء الجمهورية دون الحاجة إلى السفر.",
+     "src": "main"
+    },
+    "living": {
+     "who": "none",
+     "text": {
+      "ar": "مش محتاج، من بيتك",
+      "en": "Not needed, since you do it from home"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "fees": {
+     "who": "you",
+     "text": {
+      "ar": "٥٠٠ جنيه اشتراك",
+      "en": "500 EGP to register"
+     },
+     "quote": "رسوم التسجيل هي 500 جنيه مصري",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "future-scholars",
+   "kind": "bachelor",
+   "city": {
+    "ar": "الجامعات الأهلية في مصر",
+    "en": "Egypt's national universities"
+   },
+   "what": {
+    "ar": "كلية كاملة في جامعة أهلية، بسكنها ومصاريف معيشتك",
+    "en": "A full degree at a national university, with housing and living costs"
+   },
+   "name": {
+    "ar": "منحة علماء المستقبل",
+    "en": "Future Scholars"
+   },
+   "host": "Ministry of Higher Education and the Central Bank of Egypt",
+   "country": "EG",
+   "scene": "heritage",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://futurescholars.mohesr.gov.eg/",
+   "sources": {
+    "main": "https://futurescholars.mohesr.gov.eg/",
+    "news": "https://amwalalghad.com/2koo",
+    "how": "https://almalnews.com/2131605/"
+   },
+   "deadline": "2026-09-04T19:00:00+03:00",
+   "deadlineFrom": {
+    "quote": "مد فترة التقديم حتى الجمعة 4 سبتمبر",
+    "src": "main"
+   },
+   "opens": "2026-08-29",
+   "length": {
+    "ar": "لحد ما تتخرج",
+    "en": "Until you graduate"
+   },
+   "rules": [
+    {
+     "kind": "level",
+     "in": [
+      "school"
+     ],
+     "quote": "المؤهل الدراسي: الحصول على الثانوية العامة من إحدى المدارس الحكومية.",
+     "src": "main"
+    },
+    {
+     "kind": "country",
+     "of": "nationality",
+     "text": {
+      "ar": "مصري",
+      "en": "You're Egyptian"
+     },
+     "in": [
+      "EG"
+     ],
+     "quote": "أن يحمل الطالب الجنسية المصرية.",
+     "src": "main"
+    },
+    {
+     "kind": "confirm",
+     "id": "public-school",
+     "text": {
+      "ar": "ثانوية عامة من مدرسة حكومي",
+      "en": "You did Thanaweya Amma at a public school"
+     },
+     "why": {
+      "ar": "المنحة للمدارس الحكومية بس",
+      "en": "It's only for public schools"
+     },
+     "quote": "المؤهل الدراسي: الحصول على الثانوية العامة من إحدى المدارس الحكومية.",
+     "src": "main"
+    },
+    {
+     "kind": "confirm",
+     "id": "takaful",
+     "text": {
+      "ar": "أهلك على تكافل وكرامة، أو الوزارة عفتك من المصاريف",
+      "en": "Your family is on Takaful and Karama, or the ministry waived your school fees"
+     },
+     "why": {
+      "ar": "لازم واحدة من الاتنين",
+      "en": "It has to be one of the two"
+     },
+     "quote": "أن يكون الطالب من المستفيدين من مبادرة تكافل وكرامة أو الطلاب الذين تم إعفائهم من المصروفات من قبل وزارة التربية والتعليم",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "one-week",
+     "text": {
+      "ar": "فضل مفتوح أسبوع واحد: من ٢٩ أغسطس لـ٤ سبتمبر. خليك جاهز أول ما النتيجة تطلع",
+      "en": "It was open for one week, 29 August to 4 September. Be ready as soon as results are out"
+     },
+     "quote": "احًا السبت 29 أغسطس 2026 وحتى الساعة 5 مساءً الأربعاء 2 سبتمبر 2026",
+     "src": "how"
+    },
+    {
+     "kind": "note",
+     "id": "near",
+     "text": {
+      "ar": "بيختاروا لك من محافظتك أو أقرب محافظة",
+      "en": "You get a place in your governorate or the nearest one"
+     },
+     "quote": "ويُسمح للمتقدم باختيار الكليات الموجودة في المحافظة التي حصل منها على شهادة الثانوية العامة",
+     "src": "how"
+    },
+    {
+     "kind": "note",
+     "id": "test",
+     "text": {
+      "ar": "بعد الترشيح الأول فيه امتحان قبول",
+      "en": "If you're shortlisted, there's an entrance test"
+     },
+     "quote": "وبعد الترشيح المبدئي، يتم إجراء اختبار قبول للطلاب المرشحين",
+     "src": "news"
+    },
+    {
+     "kind": "note",
+     "id": "no-second",
+     "text": {
+      "ar": "ما ينفعش معاها منحة تانية",
+      "en": "You can't hold another grant with it"
+     },
+     "quote": "ألا يكون الطالب قد حصل على منحة أخرى ممولة من جهة أخرى بالتوازي مع المنحة المقررة بموجب هذا البروتوكول.",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "school-cert",
+     "note": {
+      "ar": "كلمة سر الموقع مكتوبة عليها",
+      "en": "The website password is printed on it"
+     },
+     "quote": "ويقوم الطالب باستيفاء البيانات المطلوبة باستخدام الرقم القومي كاسم مستخدم، وكلمة السر المدونة على شهادة إتمام الثانوية العامة",
+     "src": "news"
+    },
+    {
+     "id": "form",
+     "note": {
+      "ar": "إقرار تمضيه إنت وولي أمرك",
+      "en": "A declaration signed by you and a parent"
+     },
+     "quote": "الالتزام بتقديم كافة المستندات المطلوبة (أو التي ستطلب لاحقًا) والتوقيع على إقرار التقدم من الطالب وولي الأمر.",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "them",
+     "text": {
+      "ar": "السكن عليهم",
+      "en": "They pay for housing"
+     },
+     "quote": "وتشمل المنحة تغطية كاملة للمصروفات الدراسية وتكاليف الإقامة والإعاشة طوال فترة الدراسة",
+     "src": "news"
+    },
+    "travel": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "living": {
+     "who": "them",
+     "text": {
+      "ar": "المعيشة عليهم",
+      "en": "They pay your living costs"
+     },
+     "quote": "تغطية كاملة للمصروفات الدراسية والإعاشة طوال فترة الدراسة حتى التخرج",
+     "src": "main"
+    },
+    "fees": {
+     "who": "them",
+     "text": {
+      "ar": "المصاريف كلها",
+      "en": "All the fees"
+     },
+     "quote": "تغطية كاملة للمصروفات الدراسية والإعاشة طوال فترة الدراسة حتى التخرج",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "kfupm-sat",
+   "kind": "bachelor",
+   "city": {
+    "ar": "الظهران، السعودية",
+    "en": "Dhahran, Saudi Arabia"
+   },
+   "what": {
+    "ar": "بكالوريوس في جامعة الملك فهد للبترول والمعادن، بالـSAT",
+    "en": "A bachelor's at King Fahd University, using your SAT score"
+   },
+   "name": {
+    "ar": "جامعة الملك فهد بالـSAT",
+    "en": "KFUPM SAT Admission"
+   },
+   "host": "King Fahd University of Petroleum and Minerals",
+   "country": "SA",
+   "scene": "redsea",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://apply.kfupm.edu.sa/undergraduate-sat-admission/",
+   "sources": {
+    "main": "https://apply.kfupm.edu.sa/undergraduate-sat-admission/",
+    "money": "https://kfupm.edu.sa/study/international-students/fees-and-scholarships",
+    "abroad": "https://kfupm.edu.sa/study/international-students/apply-as-an-international-student",
+    "faq": "https://apply.kfupm.edu.sa/frequently-asked-questions/"
+   },
+   "deadline": "2027-02-11T23:59:00+03:00",
+   "deadlineFrom": {
+    "quote": "Registration Ends: Feb 11, 2027",
+    "src": "main"
+   },
+   "opens": "2027-02-01",
+   "length": {
+    "ar": "٤ سنين أو أكتر",
+    "en": "Four years or more"
+   },
+   "noHour": true,
+   "rules": [
+    {
+     "kind": "level",
+     "in": [
+      "school"
+     ],
+     "quote": "The applicant must be a high school graduate (General, Computer Science and Engineering, Health and Life) or an international school graduate (Natural Sciences) in the current year or the previous two years.",
+     "src": "main"
+    },
+    {
+     "kind": "finish",
+     "min": 2025,
+     "max": 2027,
+     "quote": "in the current year or the previous two years",
+     "src": "main"
+    },
+    {
+     "kind": "confirm",
+     "id": "sat-1350",
+     "text": {
+      "ar": "جايب ١٣٥٠ أو أكتر في الـSAT",
+      "en": "Your SAT score is 1350 or higher"
+     },
+     "why": {
+      "ar": "أقل من كده ما تقدرش تقدّم",
+      "en": "You can't apply with less"
+     },
+     "quote": "A minimum SAT score of 1350 is required to apply.",
+     "src": "main"
+    },
+    {
+     "kind": "confirm",
+     "id": "science-track",
+     "text": {
+      "ar": "إنت علمي",
+      "en": "You're on a science track"
+     },
+     "why": {
+      "ar": "بياخدوا علمي بس",
+      "en": "They only take science students"
+     },
+     "quote": "Your studies should have a natural sciences focus/track",
+     "src": "abroad"
+    },
+    {
+     "kind": "confirm",
+     "id": "outside-saudi",
+     "text": {
+      "ar": "عايش برّه السعودية",
+      "en": "You live outside Saudi Arabia"
+     },
+     "why": {
+      "ar": "الإعفاء من المصاريف للي عايشين برّه",
+      "en": "The free tuition is for students living abroad"
+     },
+     "quote": "As an international student living outside Saudi Arabia, your tuition fees are waived.",
+     "src": "money"
+    },
+    {
+     "kind": "note",
+     "id": "maths-test",
+     "text": {
+      "ar": "بعد الـSAT فيه امتحان رياضيات بتاعهم، وممكن مقابلة",
+      "en": "After the SAT they give you their own maths test, and maybe an interview"
+     },
+     "quote": "Qualified applicants must pass the university's Mathematics test.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "recent",
+     "text": {
+      "ar": "صفحة تانية عندهم بتقول السنة دي أو اللي قبلها بس. لو متخرج من ٢٠٢٥ اسألهم",
+      "en": "Another of their pages says this year or last year only. If you finished in 2025, ask them"
+     },
+     "quote": "Graduate from an international high school (current or previous year)",
+     "src": "abroad"
+    }
+   ],
+   "papers": [
+    {
+     "id": "sat",
+     "note": {
+      "ar": "بتتبعت من College Board على طول",
+      "en": "Sent straight from the College Board"
+     },
+     "quote": "SAT scores must be directly sent to King Fahd University of Petroleum and Minerals from the SAT Test Center.",
+     "src": "main"
+    },
+    {
+     "id": "letter",
+     "n": 1,
+     "quote": "Recommendation Letter: The student must complete and attach a letter of recommendation to the application form.",
+     "src": "main"
+    },
+    {
+     "id": "statement",
+     "quote": "The student must submit a statement of purpose",
+     "src": "main"
+    },
+    {
+     "id": "english",
+     "note": {
+      "ar": "٦٠ في STEP، أو ما يساويها في آيلتس أو توفل",
+      "en": "60 in STEP, or the same level in IELTS or TOEFL"
+     },
+     "quote": "the university requires that the student submit a minimum score of 60 in the STEP English language test or its equivalent in the TOEFL or IELTS test",
+     "src": "faq"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "them",
+     "text": {
+      "ar": "سكن جوه الجامعة",
+      "en": "A room on campus"
+     },
+     "quote": "Free On-Campus Housing: Enjoy comfortable, fully-equipped dorms just steps away from your classrooms.",
+     "src": "money"
+    },
+    "travel": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "money"
+    },
+    "living": {
+     "who": "part",
+     "text": {
+      "ar": "مبلغ كل شهر، ومش كاتبين كام",
+      "en": "Monthly money, but they don't say how much"
+     },
+     "quote": "Monthly Stipend: Focus on your studies with financial support for your academic journey.",
+     "src": "money"
+    },
+    "fees": {
+     "who": "them",
+     "text": {
+      "ar": "المصاريف والكتب عليهم",
+      "en": "They cover tuition and books"
+     },
+     "quote": "You will receive a full scholarship to attend KFUPM.",
+     "src": "money"
+    }
+   }
+  },
+  {
+   "id": "qatar-university",
+   "kind": "bachelor",
+   "city": {
+    "ar": "الدوحة، قطر",
+    "en": "Doha, Qatar"
+   },
+   "what": {
+    "ar": "بكالوريوس في جامعة قطر، بسكن وطيران كل سنة",
+    "en": "A bachelor's at Qatar University, with housing and a flight every year"
+   },
+   "name": {
+    "ar": "منحة جامعة قطر للطلبة الدوليين",
+    "en": "Qatar University International Students Scholarship"
+   },
+   "host": "Qatar University",
+   "country": "QA",
+   "scene": "redsea",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://www.qu.edu.qa/en-us/students/admission/scholarships",
+   "sources": {
+    "main": "https://www.qu.edu.qa/en-us/students/admission/scholarships",
+    "how": "https://www.qu.edu.qa/en-us/students/admission/undergraduate"
+   },
+   "deadline": null,
+   "deadlineFrom": {
+    "quote": "The applicant is requested to apply to this scholarship during the announced application period.",
+    "src": "main"
+   },
+   "length": {
+    "ar": "٤ سنين أو أكتر",
+    "en": "Four years or more"
+   },
+   "window": {
+    "ar": "مواعيد الطلبة من برّه قطر لسنة ٢٠٢٧ لسه ما نزلتش",
+    "en": "The 2027 dates for students abroad aren't out yet"
+   },
+   "round": "undated",
+   "rules": [
+    {
+     "kind": "level",
+     "in": [
+      "school"
+     ],
+     "quote": "The applicant must have a high school certificate or its equivalent.",
+     "src": "main"
+    },
+    {
+     "kind": "gpa",
+     "min": 95,
+     "scale": 100,
+     "quote": "A minimum high school average of 95%.",
+     "src": "main"
+    },
+    {
+     "kind": "country",
+     "of": "nationality",
+     "text": {
+      "ar": "أي جنسية غير القطرية",
+      "en": "Any nationality except Qatari"
+     },
+     "out": [
+      "QA"
+     ],
+     "quote": "Qatar University offers this scholarship to international students who apply to undergraduate programs",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "colleges",
+     "text": {
+      "ar": "الطب والصيدلة والتمريض وكليات تانية طالبة درجة إنجليزي ورياضيات",
+      "en": "Medicine, pharmacy, nursing and some other colleges need English and maths scores"
+     },
+     "quote": "Non-Qatari applicants are required to meet the minimum English and mathematics requirements as a mandatory requirement for applying to the college",
+     "src": "how"
+    },
+    {
+     "kind": "note",
+     "id": "scores",
+     "text": {
+      "ar": "ممكن يبصوا على IELTS أو TOEFL أو SAT وهما بيختاروا",
+      "en": "They may look at IELTS, TOEFL or SAT scores when choosing"
+     },
+     "quote": "the scholarship committee may consider the applicant’s standard test scores in English (IELTS or TOEFL) and in Mathematics (SAT, ACT, QU Math Placer)",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "keep",
+     "text": {
+      "ar": "تفضل معاك طول ما معدلك 3.0 أو أكتر",
+      "en": "You keep it while your GPA stays at 3.0 or above"
+     },
+     "quote": "The student must maintain a minimum cumulative GPA of 3.0 out of 4.0.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "no-second",
+     "text": {
+      "ar": "ما ينفعش معاها منحة تانية",
+      "en": "You can't hold another grant with it"
+     },
+     "quote": "Applicant should not get benefit from this scholarship and another sponsorship/scholarship simultaneously.",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "school-cert",
+     "note": {
+      "ar": "الأصل بيتبعت بالبريد للدوحة",
+      "en": "You post the original to Doha"
+     },
+     "quote": "International students must submit the original high school transcript and required documents",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "them",
+     "text": {
+      "ar": "سكن الجامعة، اتنين في الأوضة",
+      "en": "University housing, two to a room"
+     },
+     "quote": "Student housing (two students per room) including transportation to/from campus.",
+     "src": "main"
+    },
+    "travel": {
+     "who": "them",
+     "text": {
+      "ar": "تذكرة رايح جاي كل سنة",
+      "en": "A return flight every year"
+     },
+     "quote": "Annual round trip air fare ticket",
+     "src": "main"
+    },
+    "living": {
+     "who": "part",
+     "text": {
+      "ar": "٥٠٠ ريال قطري في الشهر",
+      "en": "500 Qatari riyals a month"
+     },
+     "quote": "500 QR monthly salary",
+     "src": "main"
+    },
+    "fees": {
+     "who": "them",
+     "text": {
+      "ar": "المصاريف والكتب عليهم",
+      "en": "They cover tuition and books"
+     },
+     "quote": "Exemption from tuition fees",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "sciencespo-bachelor",
+   "kind": "bachelor",
+   "city": {
+    "ar": "فرنسا",
+    "en": "France"
+   },
+   "what": {
+    "ar": "علوم سياسية واجتماعية في Sciences Po، بخصم كبير أو من غير مصاريف",
+    "en": "Politics and social science at Sciences Po, with tuition cut or waived"
+   },
+   "name": {
+    "ar": "منحة بوتمي للبكالوريوس",
+    "en": "Émile Boutmy Scholarship (bachelor's)"
+   },
+   "host": "Sciences Po",
+   "country": "FR",
+   "scene": "europe",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://www.sciencespo.fr/admissions/en/undergraduate/foreign-secondary-schools/",
+   "sources": {
+    "main": "https://www.sciencespo.fr/students/en/fees-funding/bursaries-financial-aid/emile-boutmy-scholarship/",
+    "apply": "https://www.sciencespo.fr/admissions/en/undergraduate/foreign-secondary-schools/",
+    "docs": "https://www.sciencespo.fr/admissions/en/undergraduate/foreign-secondary-schools/documents/",
+    "lang": "https://www.sciencespo.fr/admissions/en/undergraduate/foreign-secondary-schools/language-requirements/"
+   },
+   "deadline": "2027-01-13T23:59:00+01:00",
+   "deadlineFrom": {
+    "quote": "Deadline for undergraduate programme (applicants from foreign secondary schools): January 13, 2027 (results in April).",
+    "src": "main"
+   },
+   "length": {
+    "ar": "٣ سنين",
+    "en": "Three years"
+   },
+   "noHour": true,
+   "rules": [
+    {
+     "kind": "level",
+     "in": [
+      "school"
+     ],
+     "quote": "Interested in joining Sciences Po after high school?",
+     "src": "apply"
+    },
+    {
+     "kind": "language",
+     "anyOf": [
+      "en",
+      "fr"
+     ],
+     "quote": "Applicants must have a command of the English language equivalent to a European C1 level.",
+     "src": "lang"
+    },
+    {
+     "kind": "country",
+     "of": "nationality",
+     "text": {
+      "ar": "مش معاك جنسية أوروبية",
+      "en": "You don't hold an EU nationality"
+     },
+     "out": [
+      "AT",
+      "BE",
+      "BG",
+      "HR",
+      "CY",
+      "CZ",
+      "DK",
+      "EE",
+      "FI",
+      "FR",
+      "DE",
+      "GR",
+      "HU",
+      "IE",
+      "IT",
+      "LV",
+      "LT",
+      "LU",
+      "MT",
+      "NL",
+      "PL",
+      "PT",
+      "RO",
+      "SK",
+      "SI",
+      "ES",
+      "SE",
+      "NO",
+      "IS",
+      "LI",
+      "CH"
+     ],
+     "quote": "Candidates who have dual citizenship, one of them being an EU citizenship",
+     "src": "main"
+    },
+    {
+     "kind": "confirm",
+     "id": "eu-taxes",
+     "text": {
+      "ar": "أهلك مش بيدفعوا ضرايب في الاتحاد الأوروبي",
+      "en": "Your household doesn't file taxes in the EU"
+     },
+     "why": {
+      "ar": "شرط للمنحة",
+      "en": "The scholarship requires it"
+     },
+     "quote": "whose household does not file taxes within the European Union",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "tick",
+     "text": {
+      "ar": "علّم على المنحة جوه نفس طلب القبول. بعد القبول مش هينفع",
+      "en": "Ask for it inside the admission form. You can't add it after you're admitted"
+     },
+     "quote": "No application requests will be accepted after the deadline.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "level-c1",
+     "text": {
+      "ar": "لازم مستوى C1 في الإنجليزي أو الفرنساوي، حسب الفرع",
+      "en": "You need C1 in English or French, depending on the campus"
+     },
+     "quote": "Applicants must have a command of the English language equivalent to a European C1 level.",
+     "src": "lang"
+    },
+    {
+     "kind": "note",
+     "id": "last-year",
+     "text": {
+      "ar": "خلصت ثانوي في ٢٠٢٦؟ لازم تطلب استثناء الأول",
+      "en": "Finished high school in 2026? You need special permission first"
+     },
+     "quote": "you must ask for a special dispensation before submitting your application",
+     "src": "apply"
+    },
+    {
+     "kind": "note",
+     "id": "interview",
+     "text": {
+      "ar": "فيه ٣ أسئلة تكتبهم، وبعدهم مقابلة",
+      "en": "You write three answers, then there's an interview"
+     },
+     "quote": "A two-round admissions procedure",
+     "src": "apply"
+    },
+    {
+     "kind": "note",
+     "id": "fee",
+     "text": {
+      "ar": "رسوم التقديم ١٥٠ يورو وما بترجعش",
+      "en": "The €150 application fee isn't refunded"
+     },
+     "quote": "the 150 euros application fees are non refundable",
+     "src": "apply"
+    }
+   ],
+   "papers": [
+    {
+     "id": "cv",
+     "quote": "CV/Résumé (in French or English, depending on the language of the programme);",
+     "src": "docs"
+    },
+    {
+     "id": "transcript",
+     "note": {
+      "ar": "آخر ٣ سنين، ومعاهم درجات السنة دي",
+      "en": "The last three years, plus this year's grades"
+     },
+     "quote": "All official academic transcripts for the last three years of secondary education (including all available grades for the current year)",
+     "src": "docs"
+    },
+    {
+     "id": "letter",
+     "note": {
+      "ar": "من مدرسينك أو مدير المدرسة",
+      "en": "From your teachers or the head of your school"
+     },
+     "n": 1,
+     "quote": "Two academic references from high school teachers or heads of school (mandatory).",
+     "src": "docs"
+    },
+    {
+     "id": "letter",
+     "note": {
+      "ar": "من مدرسينك أو مدير المدرسة",
+      "en": "From your teachers or the head of your school"
+     },
+     "n": 2,
+     "quote": "Two academic references from high school teachers or heads of school (mandatory).",
+     "src": "docs"
+    },
+    {
+     "id": "passport",
+     "quote": "Copy of your Passport or national identity card in Latin script;",
+     "src": "docs"
+    },
+    {
+     "id": "school-cert",
+     "note": {
+      "ar": "لو استلمتها خلاص",
+      "en": "If you already have it"
+     },
+     "optional": true,
+     "quote": "Final secondary school diploma, if already obtained;",
+     "src": "docs"
+    },
+    {
+     "id": "english",
+     "optional": true,
+     "quote": "Recommended but not mandatory: language tests (IELTS, TOEFL, Cambridge, DELF, DALF, etc.).",
+     "src": "docs"
+    },
+    {
+     "id": "sat",
+     "optional": true,
+     "quote": "Optional but encouraged: Standardised tests, such as the SAT or the ACT.",
+     "src": "docs"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "travel": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "living": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "fees": {
+     "who": "part",
+     "text": {
+      "ar": "إعفاء كامل، أو ٩٥٠٠ يورو أقل",
+      "en": "All of your tuition, or €9,500 off"
+     },
+     "quote": "The Émile Boutmy scholarship entitles students to either a total exemption or an exemption of €9,500 from tuition fees.",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "hungary-bachelor",
+   "kind": "bachelor",
+   "city": {
+    "ar": "المجر",
+    "en": "Hungary"
+   },
+   "what": {
+    "ar": "بكالوريوس في المجر من غير مصاريف، ومعاه سكن",
+    "en": "A bachelor's in Hungary with no tuition, plus housing"
+   },
+   "name": {
+    "ar": "منحة المجر للبكالوريوس",
+    "en": "Stipendium Hungaricum (bachelor's)"
+   },
+   "host": "Government of Hungary",
+   "country": "HU",
+   "scene": "vienna",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://apply.stipendiumhungaricum.hu/",
+   "sources": {
+    "main": "https://elte.hu/en/current-students/stipendium-hungaricum/before",
+    "who": "https://semmelweis.hu/admission/scholarships/stipendium-hungaricum/",
+    "papers": "https://www.applykite.com/blog/stipendium-hungaricum-application-guide",
+    "list": "https://scholarshipspace.org/scholarship/stipendium-hungaricum-scholarship/"
+   },
+   "deadline": "2027-02-01T14:00:00+01:00",
+   "deadlineFrom": {
+    "quote": "The application deadline for the academic year 2027/2028 is 15 January 1 February 2027, 14:00 (CET).",
+    "src": "main"
+   },
+   "length": {
+    "ar": "٣ سنين أو ٣ ونص، ومعاهم سنة لغة لو محتاج",
+    "en": "Three to three and a half years, with a language year if you need it"
+   },
+   "rules": [
+    {
+     "kind": "level",
+     "in": [
+      "school"
+     ],
+     "quote": "Bachelor's programmes (undergraduate; 3 or 3 and ½ years)",
+     "src": "main"
+    },
+    {
+     "kind": "country",
+     "of": "nationality",
+     "text": {
+      "ar": "أي بلد شريك غير المجر، ومصر منهم",
+      "en": "Any partner country except Hungary. Egypt is one"
+     },
+     "out": [
+      "HU"
+     ],
+     "quote": "Eligible countries: 100+ partner countries, including Ethiopia, Kenya, Ghana, Tanzania, Egypt, Nigeria, China, Vietnam, Pakistan, India, Cuba, and others",
+     "src": "list"
+    },
+    {
+     "kind": "note",
+     "id": "nominated",
+     "text": {
+      "ar": "الطلب لوحده مش كفاية: لازم الجهة المسؤولة عن التعليم العالي في بلدك ترشحك",
+      "en": "The form isn't enough. Your country's higher education authority has to nominate you"
+     },
+     "quote": "Citizens of eligible countries with a valid nomination from the national authorities responsible for higher education.",
+     "src": "who"
+    },
+    {
+     "kind": "note",
+     "id": "local-date",
+     "text": {
+      "ar": "بلدك ممكن تقفل قبل المجر. اسأل عن معادها الأول",
+      "en": "Your country may close earlier than Hungary. Ask for its date first"
+     },
+     "quote": "comply with your Sending Partner's separate local deadline",
+     "src": "papers"
+    }
+   ],
+   "papers": [
+    {
+     "id": "motivation",
+     "note": {
+      "ar": "صفحة على الأقل، بلغة الدراسة",
+      "en": "At least a page, in the language you'll study in"
+     },
+     "quote": "Motivation Letter All Applicants Minimum 1 page",
+     "src": "papers"
+    },
+    {
+     "id": "school-cert",
+     "note": {
+      "ar": "مترجمة وموثقة لو بالعربي",
+      "en": "With a certified translation if it's in Arabic"
+     },
+     "quote": "High school diploma (for BA/OTM), Bachelor's degree (for MA)",
+     "src": "papers"
+    },
+    {
+     "id": "transcript",
+     "quote": "full academic transcripts and notarized translations",
+     "src": "papers"
+    },
+    {
+     "id": "english",
+     "note": {
+      "ar": "الدرجة بتختلف من جامعة للتانية",
+      "en": "The score depends on the university"
+     },
+     "quote": "Proof of Language Proficiency All Applicants IELTS, TOEFL, CEFR equivalent, or official Medium of Instruction (MOI) certificate",
+     "src": "papers"
+    },
+    {
+     "id": "passport",
+     "note": {
+      "ar": "لو لسه ما طلعتوش، البطاقة ومعاها إقرار إنك هتطلعه قبل أغسطس",
+      "en": "No passport yet? Send your ID and a signed promise to get one before August"
+     },
+     "quote": "Passport Copy (or National ID) All Applicants",
+     "src": "papers"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "them",
+     "text": {
+      "ar": "سكن الجامعة، أو ٤٠ ألف فورنت في الشهر بدله",
+      "en": "A dorm place, or 40,000 forints a month instead"
+     },
+     "quote": "Place in a dormitory depending on the capacity of the higher education institution or HUF 40,000/month accommodation allowance",
+     "src": "main"
+    },
+    "travel": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "living": {
+     "who": "part",
+     "text": {
+      "ar": "٤٣٧٠٠ فورنت في الشهر، ومش هتكفيك لوحدها",
+      "en": "43,700 forints a month, which won't be enough on its own"
+     },
+     "quote": "it does not fully cover all the costs of living and the students need to add their own financial resources",
+     "src": "who"
+    },
+    "fees": {
+     "who": "them",
+     "text": {
+      "ar": "المصاريف ورسوم التقديم عليهم",
+      "en": "No tuition and no application fee"
+     },
+     "quote": "Exemption from paying application and tuition fees",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "hungary-masters",
+   "kind": "masters",
+   "city": {
+    "ar": "المجر",
+    "en": "Hungary"
+   },
+   "what": {
+    "ar": "ماجستير سنتين في المجر من غير مصاريف، ومعاه سكن",
+    "en": "A two-year master's in Hungary with no tuition, plus housing"
+   },
+   "name": {
+    "ar": "منحة المجر للماجستير",
+    "en": "Stipendium Hungaricum (master's)"
+   },
+   "host": "Government of Hungary",
+   "country": "HU",
+   "scene": "vienna",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://apply.stipendiumhungaricum.hu/",
+   "sources": {
+    "main": "https://elte.hu/en/current-students/stipendium-hungaricum/before",
+    "who": "https://semmelweis.hu/admission/scholarships/stipendium-hungaricum/",
+    "papers": "https://www.applykite.com/blog/stipendium-hungaricum-application-guide",
+    "list": "https://scholarshipspace.org/scholarship/stipendium-hungaricum-scholarship/"
+   },
+   "deadline": "2027-02-01T14:00:00+01:00",
+   "deadlineFrom": {
+    "quote": "The application deadline for the academic year 2027/2028 is 15 January 1 February 2027, 14:00 (CET).",
+    "src": "main"
+   },
+   "length": {
+    "ar": "سنتين",
+    "en": "Two years"
+   },
+   "rules": [
+    {
+     "kind": "degree",
+     "need": "bachelor",
+     "text": {
+      "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
+      "en": "You'll have finished your bachelor's before you start"
+     },
+     "quote": "High school diploma (for BA/OTM), Bachelor's degree (for MA)",
+     "src": "papers"
+    },
+    {
+     "kind": "country",
+     "of": "nationality",
+     "text": {
+      "ar": "أي بلد شريك غير المجر، ومصر منهم",
+      "en": "Any partner country except Hungary. Egypt is one"
+     },
+     "out": [
+      "HU"
+     ],
+     "quote": "Eligible countries: 100+ partner countries, including Ethiopia, Kenya, Ghana, Tanzania, Egypt, Nigeria, China, Vietnam, Pakistan, India, Cuba, and others",
+     "src": "list"
+    },
+    {
+     "kind": "note",
+     "id": "nominated",
+     "text": {
+      "ar": "الطلب لوحده مش كفاية: لازم الجهة المسؤولة عن التعليم العالي في بلدك ترشحك",
+      "en": "The form isn't enough. Your country's higher education authority has to nominate you"
+     },
+     "quote": "Citizens of eligible countries with a valid nomination from the national authorities responsible for higher education.",
+     "src": "who"
+    },
+    {
+     "kind": "note",
+     "id": "local-date",
+     "text": {
+      "ar": "بلدك ممكن تقفل قبل المجر. اسأل عن معادها الأول",
+      "en": "Your country may close earlier than Hungary. Ask for its date first"
+     },
+     "quote": "comply with your Sending Partner's separate local deadline",
+     "src": "papers"
+    }
+   ],
+   "papers": [
+    {
+     "id": "motivation",
+     "note": {
+      "ar": "صفحة على الأقل، بلغة الدراسة",
+      "en": "At least a page, in the language you'll study in"
+     },
+     "quote": "Motivation Letter All Applicants Minimum 1 page",
+     "src": "papers"
+    },
+    {
+     "id": "diploma",
+     "note": {
+      "ar": "مترجمة وموثقة لو بالعربي",
+      "en": "With a certified translation if it's in Arabic"
+     },
+     "quote": "High school diploma (for BA/OTM), Bachelor's degree (for MA)",
+     "src": "papers"
+    },
+    {
+     "id": "transcript",
+     "quote": "full academic transcripts and notarized translations",
+     "src": "papers"
+    },
+    {
+     "id": "english",
+     "note": {
+      "ar": "الدرجة بتختلف من جامعة للتانية",
+      "en": "The score depends on the university"
+     },
+     "quote": "Proof of Language Proficiency All Applicants IELTS, TOEFL, CEFR equivalent, or official Medium of Instruction (MOI) certificate",
+     "src": "papers"
+    },
+    {
+     "id": "passport",
+     "note": {
+      "ar": "لو لسه ما طلعتوش، البطاقة ومعاها إقرار إنك هتطلعه قبل أغسطس",
+      "en": "No passport yet? Send your ID and a signed promise to get one before August"
+     },
+     "quote": "Passport Copy (or National ID) All Applicants",
+     "src": "papers"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "them",
+     "text": {
+      "ar": "سكن الجامعة، أو ٤٠ ألف فورنت في الشهر بدله",
+      "en": "A dorm place, or 40,000 forints a month instead"
+     },
+     "quote": "Place in a dormitory depending on the capacity of the higher education institution or HUF 40,000/month accommodation allowance",
+     "src": "main"
+    },
+    "travel": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "living": {
+     "who": "part",
+     "text": {
+      "ar": "٤٣٧٠٠ فورنت في الشهر، ومش هتكفيك لوحدها",
+      "en": "43,700 forints a month, which won't be enough on its own"
+     },
+     "quote": "it does not fully cover all the costs of living and the students need to add their own financial resources",
+     "src": "who"
+    },
+    "fees": {
+     "who": "them",
+     "text": {
+      "ar": "المصاريف ورسوم التقديم عليهم",
+      "en": "No tuition and no application fee"
+     },
+     "quote": "Exemption from paying application and tuition fees",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "qatar-graduate",
+   "kind": "masters",
+   "city": {
+    "ar": "الدوحة، قطر",
+    "en": "Doha, Qatar"
+   },
+   "what": {
+    "ar": "ماجستير في الصحة أو الصيدلة أو الحاسبات أو المواد، بمرتب شهري",
+    "en": "A master's in health, pharmacy, computing or materials, with a monthly stipend"
+   },
+   "name": {
+    "ar": "منحة جامعة قطر للماجستير",
+    "en": "Qatar University Graduate Scholarship"
+   },
+   "host": "Qatar University",
+   "country": "QA",
+   "scene": "redsea",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://www.qu.edu.qa/en-us/students/admission/graduate",
+   "sources": {
+    "main": "https://www.qu.edu.qa/en-us/students/admission/graduate",
+    "news": "https://www.qatar-tribune.com/article/268685/latest-news/qu-opens-applications-for-three-categories-of-postgraduate-scholarships-for-outstanding-students"
+   },
+   "deadline": "2027-02-28T23:59:00+03:00",
+   "deadlineFrom": {
+    "quote": "Application Deadline 28 February 2027",
+    "src": "main"
+   },
+   "opens": "2026-12-01",
+   "length": {
+    "ar": "سنتين تقريبًا",
+    "en": "About two years"
+   },
+   "noHour": true,
+   "rules": [
+    {
+     "kind": "degree",
+     "need": "bachelor",
+     "text": {
+      "ar": "معاك بكالوريوس",
+      "en": "You have a bachelor's degree"
+     },
+     "quote": "Completed a Bachelor’s degree with a minimum cumulative GPA of 2.80 out of 4.00 from a university or college accredited",
+     "src": "main"
+    },
+    {
+     "kind": "gpa",
+     "min": 2.8,
+     "scale": 4,
+     "quote": "Completed a Bachelor’s degree with a minimum cumulative GPA of 2.80 out of 4.00 from a university or college accredited",
+     "src": "main"
+    },
+    {
+     "kind": "major",
+     "text": {
+      "ar": "صحة عامة أو تغذية أو علوم طبية أو صيدلة أو حاسبات أو علوم مواد",
+      "en": "Public health, nutrition, biomedical science, pharmacy, computing or materials"
+     },
+     "yes": [
+      "public-health",
+      "pharmacy",
+      "medical-lab",
+      "food-science",
+      "materials-eng",
+      "computer-eng",
+      "biology",
+      "biochemistry",
+      "biotech",
+      "bioinformatics",
+      "cs",
+      "ai-data",
+      "information-systems"
+     ],
+     "ask": [
+      "medicine",
+      "dentistry",
+      "nursing",
+      "physiotherapy",
+      "vet",
+      "biomedical-eng",
+      "chemical-eng",
+      "electrical-eng",
+      "mechanical-eng",
+      "chemistry",
+      "physics",
+      "maths",
+      "statistics",
+      "geology",
+      "environment"
+     ],
+     "other": "no",
+     "quote": "Master's: MSc in Public Health, Nutrition, Biomedical Sciences, Pharmacy, Computing, and Materials Science and Technology.",
+     "src": "news"
+    },
+    {
+     "kind": "language",
+     "anyOf": [
+      "en"
+     ],
+     "quote": "Achieved a minimum score of 6 in IELTS (Academic) or 68 in TOEFL iBT",
+     "src": "main"
+    },
+    {
+     "kind": "confirm",
+     "id": "full-time",
+     "text": {
+      "ar": "هتتفرغ للدراسة",
+      "en": "You'll study full time"
+     },
+     "why": {
+      "ar": "المرتب للي مش بيشتغل بس",
+      "en": "The stipend is only for students without a job"
+     },
+     "quote": "Monthly stipends apply to non-employed students and are as follows",
+     "src": "news"
+    },
+    {
+     "kind": "note",
+     "id": "nominate",
+     "text": {
+      "ar": "إنت بتقدّم على الماجستير، والقسم هو اللي بيرشحك للمنحة",
+      "en": "You apply for the master's, then the department puts you up for the scholarship"
+     },
+     "quote": "Academic departments nominate outstanding admitted students",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "fee",
+     "text": {
+      "ar": "رسوم التقديم ٣٥٠ ريال",
+      "en": "The application costs 350 riyals"
+     },
+     "quote": "Application Fees: QR 350",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "diploma",
+     "quote": "Official Graduation Statement",
+     "src": "main"
+    },
+    {
+     "id": "transcript",
+     "quote": "Final and official university transcripts",
+     "src": "main"
+    },
+    {
+     "id": "english",
+     "note": {
+      "ar": "آيلتس ٦ أو توفل ٦٨",
+      "en": "IELTS 6 or TOEFL iBT 68"
+     },
+     "quote": "Official TOEFL (DI Code-8943) /IELTS score report or other evidence of English proficiency",
+     "src": "main"
+    },
+    {
+     "id": "letter",
+     "n": 1,
+     "quote": "Two letters of recommendation from undergraduate professors or employers",
+     "src": "main"
+    },
+    {
+     "id": "letter",
+     "n": 2,
+     "quote": "Two letters of recommendation from undergraduate professors or employers",
+     "src": "main"
+    },
+    {
+     "id": "passport",
+     "quote": "Non-Qatari applicants must also provide a copy of their passport",
+     "src": "main"
+    },
+    {
+     "id": "photo",
+     "quote": "Two (2) recent identical passport size photographs",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "them",
+     "text": {
+      "ar": "٤٠٠٠ ريال بدل سكن كل شهر",
+      "en": "4,000 riyals a month for housing"
+     },
+     "quote": "International students receiving the Full Scholarship Package also benefit from a monthly housing allowance of QR4,000, in addition to airfare and healthcare.",
+     "src": "news"
+    },
+    "travel": {
+     "who": "them",
+     "text": {
+      "ar": "الطيران عليهم، ومعاه علاج",
+      "en": "They pay for flights and healthcare"
+     },
+     "quote": "in addition to airfare and healthcare",
+     "src": "news"
+    },
+    "living": {
+     "who": "them",
+     "text": {
+      "ar": "٦٠٠٠ ريال في الشهر",
+      "en": "6,000 riyals a month"
+     },
+     "quote": "QR6,000 for international students",
+     "src": "news"
+    },
+    "fees": {
+     "who": "them",
+     "text": {
+      "ar": "المصاريف عليهم",
+      "en": "They pay the tuition"
+     },
+     "quote": "Full Graduate Scholarship Full tuition waiver with financial allowances.",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "sophie-germain",
+   "kind": "masters",
+   "city": {
+    "ar": "باريس ساكلاي، فرنسا",
+    "en": "Paris-Saclay, France"
+   },
+   "what": {
+    "ar": "ماجستير رياضيات جنب باريس، و١١ ألف يورو في السنة",
+    "en": "A maths master's next to Paris, with €11,000 a year"
+   },
+   "name": {
+    "ar": "منحة صوفي جيرمان للرياضيات",
+    "en": "Sophie Germain Scholarship"
+   },
+   "host": "Fondation Mathématique Jacques Hadamard",
+   "country": "FR",
+   "scene": "europe",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://www.fondation-hadamard.fr/en/our-programs/transversal-programs/graduate-program/apply-for-a-sophie-germain-scholarship/",
+   "sources": {
+    "main": "https://www.fondation-hadamard.fr/en/our-programs/transversal-programs/graduate-program/apply-for-a-sophie-germain-scholarship/",
+    "terms": "https://www.fondation-hadamard.fr/en/our-programs/transversal-programs/graduate-program/"
+   },
+   "deadline": "2027-01-24T23:59:00+01:00",
+   "deadlineFrom": {
+    "quote": "Application's deadline: January 24, 2027 at 11:59pm (Paris time)",
+    "src": "main"
+   },
+   "opens": "2026-10-21",
+   "length": {
+    "ar": "سنة أو سنتين",
+    "en": "One or two years"
+   },
+   "noHour": true,
+   "rules": [
+    {
+     "kind": "degree",
+     "need": "bachelor",
+     "text": {
+      "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
+      "en": "You'll have finished your bachelor's before you start"
+     },
+     "quote": "enabling around fifty students from all over the world to enter the \"Mathematics and Applications\" Master's program, either in the first or second year",
+     "src": "terms"
+    },
+    {
+     "kind": "major",
+     "text": {
+      "ar": "رياضيات أو قريب منها",
+      "en": "Maths or something close to it"
+     },
+     "yes": [
+      "maths",
+      "statistics"
+     ],
+     "ask": [
+      "physics",
+      "cs",
+      "ai-data",
+      "computer-eng",
+      "economics"
+     ],
+     "other": "no",
+     "quote": "The scholarships are intended for students wishing to register for a Master's degree in \"Mathematics and Applications\" (M1 or M2)",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "both",
+     "text": {
+      "ar": "قدّم على الماجستير نفسه في نفس الوقت",
+      "en": "Apply to the master's itself at the same time"
+     },
+     "quote": "it is imperative that all scholarship applicants submit an online application at the same time",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "campus-france",
+     "text": {
+      "ar": "هتحتاج رقم ملف من Campus France في مصر",
+      "en": "You'll need a Campus France file number from Egypt"
+     },
+     "quote": "They should also contact their embassy or consulate to obtain a CAMPUS France file number.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "english-tracks",
+     "text": {
+      "ar": "فيه مسارات بالإنجليزي",
+      "en": "Some tracks are taught in English"
+     },
+     "quote": "which include a coherent and comprehensive program of courses taught in English",
+     "src": "terms"
+    }
+   ],
+   "papers": [
+    {
+     "id": "transcript",
+     "quote": "Transcripts from each institution previously attended during the Bachelor's degree",
+     "src": "main"
+    },
+    {
+     "id": "cv",
+     "quote": "Academic CV;",
+     "src": "main"
+    },
+    {
+     "id": "statement",
+     "note": {
+      "ar": "خطة دراسة في صفحتين بالكتير",
+      "en": "A study plan, two pages at most"
+     },
+     "quote": "A study plan: this document explains who you are and what you expect from your higher education.",
+     "src": "main"
+    },
+    {
+     "id": "letter",
+     "note": {
+      "ar": "هما اللي بيرفعوه، لحد ٣١ يناير",
+      "en": "They upload it themselves, by 31 January"
+     },
+     "n": 1,
+     "quote": "Your referees must submit their letter on January 31, 2027 at the latest.",
+     "src": "main"
+    },
+    {
+     "id": "letter",
+     "note": {
+      "ar": "هما اللي بيرفعوه، لحد ٣١ يناير",
+      "en": "They upload it themselves, by 31 January"
+     },
+     "n": 2,
+     "quote": "Your referees must submit their letter on January 31, 2027 at the latest.",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "part",
+     "text": {
+      "ar": "بيعرضوا عليك ستوديو في سكن الطلبة",
+      "en": "They offer you a studio in student housing"
+     },
+     "quote": "First-time international students are also offered accommodation (individual studio) in one of the halls of residence",
+     "src": "terms"
+    },
+    "travel": {
+     "who": "part",
+     "text": {
+      "ar": "لحد ٢٠٠٠ يورو للطيران والتأشيرة",
+      "en": "Up to €2,000 for the flight and visa"
+     },
+     "quote": "First-time international students also receive a flat-rate allowance of up to €2,000",
+     "src": "terms"
+    },
+    "living": {
+     "who": "them",
+     "text": {
+      "ar": "١١ ألف يورو في السنة",
+      "en": "€11,000 a year"
+     },
+     "quote": "The amount of the scholarship is €11,000 net per year.",
+     "src": "terms"
+    },
+    "fees": {
+     "who": "part",
+     "text": {
+      "ar": "مبلغ يساعد في رسوم التسجيل",
+      "en": "A sum towards the registration fees"
+     },
+     "quote": "This is supplemented by a flat-rate allowance to contribute to the university registration fees.",
+     "src": "terms"
+    }
+   }
+  },
+  {
+   "id": "geneva-academy",
+   "kind": "masters",
+   "city": {
+    "ar": "جنيف، سويسرا",
+    "en": "Geneva, Switzerland"
+   },
+   "what": {
+    "ar": "ماجستير سنة في القانون الدولي وحقوق الإنسان",
+    "en": "A one-year master's in international law and human rights"
+   },
+   "name": {
+    "ar": "منحة أكاديمية جنيف",
+    "en": "Geneva Academy Scholarship"
+   },
+   "host": "Geneva Academy",
+   "country": "CH",
+   "scene": "alps",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://geneva-academy.ch/masters-of-advanced-studies/how-to-apply/",
+   "sources": {
+    "main": "https://geneva-academy.ch/masters-of-advanced-studies/how-to-apply/"
+   },
+   "deadline": "2027-01-17T23:59:00+01:00",
+   "deadlineFrom": {
+    "quote": "applications: 17 January 2027",
+    "src": "main"
+   },
+   "length": {
+    "ar": "١٠ شهور",
+    "en": "Ten months"
+   },
+   "noHour": true,
+   "rules": [
+    {
+     "kind": "degree",
+     "need": "bachelor",
+     "by": "2027-06",
+     "text": {
+      "ar": "معاك ليسانس، أو هتستلمه قبل آخر يونيو",
+      "en": "You have your degree, or will by the end of June"
+     },
+     "quote": "You can apply in your final year if you will have your diploma by June.",
+     "src": "main"
+    },
+    {
+     "kind": "major",
+     "text": {
+      "ar": "حقوق. التخصصات التانية حسب خبرتك",
+      "en": "Law. Other degrees depend on your experience"
+     },
+     "yes": [
+      "law"
+     ],
+     "ask": [
+      "politics"
+     ],
+     "other": "ask",
+     "quote": "Degree: a full law degree that allows you to sit the bar exam in your country. Other disciplines are considered case by case",
+     "src": "main"
+    },
+    {
+     "kind": "language",
+     "anyOf": [
+      "en"
+     ],
+     "quote": "English: level C1, shown by a recognised test.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "list",
+     "text": {
+      "ar": "المنحة الكاملة لجنسيات معينة. القايمة في صفحتهم، بصّ عليها الأول",
+      "en": "The full scholarship is for certain nationalities. The list is on their page, so check it first"
+     },
+     "quote": "They are only available for citizens of non-western countries",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "fee",
+     "text": {
+      "ar": "رسوم التقديم ١٠٠ فرنك وما بترجعش",
+      "en": "The 100-franc application fee isn't refunded"
+     },
+     "quote": "A non-refundable CHF 100 admission fee is due within a week of submitting",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "letter",
+     "note": {
+      "ar": "على ورق رسمي وممضي. واحد منهم على الأقل من دكتور",
+      "en": "Signed and on letterhead. At least one from a professor"
+     },
+     "n": 1,
+     "quote": "two signed recommendation letters on letterhead (at least one academic)",
+     "src": "main"
+    },
+    {
+     "id": "letter",
+     "note": {
+      "ar": "على ورق رسمي وممضي. واحد منهم على الأقل من دكتور",
+      "en": "Signed and on letterhead. At least one from a professor"
+     },
+     "n": 2,
+     "quote": "two signed recommendation letters on letterhead (at least one academic)",
+     "src": "main"
+    },
+    {
+     "id": "english",
+     "note": {
+      "ar": "مستوى C1، إلا لو دراستك كانت بالإنجليزي",
+      "en": "Level C1, unless your degree was taught in English"
+     },
+     "quote": "English: level C1, shown by a recognised test.",
+     "src": "main"
+    },
+    {
+     "id": "form",
+     "note": {
+      "ar": "استمارات بتنزلها من موقعهم",
+      "en": "Forms you download from their site"
+     },
+     "quote": "plus the career-plan and awards forms from the application guidelines",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "pay",
+     "text": {
+      "ar": "من فلوس المعيشة",
+      "en": "Out of the living money"
+     },
+     "quote": "These full scholarships cover tuition fees and living expenses in Geneva for 10 months.",
+     "src": "main"
+    },
+    "travel": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "living": {
+     "who": "them",
+     "text": {
+      "ar": "معيشتك ١٠ شهور",
+      "en": "Ten months of living costs"
+     },
+     "quote": "These full scholarships cover tuition fees and living expenses in Geneva for 10 months.",
+     "src": "main"
+    },
+    "fees": {
+     "who": "them",
+     "text": {
+      "ar": "المصاريف كلها",
+      "en": "All the tuition"
+     },
+     "quote": "These full scholarships cover tuition fees and living expenses in Geneva for 10 months.",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "soas-hyundai",
+   "kind": "masters",
+   "city": {
+    "ar": "لندن",
+    "en": "London"
+   },
+   "what": {
+    "ar": "ماجستير سنة في SOAS لطلبة أفريقيا",
+    "en": "A one-year master's at SOAS for students from Africa"
+   },
+   "name": {
+    "ar": "منحة هيونداي في SOAS",
+    "en": "Hyundai Motor Group Scholarship"
+   },
+   "host": "SOAS University of London",
+   "country": "GB",
+   "scene": "un",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://www.soas.ac.uk/study/student-life/finance/scholarships/hyundai-motor-group-scholarship",
+   "sources": {
+    "main": "https://www.soas.ac.uk/study/student-life/finance/scholarships/hyundai-motor-group-scholarship"
+   },
+   "deadline": "2027-03-05T11:59:00+00:00",
+   "deadlineFrom": {
+    "quote": "Apply for the scholarship by 11:59 AM (UK local time) on 5 March 2027.",
+    "src": "main"
+   },
+   "length": {
+    "ar": "سنة",
+    "en": "One year"
+   },
+   "rules": [
+    {
+     "kind": "country",
+     "of": "nationality",
+     "text": {
+      "ar": "جنسيتك أفريقية",
+      "en": "You have an African nationality"
+     },
+     "in": [
+      "DZ",
+      "AO",
+      "BJ",
+      "BW",
+      "BF",
+      "BI",
+      "CV",
+      "CM",
+      "CF",
+      "TD",
+      "KM",
+      "CG",
+      "CD",
+      "CI",
+      "DJ",
+      "EG",
+      "GQ",
+      "ER",
+      "SZ",
+      "ET",
+      "GA",
+      "GM",
+      "GH",
+      "GN",
+      "GW",
+      "KE",
+      "LS",
+      "LR",
+      "LY",
+      "MG",
+      "MW",
+      "ML",
+      "MR",
+      "MU",
+      "MA",
+      "MZ",
+      "NA",
+      "NE",
+      "NG",
+      "RW",
+      "ST",
+      "SN",
+      "SC",
+      "SL",
+      "SO",
+      "ZA",
+      "SS",
+      "SD",
+      "TZ",
+      "TG",
+      "TN",
+      "UG",
+      "ZM",
+      "ZW"
+     ],
+     "quote": "Be African nationals who are ordinarily resident in Africa.",
+     "src": "main"
+    },
+    {
+     "kind": "country",
+     "of": "study",
+     "text": {
+      "ar": "عايش في أفريقيا",
+      "en": "You live in Africa"
+     },
+     "in": [
+      "DZ",
+      "AO",
+      "BJ",
+      "BW",
+      "BF",
+      "BI",
+      "CV",
+      "CM",
+      "CF",
+      "TD",
+      "KM",
+      "CG",
+      "CD",
+      "CI",
+      "DJ",
+      "EG",
+      "GQ",
+      "ER",
+      "SZ",
+      "ET",
+      "GA",
+      "GM",
+      "GH",
+      "GN",
+      "GW",
+      "KE",
+      "LS",
+      "LR",
+      "LY",
+      "MG",
+      "MW",
+      "ML",
+      "MR",
+      "MU",
+      "MA",
+      "MZ",
+      "NA",
+      "NE",
+      "NG",
+      "RW",
+      "ST",
+      "SN",
+      "SC",
+      "SL",
+      "SO",
+      "ZA",
+      "SS",
+      "SD",
+      "TZ",
+      "TG",
+      "TN",
+      "UG",
+      "ZM",
+      "ZW"
+     ],
+     "quote": "Be African nationals who are ordinarily resident in Africa.",
+     "src": "main"
+    },
+    {
+     "kind": "degree",
+     "need": "bachelor",
+     "text": {
+      "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
+      "en": "You'll have finished your bachelor's before you start"
+     },
+     "quote": "Possess an international equivalent to a first class honours degree from a UK university.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "top",
+     "text": {
+      "ar": "الأولوية للأوائل. لو تقديرك أقل شوية قدّم برضه",
+      "en": "Top graduates come first. If you're a little below, you can still apply"
+     },
+     "quote": "Applicants with a 2:1 may also apply but will not be given preference.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "course-first",
+     "text": {
+      "ar": "قدّم على الماجستير الأول. مش لازم يكونوا قبلوك",
+      "en": "Apply for the master's first. You don't need an offer yet"
+     },
+     "quote": "Have applied to SOAS but are not required to have received an offer of admission by the scholarship deadline.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "unconditional",
+     "text": {
+      "ar": "لازم القبول النهائي يكون معاك قبل ما اللجنة تقعد",
+      "en": "You need a full offer in hand by the time the panel meets"
+     },
+     "quote": "You must have received an unconditional offer by the time the selection panel meets to discuss scholarship applications.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "six",
+     "text": {
+      "ar": "٦ منح بس في السنة",
+      "en": "Only six awards a year"
+     },
+     "quote": "There are six Hyundai Motor Group Scholarships available for 2027/28.",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "statement",
+     "quote": "The panel will review details such as degree results, personal statement and other relevant information.",
+     "src": "main"
+    },
+    {
+     "id": "transcript",
+     "quote": "Applicants with a non-UK degree must be in the top rank as evidenced by references and transcripts.",
+     "src": "main"
+    },
+    {
+     "id": "referees",
+     "quote": "Applicants with a non-UK degree must be in the top rank as evidenced by references and transcripts.",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "travel": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "living": {
+     "who": "part",
+     "text": {
+      "ar": "اللي يتبقى من ٣٠ ألف جنيه إسترليني بعد المصاريف",
+      "en": "Whatever is left of £30,000 after the fees"
+     },
+     "quote": "If the tuition fee charge is less than the scholarship amount, the difference will be provided as a stipend.",
+     "src": "main"
+    },
+    "fees": {
+     "who": "them",
+     "text": {
+      "ar": "المصاريف كلها",
+      "en": "All the tuition"
+     },
+     "quote": "The value of the 2027/28 masters award is £30,000 from which tuition fees will be paid in full.",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "nig-intern",
+   "kind": "research",
+   "city": {
+    "ar": "ميشيما، اليابان",
+    "en": "Mishima, Japan"
+   },
+   "what": {
+    "ar": "٦ أسابيع في معمل وراثة في اليابان",
+    "en": "Six weeks in a genetics lab in Japan"
+   },
+   "name": {
+    "ar": "تدريب معهد الوراثة الياباني",
+    "en": "NIG-INTERN"
+   },
+   "host": "National Institute of Genetics",
+   "country": "JP",
+   "scene": "lab",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://www.nig.ac.jp/en/students/nig-intern/",
+   "sources": {
+    "main": "https://www.nig.ac.jp/en/students/nig-intern/",
+    "how": "https://www.nig.ac.jp/en/students/application-guideline/"
+   },
+   "deadline": "2027-01-04T12:00:00+09:00",
+   "deadlineFrom": {
+    "quote": "The online application system opens on December 1, 2026 and closes at noon on January 4, 2027 (Japan standard time, JST).",
+    "src": "main"
+   },
+   "opens": "2026-12-01",
+   "length": {
+    "ar": "من ١٤ يونيو لـ٢٣ يوليو",
+    "en": "14 June to 23 July"
+   },
+   "rules": [
+    {
+     "kind": "level",
+     "in": [
+      "bachelor",
+      "master"
+     ],
+     "quote": "Applicants must be interested in life sciences and be in the prefinal-year at the time of application",
+     "src": "main"
+    },
+    {
+     "kind": "confirm",
+     "id": "prefinal",
+     "text": {
+      "ar": "إنت دلوقتي في السنة اللي قبل الأخيرة",
+      "en": "You're in your second-to-last year right now"
+     },
+     "why": {
+      "ar": "أي سنة تانية ما بيبصوش عليها",
+      "en": "They don't look at any other year"
+     },
+     "quote": "applications from non-prefinal students and students in a PhD course are not considered",
+     "src": "main"
+    },
+    {
+     "kind": "major",
+     "text": {
+      "ar": "أحياء أو أي حاجة قريبة منها",
+      "en": "Biology or anything close to it"
+     },
+     "yes": [
+      "biology",
+      "biochemistry",
+      "biotech",
+      "bioinformatics"
+     ],
+     "ask": [
+      "medicine",
+      "dentistry",
+      "pharmacy",
+      "nursing",
+      "physiotherapy",
+      "medical-lab",
+      "public-health",
+      "vet",
+      "agriculture",
+      "food-science",
+      "chemistry",
+      "cs",
+      "ai-data",
+      "biomedical-eng",
+      "statistics"
+     ],
+     "other": "ask",
+     "quote": "Applicants must be interested in life sciences",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "six",
+     "text": {
+      "ar": "خدوا ٦ من أكتر من ٣٠٠ السنة اللي فاتت",
+      "en": "They took six out of more than 300 last time"
+     },
+     "quote": "Six highly-qualified students out of over 300 applications were selected for 2026.",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "motivation",
+     "note": {
+      "ar": "٥٠٠ كلمة بالكتير، بالإنجليزي",
+      "en": "500 words at most, in English"
+     },
+     "quote": "Within 500 English words",
+     "src": "how"
+    },
+    {
+     "id": "cv",
+     "note": {
+      "ar": "بالإنجليزي، ومن أول الثانوي",
+      "en": "In English, starting from high school"
+     },
+     "quote": "In English. Includes education records starting from high school.",
+     "src": "how"
+    },
+    {
+     "id": "transcript",
+     "note": {
+      "ar": "ومعاه ترجمة لو مش بالإنجليزي",
+      "en": "With a translation if it's not in English"
+     },
+     "quote": "Submit a latest undergraduate or postgraduate transcript that you can obtain.",
+     "src": "how"
+    },
+    {
+     "id": "letter",
+     "note": {
+      "ar": "لازم يوصلوا قبل نفس المعاد",
+      "en": "They have to arrive by the same deadline"
+     },
+     "n": 1,
+     "quote": "Recommendation letters from your teachers also must be submitted through the online system by noon January 4, 2027.",
+     "src": "how"
+    },
+    {
+     "id": "letter",
+     "note": {
+      "ar": "لازم يوصلوا قبل نفس المعاد",
+      "en": "They have to arrive by the same deadline"
+     },
+     "n": 2,
+     "quote": "Recommendation letters from your teachers also must be submitted through the online system by noon January 4, 2027.",
+     "src": "how"
+    },
+    {
+     "id": "passport",
+     "when": "accepted",
+     "quote": "the selected students will be asked to submit a copy of a valid passport by early March",
+     "src": "how"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "you",
+     "text": {
+      "ar": "حوالي ٧٠ ألف ين للمدة كلها",
+      "en": "About 70,000 yen for the whole stay"
+     },
+     "quote": "Accommodation fee (approx. 70,000 JPY for 39 nights per person) for NIG Guest House",
+     "src": "main"
+    },
+    "travel": {
+     "who": "part",
+     "text": {
+      "ar": "لحد ٢٠٠ ألف ين من الطيران، وتأمين السفر",
+      "en": "Up to 200,000 yen of the flight, plus travel insurance"
+     },
+     "quote": "The round-trip airfare between the intern’s place of residence (location of school) and Japan (actual expenses up to 200,000 JPY)",
+     "src": "main"
+    },
+    "living": {
+     "who": "you",
+     "text": {
+      "ar": "الأكل وباقي المصاريف عليك",
+      "en": "Food and the rest are on you"
+     },
+     "quote": "Living and miscellaneous expenses",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "yale-bdsy",
+   "kind": "research",
+   "city": {
+    "ar": "ييل، أمريكا",
+    "en": "Yale, USA"
+   },
+   "what": {
+    "ar": "صيف في ييل على البيانات الكبيرة في الصحة",
+    "en": "A summer at Yale working with big data in health"
+   },
+   "name": {
+    "ar": "صيف البيانات في ييل",
+    "en": "Big Data Summer Immersion at Yale"
+   },
+   "host": "Yale School of Public Health",
+   "country": "US",
+   "scene": "washington",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://www.bdsy.org/apply",
+   "sources": {
+    "main": "https://www.bdsy.org/apply",
+    "about": "https://www.bdsy.org/program",
+    "dates": "https://www.bdsy.org/"
+   },
+   "deadline": "2027-01-15T23:59:00-05:00",
+   "deadlineFrom": {
+    "quote": "Application deadline for International Applicants will be January 15, 2027.",
+    "src": "main"
+   },
+   "length": {
+    "ar": "من ١٤ يونيو أونلاين، وفي ييل من ٢٧ يونيو لـ٢٤ يوليو",
+    "en": "Online from 14 June, then at Yale from 27 June to 24 July"
+   },
+   "noHour": true,
+   "rules": [
+    {
+     "kind": "level",
+     "in": [
+      "bachelor"
+     ],
+     "quote": "is an intensive, interdisciplinary 6-week program that equips undergraduate students with the skills to utilize the power of big data for human health",
+     "src": "dates"
+    },
+    {
+     "kind": "note",
+     "id": "later-first",
+     "text": {
+      "ar": "الأولوية للي داخل سنة تالتة أو رابعة. اللي هيتخرج السنة دي يقدر يقدّم",
+      "en": "Students going into third or fourth year come first. Those graduating this year can still apply"
+     },
+     "quote": "However, priority is given to admitting rising juniors and seniors.",
+     "src": "about"
+    },
+    {
+     "kind": "note",
+     "id": "few-places",
+     "text": {
+      "ar": "الأماكن الممولة للي من برّه أمريكا قليلة",
+      "en": "Funded places for students from abroad are few"
+     },
+     "quote": "BDSY offers a limited number of scholarships specifically for international students, supported through non-NIH funds.",
+     "src": "about"
+    }
+   ],
+   "papers": [
+    {
+     "id": "statement",
+     "note": {
+      "ar": "صفحتين بالكتير",
+      "en": "Two pages at most"
+     },
+     "quote": "Your personal statement should describe your interest in our program and how it would benefit your education and future career plans (maximum 2 pages).",
+     "src": "main"
+    },
+    {
+     "id": "cv",
+     "note": {
+      "ar": "كله في ملف واحد",
+      "en": "All in one file"
+     },
+     "quote": "You will be asked to upload a single PDF that contains your personal statement, CV/resume and unofficial transcripts.",
+     "src": "main"
+    },
+    {
+     "id": "transcript",
+     "note": {
+      "ar": "نسخة عادية تكفي",
+      "en": "An unofficial copy is fine"
+     },
+     "quote": "Unofficial Transcripts",
+     "src": "main"
+    },
+    {
+     "id": "letter",
+     "note": {
+      "ar": "لحد ١ فبراير",
+      "en": "Due by 1 February"
+     },
+     "n": 1,
+     "quote": "Advisor letters of recommendation for international students are due by 11:59 PM EST on February 1, 2027.",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "them",
+     "text": {
+      "ar": "أوضة في سكن ييل",
+      "en": "A room at Yale"
+     },
+     "quote": "Yes, BDSY participants will be housed in one of Yale's residential colleges throughout the program duration.",
+     "src": "about"
+    },
+    "travel": {
+     "who": "part",
+     "text": {
+      "ar": "لحد ٧٥٠ دولار",
+      "en": "Up to $750"
+     },
+     "quote": "Up to $750 in travel support",
+     "src": "about"
+    },
+    "living": {
+     "who": "them",
+     "text": {
+      "ar": "٢٠٠٠ دولار",
+      "en": "$2,000"
+     },
+     "quote": "$2,000 stipend",
+     "src": "about"
+    }
+   }
+  },
+  {
+   "id": "alex-louisville",
+   "kind": "research",
+   "city": {
+    "ar": "لويفيل، أمريكا",
+    "en": "Louisville, USA"
+   },
+   "what": {
+    "ar": "٣ شهور في معامل جامعة لويفيل، لطلبة إسكندرية",
+    "en": "Three months in the University of Louisville's labs, for Alexandria students"
+   },
+   "name": {
+    "ar": "تدريب إسكندرية ولويفيل",
+    "en": "Alexandria–Louisville Summer Training"
+   },
+   "host": "Alexandria University",
+   "country": "US",
+   "scene": "lab",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://forms.cloud.microsoft/r/i2Cyz9uuAe",
+   "sources": {
+    "main": "https://filgamaa.com/go/PqZLUL",
+    "y2024": "https://alexu.edu.eg/index.php/en/news/8148"
+   },
+   "deadline": "2027-01-02T23:59:00+02:00",
+   "deadlineFrom": {
+    "quote": "حددت الجامعة يوم السبت 2 يناير 2027 موعدًا نهائيًا لاستقبال طلبات التقديم.",
+    "src": "main"
+   },
+   "length": {
+    "ar": "من ٢٥ يونيو لـ٢٥ سبتمبر",
+    "en": "25 June to 25 September"
+   },
+   "noHour": true,
+   "rules": [
+    {
+     "kind": "country",
+     "of": "nationality",
+     "text": {
+      "ar": "مصري",
+      "en": "You're Egyptian"
+     },
+     "in": [
+      "EG"
+     ],
+     "quote": "أن يكون المتقدم طالبًا مصريًا مقيدًا بأحد برامج كليتي الهندسة أو طب الأسنان بجامعة الإسكندرية.",
+     "src": "main"
+    },
+    {
+     "kind": "level",
+     "in": [
+      "bachelor"
+     ],
+     "quote": "ويستهدف البرنامج طلاب مرحلة البكالوريوس",
+     "src": "main"
+    },
+    {
+     "kind": "confirm",
+     "id": "alexandria",
+     "text": {
+      "ar": "كليتك في جامعة إسكندرية",
+      "en": "You're at Alexandria University"
+     },
+     "why": {
+      "ar": "البرنامج لطلبتها بس",
+      "en": "It's only for its students"
+     },
+     "quote": "أن يكون المتقدم طالبًا مصريًا مقيدًا بأحد برامج كليتي الهندسة أو طب الأسنان بجامعة الإسكندرية.",
+     "src": "main"
+    },
+    {
+     "kind": "major",
+     "text": {
+      "ar": "هندسة أو طب أسنان",
+      "en": "Engineering or dentistry"
+     },
+     "yes": [
+      "electrical-eng",
+      "mechanical-eng",
+      "computer-eng",
+      "civil-eng",
+      "chemical-eng",
+      "biomedical-eng",
+      "industrial-eng",
+      "materials-eng",
+      "architecture",
+      "dentistry"
+     ],
+     "ask": [],
+     "other": "no",
+     "quote": "أن يكون المتقدم طالبًا مصريًا مقيدًا بأحد برامج كليتي الهندسة أو طب الأسنان بجامعة الإسكندرية.",
+     "src": "main"
+    },
+    {
+     "kind": "gpa",
+     "min": 2.75,
+     "scale": 4,
+     "quote": "ألا يقل المعدل التراكمي للطالب عن 2.75 بعد فصل صيف 2026.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "interview",
+     "text": {
+      "ar": "القبول بعد مقابلة",
+      "en": "You're accepted after an interview"
+     },
+     "quote": "اجتياز المقابلة الشخصية، إذ يتوقف القبول النهائي على إجراء المقابلة.",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "cv",
+     "note": {
+      "ar": "بالإنجليزي",
+      "en": "In English"
+     },
+     "quote": "تقديم سيرة ذاتية كاملة باللغة الإنجليزية، تتضمن مساهمات الطالب في الأنشطة أو المشروعات.",
+     "src": "main"
+    },
+    {
+     "id": "passport",
+     "quote": "امتلاك جواز سفر ساري المفعول.",
+     "src": "main"
+    },
+    {
+     "id": "motivation",
+     "note": {
+      "ar": "صفحة واحدة، حوالي ٥٠٠ كلمة",
+      "en": "One page, about 500 words"
+     },
+     "quote": "تقديم خطاب رؤية لا يزيد على صفحة واحدة، في حدود 500 كلمة",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "travel": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "living": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "mats-program",
+   "kind": "fellowship",
+   "city": {
+    "ar": "بيركلي أو لندن",
+    "en": "Berkeley or London"
+   },
+   "what": {
+    "ar": "٣ شهور بحث في أمان الذكاء الاصطناعي، بمرتب",
+    "en": "Three months of paid research on AI safety"
+   },
+   "name": {
+    "ar": "برنامج MATS",
+    "en": "MATS"
+   },
+   "host": "MATS Research",
+   "country": "US",
+   "scene": "lab",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://www.matsprogram.org/apply",
+   "sources": {
+    "main": "https://www.matsprogram.org/apply",
+    "faq": "https://www.matsprogram.org/faq"
+   },
+   "deadline": "2027-01-10T23:59:00-12:00",
+   "deadlineFrom": {
+    "quote": "Stage 1: General Application (closes Jan 10, AoE)",
+    "src": "main"
+   },
+   "length": {
+    "ar": "من ١ يونيو لـ٢٠ أغسطس",
+    "en": "1 June to 20 August"
+   },
+   "rules": [
+    {
+     "kind": "age",
+     "min": 18,
+     "quote": "Applicants who will be 18 years or older before the program start date are eligible to apply.",
+     "src": "faq"
+    },
+    {
+     "kind": "level",
+     "in": [
+      "bachelor",
+      "graduate",
+      "master",
+      "mastered"
+     ],
+     "quote": "All backgrounds and levels of experience are welcome and prior AI safety experience is not required.",
+     "src": "faq"
+    },
+    {
+     "kind": "language",
+     "anyOf": [
+      "en"
+     ],
+     "quote": "Three short responses, plus writing samples if you apply to Policy & Governance",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "tracks",
+     "text": {
+      "ar": "مش للمبرمجين بس: فيه مسار سياسات ومسار أمن حيوي",
+      "en": "It isn't only for coders: there are policy and biosecurity tracks too"
+     },
+     "quote": "MATS supports researchers across six tracks: Empirical, Theory, Strategy & Forecasting, Policy & Governance, Systems Security, and Biosecurity.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "video",
+     "text": {
+      "ar": "المرحلة التانية أسئلة بترد عليها بالفيديو",
+      "en": "In the second stage you record video answers"
+     },
+     "quote": "Complete an async interview by recording video responses to questions tailored to each of your tracks",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "essay",
+     "note": {
+      "ar": "٣ إجابات قصيرة",
+      "en": "Three short answers"
+     },
+     "quote": "Three short responses, plus writing samples if you apply to Policy & Governance",
+     "src": "main"
+    },
+    {
+     "id": "referees",
+     "note": {
+      "ar": "اسمين بس، ومطلوبين في المرحلة التانية",
+      "en": "Two names, only needed in the second stage"
+     },
+     "when": "accepted",
+     "quote": "Provide two referees, whom we’ll only contact if you advance to Stage 3.",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "them",
+     "text": {
+      "ar": "السكن عليهم",
+      "en": "They pay for housing"
+     },
+     "quote": "MATS covers fellows' travel to and from the hubs, housing, office space, and lunch and dinner on weekdays.",
+     "src": "faq"
+    },
+    "travel": {
+     "who": "them",
+     "text": {
+      "ar": "الطيران والتأشيرة عليهم",
+      "en": "They pay for flights and the visa"
+     },
+     "quote": "Travel covered and J-1 visa covered if needed",
+     "src": "main"
+    },
+    "living": {
+     "who": "them",
+     "text": {
+      "ar": "٦٤٠٠ دولار في الشهر",
+      "en": "$6,400 a month"
+     },
+     "quote": "$6,400/month stipend and free housing",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "goethe-cairo",
+   "kind": "internship",
+   "city": {
+    "ar": "القاهرة أو إسكندرية",
+    "en": "Cairo or Alexandria"
+   },
+   "what": {
+    "ar": "شهرين أو أكتر تدريب في معهد جوته",
+    "en": "Two months or more of training at the Goethe-Institut"
+   },
+   "name": {
+    "ar": "تدريب معهد جوته",
+    "en": "Goethe-Institut Cairo Internship"
+   },
+   "host": "Goethe-Institut",
+   "country": "EG",
+   "scene": "cairo",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://www.for9a.com/en/opportunity/goethe-institut-cairo-internship",
+   "sources": {
+    "main": "https://www.for9a.com/en/opportunity/goethe-institut-cairo-internship"
+   },
+   "deadline": "2027-01-31T23:59:00+02:00",
+   "deadlineFrom": {
+    "quote": "the next listed language department deadline is January 31, 2027",
+    "src": "main"
+   },
+   "length": {
+    "ar": "شهرين على الأقل، و٣ في القسم الثقافي",
+    "en": "At least two months, or three in the cultural department"
+   },
+   "noHour": true,
+   "rules": [
+    {
+     "kind": "level",
+     "in": [
+      "bachelor",
+      "graduate",
+      "master"
+     ],
+     "quote": "Goethe-Institut Egypt offers an internship for students in advanced stages of university study and recent graduates",
+     "src": "main"
+    },
+    {
+     "kind": "language",
+     "anyOf": [
+      "de"
+     ],
+     "quote": "very strong German skills at native-speaker level",
+     "src": "main"
+    },
+    {
+     "kind": "confirm",
+     "id": "german-native",
+     "text": {
+      "ar": "الألماني عندك قريب من أهله",
+      "en": "Your German is close to a native speaker's"
+     },
+     "why": {
+      "ar": "طالبين مستوى عالي قوي",
+      "en": "They ask for a very high level"
+     },
+     "quote": "very strong German skills at native-speaker level",
+     "src": "main"
+    },
+    {
+     "kind": "year",
+     "min": 2,
+     "quote": "have completed at least three semesters",
+     "src": "main"
+    },
+    {
+     "kind": "age",
+     "max": 30,
+     "quote": "be no older than 30",
+     "src": "main"
+    },
+    {
+     "kind": "major",
+     "text": {
+      "ar": "آداب أو لغات أو تجارة أو حقوق أو مكتبات",
+      "en": "Humanities, languages, business, law or library science"
+     },
+     "yes": [
+      "languages",
+      "education",
+      "media",
+      "sociology",
+      "psychology",
+      "archaeology",
+      "business",
+      "accounting",
+      "economics",
+      "law"
+     ],
+     "ask": [
+      "politics",
+      "tourism",
+      "arts-design",
+      "information-systems"
+     ],
+     "other": "no",
+     "quote": "a degree in humanities, business, law, or information science",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "early",
+     "text": {
+      "ar": "بينصحوا تقدّم قبلها بسنة، عشان الإقبال كبير",
+      "en": "They suggest applying a year ahead because demand is high"
+     },
+     "quote": "Goethe-Institut recommends applying at least one year before the intended internship period because demand is high.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "departments",
+     "text": {
+      "ar": "كل قسم ليه معاد: اللغة ٣١ يناير، وبعده ٣١ مارس",
+      "en": "Each department has its own date. Language is 31 January, then 31 March"
+     },
+     "quote": "Language department deadlines are January 31 for spring/summer, March 31 for summer/autumn, June 30 for autumn/winter, and October 31 for winter/spring.",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "cv",
+     "note": {
+      "ar": "ومعاها استمارة بالألماني",
+      "en": "Along with a form in German"
+     },
+     "quote": "Applicants should complete the form in German and attach a CV, a passport photograph, and a reference from a university lecturer.",
+     "src": "main"
+    },
+    {
+     "id": "photo",
+     "quote": "attach a CV, a passport photograph, and a reference from a university lecturer",
+     "src": "main"
+    },
+    {
+     "id": "letter",
+     "note": {
+      "ar": "من دكتور في كليتك",
+      "en": "From one of your professors"
+     },
+     "n": 1,
+     "quote": "a reference from a university lecturer",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "none",
+     "text": {
+      "ar": "في بلدك",
+      "en": "It's in your own country"
+     },
+     "quote": "with placements in language work, educational cooperation, cultural programming, administration, and library and information services",
+     "src": "main"
+    },
+    "travel": {
+     "who": "none",
+     "text": {
+      "ar": "في بلدك",
+      "en": "It's in your own country"
+     },
+     "quote": "with placements in language work, educational cooperation, cultural programming, administration, and library and information services",
+     "src": "main"
+    },
+    "living": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "istanbul-games",
+   "kind": "volunteer",
+   "city": {
+    "ar": "إسطنبول",
+    "en": "Istanbul"
+   },
+   "what": {
+    "ar": "متطوع في دورة الألعاب الأوروبية، يونيو ٢٠٢٧",
+    "en": "Volunteer at the European Games in June 2027"
+   },
+   "name": {
+    "ar": "متطوعين ألعاب إسطنبول ٢٠٢٧",
+    "en": "Istanbul 2027 Volunteers"
+   },
+   "host": "Istanbul 2027 European Games",
+   "country": "TR",
+   "scene": "istanbul",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://volunteer.2027istanbul.org/",
+   "sources": {
+    "main": "https://volunteer.2027istanbul.org/"
+   },
+   "deadline": "2027-01-15T23:59:00+03:00",
+   "deadlineFrom": {
+    "quote": "Gönüllü başvuruları açılmıştır ve 15 Ocak 2027 tarihinde sona ermesi planlanmaktadır.",
+    "src": "main"
+   },
+   "length": {
+    "ar": "الألعاب من ١٦ لـ٢٧ يونيو، وقبلها تدريب من مارس لمايو",
+    "en": "The Games run 16–27 June, with training from March to May"
+   },
+   "noHour": true,
+   "rules": [
+    {
+     "kind": "age",
+     "min": 16,
+     "quote": "Başvurabilmek için 5 Ocak 2027 tarihinde 16 yaşını doldurmuş olmanız gerekir.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "abroad",
+     "text": {
+      "ar": "مفتوح لأي جنسية",
+      "en": "Open to any nationality"
+     },
+     "quote": "Yurt dışında yaşayan ve yabancı uyruklu adaylar da başvurabilir.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "tests",
+     "text": {
+      "ar": "فيه امتحان قدرات ومعلومات عامة ولغة، وبعده مقابلة",
+      "en": "There's a test in reasoning, general knowledge and a language, then an interview"
+     },
+     "quote": "Test aşamasında genel yetenek, genel kültür ve yabancı dil sınavlarının yanı sıra gerekli görülen diğer sınav ve değerlendirmeler uygulanabilir.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "no-visa-help",
+     "text": {
+      "ar": "مش بيساعدوا في التأشيرة",
+      "en": "They don't help with the visa"
+     },
+     "quote": "Maalesef vize işlemleri konusunda destek sağlanamamaktadır.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "training",
+     "text": {
+      "ar": "التدريب إجباري، وجزء منه أونلاين",
+      "en": "Training is compulsory, and part of it is online"
+     },
+     "quote": "Mart, Nisan ve Mayıs 2027 boyunca çevrim içi ve yüz yüze yöntemlerle sürmesi öngörülmektedir",
+     "src": "main"
+    }
+   ],
+   "papers": [],
+   "fare": {
+    "housing": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "travel": {
+     "who": "you",
+     "text": {
+      "ar": "الطيران والتأشيرة عليك",
+      "en": "Flights and the visa are on you"
+     },
+     "quote": "Bu adayların gerekli vize işlemlerini yürütmeleri ve vize ile seyahat masraflarını kendilerinin karşılamaları gerekmektedir.",
+     "src": "main"
+    },
+    "living": {
+     "who": "part",
+     "text": {
+      "ar": "الأكل ومواصلات إسطنبول وقت الشغل",
+      "en": "Meals and Istanbul transport while you work"
+     },
+     "quote": "Yemek: Görev süreniz içinde yemeğiniz karşılanacaktır.",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "mathcamp",
+   "kind": "exchange",
+   "city": {
+    "ar": "أوريجون، أمريكا",
+    "en": "Oregon, USA"
+   },
+   "what": {
+    "ar": "٥ أسابيع رياضيات مع ناس بتحبها زيك",
+    "en": "Five weeks of maths with people who love it too"
+   },
+   "name": {
+    "ar": "معسكر الرياضيات",
+    "en": "Canada/USA Mathcamp"
+   },
+   "host": "Mathematics Foundation of America",
+   "country": "US",
+   "scene": "campus",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://www.mathcamp.org/admission/how_to_apply/",
+   "sources": {
+    "main": "https://www.mathcamp.org/admission/how_to_apply/",
+    "who": "https://www.mathcamp.org/admission/eligibility/",
+    "abroad": "https://www.mathcamp.org/admission/international/",
+    "dates": "https://www.mathcamp.org/admission/deadlines/",
+    "facts": "https://www.mathcamp.org/admission/fast_facts/",
+    "cost": "https://www.mathcamp.org/admission/tuition/",
+    "aid": "https://www.mathcamp.org/admission/scholarships/"
+   },
+   "deadline": "2027-02-17T23:59:00+02:00",
+   "deadlineFrom": {
+    "quote": "The Mathcamp application deadline for this summer will be Feb. 17, 2027.",
+    "src": "dates"
+   },
+   "opens": "2027-01-11",
+   "length": {
+    "ar": "من ٢٧ يونيو لـ١ أغسطس",
+    "en": "27 June to 1 August"
+   },
+   "noHour": true,
+   "rules": [
+    {
+     "kind": "level",
+     "in": [
+      "school"
+     ],
+     "quote": "We invite applications from high-school and middle-school students from around the world who are passionate about mathematics.",
+     "src": "who"
+    },
+    {
+     "kind": "age",
+     "min": 13,
+     "max": 18,
+     "quote": "Students between ages 13 and 18 are eligible.",
+     "src": "who"
+    },
+    {
+     "kind": "language",
+     "anyOf": [
+      "en"
+     ],
+     "quote": "students should only apply if they are comfortable both studying math and socializing in English",
+     "src": "abroad"
+    },
+    {
+     "kind": "note",
+     "id": "quiz",
+     "text": {
+      "ar": "التقديم أساسه مسائل رياضيات تحلها على مهلك في البيت",
+      "en": "The application is built around maths problems you solve at home, at your own pace"
+     },
+     "quote": "Your submission for three problems on the Mathcamp 2027 Qualifying Quiz",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "precalc",
+     "text": {
+      "ar": "لازم تكون خلصت منهج رياضيات ثانوي قبل التفاضل",
+      "en": "You need all of school maths up to calculus"
+     },
+     "quote": "We expect all students to have completed Precalculus (or the equivalent).",
+     "src": "who"
+    },
+    {
+     "kind": "note",
+     "id": "egypt-before",
+     "text": {
+      "ar": "طلبة من مصر راحوا قبل كده",
+      "en": "Students from Egypt have been before"
+     },
+     "quote": "Home countries of recent Mathcampers have included",
+     "src": "who"
+    },
+    {
+     "kind": "note",
+     "id": "aid-same-day",
+     "text": {
+      "ar": "اطلب المنحة مع التقديم. آخر يوم ليهم واحد",
+      "en": "Ask for the scholarship with your application. Both close on the same day"
+     },
+     "quote": "Candidates who wish to be considered for financial aid should also submit the completed financial aid application by that date.",
+     "src": "dates"
+    }
+   ],
+   "papers": [
+    {
+     "id": "referee",
+     "note": {
+      "ar": "مدرس رياضيات يعرفك. مش محتاج يكتب جواب",
+      "en": "A maths teacher who knows you. No letter needed"
+     },
+     "quote": "Contact information for a Reference who will support your application.",
+     "src": "main"
+    },
+    {
+     "id": "funding",
+     "note": {
+      "ar": "ولي أمرك بيملاه",
+      "en": "A parent fills it in"
+     },
+     "optional": true,
+     "quote": "(Optional) A scholarship application, if you require financial assistance to attend Mathcamp.",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "part",
+     "text": {
+      "ar": "السكن جوه الـ٨٠٠٠ دولار، والمنحة بتوصل لكلها",
+      "en": "Included in the $8,000, and aid can cover all of it"
+     },
+     "quote": "This camp fee includes tuition, room, board, all extracurricular activities, and local transportation",
+     "src": "cost"
+    },
+    "travel": {
+     "who": "part",
+     "text": {
+      "ar": "التذكرة عليهم لو أهلك مش قادرين",
+      "en": "They pay the flight if your family can't"
+     },
+     "quote": "we even provide full tuition scholarships with travel assistance for those families who are unable to afford transportation to and from the program",
+     "src": "abroad"
+    },
+    "living": {
+     "who": "part",
+     "text": {
+      "ar": "الأكل جوه الـ٨٠٠٠ دولار، والمنحة بتوصل لكلها",
+      "en": "Food is included in the $8,000, and aid can cover all of it"
+     },
+     "quote": "This camp fee includes tuition, room, board, all extracurricular activities, and local transportation",
+     "src": "cost"
+    },
+    "fees": {
+     "who": "part",
+     "text": {
+      "ar": "من صفر لـ٨٠٠٠ دولار حسب دخل البيت",
+      "en": "Between $0 and $8,000, depending on your family's income"
+     },
+     "quote": "The camp fee for each student will be between $0 and $8,000, depending on financial aid.",
+     "src": "facts"
+    }
+   }
+  },
+  {
+   "id": "ssp-summer",
+   "kind": "exchange",
+   "city": {
+    "ar": "جامعات في أمريكا",
+    "en": "Universities in the USA"
+   },
+   "what": {
+    "ar": "٥ أسابيع بحث علمي حقيقي في جامعة، وإنت في ثانوي",
+    "en": "Five weeks of real research at a university while you're still at school"
+   },
+   "name": {
+    "ar": "برنامج العلوم الصيفي",
+    "en": "Summer Science Program"
+   },
+   "host": "SSP International",
+   "country": "US",
+   "scene": "lab",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://ssp.org/application/",
+   "sources": {
+    "main": "https://ssp.org/application/",
+    "start": "https://ssp.org/getting-started/",
+    "aid": "https://ssp.org/fees-financial-aid/",
+    "faq": "https://ssp.org/faqs/"
+   },
+   "deadline": "2027-02-17T23:59:00-08:00",
+   "deadlineFrom": {
+    "quote": "February 17, 2027: Applications close at 11:59 PM Pacific Standard Time",
+    "src": "main"
+   },
+   "opens": "2027-01-04",
+   "length": {
+    "ar": "٥ أسابيع في الصيف",
+    "en": "Five weeks in summer"
+   },
+   "noHour": true,
+   "rules": [
+    {
+     "kind": "level",
+     "in": [
+      "school"
+     ],
+     "quote": "Applications are open each winter to current high school juniors who have completed or are in the process of completing relevant coursework by June for credit and a grade.",
+     "src": "start"
+    },
+    {
+     "kind": "finish",
+     "min": 2028,
+     "max": 2028,
+     "quote": "Will you graduate high school in 2028 and want to apply for Summer Science Program 2027?",
+     "src": "main"
+    },
+    {
+     "kind": "age",
+     "min": 16,
+     "max": 18,
+     "quote": "Applicants must be at least 16 years old but not yet 19 during program operation.",
+     "src": "start"
+    },
+    {
+     "kind": "note",
+     "id": "subjects",
+     "text": {
+      "ar": "لازم تكون درست المادة اللي تخص بحثك في المدرسة",
+      "en": "You need school courses that match your research topic"
+     },
+     "quote": "The only academic prerequisite to be eligible to attend the Summer Science Program is to have completed coursework relevant to the research project you’re interested in",
+     "src": "start"
+    },
+    {
+     "kind": "note",
+     "id": "one-track",
+     "text": {
+      "ar": "بتختار بحث واحد بس: فلك، كيميا حيوية، بكتيريا أو خلايا",
+      "en": "You pick one track: astrophysics, biochemistry, bacterial genomics or cell biology"
+     },
+     "quote": "Which research track interests you the most? We ask all applicants to choose only one to apply to.",
+     "src": "start"
+    },
+    {
+     "kind": "note",
+     "id": "free-apply",
+     "text": {
+      "ar": "التقديم ببلاش، وطلب الدعم المادي بعد القبول",
+      "en": "Applying is free, and you ask for aid after you get in"
+     },
+     "quote": "Admitted students will be invited to apply for aid at the time of admission.",
+     "src": "faq"
+    }
+   ],
+   "papers": [
+    {
+     "id": "english",
+     "quote": "The only exception is for international students who will be required to include test scores that demonstrate English proficiency.",
+     "src": "start"
+    },
+    {
+     "id": "referee",
+     "note": {
+      "ar": "مدرس علوم أو رياضيات من مدرستك",
+      "en": "A science or maths teacher at your school"
+     },
+     "quote": "We require one recommendation to be from a math or science educator at your school, preferably one you are working with in the current year.",
+     "src": "faq"
+    },
+    {
+     "id": "school-report",
+     "note": {
+      "ar": "المدرسة هي اللي بتبعت الدرجات",
+      "en": "Your school sends your grades"
+     },
+     "quote": "Confirm with your teachers and registrar if they have received an email from the Summer Science Program and are able to submit by the deadline.",
+     "src": "faq"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "part",
+     "text": {
+      "ar": "السكن جوه الـ١٢٢٠٠ دولار، والدعم ممكن يغطيها كلها",
+      "en": "Included in the $12,200, and aid can cover all of it"
+     },
+     "quote": "In 2027, the Summer Science Program fee is $12,200, which includes tuition, room, board, supplies, and local field trips and transportation for the entirety of the five-week residential program.",
+     "src": "aid"
+    },
+    "travel": {
+     "who": "part",
+     "text": {
+      "ar": "ممكن يدفعوا التذكرة رايح جاي",
+      "en": "They may pay your return flight"
+     },
+     "quote": "This may include round-trip airfare and/or financial support for other travel expenses.",
+     "src": "aid"
+    },
+    "living": {
+     "who": "part",
+     "text": {
+      "ar": "الأكل جوه الـ١٢٢٠٠ دولار، والدعم ممكن يغطيها كلها",
+      "en": "Food is included in the $12,200, and aid can cover all of it"
+     },
+     "quote": "In 2027, the Summer Science Program fee is $12,200, which includes tuition, room, board, supplies, and local field trips and transportation for the entirety of the five-week residential program.",
+     "src": "aid"
+    },
+    "fees": {
+     "who": "part",
+     "text": {
+      "ar": "١٢٢٠٠ دولار، والدعم حسب دخل البيت",
+      "en": "$12,200, with aid that depends on your family's income"
+     },
+     "quote": "qualified for partial or full financial aid.",
+     "src": "aid"
+    }
+   }
+  },
+  {
+   "id": "cmu-africa",
+   "kind": "masters",
+   "city": {
+    "ar": "كيجالي، رواندا",
+    "en": "Kigali, Rwanda"
+   },
+   "what": {
+    "ar": "ماجستير كارنيجي ميلون في التكنولوجيا، من أفريقيا",
+    "en": "A Carnegie Mellon master's in technology, in Africa"
+   },
+   "name": {
+    "ar": "كارنيجي ميلون أفريقيا",
+    "en": "Carnegie Mellon University Africa"
+   },
+   "host": "Carnegie Mellon University",
+   "country": "RW",
+   "scene": "campus",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://www.africa.engineering.cmu.edu/admissions/how-to-apply/index.html",
+   "sources": {
+    "main": "https://www.africa.engineering.cmu.edu/admissions/how-to-apply/index.html",
+    "need": "https://www.africa.engineering.cmu.edu/admissions/index.html",
+    "papers": "https://www.africa.engineering.cmu.edu/admissions/how-to-apply/step-1.html",
+    "tests": "https://www.africa.engineering.cmu.edu/admissions/how-to-apply/step-2.html",
+    "money": "https://www.africa.engineering.cmu.edu/admissions/tuition.html",
+    "faq": "https://www.africa.engineering.cmu.edu/admissions/faq.html",
+    "mastercard": "https://www.africa.engineering.cmu.edu/impact/mastercard-foundation-scholars.html"
+   },
+   "deadline": "2027-01-15T23:59:00+02:00",
+   "deadlineFrom": {
+    "quote": "January 15: Final application deadline.",
+    "src": "main"
+   },
+   "length": {
+    "ar": "بيبدأ في سبتمبر",
+    "en": "Starts in September"
+   },
+   "noHour": true,
+   "rules": [
+    {
+     "kind": "degree",
+     "need": "bachelor",
+     "text": {
+      "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
+      "en": "You'll have finished your bachelor's before you start"
+     },
+     "quote": "Applicants must have a bachelor's degree or be in the final year of their bachelor's program",
+     "src": "need"
+    },
+    {
+     "kind": "major",
+     "text": {
+      "ar": "هندسة أو حاسبات",
+      "en": "Engineering or computing"
+     },
+     "yes": [
+      "cs",
+      "ai-data",
+      "information-systems",
+      "electrical-eng",
+      "mechanical-eng",
+      "computer-eng",
+      "civil-eng",
+      "chemical-eng",
+      "biomedical-eng",
+      "industrial-eng",
+      "materials-eng"
+     ],
+     "ask": [
+      "chemistry",
+      "physics",
+      "maths",
+      "statistics",
+      "geology",
+      "environment"
+     ],
+     "other": "no",
+     "quote": "Our programs are tailored for candidates with a strong background in computer science or engineering.",
+     "src": "faq"
+    },
+    {
+     "kind": "language",
+     "anyOf": [
+      "en"
+     ],
+     "quote": "a high proficiency in written and oral English, which is the language in which classes are conducted",
+     "src": "need"
+    },
+    {
+     "kind": "country",
+     "of": "nationality",
+     "text": {
+      "ar": "جنسيتك أفريقية عشان الدعم",
+      "en": "You have an African nationality, for the aid"
+     },
+     "in": [
+      "DZ",
+      "AO",
+      "BJ",
+      "BW",
+      "BF",
+      "BI",
+      "CV",
+      "CM",
+      "CF",
+      "TD",
+      "KM",
+      "CG",
+      "CD",
+      "CI",
+      "DJ",
+      "EG",
+      "GQ",
+      "ER",
+      "SZ",
+      "ET",
+      "GA",
+      "GM",
+      "GH",
+      "GN",
+      "GW",
+      "KE",
+      "LS",
+      "LR",
+      "LY",
+      "MG",
+      "MW",
+      "ML",
+      "MR",
+      "MU",
+      "MA",
+      "MZ",
+      "NA",
+      "NE",
+      "NG",
+      "RW",
+      "ST",
+      "SN",
+      "SC",
+      "SL",
+      "SO",
+      "ZA",
+      "SS",
+      "SD",
+      "TZ",
+      "TG",
+      "TN",
+      "UG",
+      "ZM",
+      "ZW"
+     ],
+     "quote": "Please note that only admitted applicants of African nationality are eligible for financial aid.",
+     "src": "faq"
+    },
+    {
+     "kind": "confirm",
+     "id": "code",
+     "text": {
+      "ar": "بتعرف تبرمج كويس",
+      "en": "You can program well"
+     },
+     "why": {
+      "ar": "فيه امتحان برمجة وتحليل قبل القبول",
+      "en": "There's a programming and reasoning test before they decide"
+     },
+     "quote": "The program requires individuals with strong programming skills",
+     "src": "need"
+    },
+    {
+     "kind": "note",
+     "id": "english-now",
+     "text": {
+      "ar": "لازم نتيجة الإنجليزي تكون معاك دلوقتي",
+      "en": "You need your English score now"
+     },
+     "quote": "Any application received after the early application deadline will only be considered if submitted with valid DET/IELTS/TOEFL.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "free-apply",
+     "text": {
+      "ar": "التقديم ببلاش",
+      "en": "Applying is free"
+     },
+     "quote": "There is no application fee for CMU-Africa applications.",
+     "src": "faq"
+    },
+    {
+     "kind": "note",
+     "id": "mastercard-after",
+     "text": {
+      "ar": "منحة ماستركارد بتقدّم عليها بعد القبول",
+      "en": "You apply for the Mastercard scholarship after you get in"
+     },
+     "quote": "In order to be considered for the Mastercard Foundation Scholars Program, students must first be admitted to one of CMU-Africa's degree programs.",
+     "src": "mastercard"
+    }
+   ],
+   "papers": [
+    {
+     "id": "transcript",
+     "note": {
+      "ar": "من غير ختم، ومعاه شرح التقديرات",
+      "en": "Unstamped is fine, with a page explaining the grades"
+     },
+     "quote": "You do not need a notarized official transcript from your university to apply.",
+     "src": "papers"
+    },
+    {
+     "id": "essays",
+     "note": {
+      "ar": "٣ أسئلة، ٣٠٠ كلمة لكل واحد",
+      "en": "Three questions, 300 words each"
+     },
+     "quote": "All program applications require you to answer three short essay questions",
+     "src": "papers"
+    },
+    {
+     "id": "video",
+     "note": {
+      "ar": "٣ دقايق، مرة واحدة من غير إعادة",
+      "en": "Three minutes, one take"
+     },
+     "quote": "You will be presented with a randomly selected question or prompt to answer in video format.",
+     "src": "papers"
+    },
+    {
+     "id": "cv",
+     "quote": "Upload a concise document showing your professional and academic experiences to date.",
+     "src": "papers"
+    },
+    {
+     "id": "referees3",
+     "quote": "Upload the contact information of three individuals who can provide the application team with a recommendation for you.",
+     "src": "papers"
+    },
+    {
+     "id": "id-card",
+     "note": {
+      "ar": "البطاقة أو الباسبور",
+      "en": "Your ID card or your passport"
+     },
+     "quote": "National ID and passport are the accepted forms of ID for your application.",
+     "src": "papers"
+    },
+    {
+     "id": "english",
+     "note": {
+      "ar": "آيلتس أو توفل أو دولينجو",
+      "en": "IELTS, TOEFL or Duolingo"
+     },
+     "quote": "All non-native English speakers must submit at least one valid score report from one of the following examinations: IELTS, TOEFL or the Duolingo English Test (DET).",
+     "src": "tests"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "part",
+     "text": {
+      "ar": "مفيش سكن في الجامعة. منحة ماستركارد بتغطي المعيشة الأساسية",
+      "en": "There's no campus housing. The Mastercard scholarship covers basic living costs"
+     },
+     "quote": "The scholarship covers application preparation support, orientation, tuition and fees, health insurance, travel and basic living expenses, project, and entrepreneurship support.",
+     "src": "mastercard"
+    },
+    "travel": {
+     "who": "part",
+     "text": {
+      "ar": "عليهم لو أخدت منحة ماستركارد",
+      "en": "Paid if you get the Mastercard scholarship"
+     },
+     "quote": "The scholarship covers application preparation support, orientation, tuition and fees, health insurance, travel and basic living expenses, project, and entrepreneurship support.",
+     "src": "mastercard"
+    },
+    "living": {
+     "who": "part",
+     "text": {
+      "ar": "من ٤٢٢٠ لـ٦٥٣٠ دولار في السنة. ماستركارد بتغطي الأساسي",
+      "en": "$4,220 to $6,530 a year. Mastercard covers the basics"
+     },
+     "quote": "Living expenses in Kigali are estimated at $4,220- $6,530 USD per year",
+     "src": "money"
+    },
+    "fees": {
+     "who": "part",
+     "text": {
+      "ar": "١٦ ألف دولار في السنة للأفارقة، والدعم بينزّلها أو يشيلها كلها",
+      "en": "$16,000 a year for Africans, and aid can cut it or cover it"
+     },
+     "quote": "The annual cost of attendance for admitted students who are citizens of African nations is $16,000 USD.",
+     "src": "money"
+    }
+   }
+  },
+  {
+   "id": "ughe-global-health",
+   "kind": "masters",
+   "city": {
+    "ar": "بوتارو، رواندا",
+    "en": "Butaro, Rwanda"
+   },
+   "what": {
+    "ar": "ماجستير صحة عالمية كله عليهم، لأي تخصص",
+    "en": "A master's in global health, all paid, from any subject"
+   },
+   "name": {
+    "ar": "منحة ماستركارد في جامعة الصحة العالمية",
+    "en": "Mastercard Foundation Scholars at UGHE"
+   },
+   "host": "University of Global Health Equity",
+   "country": "RW",
+   "scene": "health",
+   "email": null,
+   "checked": "2026-12-31",
+   "added": "2026-12-31",
+   "apply": "https://ughe.org/admission-for-the-mghd-program-mastercard-foundation-scholars/",
+   "sources": {
+    "main": "https://ughe.org/admission-for-the-mghd-program-mastercard-foundation-scholars/",
+    "course": "https://ughe.org/master-of-science-in-global-health-delivery-mghd/"
+   },
+   "deadline": "2027-01-31T23:59:00+02:00",
+   "deadlineFrom": {
+    "quote": "Application Closes 31 January 2027 @ 11:59 PM CAT",
+    "src": "main"
+   },
+   "length": {
+    "ar": "سنة ونص. أول ترم أونلاين",
+    "en": "18 months. The first semester is online"
+   },
+   "rules": [
+    {
+     "kind": "level",
+     "in": [
+      "graduate"
+     ],
+     "quote": "Applicants should have matriculated and successfully graduated with a Bachelor’s degree from any diverse academic and professional background.",
+     "src": "main"
+    },
+    {
+     "kind": "country",
+     "of": "nationality",
+     "text": {
+      "ar": "جنسيتك أفريقية",
+      "en": "You have an African nationality"
+     },
+     "in": [
+      "DZ",
+      "AO",
+      "BJ",
+      "BW",
+      "BF",
+      "BI",
+      "CV",
+      "CM",
+      "CF",
+      "TD",
+      "KM",
+      "CG",
+      "CD",
+      "CI",
+      "DJ",
+      "EG",
+      "GQ",
+      "ER",
+      "SZ",
+      "ET",
+      "GA",
+      "GM",
+      "GH",
+      "GN",
+      "GW",
+      "KE",
+      "LS",
+      "LR",
+      "LY",
+      "MG",
+      "MW",
+      "ML",
+      "MR",
+      "MU",
+      "MA",
+      "MZ",
+      "NA",
+      "NE",
+      "NG",
+      "RW",
+      "ST",
+      "SN",
+      "SC",
+      "SL",
+      "SO",
+      "ZA",
+      "SS",
+      "SD",
+      "TZ",
+      "TG",
+      "TN",
+      "UG",
+      "ZM",
+      "ZW"
+     ],
+     "quote": "Applicants must be residents and citizens or hold refugee status in an African country.",
+     "src": "main"
+    },
+    {
+     "kind": "country",
+     "of": "study",
+     "text": {
+      "ar": "عايش في أفريقيا",
+      "en": "You live in Africa"
+     },
+     "in": [
+      "DZ",
+      "AO",
+      "BJ",
+      "BW",
+      "BF",
+      "BI",
+      "CV",
+      "CM",
+      "CF",
+      "TD",
+      "KM",
+      "CG",
+      "CD",
+      "CI",
+      "DJ",
+      "EG",
+      "GQ",
+      "ER",
+      "SZ",
+      "ET",
+      "GA",
+      "GM",
+      "GH",
+      "GN",
+      "GW",
+      "KE",
+      "LS",
+      "LR",
+      "LY",
+      "MG",
+      "MW",
+      "ML",
+      "MR",
+      "MU",
+      "MA",
+      "MZ",
+      "NA",
+      "NE",
+      "NG",
+      "RW",
+      "ST",
+      "SN",
+      "SC",
+      "SL",
+      "SO",
+      "ZA",
+      "SS",
+      "SD",
+      "TZ",
+      "TG",
+      "TN",
+      "UG",
+      "ZM",
+      "ZW"
+     ],
+     "quote": "Applicants must be residents and citizens or hold refugee status in an African country.",
+     "src": "main"
+    },
+    {
+     "kind": "age",
+     "max": 35,
+     "quote": "Applicants must be 35 or under the year at the time of application",
+     "src": "main"
+    },
+    {
+     "kind": "language",
+     "anyOf": [
+      "en"
+     ],
+     "quote": "Proficiency in English that will enable the student to both comprehend learning materials and to engage in verbal and written communication.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "any-subject",
+     "text": {
+      "ar": "مش لازم تكون دارس طب",
+      "en": "You don't need a medical degree"
+     },
+     "quote": "Applicants do not need a medical background to apply.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "no-second",
+     "text": {
+      "ar": "لو معاك ماجستير خلاص، مش هينفع",
+      "en": "You can't apply if you already have a master's"
+     },
+     "quote": "A candidate who already holds a master’s degree is not eligible to apply for the Mastercard Foundation Scholars Program.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "first",
+     "text": {
+      "ar": "الأولوية للبنات واللاجئين وذوي الإعاقة، والولاد يقدروا يقدموا",
+      "en": "Women, refugees and people with disabilities come first. Men can still apply"
+     },
+     "quote": "Male applicants are welcome to apply; however, the program prioritizes underrepresented groups to promote equity and inclusivity.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "exam",
+     "text": {
+      "ar": "فيه امتحان ومقابلة في أبريل",
+      "en": "There's a test and an interview in April"
+     },
+     "quote": "Shortlisted applicants will be invited to a written test and an interview.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "home-after",
+     "text": {
+      "ar": "المفروض ترجع بلدك بعدها",
+      "en": "You're expected to go home afterwards"
+     },
+     "quote": "Scholars are expected to return to their home countries or communities to apply their knowledge and skills.",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "passport",
+     "quote": "Valid Passport for non-Rwandans, National ID for Rwandans, official refugee or asylum documentation.",
+     "src": "main"
+    },
+    {
+     "id": "transcript",
+     "quote": "Official undergraduate academic transcript and degree certificate.",
+     "src": "main"
+    },
+    {
+     "id": "diploma",
+     "quote": "Official undergraduate academic transcript and degree certificate.",
+     "src": "main"
+    },
+    {
+     "id": "letter",
+     "n": 1,
+     "quote": "Upload all supporting documents (Passport, National ID or Refugee ID, academic transcript/s, and degree certificate, two recommendation letters.",
+     "src": "main"
+    },
+    {
+     "id": "letter",
+     "n": 2,
+     "quote": "Upload all supporting documents (Passport, National ID or Refugee ID, academic transcript/s, and degree certificate, two recommendation letters.",
+     "src": "main"
+    },
+    {
+     "id": "cv",
+     "note": {
+      "ar": "ملف PDF قصير",
+      "en": "A short PDF"
+     },
+     "quote": "Resume or CV *A brief CV highlighting your accomplishments as a PDF file.",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "them",
+     "text": {
+      "ar": "سكن في الجامعة",
+      "en": "A room on campus"
+     },
+     "quote": "Accommodation and meals on campus",
+     "src": "main"
+    },
+    "travel": {
+     "who": "them",
+     "text": {
+      "ar": "التذاكر والمساعدة في التأشيرة",
+      "en": "Flights and help with the visa"
+     },
+     "quote": "Flights and visa support for international students.",
+     "src": "main"
+    },
+    "living": {
+     "who": "them",
+     "text": {
+      "ar": "الأكل، ومصروف كل شهر",
+      "en": "Meals and a monthly stipend"
+     },
+     "quote": "Monthly stipend for personal expenses and transport",
+     "src": "main"
+    },
+    "fees": {
+     "who": "them",
+     "text": {
+      "ar": "المصاريف كلها",
+      "en": "All the tuition"
+     },
+     "quote": "Tuition and academic fees",
+     "src": "main"
+    }
+   }
   }
  ]
 }
