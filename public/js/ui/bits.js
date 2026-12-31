@@ -1,8 +1,9 @@
 // Small pieces every screen shares.
 import { html } from './dom.js';
 import { toHer } from '../core/her.js';
-import { shortDate, manyDays, num } from './words.js';
+import { shortDate, leftWords, countWords, num } from './words.js';
 import { daysLeft } from '../core/plan.js';
+import { timeLeft } from '../core/times.js';
 import { placeOf } from '../core/browse.js';
 import { countryName } from '../core/countries.js';
 import { SETTINGS } from '../settings.js';
@@ -29,7 +30,13 @@ export function plate(c, r) {
   if (r.notOpenYet) return { big: c.w.opensOn(shortDate(r.opens, c.lang)), long: true };
   if (!p.deadline) return { big: c.w.stubYear };
   const left = daysLeft(p.deadline, c.today);
-  return { big: shortDate(p.deadline, c.lang), small: left <= 30 ? manyDays(left, c.lang) : '', hurry: left <= 14 };
+  return { big: shortDate(p.deadline, c.lang), small: left <= 30 ? leftWords(p, c.lang, c.today) : '', hurry: left <= 14 };
+}
+
+/** What is left, turning with the clock when their page gives an hour. `before` goes in front of a running clock. */
+export function countdown(c, p, before) {
+  const left = timeLeft(p, c.today);
+  return !left ? '' : p.noHour ? leftWords(p, c.lang, c.today) : html`${before} <b data-until="${p.deadline}">${countWords(left, c.lang)}</b>`;
 }
 
 export function plateBox(c, r) {

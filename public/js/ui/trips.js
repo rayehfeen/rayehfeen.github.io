@@ -1,7 +1,7 @@
 // Saved rides: the next step, the road of deadlines, how far each one got, and one bag of papers.
 import { html } from './dom.js';
 import { title, say, text, cityOf, plate, icon, plateBox } from './bits.js';
-import { num, reason, paperName, shortDate, manyDays } from './words.js';
+import { num, reason, paperName, shortDate, manyDays, leftWords } from './words.js';
 import { nextStep, daysLeft } from '../core/plan.js';
 import { STAGES, stageOf } from '../core/mine.js';
 import { bag } from '../core/bag.js';
@@ -34,7 +34,7 @@ function ticket(c, r, stage) {
 function road(c, saved) {
   const stops = saved.filter((r) => stageOf(c.mine[r.programme.id]) === 'papers' && !r.gone && (r.programme.deadline || r.notOpenYet)).map((r) => ({ r, at: r.notOpenYet ? r.opens : r.programme.deadline })).sort((a, b) => new Date(a.at) - new Date(b.at));
   if (!stops.length) return '';
-  return html`<section class="roadbox"><h2>${c.t.trips.road}</h2><div class="roadline" tabindex="0" role="region" aria-label="${c.t.trips.road}"><div class="roadbus">${busFront({ sign: c.lang === 'ar' ? 'النهارده' : 'Today', lang: c.lang })}</div><ol>${stops.map(({ r, at }) => { const left = daysLeft(at, c.today); return html`<li class="${left <= 14 ? 'hurry' : ''}"><a href="#/check/${r.programme.id}" data-key="road-${r.programme.id}"><b>${cityOf(c, r)}</b><span>${r.notOpenYet ? c.w.opensOn(shortDate(at, c.lang)) : shortDate(at, c.lang)}</span><small>${manyDays(left, c.lang)}</small></a></li>`; })}</ol></div></section>`;
+  return html`<section class="roadbox"><h2>${c.t.trips.road}</h2><div class="roadline" tabindex="0" role="region" aria-label="${c.t.trips.road}"><div class="roadbus">${busFront({ sign: c.lang === 'ar' ? 'النهارده' : 'Today', lang: c.lang })}</div><ol>${stops.map(({ r, at }) => { const left = daysLeft(at, c.today); return html`<li class="${left <= 14 ? 'hurry' : ''}"><a href="#/check/${r.programme.id}" data-key="road-${r.programme.id}"><b>${cityOf(c, r)}</b><span>${r.notOpenYet ? c.w.opensOn(shortDate(at, c.lang)) : shortDate(at, c.lang)}</span><small>${r.notOpenYet ? manyDays(left, c.lang) : leftWords(r.programme, c.lang, c.today)}</small></a></li>`; })}</ol></div><a class="outall" href="#/times" data-key="outall">${c.t.times.all}</a></section>`;
 }
 
 export function trips(c) {

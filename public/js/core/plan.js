@@ -42,6 +42,9 @@ export function dueReminders(items, sent, today = new Date()) {
 const writers = new Map();
 const writerFor = (timeZone) => writers.get(timeZone) ?? writers.set(timeZone, new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' })).get(timeZone);
 
+/** The date on this device, or in another time zone. */
+export const dayHere = (now = new Date(), timeZone) => writerFor(timeZone).format(now);
+
 /** The day to show for a deadline: their date or the date here, whichever comes first, so nobody is told a day too late. */
 export function safeDay(iso, timeZone) {
   const theirs = iso.slice(0, 10);

@@ -29519,10 +29519,10 @@
      "kind": "note",
      "id": "one-week",
      "text": {
-      "ar": "فضل مفتوح أسبوع واحد: من ٢٩ أغسطس لـ٤ سبتمبر. خليك جاهز أول ما النتيجة تطلع",
-      "en": "It was open for one week, 29 August to 4 September. Be ready as soon as results are out"
+      "ar": "فضل مفتوح أسبوع واحد: من ٢٩ أغسطس لـ٢ سبتمبر، وبعدها مدّوه يومين. خليك جاهز أول ما النتيجة تطلع",
+      "en": "It was open for a week: 29 August to 2 September, then two extra days. Be ready as soon as results are out"
      },
-     "quote": "احًا السبت 29 أغسطس 2026 وحتى الساعة 5 مساءً الأربعاء 2 سبتمبر 2026",
+     "quote": "السبت 29 أغسطس 2026 وحتى الساعة 5 مساءً الأربعاء 2 سبتمبر 2026",
      "src": "how"
     },
     {
@@ -30307,6 +30307,16 @@
      },
      "quote": "comply with your Sending Partner's separate local deadline",
      "src": "papers"
+    },
+    {
+     "kind": "note",
+     "id": "hungarian",
+     "text": {
+      "ar": "هتاخد كورس مجري إجباري، حتى لو دراستك بالإنجليزي",
+      "en": "You'll take a compulsory Hungarian course, even if your degree is in English"
+     },
+     "quote": "The Hungarian as a foreign language and culture course is compulsory for bachelor’s and master’s scholars.",
+     "src": "list"
     }
    ],
    "papers": [
@@ -30471,6 +30481,16 @@
      },
      "quote": "comply with your Sending Partner's separate local deadline",
      "src": "papers"
+    },
+    {
+     "kind": "note",
+     "id": "hungarian",
+     "text": {
+      "ar": "هتاخد كورس مجري إجباري، حتى لو دراستك بالإنجليزي",
+      "en": "You'll take a compulsory Hungarian course, even if your degree is in English"
+     },
+     "quote": "The Hungarian as a foreign language and culture course is compulsory for bachelor’s and master’s scholars.",
+     "src": "list"
     }
    ],
    "papers": [
@@ -31750,8 +31770,7 @@
    "added": "2026-12-31",
    "apply": "https://forms.cloud.microsoft/r/i2Cyz9uuAe",
    "sources": {
-    "main": "https://filgamaa.com/go/PqZLUL",
-    "y2024": "https://alexu.edu.eg/index.php/en/news/8148"
+    "main": "https://filgamaa.com/go/PqZLUL"
    },
    "deadline": "2027-01-02T23:59:00+02:00",
    "deadlineFrom": {

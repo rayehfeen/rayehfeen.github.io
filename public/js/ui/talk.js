@@ -1,7 +1,7 @@
 // What the new screens say. Arabic is written once and turned for a woman by toHer.
 import { toHer } from '../core/her.js';
 import { MAJOR_GROUPS } from '../core/majors.js';
-import { num, manyDays } from './words.js';
+import { num, manyDays, manyPapers } from './words.js';
 
 const deep = (v, f) => (typeof v === 'string' ? f(v) : typeof v === 'function' ? (...a) => f(v(...a)) : Array.isArray(v) ? v.map((x) => deep(x, f)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deep(x, f)])) : v);
 const n = (x) => num(x, 'ar');
@@ -78,6 +78,11 @@ const AR = {
     sources: 'بنجيبها منين؟', sourcesP: 'صفحات توظيف رسمية ومواقع منح، كلها بتسمح بالقراءة.', resting: 'ما ردّش النهارده', saved: 'إعلانات حفظتها', savedP: 'دي من "لسه واصل"، فراجع شروطها بنفسك.',
   },
   snow: 'التلج والزينة',
+  times: {
+    title: 'مواعيد القيام', p: 'كل اللي ينفعك، واللي هيتحرك الأول فوق.', all: 'كل المواعيد', next: 'الميكروباص الجاي', first: 'أول واحد هيفتح', in: 'هيتحرك بعد', none: 'مفيش حاجة على الخط ده. اختار خط تاني من فوق.',
+    parts: { week: 'خلال أسبوع', soon: 'لسه ما فتحوش', always: 'مفتوحين طول السنة', ask: 'من غير يوم محدد', left: 'طلعوا خلاص' }, notes: { soon: 'اليوم المكتوب هو يوم ما التقديم يفتح.', ask: 'صفحتهم مش كاتبة يوم بالظبط، فراجعها بنفسك.', left: 'أغلبهم بيفتح كل سنة. خمّن نفس الوقت السنة الجاية، واتأكد من صفحتهم.' },
+    state: { on: 'ورقك كامل', ask: 'فيه حاجة تتأكد منها' }, papers: (x) => `ناقصك ${manyPapers(x, 'ar')}`, line: (x) => `${count(x, 'ماجستير واحد', 'ماجستيرين', 'ماجستيرات', 'ماجستير')}، وده ميعاد أولهم`,
+  },
   ways: { map: 'خريطة السنين', mapP: 'كل سنة بتفتحلك إيه، وتجهّزلها إيه.', friend: 'روحوا سوا', friendP: 'رحلات تنفعك إنت وصاحبك.' },
   map: { title: 'خريطة السنين', p: 'الأبواب اللي بتفتح مع كل سنة، والورق اللي يستاهل يتجهّز بدري.', now: 'دلوقتي', after: 'بعد التخرج', uni: 'أول سنة في الجامعة',
     open: (x) => `قدامك ${count(x, 'باب واحد', 'بابين', 'أبواب', 'باب')} من دلوقتي.`, opens: (x) => `${x === 1 ? 'بيفتح باب جديد' : x === 2 ? 'بيفتح بابين جداد' : `بيفتح ${count(x, '', '', 'أبواب جديدة', 'باب جديد')}`}.`,
@@ -166,6 +171,11 @@ const EN = {
     sources: 'Where do these come from?', sourcesP: 'Official careers pages and scholarship sites that allow it.', resting: 'no answer today', saved: 'Listings you saved', savedP: 'These came from "Just arrived", so check the requirements yourself.',
   },
   snow: 'Snow and lights',
+  times: {
+    title: 'Departures', p: 'Everything that suits you, with the first to leave on top.', all: 'All departures', next: 'Next bus out', first: 'First to open', in: 'leaves in', none: 'Nothing on this line right now. Pick another one above.',
+    parts: { week: 'In the next 7 days', soon: 'Not open yet', always: 'Open all year', ask: 'No exact date', left: 'Already gone' }, notes: { soon: 'The date shown is the day applications open.', ask: "Their page doesn't give an exact day, so check it yourself.", left: 'Most of these come back every year. Expect them around the same time, and check their page.' },
+    state: { on: 'Documents ready', ask: 'Something to confirm' }, papers: (x) => `${manyPapers(x, 'en')} missing`, line: (x) => `${x} master's ${x === 1 ? 'degree' : 'degrees'}. This is the first deadline.`,
+  },
   ways: { map: 'The road ahead', mapP: 'What opens up each year, and what to get ready.', friend: 'Bring a friend', friendP: 'Find rides you can both apply for.' },
   map: { title: 'The road ahead', p: 'What opens up each year, and what to get ready early.', now: 'Now', after: 'After you graduate', uni: 'First year at university',
     open: (x) => `${x} ${x === 1 ? 'ride is' : 'rides are'} open to you right now.`, opens: (x) => `${x} new ${x === 1 ? 'ride opens' : 'rides open'} up.`,

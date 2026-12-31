@@ -18,6 +18,7 @@ import { ridehelp, card } from './views.js';
 import { arrivalsPage, ARR } from './arrivals.js';
 import { linePage, LINE } from './line.js';
 import { checkedPage } from './checked.js';
+import { timesPage } from './times.js';
 
 // Every tap draws the screen again, and the answers hardly ever change. The card and the marks are never edited in place, so an answer
 // stays good until one of them is replaced or the minute turns.
@@ -61,5 +62,5 @@ export function makeContext({ state, programmes, fresh = null, route, ui = {}, t
   };
 }
 
-const SCREENS = { station, arrivals: arrivalsPage, check: checkpoint, trips, compare, ask: ridehelp, card, line: linePage, checked: checkedPage, map: mapPage, with: friendPage, cafe: cafePage };
-export const screenOf = (c) => html`${topBar(c, { check: 'station', compare: 'station', ask: 'station', line: 'station', checked: 'station', map: 'station', with: 'station' }[c.screen] ?? c.screen)}<main id="main" tabindex="-1" class="on-${c.screen}">${SCREENS[c.screen](c)}</main>`;
+const SCREENS = { station, arrivals: arrivalsPage, check: checkpoint, trips, compare, ask: ridehelp, card, line: linePage, checked: checkedPage, map: mapPage, times: timesPage, with: friendPage, cafe: cafePage };
+export const screenOf = (c) => html`${topBar(c, { check: 'station', compare: 'station', ask: 'station', line: 'station', checked: 'station', map: 'station', times: 'station', with: 'station' }[c.screen] ?? c.screen)}<main id="main" tabindex="-1" class="on-${c.screen}">${SCREENS[c.screen](c)}</main>`;

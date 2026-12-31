@@ -1,7 +1,7 @@
 // The papers checkpoint for one ride: the barrier in front of the destination, the sheet of rules and papers, and what to do now.
 import { opinionBox } from './opinion.js';
 import { html } from './dom.js';
-import { icon, say, text, cityOf, comma, placeText, plate } from './bits.js';
+import { icon, say, text, cityOf, comma, placeText, plate, countdown } from './bits.js';
 import { shortDate, clock, hour, paperName, ruleLine } from './words.js';
 import { scene } from './scenes.js';
 import { isShared, paperKey } from '../core/check.js';
@@ -83,7 +83,7 @@ export function checkpoint(c) {
   const act = (name, on, words) => html`<button class="act" data-do="${name}" data-id="${p.id}" data-key="${name}-${p.id}" aria-pressed="${String(on)}">${icon(name, 20)}<span>${words[on ? 1 : 0]}</span></button>`;
   return html`<header class="gate ${r.verdict === 'on' && !r.gone ? 'open' : ''}"><div class="wide"><div class="gate-t"><a class="backlink" href="${p.of ? `#/line/${p.of}` : '#/station'}" data-key="back">${icon('back', 20)}<span>${p.of ? c.t.line.title : c.w.station}</span></a>
       <p class="kinds"><span>${c.t.kinds[p.kind]}</span><span>${placeText(c, p)}</span>${isNew(p, c.since) && html`<span class="new">${c.t.station.fresh}</span>`}</p><h1>${cityOf(c, r)}</h1>${p.of && c.lang === 'ar' && html`<p class="full">${text(c, p.what)}</p>`}<p class="full">${text(c, p.name)}</p>
-      <p class="when ${left.hurry ? 'hurry' : ''}"><strong>${when.line}</strong>${left.small && !r.gone && html`<span>${left.small}</span>`}</p>${when.note && html`<p class="quiet">${when.note}</p>`}${p.deadlineFrom?.src === 'dates' && html`<p class="quiet">${c.w.from}: <q lang="en">${p.deadlineFrom.quote}</q> ${openPage(c, p, 'dates')}</p>`}</div>
+      <p class="when ${left.hurry ? 'hurry' : ''}"><strong>${when.line}</strong>${left.small && !r.gone && html`<span>${countdown(c, p, c.lang === 'ar' ? 'فاضل' : 'Time left:')}</span>`}</p>${when.note && html`<p class="quiet">${when.note}</p>`}${p.deadlineFrom?.src === 'dates' && html`<p class="quiet">${c.w.from}: <q lang="en">${p.deadlineFrom.quote}</q> ${openPage(c, p, 'dates')}</p>`}</div>
     <div class="barrier" id="gate">${scene(p.scene)}<span class="arm"></span><span class="post"></span></div></div></header>
   <div class="wide split"><div class="sheet"><div class="pink"><h2>${c.w.check}</h2>
       <h3>${c.w.rules}${track && html`: ${track.name[c.lang]}`}</h3>${(r.verdict ? r.rules : plain.rules).map((x) => ruleRow(c, x))}

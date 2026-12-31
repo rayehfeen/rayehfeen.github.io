@@ -24,6 +24,7 @@ import { topicsOf, cardTitle, cardRows } from './ui/views.js';
 import { mountAsk, rankView } from './ui/ask.js';
 import { startPage } from './ui/startpage.js';
 import { opening } from './ui/opening.js';
+import { tick, wind } from './ui/clock.js';
 import { dressWinter, inSeason } from './ui/winter.js';
 import { linkTo, placesOf, newer } from './core/link.js';
 import { phone, download, printPage } from './ui/device.js';
@@ -46,7 +47,7 @@ const ui = { editing: false, wiping: false, draft: {}, found: [], errors: [], st
 
 const route = () => {
   const [screen = 'station', id, topic] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
-  const known = ['station', 'arrivals', 'check', 'trips', 'compare', 'ask', 'card', 'line', 'checked', 'map', 'with', 'cafe', 'start'].includes(screen) ? screen : 'station';
+  const known = ['station', 'arrivals', 'check', 'trips', 'compare', 'ask', 'card', 'line', 'checked', 'map', 'times', 'with', 'cafe', 'start'].includes(screen) ? screen : 'station';
   return { screen: needsAsking(known, state) ? 'start' : known, id, topic };
 };
 
@@ -116,7 +117,7 @@ function render() {
   if (route().screen === 'checked') getChecked();
   if (route().screen === 'cafe') openCafe(route().id ?? '');
   const c = context();
-  const names = { map: c.t.map.title, with: c.t.friend.title, cafe: c.t.cafe.title, start: c.t.ask.booth, arrivals: c.t.arr.title, line: c.t.line.title, checked: c.t.checked.title, check: c.screen === 'check' && c.result.programme.city[state.lang], trips: c.w.trips, compare: c.t.compare.title, ask: c.w.help, card: c.w.card };
+  const names = { map: c.t.map.title, times: c.t.times.title, with: c.t.friend.title, cafe: c.t.cafe.title, start: c.t.ask.booth, arrivals: c.t.arr.title, line: c.t.line.title, checked: c.t.checked.title, check: c.screen === 'check' && c.result.programme.city[state.lang], trips: c.w.trips, compare: c.t.compare.title, ask: c.w.help, card: c.w.card };
   document.title = names[c.screen] ? `${names[c.screen]} | ${SETTINGS.name[state.lang]}` : SETTINGS.name[state.lang];
   if (c.screen === 'start') { showQuestions(c); if (last && last !== 'start') scrollTo(0, 0); last = 'start'; return; }
   stopAsking();
@@ -585,6 +586,7 @@ winter = dressWinter({ lang: state.lang, her: state.her, choice: state.snow, onT
   return sky;
 } });
 snowing = winter.on;
+wind(() => { if (programmes && tick(root.querySelectorAll('[data-until]'), state.lang)) render(); });
 getProgrammes().then(getFresh);
 findServer();
 if ('serviceWorker' in navigator && !phone()) {

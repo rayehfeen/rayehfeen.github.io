@@ -11,6 +11,7 @@ import { shown } from '../public/js/core/browse.js';
 import { LINES, FIRST } from '../public/js/core/lines.js';
 import { judge } from '../public/js/core/check.js';
 import { money } from '../public/js/core/money.js';
+import { leavingWithin } from '../public/js/core/times.js';
 import { countryName } from '../public/js/core/countries.js';
 
 const T = {
@@ -20,6 +21,7 @@ const T = {
     note: 'مجاني، ومن غير حساب، وإجاباتك مابتخرجش من جهازك.', again: 'ليك كارنيه هنا.', againGo: 'ادخل الموقف',
     lines: 'كل مرحلة ليها خطوطها', linesP: 'مش هنقترح عليك اسم قبل ما نعرفك. اختار خط، وهنسألك كام سؤال.', ready: (n) => count(n, 'برنامج واحد', 'برنامجين', 'برامج', 'برنامج'),
     daily: (ads, lists) => `والجديد بيوصل كل يوم: لفّينا على ${num(lists, 'ar')} قايمة ولقينا ${num(ads, 'ar')} إعلان.`, dailyP: 'مش هنرميهم عليك. بنوريك ٦ على مقاسك، والباقي لو طلبته.', dailyGo: 'شوف اللي لسه واصل',
+    leaving: (n) => `${count(n, 'رحلة واحدة هتتحرك', 'رحلتين هيتحركوا', 'رحلات هيتحركوا', 'رحلة هيتحركوا')} خلال أسبوع.`, leavingP: 'جاوب على الأسئلة ونوريك مين فيهم ينفعك، وفاضل قد إيه.',
     h2: 'نوقّفك هنا أحسن ما يرفضوك هناك', p2: 'بنراجع شروط البرنامج سطر سطر، ونقولك الورقة الناقصة وميعادها. ولو صفحتهم مش كاتبة حاجة، بنقولك اسأل الأول.',
     sheet: 'مثال: رايح أوكيناوا؟ ورّيني ورقك', papers: ['بيان الدرجات', 'CV', 'جواب توصية', 'خطاب شخصي'], have: 'معايا', missing: 'ناقص', full: 'ورقك كامل', short: 'ورقك ناقص', try: 'جرّب: كمّل الورق', undo: 'رجّع الورق ناقص',
     pass: 'جوازك بيفرق', passP: 'فيه منح لجنسيات معينة بس. عشان كده بنسأل عن جنسيتك والبلد اللي بتدرس فيها، حتى لو إنت بره بلدك.', py: 'خط الواي فاي', pyP: 'شغل أونلاين من غير مواصلات. المحطة الوحيدة: بيتك.', pyScam: 'وعلى أوله كمين للنصابين', pyRules: [['عايزين منك فلوس عشان يشغّلوك', 'يقف'], ['"كلّمنا على الواتساب" ومفيش اسم شركة', 'يقف'], ['شغل واضح، وعقد، وطريقة دفع معروفة', 'يعدّي']], pyWait: 'لسه بندوّر على باسورد الواي فاي. الخط هيفتح قريب.', pyNow: 'لحد ما يفتح: تطوّع من البيت',
@@ -38,6 +40,7 @@ const T = {
     note: 'Free. No account. Your answers stay on your device.', again: 'Welcome back!', againGo: 'Back to the station',
     lines: 'Pick your line', linesP: "Every stage has its own lines. Choose one, tell us a bit about you, and we'll only suggest what fits.", ready: (n) => (n === 1 ? '1 programme' : `${n} programmes`),
     daily: (ads, lists) => `New listings every day. ${ads} right now, from ${lists} sources.`, dailyP: "We won't dump them all on you. You'll see the six that fit you best, and the rest whenever you want.", dailyGo: "See what's new",
+    leaving: (n) => `${n} ${n === 1 ? 'ride leaves' : 'rides leave'} in the next 7 days.`, leavingP: "Answer the questions and we'll show you which ones suit you, and how long you have.",
     h2: 'Better to get stopped here than rejected there', p2: "We check every requirement line by line, then tell you what you're missing and when it's due. If their page isn't clear, we'll tell you to ask before you apply.",
     sheet: 'Example: off to Okinawa? Papers, please.', papers: ['Transcript', 'CV', 'Recommendation letter', 'Personal statement'], have: 'Ready', missing: 'Missing', full: 'Good to go', short: 'Missing docs', try: 'Try it: add the missing docs', undo: 'Take them away again',
     pass: 'Your passport makes a difference', passP: "Some scholarships are only open to certain nationalities. That's why we ask where you're from and where you study, even if you live abroad.", py: 'The Wi-Fi Line', pyP: 'Online work, zero commute. The only stop is home.', pyScam: 'Scammers get pulled over', pyRules: [['They want you to pay before you start', 'Stopped'], ['"Message us on WhatsApp", no company name', 'Stopped'], ['Clear work, a contract and a normal way to get paid', 'Let through']], pyWait: "We're still looking for the Wi-Fi password. This line opens soon.", pyNow: 'Until then, volunteer from home',
@@ -90,9 +93,11 @@ export function homePage({ lang, settings, programmes: every, rides = [], update
   const all = talk(lang, false);
   const up = lang === 'ar' ? '' : '../';
   const app = `${up}app/?lang=${lang}`;
-  const main = programmes.filter((p) => !p.deadline || new Date(p.deadline) > today);
+  const stillOpen = (p) => !judge(p, null, {}, today).gone;
+  const main = programmes.filter(stillOpen);
   // A line's rides count one by one, so the programme that only describes them does not.
-  const open = [...main.filter((p) => !rides.some((r) => r.of === p.id)), ...rides.filter((p) => !judge(p, null, {}, today).gone)];
+  const open = [...main.filter((p) => !rides.some((r) => r.of === p.id)), ...rides.filter(stillOpen)];
+  const week = leavingWithin(open.map((p) => judge(p, null, {}, today)), 7, today).length;
   const draft = draftFrom({ card: null });
   const of = (k, stand) => open.filter((p) => p.kind === k && takes(p, stand)).length;
   const pays = (k) => main.filter((p) => money(p) === k).length;
@@ -100,7 +105,7 @@ export function homePage({ lang, settings, programmes: every, rides = [], update
   <div class="wrap lead"><div class="say"><h1>${t.h1}</h1><p class="lede">${t.sub}</p><p class="small-note">${t.note}</p><p class="again" id="again" hidden>${t.again} <a class="btn sign" href="${app}#/station">${t.againGo}</a></p></div>
   <div id="booth">${askView({ draft, lang, her: false, programmes: null, today, ui: freshUi() })}</div></div>
   <div class="city">${skyline()}</div><div class="wrap"><div class="rank" id="rank">${rankView({ draft, lang, her: false, programmes: null, today, many: 3 })}</div></div><div class="road"></div></header>
-  <main><section id="lines"><div class="wrap"><h2>${t.lines}</h2><p class="lede">${t.linesP}</p><div class="tickets3">${Object.entries(LINES).map(([stand, kinds]) => html`<div class="stub3 ${stand}"><h3 class="s-name">${all.ask.goal.stands[stand][0]} <small>${all.ask.goal.stands[stand][1]}</small></h3><ul class="s-lines">${kinds.map((k) => html`<li><button class="k-${k}" data-goal="${k}" data-stand="${stand}" aria-label="${all.kinds[k]}${lang === 'ar' ? '،' : ','} ${t.ready(of(k, stand))}"><span>${all.kinds[k]}</span><b>${num(of(k, stand), lang)}</b></button></li>`)}</ul></div>`)}</div>${fresh && html`<div class="daily"><div><strong>${t.daily(fresh.items.length, fresh.sources.length)}</strong><p>${t.dailyP}</p></div><a class="btn black" href="${app}#/arrivals">${t.dailyGo}</a></div>`}</div></section>
+  <main><section id="lines"><div class="wrap"><h2>${t.lines}</h2><p class="lede">${t.linesP}</p><div class="tickets3">${Object.entries(LINES).map(([stand, kinds]) => html`<div class="stub3 ${stand}"><h3 class="s-name">${all.ask.goal.stands[stand][0]} <small>${all.ask.goal.stands[stand][1]}</small></h3><ul class="s-lines">${kinds.map((k) => html`<li><button class="k-${k}" data-goal="${k}" data-stand="${stand}" aria-label="${all.kinds[k]}${lang === 'ar' ? '،' : ','} ${t.ready(of(k, stand))}"><span>${all.kinds[k]}</span><b>${num(of(k, stand), lang)}</b></button></li>`)}</ul></div>`)}</div>${week > 0 && html`<p class="leaving"><strong>${t.leaving(week)}</strong> ${t.leavingP}</p>`}${fresh && html`<div class="daily"><div><strong>${t.daily(fresh.items.length, fresh.sources.length)}</strong><p>${t.dailyP}</p></div><a class="btn black" href="${app}#/arrivals">${t.dailyGo}</a></div>`}</div></section>
   <section class="grey" id="checkpoint"><div class="wrap two"><div><h2>${t.h2}</h2><p class="lede">${t.p2}</p><button class="btn black" id="try" aria-pressed="false" data-on="${t.undo}" data-off="${t.try}">${t.try}</button></div>
   <div id="demo"><div class="gate2"><div class="arm"></div><div class="post"></div></div><div class="sheet2"><div class="pink2"><h3>${t.sheet}</h3><ul>${t.papers.map((p, i) => html`<li><span>${p}</span>${i < 2 ? html`<b>${t.have}</b>` : html`<b class="bad" data-on="${t.have}" data-off="${t.missing}">${t.missing}</b>`}</li>`)}</ul><div class="mark" role="status" data-on="${t.full}" data-off="${t.short}">${t.short}</div></div></div></div></div></section>
   <section class="night" id="passport"><div class="wrap two"><div><h2>${t.pass}</h2><p class="lede">${t.passP}</p><p>${t.passNote(open.length)}</p></div><ul class="signpost">${PASSPORTS.map((k) => html`<li><span>${countryName(k, lang)}</span><b>${num(openTo(open, k), lang)}</b></li>`)}</ul></div></section>

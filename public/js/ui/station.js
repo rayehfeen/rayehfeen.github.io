@@ -1,7 +1,7 @@
 // The station: what this student can catch, picture first, with the reasons. Filters above, their papers and dates beside.
 import { html } from './dom.js';
-import { icon, say, text, cityOf, comma, placeName, plate, plateBox } from './bits.js';
-import { num, reason, paperName } from './words.js';
+import { icon, say, text, cityOf, comma, placeName, plate, plateBox, countdown } from './bits.js';
+import { num, reason, paperName, shortDate } from './words.js';
 import { callName } from './talk.js';
 import { scene } from './scenes.js';
 import { skyline, busFront } from './art.js';
@@ -14,6 +14,7 @@ import { isNew, stageOf } from '../core/mine.js';
 import { nextBox } from './trips.js';
 import { board } from './arrivals.js';
 import { picks } from '../core/steer.js';
+import { nextOut } from '../core/times.js';
 import { lineCard, linesNow, alsoOnLine, lineCountries } from './line.js';
 
 const open = (c) => c.visible.filter((r) => !r.gone && r.verdict !== 'no');
@@ -89,7 +90,7 @@ function shares(parts, few) {
 }
 
 /** The lines that leave from where this student stands, each a door with the number of rides behind it. */
-function doors(c, base) {
+export function doors(c, base) {
   const by = countsFor(base, c.filters, 'kinds');
   const lines = linesFor(c.card);
   return html`<div class="doors" data-n="${lines.length}" role="group" aria-label="${c.t.station.seg.kinds}">${lines.map((k) => html`<button class="door k-${k}" data-do="filter" data-field="kinds" data-value="${k}" data-key="f-kinds-${k}" aria-pressed="${String(c.filters.kinds.includes(k))}" ${by.get(k) ? '' : html`data-none`}>${c.t.kinds[k]} <b>${num(by.get(k) ?? 0, c.lang)}</b></button>`)}</div>`;
@@ -174,15 +175,25 @@ export function compareBar(c) {
   return html`<div class="comparebar"><div class="wide"><ul>${chosen.map((r) => html`<li><button class="chosen" data-do="compare" data-id="${r.programme.id}" data-key="cb-${r.programme.id}" aria-label="${s.off(cityOf(c, r))}">${cityOf(c, r)}${icon('x', 16)}</button></li>`)}</ul><p>${s.bar(chosen.length)}</p>${chosen.length > 1 && html`<a class="btn sign" href="#/compare" data-key="go-compare">${s.barGo}</a>`}</div></div>`;
 }
 
+/** The lit strip on the station's road: the next one out, and the way to the whole board. */
+function outStrip(c, r) {
+  if (!r) return '';
+  const s = c.t.times;
+  const p = r.programme;
+  return html`<div class="outroad"><div class="wide outway"><a class="outall" href="#/times" data-key="outall">${s.all}</a><a class="outnext" href="#/check/${p.id}" data-key="outnext"><span>${r.notOpenYet ? s.first : s.next}</span><strong>${cityOf(c, r)}</strong><span class="out-t">${r.notOpenYet ? c.w.opensOn(shortDate(r.opens, c.lang)) : countdown(c, p, s.in)}</span></a></div></div>`;
+}
+
 export function station(c) {
   const wish = { ...c.filters, text: '' };
   const chosen = applyFilters(open(c), wish);
-  const line = alsoOnLine(c, wish).length;
+  const onLine = alsoOnLine(c, wish);
+  const line = onLine.length;
   const base = chosen.length || line ? chosen : open(c);
   const x = (v) => base.filter((r) => r.verdict === v).length;
   const sums = [x('on') && c.w.ready(x('on')), x('papers') && c.w.needPapers(x('papers')), x('ask') && c.w.toAsk(x('ask')), line && c.t.line.also(line)].filter(Boolean);
-  const first = sortBy(base.filter((r) => r.programme.deadline), 'deadline')[0];
-  return html`<header class="yard"><div class="city">${skyline()}</div><div class="wide"><div class="yard-t"><h1>${c.t.station.hello(callName(c.card.level === 'school' ? 'school' : c.card.major, c.lang, c.her))}</h1><p>${sums.length ? `${sums.join(c.lang === 'ar' ? '، و' : ', ')}.` : c.w.noneNow}</p></div>${first && html`<a class="yard-bus" href="#/check/${first.programme.id}" data-key="yard-bus" aria-label="${comma(c, [cityOf(c, first), plate(c, first).big])}">${busFront({ sign: cityOf(c, first), plate: plate(c, first).big, lang: c.lang, paint: 0 })}</a>`}</div><div class="road"></div></header>
+  const next = nextOut([...base, ...onLine], c.today);
+  const first = next ?? sortBy(base.filter((r) => r.programme.deadline), 'deadline')[0];
+  return html`<header class="yard ${next ? 'lit' : ''}"><div class="city">${skyline()}</div><div class="wide"><div class="yard-t"><h1>${c.t.station.hello(callName(c.card.level === 'school' ? 'school' : c.card.major, c.lang, c.her))}</h1><p>${sums.length ? `${sums.join(c.lang === 'ar' ? '، و' : ', ')}.` : c.w.noneNow}</p></div>${first && html`<a class="yard-bus" href="#/check/${first.programme.id}" data-key="yard-bus" aria-label="${comma(c, [cityOf(c, first), plate(c, first).big])}">${busFront({ sign: cityOf(c, first), plate: plate(c, first).big, lang: c.lang, paint: 0 })}</a>`}</div><div class="road"></div></header>${outStrip(c, next)}
     <div class="wide finderline">${doors(c, everything(c))}${finder(c)}</div>
     <div class="wide floor"><div class="results" id="results">${stationResults(c)}</div>${rail(c)}</div>${compareBar(c)}`;
 }

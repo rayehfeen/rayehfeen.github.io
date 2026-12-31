@@ -2,7 +2,8 @@
 import { MAJORS } from '../core/majors.js';
 import { countryName } from '../core/countries.js';
 import { toHer } from '../core/her.js';
-import { safeDay } from '../core/plan.js';
+import { safeDay, daysLeft, dayHere } from '../core/plan.js';
+import { timeLeft } from '../core/times.js';
 import { writeDate, writeNumber } from '../core/format.js';
 import { yearsOf, isIntern, schoolYears } from '../core/years.js';
 
@@ -36,7 +37,25 @@ export const yearLong = (key, lang) => (lang === 'en' ? LONG_EN[key] ?? `${yearS
 export const yearName = (y, lang, card) => yearLong((card && yearsOf(card)[y - 1]) ?? String(Math.min(y, 6)), lang);
 export const manyYears = (n, lang) => (lang === 'en' ? `${n} ${n === 1 ? 'year' : 'years'}` : n === 1 ? 'سنة' : n === 2 ? 'سنتين' : `${num(n, 'ar')} سنين`);
 export const manyPapers = (n, lang) => (lang === 'en' ? `${n} ${n === 1 ? 'document' : 'documents'}` : n === 1 ? 'ورقة' : n === 2 ? 'ورقتين' : `${num(n, 'ar')} ورقات`);
-export const manyDays = (n, lang) => (lang === 'en' ? `${n} ${n === 1 ? 'day' : 'days'} left` : n === 1 ? 'فاضل يوم' : n === 2 ? 'فاضل يومين' : n <= 10 ? `فاضل ${num(n, 'ar')} أيام` : `فاضل ${num(n, 'ar')} يوم`);
+const SPANS = { days: ['day', 'يوم', 'يومين', 'أيام', 'يوم'], hours: ['hour', 'ساعة', 'ساعتين', 'ساعات', 'ساعة'], minutes: ['minute', 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة'] };
+const span = (n, of, lang) => { const [en, one, two, few, many] = SPANS[of]; return lang === 'en' ? `${n} ${en}${n === 1 ? '' : 's'}` : n === 1 ? one : n === 2 ? two : `${num(n, 'ar')} ${n <= 10 ? few : many}`; };
+const remains = (words, lang) => (lang === 'en' ? `${words} left` : `فاضل ${words}`);
+export const manyDays = (n, lang) => remains(span(n, 'days', lang), lang);
+/** A countdown in words, without the parts that are zero: four days, seven hours and twelve minutes. */
+export function countWords(left, lang) {
+  const parts = Object.keys(SPANS).filter((k) => left[k]).map((k) => span(left[k], k, lang));
+  if (!parts.length) return lang === 'en' ? 'less than a minute' : 'أقل من دقيقة';
+  return lang === 'en' ? parts.join(', ').replace(/, ([^,]*)$/, ' and $1') : parts.join(' و');
+}
+/** What is left of a ride, short enough for a plate: days, then hours on its last day, and never an hour their page does not give. */
+export function leftWords(p, lang, now = new Date()) {
+  const left = timeLeft(p, now);
+  if (!left) return '';
+  const days = daysLeft(p.deadline, now);
+  if (p.noHour && days <= 2) return (safeDay(p.deadline) === dayHere(now) ? ['النهارده آخر يوم', 'Last day today'] : ['بكرة آخر يوم', 'Last day tomorrow'])[lang === 'en' ? 1 : 0];
+  if (p.noHour || left.days) return manyDays(days, lang);
+  return remains(left.hours ? span(left.hours, 'hours', lang) : countWords(left, lang), lang);
+}
 
 /** An English name in the middle of a sentence: "your transcript", but "your CV" and "your English certificate". */
 export const midSentence = (name) => (/^(?:[A-Z]{2}|English|Italian|AI )/.test(name) ? name : name[0].toLowerCase() + name.slice(1));
