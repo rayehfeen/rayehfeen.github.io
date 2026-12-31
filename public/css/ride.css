@@ -1,0 +1,34 @@
+/* One opportunity on its own page, and the list of them all. The ticket on top, the pink paper under it. */
+.ticket h1,.g-top h1{font-size:clamp(2.5rem,6vw,4.6rem)!important;padding:0;white-space:normal!important;line-height:1.25!important;overflow-wrap:anywhere}
+.t-top{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem 3rem;padding-block:1.6rem 0}
+.t-say,.t-side,.t-pink{overflow-wrap:anywhere}.t-say{display:grid;gap:.7rem;justify-items:start;align-content:start;min-width:0}
+.t-kind{display:flex;flex-wrap:wrap;gap:.5rem;font-weight:800}.t-kind>*{padding:.1rem .8rem;border:3px solid #000}.t-kind b{background:var(--line);color:var(--on)}.t-kind span{background:#000}
+.t-name{font-weight:700;font-size:1.2rem}.t-what{font-weight:600;font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.6;max-width:36rem}
+.t-when{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;font-size:1.15rem}.t-when strong{background:#000;color:var(--sign);font-weight:800;padding:.25rem .9rem}.t-left{font-weight:700}.t-left b{font-weight:800}
+.ticket .ctas{margin-top:.5rem}
+.t-scene{position:relative;border:4px solid #000;border-bottom:0;aspect-ratio:16/9;overflow:hidden;align-self:end}.t-scene svg{display:block;width:100%;height:100%}
+.t-split{display:grid;grid-template-columns:minmax(0,1fr);gap:2.4rem 3rem;padding-block:2.6rem 4rem}.t-split>*{min-width:0}
+.t-sheet{position:relative;isolation:isolate;align-self:start}.t-sheet::before,.t-sheet::after{content:'';position:absolute;inset:5px 2px -3px;z-index:-1;background:#FFE58A;transform:rotate(-1deg)}.t-sheet::after{background:#BFE3C6;transform:rotate(.7deg)}
+.t-pink{background:var(--pink);color:var(--night);padding:1.3rem 1.3rem 2rem;font:500 1.12rem/1.65 var(--paper)}.t-pink :focus-visible{outline-color:var(--violet)}
+.t-pink h2{font:700 1.75rem/1.4 var(--paper);border-bottom:3px double var(--violet);padding-bottom:.3rem}.t-pink h2:not(:first-child){margin-top:2rem}.t-pink h3{font:700 1.3rem/1.5 var(--paper);margin-top:1rem}.t-hint{padding-top:.5rem}
+.t-pink details{border-bottom:1px solid var(--violet)}.t-pink summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3rem;padding:.35rem 0;list-style:none;font-weight:700}.t-pink summary::-webkit-details-marker{display:none}
+.t-pink summary::after{content:'';flex:none;width:.6rem;height:.6rem;border:solid var(--violet);border-width:0 3px 3px 0;transform:rotate(45deg);margin-inline-end:.25rem}.t-pink details[open] summary::after{transform:rotate(-135deg)}
+.t-from{padding-bottom:.8rem}.t-from q{display:block;font-weight:700}[dir=rtl] .t-from q{text-align:end}.t-from a{display:inline-flex;align-items:center;min-height:2.75rem}
+.t-pink ul{list-style:none;margin:0;padding:0}.t-pink li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 1rem;border-bottom:1px solid var(--violet);padding:.55rem 0}.t-pink li small{flex:1 1 100%;font-size:1rem}
+.t-side{display:grid;grid-template-columns:minmax(0,1fr);gap:1.8rem;align-content:start}.t-side section{padding:0;overflow:visible;display:grid;gap:.6rem}.t-side h2{font-size:1.9rem}
+.t-side dl{margin:0;display:grid}.t-side dl>div{padding:.6rem 0;border-top:3px solid #000}.t-side dt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem;font-weight:800}.t-side dt span{border:2px solid #000;padding:0 .6rem;font-size:.95rem;line-height:1.7}.t-side dd{margin:.15rem 0 0}
+.t-side .who-them dt span,.t-side .who-pay dt span{background:var(--teal);border-color:var(--teal);color:#fff}.t-side .who-ask dt span,.t-side .who-unknown dt span{border-style:dashed}
+.t-side .t-send{display:flex;flex-wrap:wrap;gap:.75rem}.t-send .btn{flex:1 1 11rem}.t-send svg{flex:none}
+@media (min-width:60rem){.t-top{grid-template-columns:minmax(0,1fr) minmax(0,26rem)}.t-split{grid-template-columns:minmax(0,1fr) 24rem}.t-pink{padding:1.8rem 2.4rem 2.6rem}.ticket .t-say{padding-bottom:2rem}}
+
+.g-top{display:grid;gap:1rem;justify-items:start;padding-block:1.6rem 2.2rem}.g-top .lede{max-width:44rem}
+.g-list{padding-block:2rem 4rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem;align-content:start}
+#find{width:100%;max-width:34rem;min-height:3.5rem;border:4px solid #000;background:#fff;padding:.3rem 1rem;font-size:1.15rem;font-weight:600;margin-bottom:.6rem}
+.g-part{border:4px solid #000}.g-part summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.2rem;padding:.3rem 1.2rem;background:var(--line);color:var(--on)}.g-part summary::-webkit-details-marker{display:none}
+.g-part h2{font-size:2rem;line-height:1.3}.g-part summary b{font:400 2rem/1 var(--sign-face)}
+.g-part ul{list-style:none;margin:0;padding:0}.g-part li+li{border-top:2px dashed #000}
+.g-part a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem 1.2rem;align-items:baseline;padding:.65rem 1.2rem;min-height:3rem;text-decoration:none}.g-part a:hover{background:var(--sign)}
+.g-part a b{font-weight:800;font-size:1.08rem}.g-part a span{font-weight:700}.g-part a small{grid-column:1/-1;font-size:1rem}
+@media (min-width:52rem){.g-part a{grid-template-columns:minmax(0,1fr) 14rem 15rem}.g-part a small{grid-column:auto}}
+@media (max-width:51.99rem){.g-part a{grid-template-columns:minmax(0,1fr) auto}.g-part a b{grid-column:1/-1}.g-part a small{grid-column:auto}}
+@media print{.top,.ctas,.t-scene,.t-send,.foot{display:none!important}.hero,.t-pink{background:#fff!important;color:#000}.ticket h1{color:#000}.t-sheet::before,.t-sheet::after{display:none}.t-split,.t-top{display:block}}

@@ -2,6 +2,9 @@ node_modules/
 .superpowers/
 public/_try/
 public/phone.txt
+public/ride/
+public/en/ride/
+public/sitemap.xml
 android/build/
 android/*.apk
 android/*.idsig

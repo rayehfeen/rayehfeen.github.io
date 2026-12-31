@@ -174,7 +174,7 @@ function filter({ field, value }) {
   change({ ...state, filters: { ...f, [field]: next } });
 }
 
-const addressOf = (programme) => linkTo({ programme, here: `${location.origin}${location.pathname}`, site: SETTINGS.url, inPhone: Boolean(phone()) });
+const addressOf = (programme) => linkTo({ programme, here: `${location.origin}${location.pathname}`, site: SETTINGS.url, inPhone: Boolean(phone()), lang: state.lang });
 const homeLink = () => SETTINGS.url || (phone() ? '' : new URL('../', location.href).href.split('?')[0]);
 const invitation = ({ programme: p }) => `${talk(state.lang, state.her).check.shareText(`${p.city[state.lang]}: ${p.name[state.lang]}`, p.deadline && shortDate(p.deadline, state.lang))}\n${addressOf(p)}`;
 

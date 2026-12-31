@@ -23,7 +23,7 @@ describe('the link a student sends to a friend', () => {
   test('is this site when there is no public address yet', () => assert.equal(linkTo({ programme, here, site: null, inPhone: false }), 'http://localhost:4173/app/#/check/cern-summer'));
   test('from the phone app it never points inside the phone', () => {
     assert.equal(linkTo({ programme, here: 'https://appassets.androidplatform.net/app/', site: null, inPhone: true }), programme.apply);
-    assert.equal(linkTo({ programme, here: 'https://appassets.androidplatform.net/app/', site: 'https://example.com/', inPhone: true }), 'https://example.com/app/#/check/cern-summer');
+    assert.equal(linkTo({ programme, here: 'https://appassets.androidplatform.net/app/', site: 'https://example.com/', inPhone: true, lang: 'ar' }), 'https://example.com/ride/cern-summer/');
   });
 });
 

@@ -8,8 +8,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 /** Raise this together with PHONE in Renewal.java, when the pages cannot work without something new in the phone part. Older apps are then sent to the download. */
 export const NEEDS = 1;
 
-/** The website, without the parts only a web server or a browser uses. */
-const SKIP = /^(_headers|_try|robots\.txt|404\.html|sw\.js|manifest\.webmanifest|phone\.txt|download|icons\/(share-|mask-|icon-512))/;
+/** The website, without the parts only a web server or a browser uses, and without the page of each ride: the app shows those itself. */
+const SKIP = /^(_headers|_try|ride\/|en\/ride\/|sitemap\.xml|js\/ride\.js|css\/ride\.css|robots\.txt|404\.html|sw\.js|manifest\.webmanifest|phone\.txt|download|icons\/(share-|mask-|icon-512))/;
 export const forPhone = (path) => !SKIP.test(path.replaceAll('\\', '/'));
 
 export async function phoneList(dir, made) {

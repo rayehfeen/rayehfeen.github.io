@@ -1,5 +1,8 @@
-/** The address a student sends to a friend. Inside the phone app the page's own address means nothing to anyone else. */
-export function linkTo({ programme, here, site, inPhone }) {
+import { HIDDEN } from './browse.js';
+
+/** The address a student sends to a friend: the ride's own page, which a message can show. Inside the phone app the page's own address means nothing to anyone else. */
+export function linkTo({ programme, here, site, inPhone, lang }) {
+  if (site && !HIDDEN.includes(programme.kind)) return `${site.replace(/\/$/, '')}/${lang === 'en' ? 'en/' : ''}ride/${programme.id}/`;
   const base = site ? `${site.replace(/\/$/, '')}/app/` : inPhone ? null : here;
   return base ? `${base}#/check/${programme.id}` : programme.apply;
 }
