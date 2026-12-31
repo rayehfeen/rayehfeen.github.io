@@ -6,6 +6,7 @@ import { judge } from '../public/js/core/check.js';
 import { nextStep } from '../public/js/core/plan.js';
 import { makeContext, screenOf } from '../public/js/ui/context.js';
 import { plate } from '../public/js/ui/bits.js';
+import { shortDate } from '../public/js/ui/words.js';
 import { closing } from '../public/js/ui/checkpoint.js';
 import { dueReminders } from '../public/js/core/plan.js';
 import { waiting } from '../public/js/ui/reminders.js';
@@ -68,6 +69,21 @@ describe('a ride with several rounds', () => {
   test('is reminded of like any other', () => {
     const items = waiting({ lang: 'en', mine: { x: { saved: true } } }, [rounds], new Date('2027-01-15T09:00:00Z'));
     assert.deepEqual(dueReminders(items, [], new Date('2027-01-15T09:00:00Z')).map((i) => i.left), [3]);
+  });
+});
+
+describe('a page that names no opening day', () => {
+  const coder = { nationality: 'EG', study: 'EG', languages: ['ar', 'en'], major: 'cs', level: 'bachelor', year: 3, finish: 2028, age: 21, gpa: { value: 3.4, scale: 4 }, papers: { cv: true, transcript: true, letters: 1 } };
+  const rough = programmes.filter((p) => { const r = judge(p, null, {}, today); return r.notOpenYet && r.programme.window; });
+  test('never gets one from us, on any screen of that ride', () => {
+    assert.ok(rough.length > 15);
+    for (const lang of ['ar', 'en']) for (const p of rough) for (const screen of ['check', 'ask', 'compare']) {
+      const c = makeContext({ state: { lang, her: false, card: coder, mine: {}, compare: [p.id, 'cs50'], filters: null }, programmes, route: { screen, id: p.id }, ui: {}, today });
+      const r = c.results.find((x) => x.programme.id === p.id);
+      if (!r) continue;
+      const day = shortDate(r.opens, lang);
+      assert.ok(r.programme.window[lang].includes(day) || !String(screenOf(c)).includes(day), `${screen} ${p.id} ${lang}: ${day}`);
+    }
   });
 });
 

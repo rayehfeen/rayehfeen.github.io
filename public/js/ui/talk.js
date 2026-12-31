@@ -79,8 +79,8 @@ const AR = {
   },
   snow: 'التلج والزينة',
   times: {
-    title: 'مواعيد القيام', p: 'كل اللي ينفعك، واللي هيتحرك الأول فوق.', all: 'كل المواعيد', next: 'الميكروباص الجاي', first: 'أول واحد هيفتح', in: 'هيتحرك بعد', none: 'مفيش حاجة على الخط ده. اختار خط تاني من فوق.',
-    parts: { week: 'خلال أسبوع', soon: 'لسه ما فتحوش', always: 'مفتوحين طول السنة', ask: 'من غير يوم محدد', left: 'طلعوا خلاص' }, notes: { soon: 'اليوم المكتوب هو يوم ما التقديم يفتح.', ask: 'صفحتهم مش كاتبة يوم بالظبط، فراجعها بنفسك.', left: 'أغلبهم بيفتح كل سنة. خمّن نفس الوقت السنة الجاية، واتأكد من صفحتهم.' },
+    title: 'مواعيد القيام', p: 'كل اللي ينفعك، واللي هيتحرك الأول فوق.', all: 'كل المواعيد', about: 'حوالي', next: 'الميكروباص الجاي', first: 'أول واحد هيفتح', in: 'هيتحرك بعد', none: 'مفيش حاجة على الخط ده. اختار خط تاني من فوق.',
+    parts: { week: 'خلال أسبوع', soon: 'لسه ما فتحوش', always: 'مفتوحين طول السنة', ask: 'من غير يوم محدد', left: 'طلعوا خلاص' }, notes: { soon: 'المكتوب هو يوم ما التقديم يفتح. ولو صفحتهم مش كاتبة يوم، بنكتب الشهر بالتقريب.', ask: 'صفحتهم مش كاتبة يوم بالظبط، فراجعها بنفسك.', left: 'أغلبهم بيفتح كل سنة. خمّن نفس الوقت السنة الجاية، واتأكد من صفحتهم.' },
     state: { on: 'ورقك كامل', ask: 'فيه حاجة تتأكد منها' }, papers: (x) => `ناقصك ${manyPapers(x, 'ar')}`, line: (x) => `${count(x, 'ماجستير واحد', 'ماجستيرين', 'ماجستيرات', 'ماجستير')}، وده ميعاد أولهم`,
   },
   ways: { map: 'خريطة السنين', mapP: 'كل سنة بتفتحلك إيه، وتجهّزلها إيه.', friend: 'روحوا سوا', friendP: 'رحلات تنفعك إنت وصاحبك.' },
@@ -172,8 +172,8 @@ const EN = {
   },
   snow: 'Snow and lights',
   times: {
-    title: 'Departures', p: 'Everything that suits you, with the first to leave on top.', all: 'All departures', next: 'Next bus out', first: 'First to open', in: 'leaves in', none: 'Nothing on this line right now. Pick another one above.',
-    parts: { week: 'In the next 7 days', soon: 'Not open yet', always: 'Open all year', ask: 'No exact date', left: 'Already gone' }, notes: { soon: 'The date shown is the day applications open.', ask: "Their page doesn't give an exact day, so check it yourself.", left: 'Most of these come back every year. Expect them around the same time, and check their page.' },
+    title: 'Departures', p: 'Everything that suits you, with the first to leave on top.', all: 'All departures', about: 'Around', next: 'Next bus out', first: 'First to open', in: 'leaves in', none: 'Nothing on this line right now. Pick another one above.',
+    parts: { week: 'In the next 7 days', soon: 'Not open yet', always: 'Open all year', ask: 'No exact date', left: 'Already gone' }, notes: { soon: "The date is the day applications open. When their page doesn't name a day, we show the rough month.", ask: "Their page doesn't give an exact day, so check it yourself.", left: 'Most of these come back every year. Expect them around the same time, and check their page.' },
     state: { on: 'Documents ready', ask: 'Something to confirm' }, papers: (x) => `${manyPapers(x, 'en')} missing`, line: (x) => `${x} master's ${x === 1 ? 'degree' : 'degrees'}. This is the first deadline.`,
   },
   ways: { map: 'The road ahead', mapP: 'What opens up each year, and what to get ready.', friend: 'Bring a friend', friendP: 'Find rides you can both apply for.' },

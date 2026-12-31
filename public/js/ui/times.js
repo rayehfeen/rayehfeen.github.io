@@ -1,6 +1,6 @@
 // The departures board: everything that suits this student, in the order it leaves.
 import { html } from './dom.js';
-import { title, text, cityOf, say } from './bits.js';
+import { title, text, cityOf, say, opening } from './bits.js';
 import { num, leftWords, monthName, monthYear, shortDate } from './words.js';
 import { timetable } from '../core/times.js';
 import { safeDay } from '../core/plan.js';
@@ -16,12 +16,13 @@ function dayBox(c, r) {
   const day = r.notOpenYet ? r.opens : r.programme.deadline && safeDay(r.programme.deadline);
   if (!day) return html`<span class="out-d none" aria-hidden="true">${r.programme.window || r.unsure ? '؟' : '∞'}</span>`;
   const [, m, d] = day.split('-').map(Number);
+  if (r.notOpenYet && r.programme.window) return html`<span class="out-d rough"><small>${c.t.times.about}</small><small>${monthName(m, c.lang)}</small></span>`;
   return html`<span class="out-d"><b>${num(d, c.lang)}</b><small>${monthName(m, c.lang)}</small></span>`;
 }
 function when(c, r) {
   const p = r.programme;
   if (r.gone) return p.deadline ? shortDate(p.deadline, c.lang) : p.window[c.lang];
-  if (r.notOpenYet) return c.w.opensOn(shortDate(r.opens, c.lang));
+  if (r.notOpenYet) return opening(c, r);
   return p.deadline ? leftWords(p, c.lang, c.today) : p.window ? p.window[c.lang] : c.w.stubYear;
 }
 function row(c, r) {

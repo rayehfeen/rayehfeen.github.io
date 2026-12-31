@@ -1,7 +1,7 @@
 // The station: what this student can catch, picture first, with the reasons. Filters above, their papers and dates beside.
 import { html } from './dom.js';
-import { icon, say, text, cityOf, comma, placeName, plate, plateBox, countdown } from './bits.js';
-import { num, reason, paperName, shortDate } from './words.js';
+import { icon, say, text, cityOf, comma, placeName, plate, plateBox, countdown, opening } from './bits.js';
+import { num, reason, paperName } from './words.js';
 import { callName } from './talk.js';
 import { scene } from './scenes.js';
 import { skyline, busFront } from './art.js';
@@ -180,7 +180,7 @@ function outStrip(c, r) {
   if (!r) return '';
   const s = c.t.times;
   const p = r.programme;
-  return html`<div class="outroad"><div class="wide outway"><a class="outall" href="#/times" data-key="outall">${s.all}</a><a class="outnext" href="#/check/${p.id}" data-key="outnext"><span>${r.notOpenYet ? s.first : s.next}</span><strong>${cityOf(c, r)}</strong><span class="out-t">${r.notOpenYet ? c.w.opensOn(shortDate(r.opens, c.lang)) : countdown(c, p, s.in)}</span></a></div></div>`;
+  return html`<div class="outroad"><div class="wide outway"><a class="outall" href="#/times" data-key="outall">${s.all}</a><a class="outnext" href="#/check/${p.id}" data-key="outnext"><span>${r.notOpenYet ? s.first : s.next}</span><strong>${cityOf(c, r)}</strong><span class="out-t">${r.notOpenYet ? opening(c, r) : countdown(c, p, s.in)}</span></a></div></div>`;
 }
 
 export function station(c) {

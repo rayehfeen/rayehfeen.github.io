@@ -7,7 +7,7 @@ import { judge } from '../public/js/core/check.js';
 import { needsAsking } from '../public/js/core/ask.js';
 import { makeContext, screenOf } from '../public/js/ui/context.js';
 import { EMPTY_FILTERS } from '../public/js/core/browse.js';
-import { leftWords, countWords } from '../public/js/ui/words.js';
+import { leftWords, countWords, shortDate, num } from '../public/js/ui/words.js';
 import { tick } from '../public/js/ui/clock.js';
 import { homePage } from '../tools/site.mjs';
 import { SETTINGS } from '../public/js/settings.js';
@@ -124,7 +124,7 @@ describe('on the station', () => {
     const next = nextOut(c.visible.filter((x) => x.programme.kind === 'masters'), now);
     const sign = page.match(/<a class="outnext".*?<\/a>/s)[0];
     assert.ok(next.notOpenYet && sign.includes(`#/check/${next.programme.id}"`));
-    assert.match(sign, /بيفتح/);
+    assert.match(sign, /أول واحد هيفتح/);
     assert.doesNotMatch(sign, /data-until/);
   });
   test('nothing leaving, no sign and no empty strip', () => {
@@ -148,6 +148,29 @@ describe('the departures screen', () => {
   test('keeps to one line when the student picked one', () => {
     const { c, page } = draw(coder, 'times', { filters: { ...EMPTY_FILTERS, kinds: ['contest'] } });
     for (const x of c.visible.filter((y) => y.verdict !== 'no')) assert.equal(page.includes(`data-key="tt-${x.programme.id}"`), x.programme.kind === 'contest', x.programme.id);
+  });
+  test('a page that names no opening day never gets one from us: not on the board, the sign, or the road of saved rides', () => {
+    const rough = programmes.map((p) => judge(p, coder, {}, now)).filter((x) => x.notOpenYet && x.programme.window && x.verdict !== 'no');
+    assert.ok(rough.length > 5);
+    for (const lang of ['ar', 'en']) {
+      const { page } = draw(coder, 'times', { lang });
+      const mine = Object.fromEntries(rough.map((x) => [x.programme.id, { saved: true }]));
+      const trips = draw(coder, 'trips', { lang, mine }).page;
+      for (const x of rough) {
+        const row = page.split(`data-key="tt-${x.programme.id}"`)[1].split('</a>')[0];
+        const day = shortDate(x.opens, lang);
+        const told = x.programme.window[lang];
+        assert.ok(row.includes(told.replaceAll("'", '&#39;')), x.programme.id);
+        assert.ok(!row.replace(told.replaceAll("'", '&#39;'), '').includes(`<b>${num(Number(x.opens.slice(8)), lang)}</b>`), `${x.programme.id} is given a day`);
+        const stop = trips.split(`data-key="road-${x.programme.id}"`)[1].split('</a>')[0];
+        assert.ok(told.includes(day) || !stop.includes(day), `${x.programme.id} is given a day on the road`);
+        assert.doesNotMatch(stop, /<small>/, x.programme.id);
+      }
+      const one = rough.find((x) => !x.programme.window.en.includes(shortDate(x.opens, 'en')));
+      const c = makeContext({ state: { lang, her: false, card: coder, mine: {}, filters: null }, programmes: programmes.filter((p) => p.id === one.programme.id), route: { screen: 'station' }, ui: {}, today: now });
+      const sign = String(screenOf(c)).match(/<a class="outnext".*?<\/a>/s)[0];
+      assert.ok(!sign.includes(shortDate(one.opens, lang)), sign);
+    }
   });
   test('the Erasmus line takes one row, not two hundred', async () => {
     const { expand } = await import('../public/js/core/family.js');

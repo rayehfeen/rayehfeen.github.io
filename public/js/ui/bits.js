@@ -26,8 +26,8 @@ export const placeText = (c, p) => placeName(c, placeOf(p));
 export function plate(c, r) {
   const p = r.programme;
   if (r.gone) return p.deadline ? { big: shortDate(p.deadline, c.lang), small: c.w.gone } : { big: p.window[c.lang], small: c.w.gone, long: true };
-  if (p.window && (r.notOpenYet || !p.deadline)) return { big: p.window[c.lang], long: true };
-  if (r.notOpenYet) return { big: c.w.opensOn(shortDate(r.opens, c.lang)), long: true };
+  if (r.notOpenYet) return { big: opening(c, r), long: true };
+  if (p.window && !p.deadline) return { big: p.window[c.lang], long: true };
   if (!p.deadline) return { big: c.w.stubYear };
   const left = daysLeft(p.deadline, c.today);
   return { big: shortDate(p.deadline, c.lang), small: left <= 30 ? leftWords(p, c.lang, c.today) : '', hurry: left <= 14 };
@@ -38,6 +38,9 @@ export function countdown(c, p, before) {
   const left = timeLeft(p, c.today);
   return !left ? '' : p.noHour ? leftWords(p, c.lang, c.today) : html`${before} <b data-until="${p.deadline}">${countWords(left, c.lang)}</b>`;
 }
+
+/** When a ride opens: the day, or their own words when their page names none. */
+export const opening = (c, r) => (r.programme.window ? r.programme.window[c.lang] : c.w.opensOn(shortDate(r.opens, c.lang)));
 
 export function plateBox(c, r) {
   const d = plate(c, r);

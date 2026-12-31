@@ -4,7 +4,7 @@ import { opinionOf } from '../core/opinion.js';
 import { toHer } from '../core/her.js';
 import { count } from './talk.js';
 import { num } from './words.js';
-import { midSentence, comeBack, fieldName, paperName, reason, shortDate } from './words.js';
+import { midSentence, comeBack, fieldName, paperName, reason, shortDate, monthYear } from './words.js';
 
 const NOUN = {
   ar: { coding: 'البرمجة', projects: 'المشاريع', research: 'البحث', lab: 'شغل المعمل', leadership: 'القيادة', volunteering: 'التطوّع', awards: 'الإنجازات', languages: 'اللغات', skills: 'الأدوات', experience: 'الخبرة' },
@@ -49,7 +49,7 @@ export function opinionLines(o, { lang, her, programme, card, result }) {
     en: { go: 'Worth it. Hop on.', prepare: 'Worth it, once you prepare.', later: 'Not yet.', no: 'Not your route.' },
   }[lang][o.worth]);
   const why = o.why.map((x) => dot({
-    waits: () => (ar ? `بتفتح ${day(x.at)}` : `Opens on ${day(x.at)}`),
+    waits: () => (x.rough ? (ar ? `بتفتح حوالي ${monthYear(x.at.slice(0, 7), lang)}` : `Opens around ${monthYear(x.at.slice(0, 7), lang)}`) : ar ? `بتفتح ${day(x.at)}` : `Opens on ${day(x.at)}`),
     soon: () => (ar ? (x.days <= 0 ? 'بتقفل النهارده' : `فاضل ${count(x.days, 'يوم واحد', 'يومين', 'أيام', 'يوم')}`) : x.days <= 0 ? 'Closes today' : `${x.days} ${x.days === 1 ? 'day' : 'days'} left`),
     tight: () => (ar ? 'جواب التوصية مش بيطلع في يوم وليلة' : "You won't get a recommendation letter overnight"),
     paid: () => (ar ? 'كل المصاريف عليهم' : 'Everything is paid for'), cost: () => own(ar ? 'المصاريف عليك' : "You'll have to cover the costs"),
@@ -81,7 +81,7 @@ export function opinionLines(o, { lang, her, programme, card, result }) {
     ask: () => (f.rule.kind === 'confirm' ? own(ar ? 'فيه شرط محتاج إجابة منك. جاوب عليه الأول.' : "There's a requirement only you can confirm. Start there.") : own(ar ? `اسألهم عن ${about ?? 'الشرط اللي مش واضح'} قبل أي ورق.` : `Ask them about ${about ?? "the part that isn't clear"} before you prepare anything.`)),
     paper: () => { const name = paperName(f.paper, lang); return f.slow ? (ar ? own(`اطلب ${name} النهارده. دي أكتر ورقة بتتأخر.`) : `Ask for your ${midSentence(name)} today. It takes the longest.`) : ar ? own(`ابدأ بـ: ${name}.`) : `Start with your ${midSentence(name)}.`; },
     build: () => (ar ? own(`${months ? `معاك ${count(months, 'شهر', 'شهرين', 'شهور', 'شهر')}. ` : ''}اشتغل على ${NOUN.ar[f.want]} من دلوقتي.`) : `${months ? `You have ${months} ${months === 1 ? 'month' : 'months'}. ` : ''}Start working on ${NOUN.en[f.want]} now.`),
-    wait: () => (ar ? `ورقك جاهز. استنّى ${day(f.at)}.` : `You've got everything. Now wait for ${day(f.at)}.`),
+    wait: () => { const at = f.rough ? (ar ? `حوالي ${monthYear(f.at.slice(0, 7), lang)}` : `around ${monthYear(f.at.slice(0, 7), lang)}`) : day(f.at); return ar ? `ورقك جاهز. استنّى ${at}.` : `You've got everything. Now wait for ${at}.`; },
     apply: () => own(ar ? 'قدّم دلوقتي. ورقك كامل.' : "Apply now. You've got everything you need."),
     back: () => dot(comeBack(f.back, lang, her)), next: () => own(ar ? 'اختار غيرها، ولما يفتحوا الدور الجاي نعلّمها "جديد".' : 'Pick another one for now, and check back when the next round opens.'),
     other: () => own(ar ? 'سيبها، وارجع الموقف. فيه غيرها.' : "Let this one go. There are plenty more at the station."),
