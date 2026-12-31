@@ -253,6 +253,9 @@ export function thisRound(programme, today) {
   return to ? { ...programme, calls: undefined, window: undefined, opens, deadline: lastMinute(to), noHour: true } : programme;
 }
 
+/** Is the opening day only our guess from their words? With `day`, their own sentence names it. */
+export const roughly = (p) => Boolean(p.window && !p.window.day);
+
 const MONTH = 30 * 86400e3;
 /**
  * Where today falls among a programme's calls. A call with no known closing day is a question after its first month.

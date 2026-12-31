@@ -5327,7 +5327,8 @@
    ],
    "window": {
     "ar": "بيفتح ١٥ سبتمبر ٢٠٢٧",
-    "en": "Opens on 15 September 2027"
+    "en": "Opens on 15 September 2027",
+    "day": true
    },
    "rules": [
     {
@@ -11714,8 +11715,9 @@
     ]
    ],
    "window": {
-    "ar": "من أول أكتوبر",
-    "en": "From 1 October"
+    "ar": "من ١ أكتوبر",
+    "en": "From 1 October",
+    "day": true
    },
    "rules": [
     {
@@ -13915,8 +13917,9 @@
     ]
    ],
    "window": {
-    "ar": "من فبراير لنص سبتمبر",
-    "en": "February to mid-September"
+    "ar": "من ١ فبراير لـ١٥ سبتمبر",
+    "en": "1 February to 15 September",
+    "day": true
    },
    "wants": [
     {
@@ -15477,7 +15480,11 @@
     {
      "id": "enrolment",
      "when": "accepted",
-     "quote": "you must provide your ID/Certificate of Enrollment/Diploma (if you have just recently graduated)",
+     "note": {
+      "ar": "قبل ما التدريب يبدأ",
+      "en": "Before the internship starts"
+     },
+     "quote": "Before the beginning of your internship, you must provide your ID/Certificate of Enrollment/Diploma (if you have just recently graduated)",
      "src": "main"
     }
    ],
@@ -22866,8 +22873,8 @@
     {
      "id": "english-test",
      "note": {
-      "ar": "بعد القبول، وعلى حسابهم",
-      "en": "After you're chosen, and they pay for it"
+      "ar": "لو وصلت للتصفية، وعلى حسابهم",
+      "en": "If you reach the finals, and they pay for it"
      },
      "when": "accepted",
      "quote": "Finalist and alternate candidates register and take the TOEFL or Duolingo exam with a voucher provided by the relevant U.S. Embassy or Fulbright Commission.",
@@ -27627,6 +27634,10 @@
     {
      "id": "passport",
      "when": "accepted",
+     "note": {
+      "ar": "عشان السفر نفسه",
+      "en": "For the trip itself"
+     },
      "quote": "A valid passport",
      "src": "faq"
     }
@@ -27902,7 +27913,8 @@
    },
    "window": {
     "ar": "بيفتح ٤ يناير، وآخر يوم لسه مش مكتوب",
-    "en": "Opens 4 January. They haven't posted the last day"
+    "en": "Opens 4 January. They haven't posted the last day",
+    "day": true
    },
    "calls": [
     [
@@ -31577,6 +31589,10 @@
     {
      "id": "passport",
      "when": "accepted",
+     "note": {
+      "ar": "لو اختاروك، هيطلبوا صورة منه على أول مارس",
+      "en": "If they pick you, they'll ask for a copy by early March"
+     },
      "quote": "the selected students will be asked to submit a copy of a valid passport by early March",
      "src": "how"
     }

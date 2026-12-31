@@ -3,7 +3,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { timeLeft, nextOut, timetable, leavingWithin } from '../public/js/core/times.js';
-import { judge } from '../public/js/core/check.js';
+import { judge, roughly } from '../public/js/core/check.js';
 import { needsAsking } from '../public/js/core/ask.js';
 import { makeContext, screenOf } from '../public/js/ui/context.js';
 import { EMPTY_FILTERS } from '../public/js/core/browse.js';
@@ -150,7 +150,7 @@ describe('the departures screen', () => {
     for (const x of c.visible.filter((y) => y.verdict !== 'no')) assert.equal(page.includes(`data-key="tt-${x.programme.id}"`), x.programme.kind === 'contest', x.programme.id);
   });
   test('a page that names no opening day never gets one from us: not on the board, the sign, or the road of saved rides', () => {
-    const rough = programmes.map((p) => judge(p, coder, {}, now)).filter((x) => x.notOpenYet && x.programme.window && x.verdict !== 'no');
+    const rough = programmes.map((p) => judge(p, coder, {}, now)).filter((x) => x.notOpenYet && roughly(x.programme) && x.verdict !== 'no');
     assert.ok(rough.length > 5);
     for (const lang of ['ar', 'en']) {
       const { page } = draw(coder, 'times', { lang });

@@ -313,7 +313,7 @@ form.fill{display:grid;gap:1.4rem;background:var(--card);border:3px solid var(--
 @media (max-width:26rem){.two:has([type=date]){grid-template-columns:minmax(0,1fr)}}
 @media (max-width:24rem){.topbar .wide{gap:.5rem;padding-inline:.7rem}.topbtns{gap:.3rem}.brand{font-size:2rem}.lang{padding:0 .5rem}}
 @media (max-width:26rem){:lang(en) .brand{font-size:1.75rem}}@media (max-width:21.99rem){.brand{font-size:1.6rem}:lang(en) .brand{font-size:1.35rem}}
-@media (max-width:22rem){.stamp{font-size:1.75rem;border-width:5px;padding-inline:.8rem}.two,.pair{grid-template-columns:minmax(0,1fr)}.split>*,.side>*,.panelbox>*,.cardfloor>*{min-width:0;max-width:100%}.val{white-space:normal;text-align:end}.panelbox .btn,.cardfloor .btn{white-space:normal}.seg summary{padding-inline:.5rem}}
+@media (max-width:22rem){.stamp{font-size:1.75rem;border-width:5px;padding-inline:.8rem}.two,.pair{grid-template-columns:minmax(0,1fr)}.split>*,.side>*,.panelbox>*,.cardfloor>*{min-width:0;max-width:100%}.val{white-space:normal;text-align:end;flex:none;max-width:6rem}.panelbox .btn,.cardfloor .btn{white-space:normal}.seg summary{padding-inline:.5rem}}
 @media (max-width:26rem){.seg summary{padding-inline:.6rem}.seg strong{white-space:normal;overflow:visible}}
 @media (max-width:23rem){.door.door{padding-inline:.15rem}[data-n="8"] .door:lang(en){grid-column:span 4}[data-n="8"] .door:lang(en):nth-child(n+7){grid-column:span 6}
   .paper{gap:.55rem;font-size:1rem}.paper>span:first-of-type{min-width:0;hyphens:auto}.val.bad{padding-inline:.4rem}}

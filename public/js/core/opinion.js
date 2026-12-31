@@ -3,7 +3,7 @@
 import { SKILLS, DONE } from './cv.js';
 import { money } from './money.js';
 import { yours } from './browse.js';
-import { toFour } from './check.js';
+import { toFour, roughly } from './check.js';
 import { daysLeft, slowness } from './plan.js';
 
 /** What this kind of ride turns on when its page does not say. Said as our opinion, never as theirs. */
@@ -29,7 +29,7 @@ const isEmpty = (a) => !all(a).length && !a.skills.length && !a.scores.length;
 function whyOf(result, left, today) {
   const { programme: p } = result;
   const out = [];
-  if (result.notOpenYet) out.push({ id: 'waits', at: result.opens, rough: Boolean(p.window) });
+  if (result.notOpenYet) out.push({ id: 'waits', at: result.opens, rough: roughly(p) });
   else if (left != null && left <= 30) out.push({ id: 'soon', days: left });
   if (left != null && !result.notOpenYet && left < LETTER_DAYS && result.missing.some((x) => slowness(x) === 0)) out.push({ id: 'tight' });
   if (money(p) === 'full') out.push({ id: 'paid' }); else if (money(p) === 'none') out.push({ id: 'cost' });
@@ -47,7 +47,7 @@ function firstOf(result, weak, left, today) {
   if (build && result.notOpenYet) return build;
   const paper = [...result.missing].sort((a, b) => slowness(a) - slowness(b))[0];
   if (paper) return { do: 'paper', paper, slow: slowness(paper) === 0 };
-  if (result.notOpenYet) return { do: 'wait', at: result.opens, rough: Boolean(result.programme.window) };
+  if (result.notOpenYet) return { do: 'wait', at: result.opens, rough: roughly(result.programme) };
   return build && left != null ? build : { do: 'apply' };
 }
 

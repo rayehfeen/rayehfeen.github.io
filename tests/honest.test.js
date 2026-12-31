@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { judge } from '../public/js/core/check.js';
 import { money } from '../public/js/core/money.js';
 import { quotesOf } from '../tools/quotes.mjs';
-import { ruleLine, reason } from '../public/js/ui/words.js';
+import { ruleLine, reason, words } from '../public/js/ui/words.js';
 import { fieldOf } from '../public/js/ui/checkpoint.js';
 import { cardFrom, cleanSaved } from '../public/js/core/mine.js';
 
@@ -165,4 +165,14 @@ test('no text under 14px and no button under 44px in the style sheets', () => {
     for (const [all, size] of css.matchAll(/(?:font-size:|font:[^;}]*?\s)(\.\d+)rem/g)) assert.ok(Number(size) >= 0.875, `${file}: ${all}`);
     for (const [all, name, size] of css.matchAll(/([^{}]*)\{[^{}]*?min-height:([\d.]+)rem/g)) if (!/seek/.test(name) && /btn|button|\.chosen|\.pick|\.act|\.chip|\.tick|\.toast|select|input|summary|\.nav a|\.square|\.lang/.test(name)) assert.ok(Number(size) >= 2.75, `${file}: ${all.slice(0, 90)}`);
   }
+});
+
+describe('a document they ask for later', () => {
+  test('its page says when, in both languages, for every ride', () => {
+    for (const p of programmes) for (const x of p.papers ?? []) if (x.when === 'accepted') assert.ok(x.note?.ar && x.note?.en, `${p.id}: ${x.id} is wanted later, and nothing says when`);
+  });
+  test('the tag promises no acceptance: some ask in a second stage, or only if you reach the finals', () => {
+    assert.equal(words('ar').later, 'بعدين');
+    assert.equal(words('en').later, 'Later');
+  });
 });

@@ -2,8 +2,9 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { judge } from '../public/js/core/check.js';
+import { judge, roughly } from '../public/js/core/check.js';
 import { nextStep } from '../public/js/core/plan.js';
+import { opinionOf } from '../public/js/core/opinion.js';
 import { makeContext, screenOf } from '../public/js/ui/context.js';
 import { plate } from '../public/js/ui/bits.js';
 import { shortDate } from '../public/js/ui/words.js';
@@ -74,7 +75,7 @@ describe('a ride with several rounds', () => {
 
 describe('a page that names no opening day', () => {
   const coder = { nationality: 'EG', study: 'EG', languages: ['ar', 'en'], major: 'cs', level: 'bachelor', year: 3, finish: 2028, age: 21, gpa: { value: 3.4, scale: 4 }, papers: { cv: true, transcript: true, letters: 1 } };
-  const rough = programmes.filter((p) => { const r = judge(p, null, {}, today); return r.notOpenYet && r.programme.window; });
+  const rough = programmes.filter((p) => { const r = judge(p, null, {}, today); return r.notOpenYet && roughly(r.programme); });
   test('never gets one from us, on any screen of that ride', () => {
     assert.ok(rough.length > 15);
     for (const lang of ['ar', 'en']) for (const p of rough) for (const screen of ['check', 'ask', 'compare']) {
@@ -111,5 +112,30 @@ describe('every ride in the data', () => {
   test('and only a page without a date may have no sentence about it', () => {
     for (const p of programmes) if (!p.blocked && !p.deadlineFrom?.quote && !p.deadlineFrom?.ours) assert.equal(p.round, 'undated', p.id);
     for (const p of programmes) if (p.round) assert.ok(!p.deadline && !p.calls && p.window, p.id);
+  });
+});
+
+describe('an opening day their page names itself', () => {
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const named = (p) => {
+    const [year, month, d] = p.opens.split('-').map(Number);
+    const q = [p.deadlineFrom, p.opensFrom].map((x) => x?.quote ?? '').join(' ');
+    return new RegExp(`(?<!\\d)(?:${d} ${MONTHS[month - 1]}|${MONTHS[month - 1]} ${d}(?!\\d))`).test(q) && q.includes(String(year));
+  };
+  test('is marked when their sentence holds it, and only then', () => {
+    for (const p of programmes) if (p.window && p.opens) assert.equal(Boolean(p.window.day), named(p), `${p.id} opens ${p.opens}`);
+  });
+  test('stands on the board as a day, and a month we only expect does not', () => {
+    const wait = { opens: '2027-01-04' };
+    const words = { ar: 'بيفتح ٤ يناير', en: 'Opens 4 January' };
+    const board = (p) => String(screenOf(makeContext({ state: { lang: 'en', her: false, card, mine: {}, filters: null }, programmes: [p], route: { screen: 'times' }, ui: {}, today })));
+    assert.doesNotMatch(board(ride({ ...wait, window: { ...words, day: true } })), /out-d rough/);
+    assert.match(board(ride({ ...wait, window: words })), /out-d rough/);
+  });
+  test('is said as a day by the conductor too', () => {
+    const p = (day) => judge(ride({ opens: '2027-01-04', window: { ar: 'بيفتح', en: 'Opens', ...(day && { day: true }) } }), card, {}, today);
+    const said = (r) => opinionOf({ card, about: null, programme: r.programme, result: r, today }).first.rough;
+    assert.equal(said(p(true)), false);
+    assert.equal(said(p(false)), true);
   });
 });

@@ -3,6 +3,7 @@ import { html } from './dom.js';
 import { title, text, cityOf, say, opening } from './bits.js';
 import { num, leftWords, monthName, monthYear, shortDate } from './words.js';
 import { timetable } from '../core/times.js';
+import { roughly } from '../core/check.js';
 import { safeDay } from '../core/plan.js';
 import { EMPTY_FILTERS, applyFilters } from '../core/browse.js';
 import { linesNow } from './line.js';
@@ -16,7 +17,7 @@ function dayBox(c, r) {
   const day = r.notOpenYet ? r.opens : r.programme.deadline && safeDay(r.programme.deadline);
   if (!day) return html`<span class="out-d none" aria-hidden="true">${r.programme.window || r.unsure ? '؟' : '∞'}</span>`;
   const [, m, d] = day.split('-').map(Number);
-  if (r.notOpenYet && r.programme.window) return html`<span class="out-d rough"><small>${c.t.times.about}</small><small>${monthName(m, c.lang)}</small></span>`;
+  if (r.notOpenYet && roughly(r.programme)) return html`<span class="out-d rough"><small>${c.t.times.about}</small><small>${monthName(m, c.lang)}</small></span>`;
   return html`<span class="out-d"><b>${num(d, c.lang)}</b><small>${monthName(m, c.lang)}</small></span>`;
 }
 function when(c, r) {
