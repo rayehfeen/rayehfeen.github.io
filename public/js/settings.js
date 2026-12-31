@@ -6,10 +6,10 @@ export const SETTINGS = {
   url: 'https://rayehfeen.github.io', // the public address, without a slash at the end
   telegram: null,   // public channel link, once it exists
   androidFile: 'download/rayeh-feen.apk', // the Android app inside the site; npm run android puts it there
-  // Counting visits, without cookies and without anything about the person. While this is null, nothing is counted or sent anywhere.
-  // To turn it on: make a free account on goatcounter.com, write its code here (the first word of its address), and run npm run build.
-  // The privacy page then says it by itself. Links that tell which app someone came from: ?from=tiktok, instagram, youtube, facebook, whatsapp, telegram, linkedin or x.
-  counter: null,
+  // Counting visits, without cookies and without anything about the person: https://rayehfeen.goatcounter.com. This is the first word of that address, and it is public.
+  // To turn it off, write null and run npm run build: nothing is then counted or sent anywhere, and the privacy page says so by itself. Links that tell which app someone came from: ?from=tiktok, instagram, youtube, facebook, whatsapp, telegram, linkedin or x.
+  counter: 'rayehfeen',
+  google: null, // the code inside the "HTML tag" line of Google Search Console. It proves the site is yours, and it is public.
   // Optional sign-in and the café. While this is null there is no sign-in button anywhere and the site never contacts Google.
   // To turn it on, follow cafe/README.md. These four values are public by design: the rules in cafe/firestore.rules do the guarding.
   // { apiKey: '…', authDomain: '….firebaseapp.com', projectId: '…', appId: '…', with: ['google'] }   with: google, facebook, x

@@ -138,6 +138,12 @@ test('a link to the app shows its name and picture in a message too', async () =
   assert.equal(app.match(/og:title/g).length, 1);
 });
 
+test('the front page carries the line that proves to Google whose site it is, once there is one', () => {
+  const page = (google) => homePage({ lang: 'ar', settings: { ...settings, google }, programmes, rides, updated, fresh: null, today });
+  assert.match(page('abc_123-x'), /<head>.*<meta name="google-site-verification" content="abc_123-x">.*<\/head>/s);
+  assert.doesNotMatch(page(null), /google-site-verification/);
+});
+
 describe('the map for search engines', () => {
   const map = siteMap({ settings, programmes, rides });
   test('names every page once, with the day it was last checked', () => {
