@@ -13,6 +13,9 @@ import { tick } from '../public/js/ui/clock.js';
 import { homePage } from '../tools/site.mjs';
 import { SETTINGS } from '../public/js/settings.js';
 
+// The days here are told from a phone in Cairo, wherever the tests run.
+process.env.TZ = 'Africa/Cairo';
+
 const { programmes, updated } = JSON.parse(fs.readFileSync(new URL('../public/data/programmes.json', import.meta.url), 'utf8'));
 const now = new Date('2026-12-31T10:00:00+02:00');
 const coder = { nationality: 'EG', study: 'EG', languages: ['ar', 'en'], major: 'cs', level: 'bachelor', year: 3, finish: 2028, age: 21, gpa: { value: 3.4, scale: 4 }, papers: { cv: true, transcript: true, letters: 1 } };

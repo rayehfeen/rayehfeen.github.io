@@ -9,6 +9,9 @@ import { docxText } from '../public/js/core/docx.js';
 import { makeContext } from '../public/js/ui/context.js';
 import zlib from 'node:zlib';
 
+// The days here are told from a phone in Cairo, wherever the tests run.
+process.env.TZ = 'Africa/Cairo';
+
 const TODAY = new Date('2026-12-25T09:00:00+02:00');
 
 describe('reading a CV', () => {
