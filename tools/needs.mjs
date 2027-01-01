@@ -11,4 +11,6 @@ export async function modulesOf(first, found = new Set()) {
   for (const [, to] of code.matchAll(/^(?:import|export)\s[^;]*?from\s*'(\.[^']+)'/gm)) await modulesOf(posix.join(posix.dirname(first), to), found);
   return [...found];
 }
-export const needs = (modules, lists = [], up = '../') => [...modules.map((m) => `<link rel="modulepreload" href="${up}${m}">`), ...lists.map((l) => `<link rel="preload" href="${up}${l}" as="fetch" crossorigin>`)].join('');
+/** The face every Arabic line is written in; the page itself asks for the one on the signs. Without it the first screen is laid out twice. */
+const FACES = ['cairo-arabic-wght-normal'];
+export const needs = (modules, lists = [], up = '../') => [...FACES.map((f) => `<link rel="preload" href="${up}fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`), ...modules.map((m) => `<link rel="modulepreload" href="${up}${m}">`), ...lists.map((l) => `<link rel="preload" href="${up}${l}" as="fetch" crossorigin>`)].join('');

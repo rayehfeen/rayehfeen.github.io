@@ -3,7 +3,7 @@
 import { mailTo } from '../public/js/core/mail.js';
 import { html } from '../public/js/ui/dom.js';
 import { icon, text, placeText } from '../public/js/ui/bits.js';
-import { scene } from '../public/js/ui/scenes.js';
+import { drawing as scene } from './scenes.mjs';
 import { words, num, paperName, ruleLine, countryName } from '../public/js/ui/words.js';
 import { talk } from '../public/js/ui/talk.js';
 import { judge } from '../public/js/core/check.js';

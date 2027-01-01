@@ -54,6 +54,6 @@ export function topBar(c, here) {
   const night = c.night;
   const saved = Object.values(c.mine).filter((m) => m.saved).length;
   return html`<header class="topbar"><div class="wide"><a class="brand" href="#/station" data-key="brand">${SETTINGS.name[c.lang]}</a>
-    <nav class="nav" aria-label="${SETTINGS.name[c.lang]}">${Object.entries(names).map(([k, name]) => html`<a href="#/${k}" data-key="nav-${k}" ${here === k ? html`aria-current="page"` : ''}>${icon(k)}<span>${name}</span>${k === 'trips' && saved > 0 && html`<b class="badge">${num(saved, c.lang)}</b>`}</a>`)}</nav>
+    <nav class="nav" aria-label="${SETTINGS.name[c.lang]}">${Object.entries(names).map(([k, name]) => html`<a href="#/${k === 'card' && !c.card ? 'start' : k}" data-key="nav-${k}" ${here === k ? html`aria-current="page"` : ''}>${icon(k)}<span>${name}</span>${k === 'trips' && saved > 0 && html`<b class="badge">${num(saved, c.lang)}</b>`}</a>`)}</nav>
     <div class="topbtns">${c.season && html`<button class="square" data-do="snow" data-key="snow" aria-pressed="${String(c.snowing)}" aria-label="${c.t.snow}" title="${c.t.snow}">${icon('snow')}</button>`}<button class="square" data-do="look" data-key="look" aria-pressed="${String(night)}" aria-label="${c.t.station.look}" title="${c.t.station.look}">${icon(night ? 'sun' : 'moon')}</button><button class="lang" data-do="lang" data-key="lang" lang="${c.lang === 'ar' ? 'en' : 'ar'}">${c.w.other}</button></div></div></header>`;
 }

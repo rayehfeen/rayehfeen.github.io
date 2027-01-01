@@ -37,7 +37,7 @@ export function ridehelp(c) {
   const topics = topicsOf(c);
   const topic = topics.find((t) => t.key === c.topic) ?? topics[0];
   const answer = () => {
-    if (!topic) return html`<p>${c.w.allGood}</p>`;
+    if (!topic) return html`<p>${(c.card ? c.w.allGood : c.t.all.askP)}</p>`;
     if (topic.key === 'university') return html`<h2>${topic.name}</h2>${mail(c, 'university', {})}`;
     if (topic.rule) return html`<h2>${topic.name}</h2><p>${say(c, ruleLine({ rule: topic.rule, state: 'ask' }, c.card, c.lang, c.her).what)}</p>${mail(c, 'programme', { rule: topic.rule }, c.result.programme.email)}`;
     const help = paperHelp(topic.paper, c.lang, c.her, c.card?.level === 'school');

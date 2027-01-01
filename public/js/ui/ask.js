@@ -114,7 +114,7 @@ export function askView({ draft, lang, her, programmes, today, ui }) {
     ${ui.status && html`<p class="warn" role="status">${ui.status}</p>`}</div>
     ${!blank && html`<div class="window-foot">${prevStep(draft, draft.step) && html`<button type="button" class="btn line" data-ask="back" data-key="ask-back">${t.back}</button>`}<button class="btn ${last ? 'go' : ''}" type="submit" data-key="ask-next">${last ? t.done : answered || REQUIRED.includes(draft.step) ? t.next : t.skip}</button></div>`}
   </form>
-  <p class="counter ${left === 0 ? 'none' : ''}" role="status">${counterText({ draft, lang, her, programmes, today })}${left === 0 && html`<small>${t.zero}</small>`}</p></div>`;
+  <p class="counter ${left === 0 ? 'none' : ''}" role="status">${counterText({ draft, lang, her, programmes, today })}${left === 0 && html`<small>${t.zero}</small>`}</p><button type="button" class="skipall" data-ask="skip-all" data-key="skip-all">${t.skipAll}</button></div>`;
 }
 
 /** Microbuses waiting for the answers: question marks first, real places once they mean something. */
@@ -134,7 +134,7 @@ export const freshUi = () => ({ find: '', group: null, scale: null, gpa: null, b
 
 /**
  * @param root  where the window goes
- * @param given { draft, lang, her, programmes, onDraft(draft), onHer(her), onAbout(what the CV shows), onDone({ card, filters }) }
+ * @param given { draft, lang, her, programmes, onDraft(draft), onHer(her), onAbout(what the CV shows), onDone({ card, filters }), onSkip() }
  */
 export function mountAsk(root, given) {
   const c = { ...given, today: new Date(), ui: freshUi() };
@@ -203,6 +203,7 @@ export function mountAsk(root, given) {
     back: () => goTo(prevStep(c.draft, c.draft.step)),
     go: (el) => goTo(el.dataset.step),
     group(el) { const g = Number(el.dataset.group); c.ui.group = el.getAttribute('aria-expanded') === 'true' ? -1 : g; render(); },
+    'skip-all'() { c.onSkip(); },
     her(el) { c.her = el.dataset.her === 'true'; c.onHer(c.her); render(); },
   };
 

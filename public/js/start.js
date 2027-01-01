@@ -35,6 +35,8 @@ const ask = mountAsk(booth, {
   onDraft(d) { keep({ draft: d }); drawRank(d); },
   onHer(her) { keep({ her }); },
   onAbout(about) { keep({ about }); },
+  // Answers from an earlier visit still count: skipping then only means "not now".
+  onSkip() { keep({ skipped: true }); location.href = `${app}#/station`; },
   onDone({ card, filters }) { count.did('questions'); keep({ card, filters, draft: null }); location.href = `${app}#/station`; },
 });
 drawRank(draft);
@@ -56,6 +58,8 @@ let turn = 0;
 const words = document.getElementById('saying');
 document.getElementById('another')?.addEventListener('click', () => { turn += 1; words.textContent = saying(lang, turn); });
 
+// The page is for reading first. The long list, which only counts what is left, comes once everything on the page stands.
+await new Promise((go) => { if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true }); });
 try {
   const res = await fetch(new URL('../data/programmes.json', import.meta.url));
   programmes = shown((await res.json()).programmes);

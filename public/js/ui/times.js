@@ -46,6 +46,6 @@ export function timesPage(c) {
   const all = [...c.visible.filter((r) => r.verdict !== 'no'), ...linesNow(c, EMPTY_FILTERS).map(lineRow)];
   const parts = timetable(applyFilters(all, only), c.today);
   const name = (key) => s.parts[key] ?? monthYear(key, c.lang);
-  return html`${title(c, s.title, s.p)}<div class="wide timesfloor">${doors({ ...c, filters: only }, all.filter((r) => !r.gone))}
+  return html`${title(c, s.title, c.card ? s.p : c.t.all.timesP)}<div class="wide timesfloor">${doors({ ...c, filters: only }, all.filter((r) => !r.gone))}
     <div class="outs">${parts.length ? parts.map(({ key, rows }, i) => html`<details class="outpart" data-key="out-${key}" ${i < LAID && key !== 'left' ? html`open` : ''}><summary data-key="sumo-${key}"><h2>${name(key)}</h2><b>${num(rows.length, c.lang)}</b></summary>${s.notes[key] && html`<p>${s.notes[key]}</p>`}<ul>${rows.map((r) => row(c, r))}</ul></details>`) : html`<p class="out-none">${s.none}</p>`}</div></div>`;
 }

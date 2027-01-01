@@ -7,6 +7,7 @@ import { ridePages, siteMap } from './ride.mjs';
 import { expand } from '../public/js/core/family.js';
 import { opening } from '../public/js/ui/opening.js';
 import { modulesOf, needs } from './needs.mjs';
+import { DRAWN, pictureFile } from './scenes.mjs';
 
 // The daily robot knows the public address before anyone has written it in the settings.
 const SETTINGS = { ...KEPT, url: KEPT.url ?? (process.env.SITE_URL || null) };
@@ -17,10 +18,12 @@ const fresh = JSON.parse(await readFile(at('data/fresh.json'), 'utf8').catch(() 
 const today = new Date();
 const rides = expand(programmes, JSON.parse(await readFile(at('data/families.json'), 'utf8').catch(() => '{}')).families, today);
 
+await Promise.all(DRAWN.map((k) => put(`pics/${k}.svg`, pictureFile(k))));
+
 const asking = await modulesOf('js/start.js');
 for (const lang of ['ar', 'en']) {
   const dir = lang === 'ar' ? '' : 'en/';
-  await put(`${dir}index.html`, homePage({ lang, settings: SETTINGS, programmes, rides, updated, fresh, today }).replace('</head>', () => `${needs(asking, ['data/programmes.json'], lang === 'ar' ? '' : '../')}</head>`));
+  await put(`${dir}index.html`, homePage({ lang, settings: SETTINGS, programmes, rides, updated, fresh, today }).replace('</head>', () => `${needs(asking, [], lang === 'ar' ? '' : '../')}</head>`));
   await put(`${dir}about/index.html`, aboutPage({ lang, settings: SETTINGS }));
   await put(`${dir}privacy/index.html`, privacyPage({ lang, settings: SETTINGS }));
 }
@@ -46,7 +49,7 @@ const app = (await readFile(at('app/index.html'), 'utf8'))
 const card = `<meta name="description" content="${SETTINGS.tagline.ar}"><meta property="og:title" content="${after('ar', SETTINGS.tagline.ar)}"><meta property="og:description" content="${SETTINGS.tagline.en}">${SETTINGS.url ? `<meta property="og:image" content="${SETTINGS.url.replace(/\/$/, '')}/icons/share-ar.png"><meta name="twitter:card" content="summary_large_image">` : ''}`;
 await put('app/index.html', app.replace(/<!--card-->.*?<!--\/card-->\n?|(?=<!--need-->)/s, () => `<!--card-->${card}<!--/card-->\n`).replace(/<title>.*?<\/title>/, `<title>${SETTINGS.name.ar}</title>`).replace(/(<meta http-equiv="Content-Security-Policy" content=")[^"]*/, (_, tag) => tag + appPolicy(SETTINGS.firebase, SETTINGS.url, SETTINGS.counter)));
 
-const KEEP = ['app', 'css', 'data', 'fonts', 'js'];
+const KEEP = ['app', 'css', 'data', 'fonts', 'js', 'pics'];
 const files = (await Promise.all(KEEP.map(async (d) => (await readdir(at(d), { recursive: true, withFileTypes: true })).filter((f) => f.isFile()).map((f) => `${f.parentPath}/${f.name}`.replaceAll('\\', '/').split('/public/').pop()))))
   .flat().filter((f) => !['js/site.js', 'css/site.css', 'js/ride.js', 'css/ride.css'].includes(f)).concat(['icons/icon.svg', 'icons/icon-192.png', 'manifest.webmanifest']).sort();
 const template = await readFile(new URL('./sw.template.js', import.meta.url), 'utf8');

@@ -13,6 +13,12 @@ export const FIRST = { school: 'school', uni: 'bachelor', done: 'graduate' };
 
 /** @returns 'school' | 'uni' | 'done', or null while the card does not say */
 export const standOf = (card) => STAND[card?.level] ?? null;
+/** Who a ride is for, in its page's own words: the stages its rules name. Empty when they name none. */
+export function standsOf(programme) {
+  const rules = [...(programme.rules ?? []), ...(programme.tracks ?? []).flatMap((t) => t.rules ?? [])].filter((r) => r.kind === 'level');
+  const named = new Set(rules.flatMap((r) => r.in).map((level) => STAND[level]));
+  return STANDS.filter((s) => named.has(s));
+}
 export const linesFor = (card) => LINES[standOf(card)] ?? KINDS;
 
 /** A ride belongs on someone's station when its line does, or when its own page names their stage. */

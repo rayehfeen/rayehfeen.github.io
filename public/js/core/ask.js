@@ -107,8 +107,10 @@ const cardOf = ({ card }) => {
 const filtersOf = (d) => ({ ...EMPTY_FILTERS, kinds: linesFor(d.card).every((k) => d.goals.includes(k)) ? [] : [...d.goals], regions: d.anywhere ? [] : [...d.regions], wish: d.money ?? 'any' });
 export const finish = (draft) => ({ card: cardOf(draft), filters: filtersOf(draft) });
 
-/** Nobody sees a suggestion before answering. A single programme opened by its link was asked for by name. */
-export const needsAsking = (screen, { card }) => !card && screen !== 'check';
+/** Screens about the student themselves. There is nothing to put on them before the questions. */
+const THEIRS = ['card', 'map', 'with'];
+/** Nobody sees a suggestion before answering. A single programme opened by its link was asked for by name, and someone who skipped asked for all of them. */
+export const needsAsking = (screen, { card, skipped }) => !card && screen !== 'check' && (!skipped || THEIRS.includes(screen));
 
 export const stillPossible = (programmes, draft, today) => applyFilters(possible(programmes.filter((p) => onRoute(p, draft.card)), cardOf(draft), today), filtersOf(draft));
 /** Real places for the bus signs, once the student has said enough for them to mean something. */

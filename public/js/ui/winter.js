@@ -1,6 +1,5 @@
 // The winter dress: snow, lights, and Santa hanging out of the door of a flying microbus. One button takes it all off.
 import { season, snows, tipFor } from '../core/winter.js';
-import { startSnow } from './snow.js';
 import { santaBus, gift } from './art.js';
 
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10,6 +9,7 @@ const FLIGHTS = 4;
 export function dressWinter({ lang, her = false, choice, host, onTip, first = 5000, every = 80000 }) {
   const today = new Date();
   let snow = null;
+  let worn = false;
   let timer = 0;
   let flown = 0;
   let tips = today.getDate();
@@ -36,10 +36,12 @@ export function dressWinter({ lang, her = false, choice, host, onTip, first = 50
     if (flown < FLIGHTS) timer = setTimeout(fly, every);
   }
   function wear(next) {
-    const on = snows({ choice: next, calm: calm(), today });
+    const on = snows({ choice: next, today });
+    worn = on;
     const { feast } = season(today);
     document.documentElement.toggleAttribute('data-feast', on && feast);
-    if (on && !snow) { snow = startSnow(); if (feast) timer = setTimeout(fly, first); }
+    // Its code arrives with the first press, so nobody else carries it.
+    if (on && !snow) import('./snow.js').then(({ startSnow }) => { if (!worn || snow) return; snow = startSnow(); if (feast) timer = setTimeout(fly, first); }, (err) => console.warn('No snow:', err));
     if (!on && snow) { snow.stop(); snow = null; clearTimeout(timer); for (const el of document.querySelectorAll('.santa,.gift')) el.remove(); }
     return on;
   }

@@ -11,7 +11,7 @@ export function compare(c) {
   if (list.length < 2) return html`${title(c, s.title)}<div class="wide"><div class="empty big"><div><p>${s.empty}</p><a class="btn" href="#/station">${c.w.goStation}</a></div></div></div>`;
   const fare = (k) => (r) => (r.programme.fare[k] ? text(c, r.programme.fare[k].text) : s.nothing);
   const rows = [
-    [s.verdict, (r) => html`<span class="tag ${r.verdict}">${r.verdict ? tagOf(r.verdict, c.lang, c.her) : c.w.noCardBtn}</span>`], [s.missing, (r) => comma(c, r.missing.map((p) => paperName(p, c.lang))) || s.nothing],
+    [s.verdict, (r) => html`<span class="tag ${r.verdict}">${r.verdict ? tagOf(r.verdict, c.lang, c.her) : c.w.noCardBtn}</span>`], [s.missing, (r) => !c.card ? c.t.all.unknown : comma(c, r.missing.map((p) => paperName(p, c.lang))) || s.nothing],
     [s.kind, (r) => c.t.kinds[r.programme.kind]], [c.t.check.where, (r) => placeText(c, r.programme)], [c.t.check.until, (r) => { const d = plate(c, r); return comma(c, [d.big, d.small]); }], [c.w.length, (r) => text(c, r.programme.length)],
     [c.w.fare, (r) => html`<strong>${c.t.station.level[money(r.programme)]}</strong>`], [c.w.housing, fare('housing')], [c.w.travel, fare('travel')], [c.w.living, fare('living')], [c.t.check.fees, fare('fees')],
   ];

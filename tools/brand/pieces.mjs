@@ -1,6 +1,6 @@
 // Every picture of the brand kit, made of the station's own drawings. Sizes: YouTube and LinkedIn from their help pages, the rest are the usual ones.
 import { busFront, busBack, skyline, teaTray } from '../../public/js/ui/art.js';
-import { scene } from '../../public/js/ui/scenes.js';
+import { drawing as scene } from '../scenes.mjs';
 import { SETTINGS } from '../../public/js/settings.js';
 
 export const C = { teal: '#0B6E6D', sign: '#FFD23F', red: '#D62718', night: '#1E1440', pink: '#FFC9D6', stamp: '#4B1FA6', sky: '#CBEDEB', paper: '#DFEBE8' };

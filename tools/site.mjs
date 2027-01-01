@@ -17,7 +17,7 @@ import { mailTo, mailIdea } from '../public/js/core/mail.js';
 
 const T = {
   ar: {
-    other: 'English', snow: 'التلج والزينة', nav: ['الخطوط', 'لجنة الورق', 'جوازك', 'خط الواي فاي', 'التطبيق'], soon: 'قريبًا', h1: 'رايح فين؟',
+    other: 'English', snow: 'التلج والزينة', nav: ['الخطوط', 'خط الواي فاي', 'التطبيق'], soon: 'قريبًا', h1: 'رايح فين؟',
     sub: 'قول لنا إنت مين الأول. بعدها نوريك تركب إيه، وورقك ناقص إيه.', about: 'فرص لطلبة ثانوي والجامعة والخريجين: منح وتدريب وبحث علمي وتبادل ومسابقات وكورسات وتطوّع. جاوب على كام سؤال وشوف تركب أنهي فرصة، وورقك ناقص إيه. مجاني ومن غير حساب.',
     note: 'مجاني، ومن غير حساب، وإجاباتك على جهازك.', again: 'ليك كارنيه هنا.', againGo: 'ادخل الموقف',
     lines: 'كل مرحلة ليها خطوطها', linesP: 'مش هنقترح عليك اسم قبل ما نعرفك. اختار خط، وهنسألك كام سؤال.', ready: (n) => count(n, 'برنامج واحد', 'برنامجين', 'برامج', 'برنامج'),
@@ -39,7 +39,7 @@ const T = {
     policy: [['على جهازك بس', 'الـCV بيتقري على جهازك ومش بيتبعت لأي مكان. بنحفظ منه سطور قصيرة على الجهاز عشان رأي التبّاع (زي اسم مشروع أو تدريب)، من غير اسمك ولا رقمك ولا إيميلك. إجاباتك وتقديماتك وملاحظاتك محفوظين في المتصفح ده، وتقدر تمسحهم من صفحة الكارنيه.'], ['تطبيق أندرويد', 'لما تفتحه، بيسأل موقعنا لو فيه نسخة أو فرص أحدث وبينزّلها. مابيبعتش حاجة عنك.'], ['لما تسأل التبّاع', 'لو ضغطت "اسأل"، سؤالك وشروط البرنامج وإنت محقق أنهي شرط، وتخصصك ومرحلتك وورقك، بيتبعتوا لذكاء اصطناعي على سيرفرات Cloudflare. مابنبعتش اسمك، فماتكتبوش في السؤال. ومابنحفظش السؤال ولا الرد.'], ['لما تبلّغ عن غلط', 'بيوصلنا اسم البرنامج والنتيجة اللي ظهرتلك والشروط اللي مش واضحة بس، من غير الكارنيه بتاعك. وبيتمسح بعد ٩٠ يوم.'], ['حد الاستخدام', 'عشان الخدمة تفضل مجانية، بنعدّ عدد أسئلة كل جهاز في اليوم برقم مشفّر بيتغيّر كل يوم وبيتمسح بعد يومين.'], ['لما تبعت رحلة لحد', 'الرسالة فيها اسم البرنامج وميعاده واللينك بس، ومفيهاش حاجة عنك.'], ['لما تبعت لصاحبك "روحوا سوا"', 'اللينك فيه تخصصك وسنتك ولغاتك بس، من غير اسم ولا معدل ولا ورق. اللي معاه اللينك يقدر يشوفهم.'], ['من غير تتبّع', 'مفيش كوكيز، ولا إعلانات بتتابعك، ولا أدوات إحصا.'], ['نسختك المحفوظة', 'صورة الكارنيه فيها إجاباتك وتقديماتك وملاحظاتك في كود. خليها ليك.']],
   },
   en: {
-    other: 'عربي', snow: 'Snow and lights', nav: ['Opportunities', 'Checkpoint', 'Your passport', 'The Wi-Fi Line', 'The app'], soon: 'Coming soon', h1: 'Where to?',
+    other: 'عربي', snow: 'Snow and lights', nav: ['Opportunities', 'The Wi-Fi Line', 'The app'], soon: 'Coming soon', h1: 'Where to?',
     sub: "Answer a few questions. See what you can actually apply for, and what's missing.", about: "Scholarships, internships, research, exchanges, contests, courses and volunteering for high school students, university students and graduates. Answer a few quick questions to find what you can actually apply for, and see what's missing. Free, no account needed.",
     note: 'Free, no account, stays on your device.', again: 'Welcome back!', againGo: 'Back to the station',
     lines: 'Pick your line', linesP: "Every stage has its own lines. Choose one, tell us a bit about you, and we'll only suggest what fits.", ready: (n) => (n === 1 ? '1 programme' : `${n} programmes`),
@@ -122,7 +122,7 @@ export function homePage({ lang, settings, programmes: every, rides = [], update
   const draft = draftFrom({ card: null });
   const of = (k, stand) => open.filter((p) => p.kind === k && takes(p, stand)).length;
   const pays = (k) => main.filter((p) => money(p) === k).length;
-  const body = html`<header class="hero">${topBar(lang, settings, './', lang === 'ar' ? 'en/' : '../', [...t.nav.map((n, i) => [['lines', 'checkpoint', 'passport', 'wifi', 'app'][i], n]).toSpliced(4, 0, ...(settings.firebase ? [['cafe', t.cafe]] : []))].map(([to, n]) => html`<a href="#${to}">${n}${to === 'wifi' && html`<sup class="soon">${t.soon}</sup>`}</a>`), t.h1)}
+  const body = html`<header class="hero">${topBar(lang, settings, './', lang === 'ar' ? 'en/' : '../', [...t.nav.map((n, i) => [['lines', 'wifi', 'app'][i], n]).toSpliced(2, 0, ...(settings.firebase ? [['cafe', t.cafe]] : []))].map(([to, n]) => html`<a href="#${to}">${n}${to === 'wifi' && html`<sup class="soon">${t.soon}</sup>`}</a>`), t.h1)}
   <div class="wrap lead"><div class="say"><h1>${t.h1}</h1><p class="lede">${t.sub}</p><p class="small-note">${t.note}</p><p class="again" id="again" hidden>${t.again} <a class="btn sign" href="${app}#/station">${t.againGo}</a></p></div>
   <div id="booth">${askView({ draft, lang, her: false, programmes: null, today, ui: freshUi() })}</div></div>
   <div class="city">${skyline()}</div><div class="wrap"><div class="rank" id="rank">${rankView({ draft, lang, her: false, programmes: null, today, many: 3 })}</div></div><div class="road"></div></header>

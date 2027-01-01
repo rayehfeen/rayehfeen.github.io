@@ -2,6 +2,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { SCENES, scene } from '../public/js/ui/scenes.js';
+import { DRAWN, drawing, pictureFile } from '../tools/scenes.mjs';
 import { makeContext, screenOf } from '../public/js/ui/context.js';
 import { EMPTY_FILTERS } from '../public/js/core/browse.js';
 import { judge, thisRound } from '../public/js/core/check.js';
@@ -25,7 +26,12 @@ const clean = (s, where) => assert.ok(!/undefined|\[object|NaN|>null</.test(s), 
 
 test('every programme has a picture of its destination', () => {
   for (const p of programmes) assert.ok(SCENES.includes(p.scene), `${p.id}: ${p.scene}`);
-  for (const k of SCENES) assert.match(String(scene(k)), /^<svg.*<\/svg>$/s);
+  assert.deepEqual(DRAWN, SCENES, 'every name has a drawing, and every drawing a name');
+  for (const k of SCENES) {
+    assert.match(String(drawing(k)), /^<svg.*<\/svg>$/s);
+    assert.match(pictureFile(k), /^<svg xmlns="http:\/\/www.w3.org\/2000\/svg"[^>]* width="400" height="240"/);
+    assert.match(String(scene(k)), new RegExp(`^<img [^>]*src="[^"]*pics/${k}\\.svg" alt=""[^>]*>$`), 'one light part on the page, whatever is drawn in it');
+  }
 });
 
 describe('every screen draws for everyone, in both languages', () => {

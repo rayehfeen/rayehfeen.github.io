@@ -185,8 +185,8 @@ export function picks(results, fresh, pupil = false, today = new Date(), her = f
   const line = [...results].sort((a, b) => wait(a) - wait(b) || cost(a) - cost(b) || yours(b) - yours(a) || (when(a) === when(b) ? 0 : when(a) - when(b)));
   const easy = line[0];
   const paid = line.filter((r) => r !== easy && money(r.programme) === 'full');
-  const dream = paid.find((r) => r.programme.kind !== easy.programme.kind) ?? paid[0];
-  return [easy && { why: 'easy', result: easy }, dream && { why: 'dream', result: dream }, news && { why: 'new', ...news }].filter(Boolean);
+  const covered = paid.find((r) => r.programme.kind !== easy.programme.kind) ?? paid[0];
+  return [easy && { why: 'easy', result: easy }, covered && { why: 'paid', result: covered }, news && { why: 'new', ...news }].filter(Boolean);
 }
 
 const WHAT = { internship: 'internship', research: 'undergraduate research internship', masters: "master's scholarship", fellowship: 'fellowship for students', volunteer: 'volunteer', bachelor: "bachelor's scholarship for international students", exchange: 'exchange programme for students', course: 'free online course', contest: 'competition for students' };

@@ -11,7 +11,7 @@ const KIND_ORDER = ['bachelor', 'internship', 'research', 'scholarship', 'exchan
 const DAY = 86400e3;
 const daysAgo = (iso, today) => Math.max(0, Math.floor((today - Date.parse(iso)) / DAY));
 
-export const board = (c, over = {}) => arrivals(c.fresh?.items ?? [], { card: c.card, filters: c.filters, today: c.today, ...c.arr, ...over });
+export const board = (c, over = {}) => arrivals(c.fresh?.items ?? [], { card: c.card, filters: c.filters, today: c.today, ...c.arr, ...over, ...(!c.card && { all: true }) });
 export const outside = (url, words, cls, key) => html`<a class="${cls}" href="${url}" target="_blank" rel="noopener noreferrer" data-key="${key}">${words}</a>`;
 export function placeOfAd(c, x) {
   // Most ads already write their country; add it only when they do not.
@@ -53,7 +53,7 @@ export function arrivalsPage(c) {
   const scope = (all, name) => html`<button data-do="arr-scope" data-value="${all ? 'all' : ''}" data-key="scope-${all}" aria-pressed="${String(c.arr.all === all)}">${name} <b>${num(board(c, { all }).length, c.lang)}</b></button>`;
   return html`${title(c, s.title, f ? s.note(good) : '', 'arrhead')}<div class="wide arrfloor">
     <p class="uncheck">${icon('ask', 26)}<span>${s.unchecked}${old && html` <b>${s.old(shortDate(f.updated, c.lang))}</b>`}</span></p>
-    ${f && html`<div class="arrbar"><div class="scope" role="group" aria-label="${s.title}">${scope(false, s.forYou)}${scope(true, s.all)}</div>
+    ${f && html`<div class="arrbar">${c.card && html`<div class="scope" role="group" aria-label="${s.title}">${scope(false, s.forYou)}${scope(true, s.all)}</div>`}
       <label class="seek2"><span class="sr">${s.find}</span><input type="search" id="find-ad" data-key="find-ad" autocomplete="off" placeholder="${s.find}" value="${c.arr.text}">${icon('find')}<kbd class="slash" aria-hidden="true">/</kbd><button type="button" class="unsay" data-do="unsay" data-for="find-ad" aria-label="${c.t.unsay}">${icon('x')}</button></label>
       <div class="picks"><button class="pick" data-do="arr-kind" data-value="" data-key="ak-any" aria-pressed="${String(!c.arr.kind)}">${s.any}</button>${kinds.map(([k, x]) => html`<button class="pick" data-do="arr-kind" data-value="${k}" data-key="ak-${k}" aria-pressed="${String(c.arr.kind === k)}">${s.kinds[k]} <b>${num(x, c.lang)}</b></button>`)}</div></div>`}
     <div id="arrivals">${arrivalList(c)}</div>

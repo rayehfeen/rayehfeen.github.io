@@ -12,6 +12,8 @@ import { bagRow, bestPaper } from './station.js';
 
 /** The one thing to do now, across everything saved. */
 export function nextBox(c, saved) {
+  // Without answers there is no next step to name, and "nothing urgent" would be a guess.
+  if (!c.card) return html`<a class="next" href="#/start" data-key="next"><span>${c.t.all.go}</span><strong>${c.t.all.askP}</strong></a>`;
   const step = nextStep(saved, c.mine, c.today);
   if (!step) return html`<div class="next"><strong>${c.w.nextNone}</strong></div>`;
   const city = cityOf(c, step.result);

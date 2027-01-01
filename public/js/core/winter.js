@@ -2,8 +2,8 @@
 const within = (today, from, to) => { const d = (today.getMonth() + 1) * 100 + today.getDate(); return from > to ? d >= from || d <= to : d >= from && d <= to; };
 /** Snow all winter. Christmas things cover 25 December and 7 January, because Egypt keeps both. */
 export const season = (today) => ({ snow: within(today, 1201, 229), feast: within(today, 1215, 107) });
-/** @param choice what the student pressed, or null @param calm the device asks for less motion */
-export const snows = ({ choice, calm, today }) => season(today).snow && (choice ?? !calm);
+/** It keeps a phone busy all the time, so it falls only for someone who pressed the button. @param choice what the student pressed, or null */
+export const snows = ({ choice, today }) => season(today).snow && choice === true;
 
 const STEP = 6;
 /** Snow lying on one edge: a row of heights, one every few pixels. */

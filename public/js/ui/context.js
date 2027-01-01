@@ -53,7 +53,7 @@ export function makeContext({ state, programmes, fresh = null, route, ui = {}, t
   const result = named ?? live.find((r) => state.mine[r.programme.id]?.saved && r.verdict !== 'on') ?? live[0] ?? results[0];
   // A link to a ride we no longer have goes where that student would start.
   const lost = (route.screen === 'check' && !named) || (route.screen === 'line' && !lines.some((l) => l.id === route.id)) || (route.screen === 'cafe' && !ui.signIn) || (route.screen === 'ask' && !named);
-  const screen = lost ? (state.card ? 'station' : 'start') : route.screen;
+  const screen = lost ? (state.card || state.skipped ? 'station' : 'start') : route.screen;
   const rides = screen === 'map' || screen === 'with' ? shown(programmes).filter((p) => !p.of) : [];
   return {
     rides, years: screen === 'map' ? yearMap(state.card, rides, today) : [], byId: (id) => rides.find((p) => p.id === id), friendId: route.id,

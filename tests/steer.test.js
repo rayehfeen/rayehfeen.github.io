@@ -92,7 +92,7 @@ describe('three to start with', () => {
   const news = arrivals([ad()], { card, filters: f(), today: TODAY });
   test('an easy one, a paid one, a new one: three different rides', () => {
     const out = picks(results, news);
-    assert.deepEqual(out.map((x) => x.why), ['easy', 'dream', 'new']);
+    assert.deepEqual(out.map((x) => x.why), ['easy', 'paid', 'new']);
     assert.notEqual(out[0].result.programme.id, out[1].result.programme.id);
   });
   test('the easy one asks for the least', () => {

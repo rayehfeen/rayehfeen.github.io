@@ -33,7 +33,8 @@ import { showDue, shareWithWorker, notifyState, askToNotify, forget } from './ui
 
 const root = document.getElementById('app');
 const toastBox = document.getElementById('toast');
-const dayOf = (d) => new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+/** The day on this device's own clock. Written by hand: asking the browser's calendar for it holds a slow phone at the door. */
+const dayOf = (d) => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((x) => String(x).padStart(2, '0')).join('-');
 let state = visit(load(), dayOf(new Date()));
 const asked = new URLSearchParams(location.search).get('lang');
 if (asked === 'ar' || asked === 'en') state.lang = asked;
@@ -44,7 +45,7 @@ let programmes = null;
 let main = null;
 let fresh = null;
 let failed = false;
-const ui = { editing: false, wiping: false, draft: {}, found: [], errors: [], status: '', question: '', reply: '', replied: false, server: false, installer: null, arr: { ...ARR }, line: { ...LINE }, signIn: SETTINGS.firebase?.with ?? null, cafeOpen: SETTINGS.cafeOpen, cafe: null, saying: {}, adult: false, leaving: false };
+const ui = { editing: false, wiping: false, draft: {}, found: [], errors: [], status: '', question: '', reply: '', replied: false, server: false, installer: null, arr: { ...ARR }, line: { ...LINE }, signIn: SETTINGS.firebase?.with ?? null, cafeOpen: SETTINGS.cafeOpen, cafe: null, saying: {}, adult: false, leaving: false, opened: new Set() };
 
 const route = () => {
   const [screen = 'station', id, topic] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
@@ -72,6 +73,7 @@ function showQuestions(c) {
     onDraft(d) { keep({ draft: d }); drawRank(d); },
     onHer(her) { keep({ her }); },
     onAbout(about) { keep({ about }); },
+    onSkip() { stopAsking(); state = { ...state, skipped: true }; location.hash = '#/station'; change(state); },
     onDone({ card, filters }) { count.did('questions'); stopAsking(); state = { ...state, card, filters, draft: null }; location.hash = afterQuestions(location.hash, cameFrom); change(state); },
   });
   drawRank(draft);
@@ -83,8 +85,8 @@ let wasVerdict = null;
 let entering = 0;
 /** Marks the page for a moment, so things move in once and the next redraw finds them at rest. */
 function moment(name, ms) {
-  root.classList.remove(name);
-  root.getBoundingClientRect();
+  // Only a movement already running has to be cut before it starts again. Measuring the page for nothing would lay it out twice.
+  if (root.classList.contains(name)) { root.classList.remove(name); root.getBoundingClientRect(); }
   root.classList.add(name);
   clearTimeout(entering);
   entering = setTimeout(() => root.classList.remove('enter', 'restamp'), ms);
@@ -214,12 +216,13 @@ const ACTIONS = {
   paper(el) {
     const { result } = context();
     const paper = result.papers.find((p) => p.key === el.dataset.paper);
+    if (!state.card) return;
     change(togglePaper(state, result.programme.id, paper, paper.state === 'have'));
   },
   confirm(el) { change(answerConfirm(state, context().result.programme.id, el.dataset.id, el.dataset.answer === 'true')); },
   tick(el) {
     const line = bag(context().results).find((l) => l.key === el.dataset.paper);
-    if (line) change(tickPaper(state, line.paper, el.getAttribute('aria-pressed') === 'true'));
+    if (line && state.card) change(tickPaper(state, line.paper, el.getAttribute('aria-pressed') === 'true'));
   },
   filter(el) { filter(el.dataset); },
   drop(el) { change({ ...state, filters: dropFilter({ ...EMPTY_FILTERS, ...state.filters }, el.dataset.field) }); },
@@ -422,6 +425,8 @@ root.addEventListener('input', ({ target }) => {
   }
 });
 
+// A drawer is filled when it opens. The event does not bubble, so it is caught on its way down.
+root.addEventListener('toggle', ({ target: d }) => { const { key } = d.dataset; if (!key || !d.matches('.fold,.more') || d.open === ui.opened.has(key)) return; if (!d.open) { ui.opened.delete(key); return; } ui.opened.add(key); const at = document.getElementById('results'); if (at) draw(at, stationResults(context())); }, true);
 const closePanels = (except) => { for (const d of root.querySelectorAll('.seg[open]')) if (d !== except) d.open = false; };
 addEventListener('pointerdown', (e) => closePanels(e.target.closest?.('.seg')));
 addEventListener('keydown', (e) => {
@@ -533,6 +538,8 @@ async function readList(name, part = name) {
   return await Promise.race([newer(ours, away, fetch, part), wait]) ?? ours;
 }
 
+let drawn = false;
+let adsIn = null;
 async function getProgrammes() {
   failed = false;
   try {
@@ -542,6 +549,9 @@ async function getProgrammes() {
     if (state.filters) state.filters = cleanFilters(state.filters, programmes);
     if (route().screen === 'card' && route().id && state.card) startEdit(state.card);
   } catch { failed = true; }
+  // The day's ads usually land with the list. A short wait for them saves a slow phone drawing the whole station twice.
+  if (programmes) await Promise.race([adsIn, new Promise((go) => setTimeout(go, 150))]);
+  drawn = true;
   render();
   if (!programmes) return;
   watchPhone({ phone: phone(), tell: tellNewer });
@@ -565,7 +575,7 @@ async function getChecked() {
 async function getFresh() {
   try {
     fresh = await readList('fresh', 'items');
-    if (programmes && ['station', 'arrivals'].includes(route().screen)) render();
+    if (drawn && programmes && ['station', 'arrivals'].includes(route().screen)) render();
   } catch (err) { console.warn('No new ads:', err); }
 }
 
@@ -590,7 +600,8 @@ winter = dressWinter({ lang: state.lang, her: state.her, choice: state.snow, onT
 } });
 snowing = winter.on;
 wind(() => { if (programmes && tick(root.querySelectorAll('[data-until]'), state.lang)) render(); });
-getProgrammes().then(getFresh);
+adsIn = getFresh();
+getProgrammes();
 findServer();
 if ('serviceWorker' in navigator && !phone()) {
   watchCopy({ worker: navigator.serviceWorker, page: window, tell: (go) => tellNewer('new', go), reload: () => location.reload() });

@@ -16,14 +16,13 @@ describe('the season', () => {
     for (const d of ['2026-12-15', '2026-12-25', '2027-01-07']) assert.equal(on(d).feast, true, d);
     for (const d of ['2026-12-14', '2027-01-08', '2027-02-01']) assert.equal(on(d).feast, false, d);
   });
-  test('the student has the last word, then the device, then the date', () => {
+  test('the it falls only for someone who asked, and only in winter', () => {
     const winter = new Date('2026-12-25T12:00:00');
     const summer = new Date('2027-07-01T12:00:00');
-    assert.equal(snows({ choice: null, calm: false, today: winter }), true);
-    assert.equal(snows({ choice: null, calm: true, today: winter }), false);
-    assert.equal(snows({ choice: false, calm: false, today: winter }), false);
-    assert.equal(snows({ choice: true, calm: true, today: winter }), true);
-    assert.equal(snows({ choice: true, calm: false, today: summer }), false, 'no snow in July');
+    assert.equal(snows({ choice: null, today: winter }), false, 'nobody asked for it, and it keeps a phone busy');
+    assert.equal(snows({ choice: false, today: winter }), false);
+    assert.equal(snows({ choice: true, today: winter }), true);
+    assert.equal(snows({ choice: true, today: summer }), false, 'no snow in July');
   });
 });
 

@@ -2,7 +2,7 @@
 import { settle } from '../core/years.js';
 
 const KEY = 'station.v1';
-export const EMPTY = { lang: null, her: false, card: null, about: null, mine: {}, links: {}, reminded: [], draft: null, filters: null, sort: 'fit', compare: [], look: null, snow: null, lastVisit: null, since: null, seen: [] };
+export const EMPTY = { lang: null, her: false, card: null, skipped: false, about: null, mine: {}, links: {}, reminded: [], draft: null, filters: null, sort: 'fit', compare: [], look: null, snow: null, lastVisit: null, since: null, seen: [] };
 const KEEP = Object.keys(EMPTY);
 
 export function load() {

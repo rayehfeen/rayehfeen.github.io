@@ -122,9 +122,9 @@ describe('the official page', () => {
   });
 });
 
-describe('the dream is one that can still be caught', () => {
+describe('the paid one is one that can still be caught', () => {
   const r = (id, deadline, missing) => ({ verdict: missing ? 'papers' : 'on', gone: false, notOpenYet: false, rules: [], papers: [], missing: Array(missing).fill({ key: 'cv' }), programme: { id, kind: 'masters', deadline, fare: { housing: { who: 'them' }, travel: { who: 'them' }, living: { who: 'them' }, fees: { who: 'them' } } } });
-  const dream = (list) => picks(list, [], false, now).find((x) => x.why === 'dream')?.result.programme.id;
+  const dream = (list) => picks(list, [], false, now).find((x) => x.why === 'paid')?.result.programme.id;
   const easy = r('easy', '2027-05-01T23:59:00+02:00', 0);
   test('three papers missing and three days left is not a suggestion when another has time', () => assert.equal(dream([easy, r('rush', '2027-01-03T23:59:00+03:00', 3), r('time', '2027-03-01T23:59:00+01:00', 3)]), 'time'));
   test('it stays when it is the only one', () => assert.equal(dream([easy, r('rush', '2027-01-03T23:59:00+03:00', 3)]), 'rush'));

@@ -26,7 +26,7 @@ const AR = {
   world: 'حول العالم', fromHome: 'من بيتك', manyEurope: 'كذا دولة أوروبية',
   ask: {
     sub: 'قول لنا إنت مين الأول. بعدها نوريك تركب إيه، وورقك ناقص إيه.',
-    booth: 'شباك التذاكر', of: (i, all) => `سؤال ${n(i)} من ${n(all)}`, next: 'كمّل', skip: 'عدّيه دلوقتي', back: 'رجوع', done: 'افتح الموقف', need: 'اختار إجابة عشان نكمّل.',
+    booth: 'شباك التذاكر', of: (i, all) => `سؤال ${n(i)} من ${n(all)}`, next: 'كمّل', skip: 'عدّيه دلوقتي', back: 'رجوع', done: 'افتح الموقف', skipAll: 'تخطّى الأسئلة ووريني كل الرحلات', need: 'اختار إجابة عشان نكمّل.',
     stops: { goal: 'رايح ليه', level: 'مرحلتك', major: 'تخصصك', home: 'بلدك', grade: 'درجاتك', languages: 'لغاتك', place: 'على فين', money: 'الأجرة' },
     waiting: (x) => `${count(x, 'رحلة', 'رحلتين', 'رحلات', 'رحلة')} مستنيين إجاباتك`,
     left: (x) => (x === 0 ? 'مفيش رحلة على خطّك بالاختيارات دي' : `${count(x, 'رحلة واحدة لسه', 'رحلتين لسه', 'رحلات لسه', 'رحلة لسه')} على خطّك`), zero: 'جرّب مكان تاني أو أجرة تانية. إجاباتك محفوظة.',
@@ -57,7 +57,7 @@ const AR = {
   check: {
     blocked: (d) => `معرفناش نفتح صفحتهم تاني نراجعها. المكتوب هنا من يوم ${d}، فاقراها بنفسك قبل ما تقدّم.`, unsure: 'فتح من أكتر من شهر، وصفحتهم مكنتش كاتبة بيقفل امتى.', checkOpen: 'اتأكد إنه لسه مفتوح', undated: 'صفحتهم مش كاتبة ميعاد التقديم. اسألهم الأول، وبعدها جهّز ورقك.', askDate: 'افتح صفحتهم واسألهم',
     until: 'آخر ميعاد', where: 'المكان', fees: 'المصاريف', share: 'ابعتها لحد', copyLink: 'انسخ اللينك', shareText: (name, d) => `${name}${d ? `، آخر ميعاد ${d}` : ''}. شوف تنفعك ولا لأ:`, print: 'اطبع الورق المطلوب', note: 'ملاحظاتك', notePlace: 'مثال: الدكتور رد وهيبعت الجواب يوم الحد', noteKept: 'بتتحفظ لوحدها على جهازك.',
-    shared: 'حد بعتلك الرحلة دي؟ جاوب على كام سؤال وشوف تنفعك ولا لأ.', sharedGo: 'شوف تنفعني ولا لأ', last: (d) => `آخر يوم ${d}`, lastNote: 'صفحتهم مش كاتبة الساعة، فاعتبر اليوم اللي قبله هو الأخير.', answer: 'جاوب عليها', how: 'التقديم بيمشي إزاي', prints: 'قايمة الورق', pays: { them: 'عليهم', pay: 'من المرتب أو المنحة', part: 'جزء عليهم', you: 'عليك', ask: 'اسألهم', unknown: 'مش مكتوب', none: 'مش محتاج' }, stage: 'وصلت لفين؟',
+    skipped: 'عايز تعرف تنفعك ولا لأ؟ جاوب على كام سؤال.', shared: 'حد بعتلك الرحلة دي؟ جاوب على كام سؤال وشوف تنفعك ولا لأ.', sharedGo: 'شوف تنفعني ولا لأ', last: (d) => `آخر يوم ${d}`, lastNote: 'صفحتهم مش كاتبة الساعة، فاعتبر اليوم اللي قبله هو الأخير.', answer: 'جاوب عليها', how: 'التقديم بيمشي إزاي', prints: 'قايمة الورق', pays: { them: 'عليهم', pay: 'من المرتب أو المنحة', part: 'جزء عليهم', you: 'عليك', ask: 'اسألهم', unknown: 'مش مكتوب', none: 'مش محتاج' }, stage: 'وصلت لفين؟',
   },
   trips: {
     road: 'طريق المواعيد', stages: { papers: 'بجهّز الورق', sent: 'قدّمت', interview: 'مقابلة', accepted: 'اتقبلت', rejected: 'ما كملتش' }, emptyCol: { papers: 'كله اتقدّم', sent: 'لسه مفيش', interview: 'لسه مفيش', accepted: 'مستنيين الخبر', rejected: '' },
@@ -111,7 +111,12 @@ const AR = {
     askPay: 'المنح: اسألهم', hour: 'اقرا الساعة على صفحتهم، ومتستناش لآخر يوم.', mine: 'قريبة من تخصصك', all: 'الخط كله', find: 'مجال أو اسم الماجستير', country: 'بيعدّي على', anyCountry: 'أي بلد', open: 'شوف ورقك', far: 'بعيد عن تخصصك', where: 'جامعات وشركا في', others: (x) => `و${n(x)} كمان`,
     shut: ['قفلوا السنة دي', 'بيفتحوا تاني غالبًا من أكتوبر.'], none: 'مفيش ماجستير بالاختيارات دي. جرّب كلمة تانية.', noneMine: 'مفيش حاجة زي دي قريبة من تخصصك.', early: (x) => `${count(x, 'فيه ماجستير واحد', 'فيه ماجستيرين', 'فيه ماجستيرات', 'ماجستير')} من تخصصك على الخط، بس الكلية لازم تكون خلصت قبل ما الدراسة تبدأ.`, inRest: (x) => `شوف ${n(x)} على باقي الخط`, ours: 'إحنا اللي ربطنا كل ماجستير بالتخصصات من اسمه ومجاله. شروط القبول على صفحته هي اللي بتحسم.', source: 'القايمة من دليل الاتحاد الأوروبي (EACEA) وبتتراجع كل أسبوع.', list: 'الدليل الرسمي',
   },
-  picks: { title: 'ابدأ بدول', easy: ['الأقرب ليك', 'أقل حاجة ناقصة'], dream: ['الحلم', 'السكن والمصروف عليهم'], new: ['لسه واصل', 'نزل قريب'], more: (x) => `وريني ${n(x)} كمان` },
+  all: {
+    title: 'كل الرحلات', timesP: 'كل الرحلات المفتوحة، واللي بيطلع الأول فوق.', unknown: 'لسه ما نعرفش', open: (x) => `${count(x, 'رحلة مفتوحة', 'رحلتين مفتوحين', 'رحلات مفتوحة', 'رحلة مفتوحة')}. لسه ما نعرفش أنهي فيهم ينفعك.`, ask: 'عايز اللي ينفعك إنت بس؟', askP: 'جاوب على كام سؤال، ونقولك إيه مناسب ليك وورقك ناقص إيه.', go: 'جاوب الأسئلة',
+    head: ['اللي بيقفل الأول', 'كله مترتب حسب آخر ميعاد.'],
+    who: { school: 'لطلبة ثانوي', uni: 'لطلبة الجامعة', done: 'للخريجين', 'school uni': 'لطلبة ثانوي والجامعة', 'uni done': 'لطلبة الجامعة والخريجين', 'school done': 'لطلبة ثانوي وللخريجين', 'school uni done': 'لكل المراحل' },
+  },
+  picks: { title: 'ابدأ بدول', easy: ['الأقرب ليك', 'أقل حاجة ناقصة'], paid: ['على حسابهم', 'السكن والمصروف عليهم'], new: ['لسه واصل', 'نزل قريب'], more: (x) => `وريني ${n(x)} كمان` },
 };
 const EN = {
   kinds: { bachelor: "Bachelor's", internship: 'Internship', research: 'Research', exchange: 'Exchange', course: 'Course', contest: 'Contest', fellowship: 'Fellowship', volunteer: 'Volunteering', masters: "Master's", phd: 'PhD' },
@@ -120,7 +125,7 @@ const EN = {
   world: 'Worldwide', fromHome: 'From home', manyEurope: 'Several European countries',
   ask: {
     sub: "Answer a few questions. See what you can actually apply for, and what's missing.",
-    booth: 'Ticket window', of: (i, all) => `Question ${i} of ${all}`, next: 'Next', skip: 'Skip for now', back: 'Back', done: 'Show me my rides', need: 'Pick an answer to keep going.',
+    booth: 'Ticket window', of: (i, all) => `Question ${i} of ${all}`, next: 'Next', skip: 'Skip for now', back: 'Back', done: 'Show me my rides', skipAll: 'Skip this, show me everything', need: 'Pick an answer to keep going.',
     stops: { goal: 'Goal', level: 'Stage', major: 'Major', home: 'Country', grade: 'Grades', languages: 'Languages', place: 'Where', money: 'Funding' },
     waiting: (x) => `${x} rides waiting at the station`,
     left: (x) => (x === 0 ? 'No rides match these answers' : `${x} ${x === 1 ? 'ride' : 'rides'} still on your route`), zero: 'Try a different place or funding. Your answers are saved.',
@@ -151,7 +156,7 @@ const EN = {
   check: {
     blocked: (d) => `We couldn't open their page to check it again. This is what it said on ${d}, so have a look yourself before you apply.`, unsure: "This opened over a month ago, and their page didn't say when it closes.", checkOpen: "Check if it's still open", undated: "Their page doesn't give a date. Ask them first, then get your documents ready.", askDate: 'Open their page and ask',
     until: 'Deadline', where: 'Where', fees: 'Tuition', share: 'Send to a friend', copyLink: 'Copy link', shareText: (name, d) => `${name}${d ? `, closes ${d}` : ''}. See if you can apply:`, print: 'Print the checklist', note: 'Your notes', notePlace: 'Like: professor said yes, letter coming Sunday', noteKept: 'Saves on your device as you type.',
-    shared: 'Did someone send you this? Answer a few quick questions to see if you can apply.', sharedGo: 'See if I can apply', last: (d) => `Closes ${d}`, lastNote: "Their page doesn't give a time, so aim for the day before.", answer: 'Add it', how: 'How to apply', prints: 'Checklist', pays: { them: 'They pay', pay: 'From the salary or grant', part: 'They cover part', you: 'You pay', ask: 'Ask them', unknown: 'Not stated', none: 'Not needed' }, stage: 'How far along are you?',
+    skipped: 'Want to know if you can apply? Answer a few quick questions.', shared: 'Did someone send you this? Answer a few quick questions to see if you can apply.', sharedGo: 'See if I can apply', last: (d) => `Closes ${d}`, lastNote: "Their page doesn't give a time, so aim for the day before.", answer: 'Add it', how: 'How to apply', prints: 'Checklist', pays: { them: 'They pay', pay: 'From the salary or grant', part: 'They cover part', you: 'You pay', ask: 'Ask them', unknown: 'Not stated', none: 'Not needed' }, stage: 'How far along are you?',
   },
   trips: {
     road: 'Deadlines ahead', stages: { papers: 'Getting ready', sent: 'Applied', interview: 'Interview', accepted: 'Accepted', rejected: "Didn't work out" }, emptyCol: { papers: 'All sent', sent: 'Nothing yet', interview: 'Nothing yet', accepted: 'Fingers crossed', rejected: '' },
@@ -205,7 +210,12 @@ const EN = {
     askPay: 'Ask about scholarships', hour: "Check the exact time on their page, and don't leave it to the last day.", mine: 'Close to your major', all: 'All of them', find: "Field or name of a master's", country: 'Goes through', anyCountry: 'Any country', open: 'See if I can apply', far: 'Far from your major', where: 'Universities and partners in', others: (x) => `and ${x} more`,
     shut: ['Closed for this year', 'Most open again from October.'], none: 'No matches. Try another word.', noneMine: 'Nothing like that close to your major.', early: (x) => (x === 1 ? "There's one master's in your major, but you'll need to graduate before it starts." : `There are ${x} master's in your major, but you'll need to graduate before they start.`), inRest: (x) => `See ${x} more on the line`, ours: "We matched these to majors ourselves, based on the name and field. The entry requirements on each page have the final say.", source: 'From the official EU list (EACEA), checked every week.', list: 'See the official catalogue',
   },
-  picks: { title: 'Start with these', easy: ['Closest to ready', 'The least left to do'], dream: ['The dream', 'Housing and living costs covered'], new: ['Just in', 'Posted recently'], more: (x) => `Show ${x} more` },
+  all: {
+    title: 'Every ride', timesP: 'Every open ride, with the first to leave on top.', unknown: "We don't know yet", open: (x) => `${x} open. We don't know yet which ones suit you.`, ask: 'Only want the ones you can get?', askP: "Answer a few questions. We'll show you what fits and which documents you still need.", go: 'Answer the questions',
+    head: ['Closing first', 'Sorted by deadline.'],
+    who: { school: 'For high school students', uni: 'For university students', done: 'For graduates', 'school uni': 'For high school and university students', 'uni done': 'For university students and graduates', 'school done': 'For high school students and graduates', 'school uni done': 'For students at any stage' },
+  },
+  picks: { title: 'Start with these', easy: ['Closest to ready', 'The least left to do'], paid: ['Costs covered', 'Housing and living included'], new: ['Just in', 'Posted recently'], more: (x) => `Show ${x} more` },
 };
 const HERS = deep(AR, toHer);
 export const talk = (lang, her) => (lang === 'en' ? EN : her ? HERS : AR);

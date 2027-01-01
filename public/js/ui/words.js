@@ -206,17 +206,19 @@ export function ruleLine(r, card, lang, her) {
   return { what, says: her && ar && says ? toHer(says) : says };
 }
 
-/** The short reason under a destination. */
-export function reason(res, card, lang, her) {
+/** The short reason under a destination. A card that already shows the day asks for it without the day. */
+export function reason(res, card, lang, her, dayShown = false) {
   const ar = lang === 'ar';
   const p = res.programme;
   const leaves = p.window && (res.notOpenYet || !p.deadline) ? p.window[lang] : res.notOpenYet ? (ar ? `بيفتح ${shortDate(res.opens, lang)}` : `Opens ${shortDate(res.opens, lang)}`)
     : p.deadline ? (ar ? `بتطلع ${shortDate(p.deadline, lang)}` : `Closes ${shortDate(p.deadline, lang)}`) : ar ? 'طول السنة' : 'Open all year';
   if (!res.verdict) return leaves;
+  if (dayShown && res.verdict === 'on') return ar ? 'ورقك كامل' : 'Your documents are ready';
   if (res.verdict === 'on') return ar ? `${leaves}، وورقك كامل` : `${leaves}, documents ready`;
   if (res.verdict === 'papers') {
     const m = res.missing;
     const what = m.length === 1 ? paperName(m[0], lang) : manyPapers(m.length, lang);
+    if (dayShown) return ar ? `ناقصك ${what}` : m.length === 1 ? `You still need your ${midSentence(what)}` : `${what} missing`;
     return ar ? `${leaves}، ناقصك ${what}` : `${leaves}, ${m.length === 1 ? `you still need your ${midSentence(what)}` : `${what} missing`}`;
   }
   const first = res.rules.find((r) => r.state === (res.verdict === 'no' ? 'unmet' : 'ask')) ?? res.rules.find((r) => r.state === 'card');

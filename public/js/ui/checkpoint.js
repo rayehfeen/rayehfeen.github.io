@@ -47,7 +47,7 @@ function paperRow(c, p) {
 function mainAction(c) {
   const r = c.result;
   const p = r.programme;
-  if (!r.verdict && !r.gone) return html`<p class="invite">${c.t.check.shared}</p><a class="btn" href="#/start" data-key="main">${c.t.check.sharedGo}</a>`;
+  if (!r.verdict && !r.gone) return html`<p class="invite">${c.skipped ? c.t.check.skipped : c.t.check.shared}</p><a class="btn" href="#/start" data-key="main">${c.t.check.sharedGo}</a>`;
   if (r.gone || r.verdict === 'no') return html`<a class="btn line" href="#/station" data-key="main">${c.w.others}</a>`;
   if (r.verdict === 'ask') {
     if (r.rules.some((x) => x.state === 'ask')) return html`<a class="btn" href="#/ask/${p.id}/rule" data-key="main">${c.w.askNow}</a>`;
