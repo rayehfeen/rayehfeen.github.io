@@ -94,10 +94,9 @@ describe('the station does not pile up', () => {
     for (const x of ['Closest to ready', 'Costs covered', 'Just in']) assert.ok(s.includes(x), x);
   });
   test('no picks while searching by words', () => assert.equal(count(String(stationResults(st({ filters: { ...EMPTY_FILTERS, text: 'geneva' } }))), /pickcard/g), 0));
-  test('six cards for the whole page, the rest in rows, and nothing is lost', () => {
+  test('every ride is a card or a ticket at the top, and nothing is lost', () => {
     const s = String(stationResults(st()));
-    assert.ok(count(s, /<li class="ride /g) <= 6);
     const all = st().visible.filter((r) => !r.gone && r.verdict !== 'no');
-    for (const r of all) assert.match(s, new RegExp(`(data-key="(ride|small)-${r.programme.id}"|pickcard[^>]*check/${r.programme.id}")`), r.programme.id);
+    for (const r of all) assert.match(s, new RegExp(`(data-key="ride-${r.programme.id}"|pickcard[^>]*check/${r.programme.id}")`), r.programme.id);
   });
 });

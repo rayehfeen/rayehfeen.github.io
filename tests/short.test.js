@@ -6,7 +6,7 @@ import { arrivals, picks, fitOf } from '../public/js/core/steer.js';
 import { EMPTY_FILTERS } from '../public/js/core/browse.js';
 import { makeContext, screenOf } from '../public/js/ui/context.js';
 import { expand } from '../public/js/core/family.js';
-import { SHOWN } from '../public/js/ui/station.js';
+import { SHOWN, ROW, BATCH } from '../public/js/ui/station.js';
 import { words } from '../public/js/ui/words.js';
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL(`../public/data/${f}`, import.meta.url), 'utf8'));
@@ -41,14 +41,26 @@ const count = (s, re) => (s.match(re) ?? []).length;
 
 describe('the station when it opens', () => {
   for (const [name, card] of Object.entries(PEOPLE)) {
-    test(`${name}: at most 45 things to press and 6 cards`, () => {
+    test(`${name}: one row of cards for each part, and no more than 70 things to press`, () => {
       const seen = closed(page(card));
       const press = count(seen, /<(?:a|button|summary|input|select)\b/g);
-      assert.ok(press <= 45, `${press} to press`);
+      assert.ok(press <= 70, `${press} to press`);
       const cards = count(seen, /class="ride /g);
-      assert.ok(cards <= SHOWN && cards > 0, `${cards} cards`);
+      const parts = count(seen, /class="bay"/g);
+      assert.ok(cards <= SHOWN + ROW * (parts - 1) && cards > 0, `${cards} cards in ${parts} parts`);
     });
   }
+  test('every ride is a full card with a big picture, also the ones behind a button', () => {
+    for (const card of Object.values(PEOPLE)) {
+      const s = page(card);
+      assert.ok(!/class="small"/.test(s));
+      assert.ok(count(s, /class="ride /g) > 100);
+    }
+  });
+  test('the button brings a dozen more at a time, not two hundred', () => {
+    const s = page(PEOPLE.coder);
+    for (const list of s.split('<ul class="rides">').slice(1)) assert.ok(count(list.slice(0, list.indexOf('</ul>\n') < 0 ? undefined : list.indexOf('</ul>\n')).split('<details')[0], /class="ride /g) <= BATCH);
+  });
   test('a ride picked at the top is not laid out again right under it', () => {
     for (const card of Object.values(PEOPLE)) {
       const seen = closed(page(card));

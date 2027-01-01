@@ -30,22 +30,19 @@ const act = (c, r, name, on, words, cls = '') => html`<button class="act ${cls}"
 const been = (c, p) => Boolean(c.seen?.includes(p.id));
 /** Why this one: what is left for this student, or who it is for when nothing is known about them. */
 function whyLine(c, r) {
+  if (r.gone) return html`<p class="why">${comma(c, [c.w.gone, plate(c, r).big])}</p>`;
   const words = c.card ? say(c, reason(r, c.card, c.lang, c.her, true)) : c.t.all.who[standsOf(r.programme).join(' ')];
   return words && html`<p class="why">${words}</p>`;
 }
-function ride(c, r, lead) {
+export function ride(c, r, { lead = false, back = false, under = '' } = {}) {
   const p = r.programme;
   const s = c.t.station;
   const m = c.mine[p.id] ?? {};
-  return html`<li class="ride ${r.verdict ?? ''} ${lead ? 'lead' : ''}" data-key="at-${p.id}"><a class="cover" href="#/check/${p.id}" data-key="ride-${p.id}" aria-label="${comma(c, [cityOf(c, r), text(c, p.what)])}">${scene(p.scene)}<span class="kind">${c.t.kinds[p.kind]}</span>${been(c, p) ? html`<span class="fresh been">${c.t.been}</span>` : isNew(p, c.since) && html`<span class="fresh">${s.fresh}</span>`}</a><strong class="led">${cityOf(c, r)}</strong>
-    <div class="about"><p class="what">${text(c, p.what)}</p>${whyLine(c, r)}
+  return html`<li class="ride ${r.gone ? 'gone' : r.verdict ?? ''} ${lead ? 'lead' : ''}" data-key="at-${p.id}"><a class="cover" href="#/check/${p.id}" data-key="ride-${p.id}" aria-label="${comma(c, [cityOf(c, r), text(c, p.what)])}">${scene(p.scene)}<span class="kind">${c.t.kinds[p.kind]}</span>${been(c, p) ? html`<span class="fresh been">${c.t.been}</span>` : isNew(p, c.since) && html`<span class="fresh">${s.fresh}</span>`}</a><strong class="led">${cityOf(c, r)}</strong>
+    <div class="about"><p class="what">${text(c, p.what)}</p>${whyLine(c, r)}${under}
     ${lead && html`<ul class="perks">${['housing', 'travel', 'living', 'fees'].filter((k) => p.fare[k]).map((k) => html`<li class="who-${p.fare[k].who}">${k === 'fees' ? c.t.check.fees : c.w[k]}<b>${c.t.check.pays[p.fare[k].who]}</b></li>`)}<li>${c.w.length}<b>${text(c, p.length)}</b></li></ul>`}
     <div class="facts"><span class="pay ${money(p)}">${s.level[money(p)]}</span>${plateBox(c, r)}</div></div>
-    ${act(c, r, 'save', Boolean(m.saved), [s.save, s.saved], 'keep')}</li>`;
-}
-function small(c, r, back) {
-  const p = r.programme;
-  return html`<li class="small"><a href="#/check/${p.id}" data-key="small-${p.id}">${scene(p.scene)}<span><b>${cityOf(c, r)}${been(c, p) && html` <i class="been">${c.t.been}</i>`}</b><span class="k">${text(c, p.what).toLowerCase().includes(c.t.kinds[p.kind].toLowerCase()) ? text(c, p.what) : comma(c, [c.t.kinds[p.kind], text(c, p.what)])}</span><span class="why">${say(c, r.gone ? comma(c, [c.w.gone, plate(c, r).big]) : reason(r, c.card, c.lang, c.her))}</span></span></a>${back && html`<button class="textbtn" data-do="unhide" data-id="${p.id}" data-key="unhide-${p.id}">${c.t.station.unhide}</button>`}</li>`;
+    ${back ? html`<button class="act keep back" data-do="unhide" data-id="${p.id}" data-key="unhide-${p.id}"><span>${s.unhide}</span><span class="sr">${cityOf(c, r)}</span></button>` : act(c, r, 'save', Boolean(m.saved), [s.save, s.saved], 'keep')}</li>`;
 }
 
 /* ---------- searching ---------- */
@@ -81,23 +78,12 @@ function chosenRow(c, shown, base) {
     ${isFiltered(f) && html`<div class="chosens">${f.kinds.map((k) => chip('kinds', k, c.t.kinds[k]))}${f.regions.map((k) => chip('regions', k, c.t.regions[k]))}${f.countries.map((k) => chip('countries', k, placeName(c, k)))}${f.money !== 'any' && chip('money', 'any', s.wish[f.money])}${f.verdicts.map((v) => chip('verdicts', v, s.heads[v][0]))}${f.text && chip('text', '', f.text)}<button class="textbtn" data-do="clear" data-key="clear">${s.clear}</button></div>`}</div>`;
 }
 
-/** Cards laid out when the station opens. Everything else is a row, one press away. */
+/** Every ride is a full card. The first part lays out two rows of them and each later part one; a button brings the rest, a dozen at a time. */
 export const SHOWN = 6;
-const FEW = 3;
+export const ROW = 3;
+export const BATCH = 12;
 /** This many rides or fewer, and the station says which choice is hiding the rest. */
 const SCARCE = 3;
-/** How much of each part is laid out: a row of cards, then three plain rows of the next part, then closed drawers. */
-function shares(parts, few) {
-  let left = few ? FEW : SHOWN;
-  let rowed = false;
-  return parts.map((p) => {
-    const cards = Math.min(p.results.length, left);
-    left -= cards;
-    const plain = !cards && !rowed ? FEW : 0;
-    rowed ||= plain > 0;
-    return { cards, plain };
-  });
-}
 
 /** The lines that leave from where this student stands, each a door with the number of rides behind it. */
 export function doors(c, base) {
@@ -118,12 +104,23 @@ function pickRow(c, list) {
 const isShut = (c, key) => Boolean(c.opened) && !c.opened.has(key);
 /** One that was open when the student left for a ride is open when they come back. */
 const wasOpen = (c, key) => (c.opened?.has(key) ? html`open` : '');
-const rows = (c, list, back) => html`<ul class="smalls">${list.map((r) => small(c, r, back))}</ul>`;
-function bay(c, part, head, { cards, plain }, lead) {
-  const rest = part.results.slice(cards + plain);
-  return html`<section class="bay" data-part="${part.key}"><div class="bay-h"><h2>${head[0]}</h2><p>${head[1]}</p></div>${cards ? html`<ul class="rides">${part.results.slice(0, cards).map((r, j) => ride(c, r, (lead && j === 0 && cards !== 3) || cards === 1))}</ul>` : html`<div class="plain">${rows(c, part.results.slice(0, plain))}</div>`}${rest.length > 0 && html`<details class="more" data-key="more-${part.key}" ${wasOpen(c, `more-${part.key}`)}><summary data-key="summ-${part.key}">${c.t.picks.more(rest.length)}</summary>${!isShut(c, `more-${part.key}`) && rows(c, rest)}</details>`}</section>`;
+/** The rest of a list behind a button: each press lays out a dozen more, and the button moves to the end of them. */
+function more(c, key, list, back, n = 1) {
+  if (!list.length) return '';
+  const name = `more-${key}${n > 1 ? `-${n}` : ''}`;
+  return html`<details class="more" data-key="${name}" ${wasOpen(c, name)}><summary data-key="summ-${key}-${n}">${c.t.picks.more(list.length)}</summary>${!isShut(c, name) && html`${cards(c, list.slice(0, BATCH), back)}${more(c, key, list.slice(BATCH), back, n + 1)}`}</details>`;
 }
-const fold = (c, part, head) => html`<details class="fold f-${part.key}" data-part="${part.key}" data-key="fold-${part.key}" ${wasOpen(c, `fold-${part.key}`)}><summary data-key="sumf-${part.key}"><span>${head[0]}</span><b>${num(part.results.length, c.lang)}</b><small>${head[1]}</small></summary>${!isShut(c, `fold-${part.key}`) && rows(c, part.results, part.key === 'hidden')}</details>`;
+const cards = (c, list, back, lead) => html`<ul class="rides">${list.map((r, j) => ride(c, r, { back, lead: lead && j === 0 }))}</ul>`;
+function bay(c, part, head, first) {
+  const n = first ? SHOWN : ROW;
+  const row = part.results.slice(0, n);
+  return html`<section class="bay" data-part="${part.key}"><div class="bay-h"><h2>${head[0]}</h2><p>${head[1]}</p></div>${cards(c, row, false, row.length === 1)}${more(c, part.key, part.results.slice(n))}</section>`;
+}
+function fold(c, part, head) {
+  const key = `fold-${part.key}`;
+  const back = part.key === 'hidden';
+  return html`<details class="fold f-${part.key}" data-part="${part.key}" data-key="${key}" ${wasOpen(c, key)}><summary data-key="sumf-${part.key}"><span>${head[0]}</span><b>${num(part.results.length, c.lang)}</b><small>${head[1]}</small></summary>${!isShut(c, key) && html`<div class="inside">${cards(c, part.results.slice(0, BATCH), back)}${more(c, part.key, part.results.slice(BATCH), back)}</div>`}</details>`;
+}
 
 /** The rides in the order they are laid out. Who pays comes first when the student said so, and what pays less gets a part of its own after it. */
 function laidOut(c, list) {
@@ -173,12 +170,11 @@ export function stationResults(c) {
   // Rides that wait for the year this pupil finishes school: an empty list would say there is nothing for them.
   const early = !total && c.card?.level === 'school' ? rest.filter((r) => { const no = r.rules.filter((x) => x.state === 'unmet'); return !r.gone && no.length > 0 && no.every((x) => x.rule.kind === 'finish' && x.back); }).length : 0;
   const wished = wish !== 'any' && c.filters.money === 'any' && total > 0 && applyFilters(base, c.filters).filter((r) => moneyFits(money(r.programme), wish)).length;
-  const shown = shares(parts, Boolean(start));
   const wholeLine = c.filters.kinds.length === 1 && c.filters.kinds[0] === 'masters';
   return html`${start}${lines.map((l) => lineCard(c, l, !wholeLine))}${chosenRow(c, total, base)}${wished !== false && html`<p class="wished">${s.wished[wish](wished)}</p>`}${total > 0 && drop?.count >= total + SCARCE && html`<p class="nudge"><span>${s.few(s.dropNames[drop.field], drop.count)}</span><button class="btn line" data-do="drop" data-field="${drop.field}" data-key="drop">${s.dropIt(s.dropNames[drop.field])}</button></p>`}
     ${early > 0 && html`<div class="empty">${busFront({ sign: num(c.card.finish, c.lang), lang: c.lang, paint: 2 })}<div><p>${s.early(early, c.card.finish)}</p><p>${c.t.ways.mapP}</p><a class="btn" href="#/map" data-key="early">${c.t.ways.map}</a></div></div>`}
     ${!total && !early && html`<div class="empty">${busFront({ sign: c.lang === 'ar' ? 'فاضي' : 'Empty', lang: c.lang, paint: 1 })}<div><p>${drop?.count ? s.none(s.dropNames[drop.field], drop.count) : isFiltered(c.filters) ? s.noneAll : c.w.noneNow}</p>${drop?.count > 0 && html`<button class="btn" data-do="drop" data-field="${drop.field}" data-key="drop">${s.dropIt(s.dropNames[drop.field])}</button>`}</div></div>`}
-    ${parts.map((part, i) => (shown[i].cards || shown[i].plain ? bay(c, part, heads[part.key], shown[i], i === 0 && !start) : fold(c, part, heads[part.key])))}
+    ${parts.map((part, i) => bay(c, part, heads[part.key], i === 0))}
     ${[...waits, ...folds].map((part) => fold(c, part, s.heads[part.key]))}
     <a class="leftway" href="#/checked" data-key="leftway">${c.t.checked.way}</a>`;
 }

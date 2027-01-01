@@ -1,5 +1,5 @@
 {
- "read": "2026-12-31",
+ "read": "2027-01-01",
  "rows": [
   {
    "name": "Mitacs Globalink (Canada)",
@@ -13,28 +13,6 @@
    "read": "2026-12-25"
   },
   {
-   "name": "MBZUAI UGRIP (Abu Dhabi)",
-   "kind": "research",
-   "result": "no-answer",
-   "why": {
-    "ar": "ماعرفناش نفتح صفحتهم، فافتحها بنفسك",
-    "en": "We couldn't open their page, so check it yourself"
-   },
-   "page": "https://mbzuai.ac.ae/ugrip/",
-   "read": "2026-12-25"
-  },
-  {
-   "name": "Stowers Summer Scholars (USA)",
-   "kind": "research",
-   "result": "no-answer",
-   "why": {
-    "ar": "ماعرفناش نفتح صفحتهم، فافتحها بنفسك",
-    "en": "We couldn't open their page, so check it yourself"
-   },
-   "page": "https://www.stowers.org/education/summer-scholars",
-   "read": "2026-12-25"
-  },
-  {
    "name": "EMBL Scholars",
    "kind": "research",
    "result": "no-answer",
@@ -43,7 +21,7 @@
     "en": "The official page isn't working right now"
    },
    "page": "https://www.embl.org/about/info/scholars-programme/",
-   "read": "2026-12-25"
+   "read": "2027-01-01"
   },
   {
    "name": "DAAD RISE (Germany)",
@@ -54,7 +32,7 @@
     "en": "DAAD's systems have been down since December. We'll check again later"
    },
    "page": "https://www.daad-interim.de/de/",
-   "read": "2026-12-25"
+   "read": "2027-01-01"
   },
   {
    "name": "EU Blue Book Traineeship",
@@ -79,72 +57,6 @@
    "read": "2026-12-25"
   },
   {
-   "name": "OECD Internship",
-   "kind": "internship",
-   "result": "no-answer",
-   "why": {
-    "ar": "ماعرفناش نفتح صفحتهم، فافتحها بنفسك",
-    "en": "We couldn't open their page, so check it yourself"
-   },
-   "page": "https://www.oecd.org/en/about/careers/internship-programme.html",
-   "read": "2026-12-25"
-  },
-  {
-   "name": "IMF Fund Internship",
-   "kind": "internship",
-   "result": "no-answer",
-   "why": {
-    "ar": "ماعرفناش نفتح صفحتهم، فافتحها بنفسك",
-    "en": "We couldn't open their page, so check it yourself"
-   },
-   "page": "https://www.imf.org/en/About/Recruitment/working-at-the-imf/fund-internship-program",
-   "read": "2026-12-25"
-  },
-  {
-   "name": "African Development Bank Internship",
-   "kind": "internship",
-   "result": "no-answer",
-   "why": {
-    "ar": "ماعرفناش نفتح صفحتهم، فافتحها بنفسك",
-    "en": "We couldn't open their page, so check it yourself"
-   },
-   "page": "https://www.afdb.org/en/about-us/careers/internship-program",
-   "read": "2026-12-25"
-  },
-  {
-   "name": "IFAD Internship",
-   "kind": "internship",
-   "result": "no-answer",
-   "why": {
-    "ar": "ماعرفناش نفتح صفحتهم، فافتحها بنفسك",
-    "en": "We couldn't open their page, so check it yourself"
-   },
-   "page": "https://www.ifad.org/en/careers/internship",
-   "read": "2026-12-25"
-  },
-  {
-   "name": "UNHCR Internship",
-   "kind": "internship",
-   "result": "no-answer",
-   "why": {
-    "ar": "ماعرفناش نفتح صفحتهم، فافتحها بنفسك",
-    "en": "We couldn't open their page, so check it yourself"
-   },
-   "page": "https://www.unhcr.org/about-unhcr/careers-unhcr/internships",
-   "read": "2026-12-25"
-  },
-  {
-   "name": "IOM Internship",
-   "kind": "internship",
-   "result": "no-answer",
-   "why": {
-    "ar": "ماعرفناش نفتح صفحتهم، فافتحها بنفسك",
-    "en": "We couldn't open their page, so check it yourself"
-   },
-   "page": "https://www.iom.int/internships-iom",
-   "read": "2026-12-25"
-  },
-  {
    "name": "Udacity / Egypt FWD",
    "kind": "internship",
    "result": "closed",
@@ -164,7 +76,7 @@
     "en": "Their page doesn't list any rules or dates"
    },
    "page": "https://sprints.ai/en-eg",
-   "read": "2026-12-25"
+   "read": "2027-01-01"
   },
   {
    "name": "Utrecht Excellence Scholarship",
@@ -226,77 +138,11 @@
    "kind": "masters",
    "result": "closed",
    "why": {
-    "ar": "الدور ده قفل ومفيش ميعاد جديد مكتوب",
-    "en": "This round has closed, and there's no new date yet"
+    "ar": "المنحة المفتوحة لكل البلاد وقفت، ومصر مالهاش منحة لوحدها",
+    "en": "The scholarship open to every country has been suspended, and Egypt has none of its own"
    },
-   "page": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/",
-   "read": "2026-12-25"
-  },
-  {
-   "name": "MBZUAI graduate places",
-   "kind": "masters",
-   "result": "no-answer",
-   "why": {
-    "ar": "ماعرفناش نفتح صفحتهم، فافتحها بنفسك",
-    "en": "We couldn't open their page, so check it yourself"
-   },
-   "page": "https://mbzuai.ac.ae/study/graduate-admission-process/",
-   "read": "2026-12-25"
-  },
-  {
-   "name": "GREAT Scholarships Egypt",
-   "kind": "masters",
-   "result": "no-answer",
-   "why": {
-    "ar": "ماعرفناش نفتح صفحتهم، فافتحها بنفسك",
-    "en": "We couldn't open their page, so check it yourself"
-   },
-   "page": "https://study-uk.britishcouncil.org/scholarships-funding/great-scholarships/egypt",
-   "read": "2026-12-25"
-  },
-  {
-   "name": "KAS (Germany)",
-   "kind": "masters",
-   "result": "no-answer",
-   "why": {
-    "ar": "ماعرفناش نفتح صفحتهم، فافتحها بنفسك",
-    "en": "We couldn't open their page, so check it yourself"
-   },
-   "page": "https://www.kas.de/en/web/begabtenfoerderung-und-kultur",
-   "read": "2026-12-25"
-  },
-  {
-   "name": "Korean Government Scholarship (GKS)",
-   "kind": "masters",
-   "result": "no-answer",
-   "why": {
-    "ar": "الصفحة الرسمية مش شغالة دلوقتي",
-    "en": "The official page isn't working right now"
-   },
-   "page": "https://www.studyinkorea.go.kr/ko/plan/gksNotice.do",
-   "read": "2026-12-25"
-  },
-  {
-   "name": "Yenching Academy (Beijing)",
-   "kind": "masters",
-   "result": "no-answer",
-   "why": {
-    "ar": "الصفحة الرسمية مش شغالة دلوقتي",
-    "en": "The official page isn't working right now"
-   },
-   "page": "https://yenchingacademy.pku.edu.cn/ADMISSIONS/Eligibility.htm",
-   "read": "2026-12-25"
-  },
-  {
-   "name": "Romanian Government Scholarship",
-   "kind": "masters",
-   "result": "no-answer",
-   "why": {
-    "ar": "صفحتهم مش كاتبة شروط ولا مواعيد",
-    "en": "Their page doesn't list any rules or dates"
-   },
-   "page": "https://studyinromania.gov.ro/",
-   "read": "2026-12-25"
+   "page": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/global/",
+   "read": "2027-01-01"
   },
   {
    "name": "Aga Khan Foundation",
@@ -307,7 +153,7 @@
     "en": "Their page doesn't list any rules or dates"
    },
    "page": "https://the.akdn/en/how-we-work/our-agencies/aga-khan-foundation/international-scholarship-programme",
-   "read": "2026-12-25"
+   "read": "2027-01-01"
   },
   {
    "name": "DAAD scholarships",
@@ -318,7 +164,7 @@
     "en": "DAAD's systems have been down since December. We'll check again later"
    },
    "page": "https://www.daad-interim.de/de/",
-   "read": "2026-12-25"
+   "read": "2027-01-01"
   },
   {
    "name": "Mandela Washington Fellowship",
@@ -358,11 +204,11 @@
    "kind": "fellowship",
    "result": "no-answer",
    "why": {
-    "ar": "ماعرفناش نفتح صفحتهم، فافتحها بنفسك",
-    "en": "We couldn't open their page, so check it yourself"
+    "ar": "الصفحة الرسمية اتشالت، وما لقيناش دور ٢٠٢٧ لمصر",
+    "en": "The official page has been taken down, and we found no 2027 round for Egypt"
    },
    "page": "https://exchanges.state.gov/non-us/program/study-us-institutes-student-leaders",
-   "read": "2026-12-25"
+   "read": "2027-01-01"
   },
   {
    "name": "UN Reham Al-Farra Journalism Fellowship",
@@ -373,7 +219,7 @@
     "en": "Their page doesn't list any rules or dates"
    },
    "page": "https://www.un.org/en/raf",
-   "read": "2026-12-25"
+   "read": "2027-01-01"
   },
   {
    "name": "Global Shapers",
@@ -384,7 +230,7 @@
     "en": "Their page doesn't list any rules or dates"
    },
    "page": "https://www.globalshapers.org/",
-   "read": "2026-12-25"
+   "read": "2027-01-01"
   },
   {
    "name": "Watson Institute",
@@ -395,7 +241,7 @@
     "en": "Their page doesn't list any rules or dates"
    },
    "page": "https://watson.is/",
-   "read": "2026-12-25"
+   "read": "2027-01-01"
   },
   {
    "name": "Eric Bleumink Fellowship (Groningen)",
@@ -417,7 +263,7 @@
     "en": "Their pages for rules and dates aren't working. We'll check again later"
    },
    "page": "https://www.ejust.edu.eg/ug-admission",
-   "read": "2026-12-31"
+   "read": "2027-01-01"
   },
   {
    "name": "Eisenhower Fellowships",
@@ -483,7 +329,7 @@
     "en": "Their page doesn't list any rules or dates"
    },
    "page": "https://www.pgcareers.com/mea/en/internships",
-   "read": "2026-12-31"
+   "read": "2027-01-01"
   },
   {
    "name": "Unilever Egypt internship (ULIP)",
@@ -494,7 +340,7 @@
     "en": "Their page doesn't list any rules or dates"
    },
    "page": "https://careers.unilever.com/en/egypt-early-careers-unilever-leadership-internship-programme",
-   "read": "2026-12-31"
+   "read": "2027-01-01"
   },
   {
    "name": "ISTernship (ISTA, Austria)",
@@ -549,7 +395,7 @@
     "en": "You can't apply yourself. A school or university in Japan has to invite you"
    },
    "page": "https://ssp.jst.go.jp/en/",
-   "read": "2026-12-31"
+   "read": "2027-01-01"
   }
  ]
 }

@@ -6351,7 +6351,7 @@
    },
    "host": "UNDP",
    "country": null,
-   "scene": "un",
+   "scene": "hq",
    "email": null,
    "checked": "2026-12-30",
    "added": "2026-12-25",
@@ -10424,7 +10424,7 @@
    },
    "host": "UK Government",
    "country": "GB",
-   "scene": "un",
+   "scene": "london",
    "email": null,
    "checked": "2026-12-30",
    "added": "2026-12-25",
@@ -10556,7 +10556,7 @@
    },
    "host": "Campus France",
    "country": "FR",
-   "scene": "europe",
+   "scene": "paris",
    "email": null,
    "checked": "2026-12-30",
    "added": "2026-12-25",
@@ -10938,7 +10938,7 @@
    },
    "host": "University of Cambridge",
    "country": "GB",
-   "scene": "un",
+   "scene": "campus",
    "email": null,
    "checked": "2026-12-30",
    "added": "2026-12-25",
@@ -11098,7 +11098,7 @@
    },
    "host": "University of Oxford",
    "country": "GB",
-   "scene": "un",
+   "scene": "campus",
    "email": null,
    "checked": "2026-12-25",
    "added": "2026-12-25",
@@ -12009,7 +12009,7 @@
    },
    "host": "ENS-PSL",
    "country": "FR",
-   "scene": "europe",
+   "scene": "paris",
    "email": null,
    "checked": "2026-12-30",
    "added": "2026-12-25",
@@ -12184,7 +12184,7 @@
    },
    "host": "Sciences Po",
    "country": "FR",
-   "scene": "europe",
+   "scene": "paris",
    "email": null,
    "checked": "2026-12-30",
    "added": "2026-12-25",
@@ -15060,7 +15060,7 @@
    },
    "host": "WIPO",
    "country": "CH",
-   "scene": "un",
+   "scene": "hq",
    "email": null,
    "checked": "2026-12-31",
    "added": "2026-12-25",
@@ -15306,7 +15306,7 @@
    },
    "host": "ITU",
    "country": "CH",
-   "scene": "un",
+   "scene": "hq",
    "email": null,
    "checked": "2026-12-30",
    "added": "2026-12-25",
@@ -15654,7 +15654,7 @@
    },
    "host": "ILO",
    "country": null,
-   "scene": "un",
+   "scene": "hq",
    "email": null,
    "checked": "2026-12-30",
    "added": "2026-12-25",
@@ -15754,7 +15754,7 @@
    },
    "host": "WTO",
    "country": "CH",
-   "scene": "un",
+   "scene": "hq",
    "email": null,
    "checked": "2026-12-31",
    "added": "2026-12-25",
@@ -15892,7 +15892,7 @@
    },
    "host": "MCIT",
    "country": "EG",
-   "scene": "desk",
+   "scene": "code",
    "email": null,
    "checked": "2026-12-30",
    "added": "2026-12-25",
@@ -16049,7 +16049,7 @@
    },
    "host": "ITI",
    "country": "EG",
-   "scene": "desk",
+   "scene": "code",
    "email": null,
    "checked": "2026-12-30",
    "added": "2026-12-25",
@@ -16188,7 +16188,7 @@
    },
    "host": "MCIT",
    "country": "EG",
-   "scene": "desk",
+   "scene": "code",
    "email": null,
    "checked": "2026-12-30",
    "added": "2026-12-25",
@@ -22626,7 +22626,7 @@
    },
    "host": "US Department of State",
    "country": "US",
-   "scene": "washington",
+   "scene": "newyork",
    "email": null,
    "checked": "2026-12-31",
    "added": "2026-12-31",
@@ -22941,7 +22941,7 @@
    },
    "host": "Aspire Institute",
    "country": null,
-   "scene": "desk",
+   "scene": "books",
    "email": null,
    "checked": "2026-12-31",
    "added": "2026-12-31",
@@ -23073,7 +23073,7 @@
    },
    "host": "وزارة الاتصالات",
    "country": "EG",
-   "scene": "desk",
+   "scene": "code",
    "email": null,
    "checked": "2026-12-31",
    "added": "2026-12-31",
@@ -23855,7 +23855,7 @@
    },
    "host": "Harvard University",
    "country": null,
-   "scene": "desk",
+   "scene": "code",
    "email": null,
    "checked": "2026-12-31",
    "added": "2026-12-31",
@@ -23988,7 +23988,7 @@
    },
    "host": "HP Foundation",
    "country": null,
-   "scene": "desk",
+   "scene": "books",
    "email": null,
    "checked": "2026-12-31",
    "added": "2026-12-31",
@@ -24196,7 +24196,7 @@
    },
    "host": "ITI",
    "country": "EG",
-   "scene": "desk",
+   "scene": "cairo",
    "email": null,
    "checked": "2026-12-31",
    "added": "2026-12-31",
@@ -24299,7 +24299,7 @@
    },
    "host": "McKinsey.org",
    "country": null,
-   "scene": "desk",
+   "scene": "books",
    "email": null,
    "checked": "2026-12-31",
    "added": "2026-12-31",
@@ -25715,7 +25715,7 @@
    },
    "host": "Andersen in Egypt",
    "country": "EG",
-   "scene": "desk",
+   "scene": "books",
    "email": null,
    "checked": "2026-12-31",
    "added": "2026-12-31",
@@ -26797,7 +26797,7 @@
    },
    "host": "Fulbright Egypt",
    "country": "US",
-   "scene": "washington",
+   "scene": "newyork",
    "email": null,
    "checked": "2026-12-31",
    "added": "2026-12-31",
@@ -27303,7 +27303,7 @@
    },
    "host": "Fulbright Egypt",
    "country": "US",
-   "scene": "washington",
+   "scene": "newyork",
    "email": null,
    "checked": "2026-12-31",
    "added": "2026-12-31",
@@ -27545,7 +27545,7 @@
    },
    "host": "ICANN",
    "country": "AU",
-   "scene": "un",
+   "scene": "hq",
    "email": null,
    "checked": "2026-12-31",
    "added": "2026-12-31",
@@ -28279,7 +28279,7 @@
    },
    "host": "Washington University in St. Louis",
    "country": "US",
-   "scene": "washington",
+   "scene": "lab",
    "email": null,
    "checked": "2026-12-31",
    "added": "2026-12-31",
@@ -28468,7 +28468,7 @@
    },
    "host": "Indiana University",
    "country": "US",
-   "scene": "washington",
+   "scene": "lab",
    "email": null,
    "checked": "2026-12-31",
    "added": "2026-12-31",
@@ -29996,7 +29996,7 @@
    },
    "host": "Sciences Po",
    "country": "FR",
-   "scene": "europe",
+   "scene": "paris",
    "email": null,
    "checked": "2026-12-31",
    "added": "2026-12-31",
@@ -31181,7 +31181,7 @@
    },
    "host": "SOAS University of London",
    "country": "GB",
-   "scene": "un",
+   "scene": "london",
    "email": null,
    "checked": "2026-12-31",
    "added": "2026-12-31",
@@ -33302,6 +33302,2065 @@
       "en": "All the tuition"
      },
      "quote": "Tuition and academic fees",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "mbzuai-mgrip",
+   "kind": "research",
+   "city": {
+    "ar": "أبوظبي",
+    "en": "Abu Dhabi"
+   },
+   "what": {
+    "ar": "٤ أسابيع بحث في الذكاء الاصطناعي، كله عليهم",
+    "en": "Four weeks of AI research, all expenses paid"
+   },
+   "name": {
+    "ar": "برنامج MGRIP في جامعة محمد بن زايد",
+    "en": "MBZUAI Global Research Internship (MGRIP)"
+   },
+   "host": "MBZUAI",
+   "country": "AE",
+   "scene": "abudhabi",
+   "email": null,
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "apply": "https://apply.mbzuai.ac.ae/ApplicantPortal/s/",
+   "sources": {
+    "main": "https://mbzuai.ac.ae/academics/pathway-programs/mbzuai-global-research-internship-program"
+   },
+   "deadline": "2027-02-28T17:00:00+04:00",
+   "deadlineFrom": {
+    "quote": "Closes: 28 February, 2027 (5p.m. GST)",
+    "src": "main"
+   },
+   "opens": "2027-01-01",
+   "length": {
+    "ar": "٤ أسابيع",
+    "en": "4 weeks"
+   },
+   "start": "2027-06-07",
+   "end": "2027-07-02",
+   "blocked": true,
+   "rules": [
+    {
+     "kind": "level",
+     "in": [
+      "bachelor",
+      "master"
+     ],
+     "quote": "offering undergraduate and master’s students from around the world hands-on experience in AI research",
+     "src": "main"
+    },
+    {
+     "kind": "confirm",
+     "id": "before-last",
+     "text": {
+      "ar": "إنت في السنة اللي قبل الأخيرة",
+      "en": "You're in your second-to-last year"
+     },
+     "why": {
+      "ar": "للي هيبقى في آخر سنة في ٢٠٢٧/٢٠٢٨",
+      "en": "For students whose final year is 2027/28"
+     },
+     "quote": "Students in the penultimate year of a STEM-related undergraduate or master’s degree who will be entering their final year of study in the 2027/2028 academic year",
+     "src": "main"
+    },
+    {
+     "kind": "major",
+     "text": {
+      "ar": "علوم أو هندسة أو حاسبات",
+      "en": "Science, technology, engineering or maths"
+     },
+     "yes": [
+      "cs",
+      "ai-data",
+      "information-systems",
+      "electrical-eng",
+      "mechanical-eng",
+      "computer-eng",
+      "civil-eng",
+      "chemical-eng",
+      "biomedical-eng",
+      "industrial-eng",
+      "materials-eng",
+      "chemistry",
+      "physics",
+      "maths",
+      "statistics",
+      "geology",
+      "environment",
+      "biology",
+      "biochemistry",
+      "biotech",
+      "bioinformatics"
+     ],
+     "ask": [
+      "medicine",
+      "dentistry",
+      "pharmacy",
+      "nursing",
+      "physiotherapy",
+      "medical-lab",
+      "public-health",
+      "vet",
+      "agriculture",
+      "food-science",
+      "economics",
+      "psychology"
+     ],
+     "other": "no",
+     "quote": "Students in the penultimate year of a STEM-related undergraduate or master’s degree",
+     "src": "main"
+    },
+    {
+     "kind": "gpa",
+     "min": 3.5,
+     "scale": 4,
+     "quote": "Minimum CGPA of 3.5 (on a 4.0 scale) or equivalent",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "enrolment",
+     "quote": "Enrollment letter from university registrar showing admission date, program duration, and expected graduation date",
+     "src": "main"
+    },
+    {
+     "id": "transcript",
+     "quote": "Official academic transcript listing all courses, grades, and credit hours",
+     "src": "main"
+    },
+    {
+     "id": "english",
+     "note": {
+      "ar": "أيلتس ٦٫٥، أو جواب من الجامعة إن دراستك بالإنجليزي",
+      "en": "IELTS 6.5, or a letter from your university saying you study in English"
+     },
+     "quote": "A valid* proof of ELP must be submitted at the time of application.",
+     "src": "main"
+    },
+    {
+     "id": "passport",
+     "quote": "Valid color passport copy (minimum one year validity)",
+     "src": "main"
+    },
+    {
+     "id": "statement",
+     "quote": "Statement of purpose essay",
+     "src": "main"
+    },
+    {
+     "id": "cv",
+     "quote": "Curriculum vitae",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "them",
+     "text": {
+      "ar": "السكن عليهم",
+      "en": "They house you"
+     },
+     "quote": "Accommodation and health insurance",
+     "src": "main"
+    },
+    "travel": {
+     "who": "them",
+     "text": {
+      "ar": "الطيران والفيزا عليهم",
+      "en": "Flights and visa covered"
+     },
+     "quote": "Visa, airfares, and airport transfers",
+     "src": "main"
+    },
+    "living": {
+     "who": "them",
+     "text": {
+      "ar": "مكافأة منهم",
+      "en": "They pay a stipend"
+     },
+     "quote": "Fully funded, four-week residency at our Abu Dhabi campus",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "mbzuai-msc",
+   "kind": "masters",
+   "city": {
+    "ar": "أبوظبي",
+    "en": "Abu Dhabi"
+   },
+   "what": {
+    "ar": "ماجستير ذكاء اصطناعي، بمرتب شهري وطيران",
+    "en": "AI master's with a monthly stipend and flights"
+   },
+   "name": {
+    "ar": "ماجستير جامعة محمد بن زايد",
+    "en": "MBZUAI master's degrees"
+   },
+   "host": "MBZUAI",
+   "country": "AE",
+   "scene": "abudhabi",
+   "email": null,
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "apply": "https://apply.mbzuai.ac.ae/ApplicantPortal/s/",
+   "sources": {
+    "main": "https://mbzuai.ac.ae/admissions/graduate-masters-admissions"
+   },
+   "deadline": "2027-02-28T17:00:00+04:00",
+   "deadlineFrom": {
+    "quote": "MSc Human-Computer Interaction February 28, 2027 (5p.m. GST)",
+    "src": "main"
+   },
+   "length": {
+    "ar": "سنتين",
+    "en": "Two years"
+   },
+   "blocked": true,
+   "rules": [
+    {
+     "kind": "degree",
+     "need": "bachelor",
+     "text": {
+      "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
+      "en": "You'll have finished your bachelor's before you start"
+     },
+     "quote": "Senior-level students can apply initially with a copy of their transcript",
+     "src": "main"
+    },
+    {
+     "kind": "major",
+     "text": {
+      "ar": "حاسبات أو هندسة أو رياضة أو فيزيا",
+      "en": "Computing, engineering, maths or physics"
+     },
+     "yes": [
+      "cs",
+      "ai-data",
+      "information-systems",
+      "electrical-eng",
+      "mechanical-eng",
+      "computer-eng",
+      "civil-eng",
+      "chemical-eng",
+      "biomedical-eng",
+      "industrial-eng",
+      "materials-eng",
+      "chemistry",
+      "physics",
+      "maths",
+      "statistics",
+      "geology",
+      "environment",
+      "biology",
+      "biochemistry",
+      "biotech",
+      "bioinformatics"
+     ],
+     "ask": [
+      "medicine",
+      "dentistry",
+      "pharmacy",
+      "nursing",
+      "physiotherapy",
+      "medical-lab",
+      "public-health",
+      "vet",
+      "agriculture",
+      "food-science"
+     ],
+     "other": "no",
+     "quote": "Applicants to MBZUAI’s graduate programs must hold a degree in a STEM field such as computer science, electrical engineering, computer engineering, mathematics, physics, or other relevant science or engineering majors",
+     "src": "main"
+    },
+    {
+     "kind": "gpa",
+     "min": 3,
+     "scale": 4,
+     "quote": "with a minimum CGPA of 3.0 or 3.5 (on a scale of 4.0) depending on the program",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "two-left",
+     "text": {
+      "ar": "الباقي دلوقتي: البيولوجيا الحاسوبية لحد ٢٢ يناير، والتفاعل مع الكمبيوتر (HCI) لحد ٢٨ فبراير",
+      "en": "Still open: Computational Biology until 22 January, and Human-Computer Interaction until 28 February"
+     },
+     "quote": "MSc & PhD Computational Biology January 22, 2027 (5p.m. GST)",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "form",
+     "quote": "Complete online application form",
+     "src": "main"
+    },
+    {
+     "id": "cv",
+     "quote": "CV (with academic background, work experience, research publications, and programming/coding skills)",
+     "src": "main"
+    },
+    {
+     "id": "transcript",
+     "quote": "Official bachelor’s degree transcript and degree certificate or expected graduation letter",
+     "src": "main"
+    },
+    {
+     "id": "letter",
+     "n": 1,
+     "quote": "Referee recommendations (minimum of three for PhD applicants and two for MSc applicants)",
+     "src": "main"
+    },
+    {
+     "id": "letter",
+     "n": 2,
+     "quote": "Referee recommendations (minimum of three for PhD applicants and two for MSc applicants)",
+     "src": "main"
+    },
+    {
+     "id": "statement",
+     "quote": "Statement of purpose",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "travel": {
+     "who": "them",
+     "text": {
+      "ar": "تذكرة رايح جاي كل سنة",
+      "en": "One return flight home a year"
+     },
+     "quote": "one return airfare each year to their home country",
+     "src": "main"
+    },
+    "living": {
+     "who": "them",
+     "text": {
+      "ar": "١٥٥٠٠ درهم في الشهر",
+      "en": "AED 15,500 a month"
+     },
+     "quote": "International students 15,500",
+     "src": "main"
+    },
+    "fees": {
+     "who": "them",
+     "text": {
+      "ar": "المصاريف عليهم",
+      "en": "No tuition fees"
+     },
+     "quote": "free tuition fees;",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "great-egypt",
+   "kind": "masters",
+   "city": {
+    "ar": "بريطانيا",
+    "en": "United Kingdom"
+   },
+   "what": {
+    "ar": "١٠ آلاف إسترليني من مصاريف الماجستير، للمصريين",
+    "en": "£10,000 off a UK master's, for Egyptians"
+   },
+   "name": {
+    "ar": "منح GREAT لمصر",
+    "en": "GREAT Scholarships for Egypt"
+   },
+   "host": "British Council",
+   "country": "GB",
+   "scene": "london",
+   "email": null,
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "apply": "https://study-uk.britishcouncil.org/scholarships-funding/great-scholarships/egypt",
+   "sources": {
+    "main": "https://study-uk.britishcouncil.org/scholarships-funding/great-scholarships/egypt",
+    "first": "https://study-uk.britishcouncil.org/scholarships-funding/great-scholarships/bournemouth-university",
+    "last": "https://study-uk.britishcouncil.org/scholarships-funding/great-scholarships/robert-gordon-university"
+   },
+   "deadline": "2027-04-23T23:59:00+01:00",
+   "deadlineFrom": {
+    "quote": "The deadline for applications is 23 April 2027.",
+    "src": "first"
+   },
+   "length": {
+    "ar": "سنة",
+    "en": "One year"
+   },
+   "noHour": true,
+   "rules": [
+    {
+     "kind": "country",
+     "of": "nationality",
+     "text": {
+      "ar": "مصري وعايش في مصر",
+      "en": "Egyptian, and living in Egypt"
+     },
+     "in": [
+      "EG"
+     ],
+     "quote": "be a passport holder and permanent resident of Egypt",
+     "src": "main"
+    },
+    {
+     "kind": "degree",
+     "need": "bachelor",
+     "text": {
+      "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
+      "en": "You'll have finished your bachelor's before you start"
+     },
+     "quote": "have an undergraduate degree that will enable entry onto a postgraduate programme at one of the UK universities taking part in the GREAT Scholarships campaign",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "by-uni",
+     "text": {
+      "ar": "٩ جامعات، وكل واحدة بميعاد. أولهم بورنموث ٢٣ أبريل، وUCL بتقفل ٦ مايو، وآخرهم روبرت جوردون ١ يونيو",
+      "en": "Nine universities, each with its own date. Bournemouth closes first on 23 April, UCL on 6 May, and Robert Gordon last on 1 June"
+     },
+     "quote": "The deadline to apply for a GREAT Scholarship varies according to each institution.",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "admission",
+     "note": {
+      "ar": "بتقدّم على الماجستير عند الجامعة الأول",
+      "en": "Apply to the university for the master's first"
+     },
+     "quote": "Apply for individual scholarships following the instructions given on each universities’ scholarship webpages.",
+     "src": "main"
+    },
+    {
+     "id": "english",
+     "quote": "meet the English language requirement and other academic requirements of the UK HEI",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "travel": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "living": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "fees": {
+     "who": "part",
+     "text": {
+      "ar": "١٠ آلاف إسترليني على الأقل",
+      "en": "At least £10,000"
+     },
+     "quote": "GREAT Scholarships offer students the opportunity to receive at least £10,000 towards their tuition fees",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "iom-internship",
+   "kind": "internship",
+   "city": {
+    "ar": "القاهرة أو جنيف أو غيرهم",
+    "en": "Cairo, Geneva and more"
+   },
+   "what": {
+    "ar": "تدريب في منظمة الهجرة التابعة للأمم المتحدة",
+    "en": "Interning at the UN's migration agency"
+   },
+   "name": {
+    "ar": "تدريب المنظمة الدولية للهجرة",
+    "en": "IOM Internship"
+   },
+   "host": "IOM",
+   "country": null,
+   "scene": "hq",
+   "email": null,
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "apply": "https://www.iom.int/internships-iom",
+   "sources": {
+    "main": "https://www.iom.int/internships-iom"
+   },
+   "deadline": null,
+   "deadlineFrom": {
+    "quote": "Each year, IOM welcomes hundreds of interns to work within IOM offices globally.",
+    "src": "main"
+   },
+   "length": {
+    "ar": "من شهرين لـ٩ شهور",
+    "en": "2 to 9 months"
+   },
+   "rules": [
+    {
+     "kind": "level",
+     "graduateMonths": 12,
+     "in": [
+      "bachelor",
+      "master",
+      "phd"
+     ],
+     "quote": "Have graduated with a university or graduate degree and, if selected, must commence the internship within one-year of graduation",
+     "src": "main"
+    },
+    {
+     "kind": "confirm",
+     "id": "final-or-after",
+     "text": {
+      "ar": "إنت في آخر سنة، أو في الماجستير، أو لسه متخرج",
+      "en": "You're in your final year, in a master's, or just graduated"
+     },
+     "why": {
+      "ar": "لطلبة آخر سنة أو الماجستير أو اللي لسه متخرجين",
+      "en": "For final-year students, master's students and new graduates"
+     },
+     "quote": "Be enrolled in the final academic year of a university degree programme (minimum Bachelor’s level or equivalent)",
+     "src": "main"
+    },
+    {
+     "kind": "age",
+     "min": 19,
+     "max": 36,
+     "quote": "All interns must be between 19 and 36 years of age",
+     "src": "main"
+    },
+    {
+     "kind": "language",
+     "anyOf": [
+      "en",
+      "fr",
+      "es"
+     ],
+     "quote": "interns should have a working knowledge (both oral and written) of at least one of IOM’s official languages (English, French or Spanish)",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "form",
+     "note": {
+      "ar": "بتقدّم على تدريب معين من صفحة الوظايف",
+      "en": "You apply to a specific opening on their vacancies page"
+     },
+     "quote": "To see a list of internship opportunities in IOM, please visit the Current Vacancies page",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "part",
+     "text": {
+      "ar": "مساهمة شهرية، وفيه حالات من غيرها",
+      "en": "A monthly amount towards it, with a few exceptions"
+     },
+     "quote": "the majority of interns receive a monthly subsistence allowance (MSA), which is a monetary stipend to partially cover accommodation and living expenses",
+     "src": "main"
+    },
+    "travel": {
+     "who": "you",
+     "text": {
+      "ar": "السفر عليك",
+      "en": "You pay for travel"
+     },
+     "quote": "It is the responsibility of interns or their sponsoring institution to arrange for travel to and from the duty station",
+     "src": "main"
+    },
+    "living": {
+     "who": "part",
+     "text": {
+      "ar": "مساهمة شهرية، وفيه حالات من غيرها",
+      "en": "A monthly amount towards it, with a few exceptions"
+     },
+     "quote": "the majority of interns receive a monthly subsistence allowance (MSA), which is a monetary stipend to partially cover accommodation and living expenses",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "ifad-internship",
+   "kind": "internship",
+   "city": {
+    "ar": "روما وغيرها",
+    "en": "Rome and elsewhere"
+   },
+   "what": {
+    "ar": "٦ شهور تدريب في الأمم المتحدة، بمبلغ شهري",
+    "en": "Six paid months at the UN's farming fund"
+   },
+   "name": {
+    "ar": "تدريب الصندوق الدولي للتنمية الزراعية",
+    "en": "IFAD Internship"
+   },
+   "host": "IFAD",
+   "country": "IT",
+   "scene": "italy",
+   "email": null,
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "apply": "https://www.ifad.org/en/work-with-us/internship-programmes",
+   "sources": {
+    "main": "https://www.ifad.org/en/work-with-us/internship-programmes"
+   },
+   "deadline": null,
+   "deadlineFrom": {
+    "quote": "IFAD offers six-month internship opportunities to recent university graduates or current students",
+    "src": "main"
+   },
+   "length": {
+    "ar": "٦ شهور",
+    "en": "6 months"
+   },
+   "blocked": true,
+   "rules": [
+    {
+     "kind": "level",
+     "graduateMonths": 24,
+     "in": [
+      "bachelor",
+      "master",
+      "phd"
+     ],
+     "quote": "or have completed university studies at an undergraduate or postgraduate level within the last 24 months",
+     "src": "main"
+    },
+    {
+     "kind": "yearsDone",
+     "min": 2,
+     "quote": "have completed at least two years of undergraduate studies",
+     "src": "main"
+    },
+    {
+     "kind": "age",
+     "max": 30,
+     "quote": "Be 30 years of age or younger.",
+     "src": "main"
+    },
+    {
+     "kind": "language",
+     "anyOf": [
+      "en"
+     ],
+     "quote": "Be fluent in English.",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "form",
+     "note": {
+      "ar": "التقديم من موقع الوظايف بتاعهم",
+      "en": "You apply on their jobs site"
+     },
+     "quote": "Apply to the Internship Programme",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "part",
+     "text": {
+      "ar": "مبلغ أعلى للي جاي من بلد نامي ومحتاج يسافر",
+      "en": "More for interns who travel from developing countries"
+     },
+     "quote": "IFAD offers a higher monthly allowance (contributing to housing and travel expenses) to interns from developing countries who need to travel to their duty station",
+     "src": "main"
+    },
+    "travel": {
+     "who": "part",
+     "text": {
+      "ar": "مساهمة في السفر للي جاي من بلد نامي",
+      "en": "A contribution for interns from developing countries"
+     },
+     "quote": "IFAD offers a higher monthly allowance (contributing to housing and travel expenses) to interns from developing countries who need to travel to their duty station",
+     "src": "main"
+    },
+    "living": {
+     "who": "part",
+     "text": {
+      "ar": "مبلغ كل شهر",
+      "en": "A monthly allowance"
+     },
+     "quote": "The internship programme provides a monthly allowance.",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "oecd-internship",
+   "kind": "internship",
+   "city": {
+    "ar": "باريس",
+    "en": "Paris"
+   },
+   "what": {
+    "ar": "تدريب سياسات واقتصاد في الـOECD",
+    "en": "Policy and economics at the OECD"
+   },
+   "name": {
+    "ar": "تدريب منظمة التعاون الاقتصادي والتنمية",
+    "en": "OECD Internship"
+   },
+   "host": "OECD",
+   "country": "FR",
+   "scene": "paris",
+   "email": null,
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "apply": "https://www.oecd.org/en/about/careers/internships.html",
+   "sources": {
+    "main": "https://www.oecd.org/en/about/careers/internships.html"
+   },
+   "deadline": null,
+   "deadlineFrom": {
+    "quote": "can apply online throughout the year",
+    "src": "main"
+   },
+   "length": {
+    "ar": "من شهر",
+    "en": "From 1 month"
+   },
+   "blocked": true,
+   "rules": [
+    {
+     "kind": "level",
+     "in": [
+      "bachelor",
+      "master",
+      "phd"
+     ],
+     "quote": "Students enrolled in a fully accredited degree programme, including bachelor’s and master’s degrees and PhDs",
+     "src": "main"
+    },
+    {
+     "kind": "confirm",
+     "id": "oecd-open",
+     "text": {
+      "ar": "لقيت تدريب مفتوح للي مش من بلاد الـOECD",
+      "en": "You've found an opening for people from outside the OECD"
+     },
+     "why": {
+      "ar": "مصر مش عضو، فاسأل الأول التدريب ده مفتوح ليك ولا لأ",
+      "en": "Egypt isn't a member, so ask first whether the opening takes you"
+     },
+     "quote": "Internships are primarily allocated to OECD member country nationals, while also open to non-OECD Member country nationals for specific programmes and projects",
+     "src": "main"
+    },
+    {
+     "kind": "language",
+     "anyOf": [
+      "en",
+      "fr"
+     ],
+     "quote": "Have an excellent command of one of the two official languages of the OECD (English and French)",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "form",
+     "note": {
+      "ar": "التقديم أونلاين على موقعهم",
+      "en": "You apply on their site"
+     },
+     "quote": "can apply online throughout the year",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "travel": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "living": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "imf-fip",
+   "kind": "internship",
+   "city": {
+    "ar": "واشنطن",
+    "en": "Washington, D.C."
+   },
+   "what": {
+    "ar": "بحث اقتصاد في صندوق النقد، للدراسات العليا",
+    "en": "A research project at the IMF, for graduate students"
+   },
+   "name": {
+    "ar": "تدريب صندوق النقد الدولي",
+    "en": "IMF Fund Internship Program"
+   },
+   "host": "IMF",
+   "country": "US",
+   "scene": "washington",
+   "email": null,
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "apply": "https://imf.wd5.myworkdayjobs.com/IMF",
+   "sources": {
+    "main": "https://www.imf.org/en/about/careers/internship-program"
+   },
+   "deadline": null,
+   "deadlineFrom": {
+    "quote": "Ready to make an impact this summer?",
+    "src": "main"
+   },
+   "length": {
+    "ar": "في الصيف",
+    "en": "Over the summer"
+   },
+   "blocked": true,
+   "round": "undated",
+   "window": {
+    "ar": "الميعاد مش مكتوب على صفحتهم",
+    "en": "No date on their page"
+   },
+   "rules": [
+    {
+     "kind": "level",
+     "in": [
+      "master",
+      "phd"
+     ],
+     "quote": "Background: Graduate student (PhD for economic internships; Master’s for specialized internships)",
+     "src": "main"
+    },
+    {
+     "kind": "major",
+     "text": {
+      "ar": "اقتصاد أو قانون أو سياسة أو تكنولوجيا",
+      "en": "Economics, law, policy or technology"
+     },
+     "yes": [
+      "business",
+      "accounting",
+      "economics",
+      "law",
+      "politics",
+      "cs",
+      "ai-data",
+      "information-systems"
+     ],
+     "ask": [
+      "statistics",
+      "maths",
+      "languages",
+      "media"
+     ],
+     "other": "no",
+     "quote": "Field of study: Economics, finance, public policy, law, technology, and other specialized fields",
+     "src": "main"
+    },
+    {
+     "kind": "confirm",
+     "id": "returning",
+     "text": {
+      "ar": "هترجع تكمّل دراستك بعد التدريب",
+      "en": "You'll go back to your studies afterwards"
+     },
+     "why": {
+      "ar": "لازم ترجع لدراستك بعده",
+      "en": "You have to return to your studies after it"
+     },
+     "quote": "Status: Returning to academic studies after the internship",
+     "src": "main"
+    },
+    {
+     "kind": "language",
+     "anyOf": [
+      "en"
+     ],
+     "quote": "Languages: Excellent written and spoken English",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "form",
+     "note": {
+      "ar": "بتقدّم من صفحة الوظايف بتاعتهم",
+      "en": "You apply on their jobs page"
+     },
+     "quote": "Apply your skills. Expand your perspective.",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "travel": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "living": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "afdb-internship",
+   "kind": "internship",
+   "city": {
+    "ar": "أبيدجان أو من بيتك",
+    "en": "Abidjan or from home"
+   },
+   "what": {
+    "ar": "تدريب بنك التنمية الأفريقي، للماجستير",
+    "en": "Interning at the African Development Bank"
+   },
+   "name": {
+    "ar": "تدريب بنك التنمية الأفريقي",
+    "en": "African Development Bank Internship"
+   },
+   "host": "African Development Bank",
+   "country": "CI",
+   "scene": "hq",
+   "email": null,
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "apply": "https://www.afdb.org/en/about-us/careers/internship-programme/eligibility-requirements",
+   "sources": {
+    "main": "https://www.afdb.org/en/about-us/careers/internship-programme/eligibility-requirements",
+    "terms": "https://www.afdb.org/en/about-us/careers/internship-programme/terms-and-conditions"
+   },
+   "deadline": null,
+   "deadlineFrom": {
+    "quote": "Applications for this session have closed on 12 October 2026.",
+    "src": "main"
+   },
+   "length": {
+    "ar": "من ٣ لـ٦ شهور",
+    "en": "3 to 6 months"
+   },
+   "blocked": true,
+   "round": "shut",
+   "window": {
+    "ar": "أول دور في ٢٠٢٧ قفل، واللي بعده لسه مانزلش",
+    "en": "The first 2027 round has closed, and the next isn't out yet"
+   },
+   "rules": [
+    {
+     "kind": "level",
+     "in": [
+      "master"
+     ],
+     "quote": "Hold a bachelor’s degree and be enrolled in a master’s degree program in a recognized public or private institution of higher learning",
+     "src": "main"
+    },
+    {
+     "kind": "age",
+     "max": 30,
+     "quote": "Must be 30 years old or younger by 31 December 2026.",
+     "src": "main"
+    },
+    {
+     "kind": "language",
+     "anyOf": [
+      "en",
+      "fr"
+     ],
+     "quote": "Able to communicate effectively (in writing and orally) in English or French, with a working knowledge of the other language.",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "enrolment",
+     "quote": "Proof of enrollment in a university / professional institution/ school.",
+     "src": "main"
+    },
+    {
+     "id": "form",
+     "quote": "Applications for admission to the African Development Bank Group Internship Program are submitted online.",
+     "src": "terms"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "terms"
+    },
+    "travel": {
+     "who": "you",
+     "text": {
+      "ar": "السفر عليك",
+      "en": "You pay for travel"
+     },
+     "quote": "Interns will be responsible for their air travel (in case of on-site internship) to and from the Bank’s location and their upkeep.",
+     "src": "terms"
+    },
+    "living": {
+     "who": "you",
+     "text": {
+      "ar": "معيشتك عليك",
+      "en": "You cover your living costs"
+     },
+     "quote": "Interns will be responsible for their air travel (in case of on-site internship) to and from the Bank’s location and their upkeep.",
+     "src": "terms"
+    }
+   }
+  },
+  {
+   "id": "kas-germany",
+   "kind": "masters",
+   "city": {
+    "ar": "ألمانيا",
+    "en": "Germany"
+   },
+   "what": {
+    "ar": "ماجستير في ألمانيا، لحد ٩٩٢ يورو في الشهر",
+    "en": "Up to €992 a month for a master's in Germany"
+   },
+   "name": {
+    "ar": "منحة كونراد أديناور",
+    "en": "Konrad-Adenauer-Stiftung Scholarship"
+   },
+   "host": "Konrad-Adenauer-Stiftung",
+   "country": "DE",
+   "scene": "heidelberg",
+   "email": null,
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "apply": "https://www.kas.de/en/web/begabtenfoerderung-und-kultur/international-talent-development",
+   "sources": {
+    "main": "https://www.kas.de/en/web/begabtenfoerderung-und-kultur/international-talent-development"
+   },
+   "deadline": null,
+   "deadlineFrom": {
+    "quote": "The 2027 regional selection interviews will be held in cooperation with the KAS Country Office Korea and the KAS Country Office Türkiye. Further information will follow shortly.",
+    "src": "main"
+   },
+   "length": {
+    "ar": "سنتين",
+    "en": "Two years"
+   },
+   "round": "undated",
+   "window": {
+    "ar": "مقابلات ٢٠٢٧ لسه ميعادها مانزلش",
+    "en": "Dates for the 2027 interviews aren't out yet"
+   },
+   "rules": [
+    {
+     "kind": "degree",
+     "need": "bachelor",
+     "text": {
+      "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
+      "en": "You'll have finished your bachelor's before you start"
+     },
+     "quote": "Master’s applicants: Must intend to enroll in a four-semester MA program at a German university.",
+     "src": "main"
+    },
+    {
+     "kind": "language",
+     "anyOf": [
+      "de"
+     ],
+     "text": {
+      "ar": "ألماني B2",
+      "en": "German at B2"
+     },
+     "quote": "German language proficiency: Minimum B2 level, demonstrated for example by a Goethe-Institut certificate.",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "diploma",
+     "note": {
+      "ar": "شهادة ألماني B2 على الأقل",
+      "en": "A German certificate, B2 or higher"
+     },
+     "quote": "Please do not submit inquiries or applications unless you meet all of the above requirements.",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "travel": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "living": {
+     "who": "part",
+     "text": {
+      "ar": "لحد ٩٩٢ يورو في الشهر",
+      "en": "Up to €992 a month"
+     },
+     "quote": "For Bachelor's, Master's, or Postgraduate programs, recipients can receive up to €992 per month in scholarship funding.",
+     "src": "main"
+    },
+    "fees": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "yenching",
+   "kind": "masters",
+   "city": {
+    "ar": "بكين",
+    "en": "Beijing"
+   },
+   "what": {
+    "ar": "ماجستير دراسات الصين في جامعة بكين، بمنحة كاملة",
+    "en": "Fully funded China Studies master's at Peking University"
+   },
+   "name": {
+    "ar": "أكاديمية ينتشينغ",
+    "en": "Yenching Academy of Peking University"
+   },
+   "host": "Peking University",
+   "country": "CN",
+   "scene": "beijing",
+   "email": null,
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "apply": "https://apply.yca.pku.edu.cn/",
+   "sources": {
+    "main": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+    "faq": "https://yenchingacademy.pku.edu.cn/ADMISSIONS/Frequently_Asked_Questions.htm"
+   },
+   "deadline": null,
+   "deadlineFrom": {
+    "quote": "Application deadline: November 30, 2026",
+    "src": "main"
+   },
+   "length": {
+    "ar": "سنتين",
+    "en": "Two years"
+   },
+   "round": "shut",
+   "window": {
+    "ar": "دور ٢٠٢٧ قفل في ٣٠ نوفمبر",
+    "en": "The 2027 round closed on 30 November"
+   },
+   "rules": [
+    {
+     "kind": "degree",
+     "need": "bachelor",
+     "text": {
+      "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
+      "en": "You'll have finished your bachelor's before you start"
+     },
+     "quote": "applicants must hold a minimum of a Bachelor's degree in any field",
+     "src": "faq"
+    }
+   ],
+   "papers": [
+    {
+     "id": "form",
+     "quote": "Completed online application form",
+     "src": "main"
+    },
+    {
+     "id": "statement",
+     "quote": "Personal statement (750 words or less)",
+     "src": "main"
+    },
+    {
+     "id": "proposal",
+     "quote": "Statement of Research Interest (maximum 1500 words, excluding citations)",
+     "src": "main"
+    },
+    {
+     "id": "letter",
+     "n": 1,
+     "quote": "Two academic letters of recommendation (Chinese or English)",
+     "src": "main"
+    },
+    {
+     "id": "letter",
+     "n": 2,
+     "quote": "Two academic letters of recommendation (Chinese or English)",
+     "src": "main"
+    },
+    {
+     "id": "diploma",
+     "quote": "Diploma(s) or Certificate(s) of Enrollment",
+     "src": "main"
+    },
+    {
+     "id": "english",
+     "note": {
+      "ar": "أيلتس ٧",
+      "en": "IELTS 7.0"
+     },
+     "quote": "IELTS (Academic): Overall 7.0",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "them",
+     "text": {
+      "ar": "السكن عليهم أول سنة",
+      "en": "They house you in year one"
+     },
+     "quote": "All admitted students receive the Yenching Fellowship for the first academic year, which covers tuition, accommodation in the Yenching Academy House, a travel stipend for one round-trip journey between your base city and Beijing",
+     "src": "faq"
+    },
+    "travel": {
+     "who": "them",
+     "text": {
+      "ar": "تذكرة رايح جاي",
+      "en": "A return trip"
+     },
+     "quote": "All admitted students receive the Yenching Fellowship for the first academic year, which covers tuition, accommodation in the Yenching Academy House, a travel stipend for one round-trip journey between your base city and Beijing",
+     "src": "faq"
+    },
+    "living": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "faq"
+    },
+    "fees": {
+     "who": "them",
+     "text": {
+      "ar": "المصاريف عليهم أول سنة",
+      "en": "Tuition covered in year one"
+     },
+     "quote": "All admitted students receive the Yenching Fellowship for the first academic year, which covers tuition, accommodation in the Yenching Academy House, a travel stipend for one round-trip journey between your base city and Beijing",
+     "src": "faq"
+    }
+   }
+  },
+  {
+   "id": "gks-undergrad",
+   "kind": "bachelor",
+   "city": {
+    "ar": "كوريا",
+    "en": "South Korea"
+   },
+   "what": {
+    "ar": "بكالوريوس في كوريا، ٣ أماكن لمصر",
+    "en": "A bachelor's in Korea, with three places for Egypt"
+   },
+   "name": {
+    "ar": "منحة الحكومة الكورية (GKS)",
+    "en": "Global Korea Scholarship (GKS-U)"
+   },
+   "host": "NIIED",
+   "country": "KR",
+   "scene": "seoul",
+   "email": null,
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "apply": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do",
+   "sources": {
+    "main": "https://www.mofa.go.kr/eg-ko/brd/m_11508/view.do?seq=1343967"
+   },
+   "deadline": null,
+   "deadlineFrom": {
+    "quote": "2027학년도 GKS 정부초청 외국인 학부 장학생(GKS-U) 모집 공고",
+    "src": "main"
+   },
+   "length": {
+    "ar": "سنة كوري وبعدها من ٤ لـ٦ سنين",
+    "en": "A year of Korean, then 4 to 6 years"
+   },
+   "round": "shut",
+   "window": {
+    "ar": "دور ٢٠٢٧ قفل",
+    "en": "The 2027 round has closed"
+   },
+   "rules": [
+    {
+     "kind": "note",
+     "id": "gks-file",
+     "text": {
+      "ar": "الشروط كلها في الملف الإنجليزي المرفق في صفحة السفارة",
+      "en": "All the rules are in the English file on the embassy's page"
+     },
+     "quote": "세부 지원 자격과 지원 제한 사항은 반드시 2027 GKS-U Application Guidelines를 확인해야 합니다.",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "form",
+     "quote": "260914 2027 GKS-U Application Forms.docx",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "travel": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    },
+    "living": {
+     "who": "unknown",
+     "text": {
+      "ar": "صفحتهم مش كاتبة",
+      "en": "Their page doesn't say"
+     },
+     "quote": null,
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "stowers-scholars",
+   "kind": "research",
+   "city": {
+    "ar": "كانساس سيتي",
+    "en": "Kansas City"
+   },
+   "what": {
+    "ar": "٨ أسابيع بحث في معمل أحياء، بمرتب وسكن وسفر",
+    "en": "Eight paid weeks in a biology lab, with housing and travel"
+   },
+   "name": {
+    "ar": "برنامج ستاورز الصيفي",
+    "en": "Stowers Summer Scholars"
+   },
+   "host": "Stowers Institute",
+   "country": "US",
+   "scene": "lab",
+   "email": null,
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "apply": "https://www.stowers.org/gradschool/summer-scholars",
+   "sources": {
+    "main": "https://www.stowers.org/gradschool/summer-scholars",
+    "faq": "https://www.stowers.org/gradschool/summer-scholars-faq"
+   },
+   "deadline": "2027-01-16T23:59:00-05:00",
+   "deadlineFrom": {
+    "quote": "The final deadline for all completed applications is 11:59 pm (Eastern Time) on January 16, 2027.",
+    "src": "main"
+   },
+   "length": {
+    "ar": "٨ أسابيع",
+    "en": "8 weeks"
+   },
+   "start": "2027-06-07",
+   "end": "2027-07-30",
+   "blocked": true,
+   "rules": [
+    {
+     "kind": "level",
+     "in": [
+      "bachelor"
+     ],
+     "graduateMonths": 8,
+     "quote": "Enrolled in or just graduated from a degree-granting undergraduate program",
+     "src": "main"
+    },
+    {
+     "kind": "yearsDone",
+     "min": 1,
+     "quote": "Completed one year of undergraduate studies by the start of the program",
+     "src": "main"
+    },
+    {
+     "kind": "age",
+     "min": 18,
+     "quote": "18 years of age or older prior to the program start date",
+     "src": "main"
+    },
+    {
+     "kind": "major",
+     "text": {
+      "ar": "علوم أو هندسة أو حاسبات",
+      "en": "Science, computing, engineering or maths"
+     },
+     "yes": [
+      "biology",
+      "biochemistry",
+      "biotech",
+      "bioinformatics",
+      "chemistry",
+      "physics",
+      "maths",
+      "statistics",
+      "geology",
+      "environment",
+      "electrical-eng",
+      "mechanical-eng",
+      "computer-eng",
+      "civil-eng",
+      "chemical-eng",
+      "biomedical-eng",
+      "industrial-eng",
+      "materials-eng",
+      "cs",
+      "ai-data",
+      "information-systems"
+     ],
+     "ask": [
+      "medicine",
+      "dentistry",
+      "pharmacy",
+      "nursing",
+      "physiotherapy",
+      "medical-lab",
+      "public-health",
+      "vet",
+      "agriculture",
+      "food-science"
+     ],
+     "other": "no",
+     "quote": "biology, biochemistry, molecular biology, genetics, chemistry, physics, computing, engineering, mathematics, or a related field",
+     "src": "main"
+    },
+    {
+     "kind": "country",
+     "of": "nationality",
+     "text": {
+      "ar": "أي جنسية",
+      "en": "Any nationality"
+     },
+     "out": [],
+     "quote": "Yes, international students are eligible to apply to our Summer Scholars Program.",
+     "src": "faq"
+    },
+    {
+     "kind": "confirm",
+     "id": "not-medical",
+     "text": {
+      "ar": "مش في كلية طب، ومش داخل ماجستير في خريف ٢٠٢٧",
+      "en": "You're not in medical school or starting a master's in fall 2027"
+     },
+     "why": {
+      "ar": "لطلبة البكالوريوس بس. لو إنت في طب بشري، اسألهم الأول",
+      "en": "For undergraduates only. If you study medicine in Egypt, ask them first"
+     },
+     "quote": "Students enrolled in or beginning a master's, medical, or Ph.D. program (in Fall 2027) are NOT eligible to apply",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "transcript",
+     "note": {
+      "ar": "نسخة غير رسمية تكفي",
+      "en": "An unofficial copy is fine"
+     },
+     "quote": "Unofficial transcript(s) uploaded to the application",
+     "src": "main"
+    },
+    {
+     "id": "letter",
+     "note": {
+      "ar": "لازم تترفع قبل الميعاد نفسه",
+      "en": "They must be uploaded by the same deadline"
+     },
+     "n": 1,
+     "quote": "Two letters of recommendation",
+     "src": "main"
+    },
+    {
+     "id": "letter",
+     "note": {
+      "ar": "لازم تترفع قبل الميعاد نفسه",
+      "en": "They must be uploaded by the same deadline"
+     },
+     "n": 2,
+     "quote": "Two letters of recommendation",
+     "src": "main"
+    },
+    {
+     "id": "essays",
+     "quote": "Previous laboratory experience essay (including school projects)",
+     "src": "main"
+    },
+    {
+     "id": "statement",
+     "quote": "Statement of interest in Stowers research laboratories",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "them",
+     "text": {
+      "ar": "السكن عليهم، جنب المعهد",
+      "en": "They house you near the institute"
+     },
+     "quote": "Accommodations near the Stowers campus",
+     "src": "main"
+    },
+    "travel": {
+     "who": "them",
+     "text": {
+      "ar": "رايح جاي من جامعتك",
+      "en": "A return trip from your university"
+     },
+     "quote": "Round-trip transportation between school and Kansas City",
+     "src": "main"
+    },
+    "living": {
+     "who": "them",
+     "text": {
+      "ar": "مرتب ٥٠٠٠ دولار",
+      "en": "A $5,000 salary"
+     },
+     "quote": "$5000 salary",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "unhcr-internship",
+   "kind": "internship",
+   "city": {
+    "ar": "جنيف أو عمّان أو غيرهم",
+    "en": "Geneva, Amman and more"
+   },
+   "what": {
+    "ar": "تدريب في مفوضية اللاجئين، والسفر عليهم",
+    "en": "Interning at the UN Refugee Agency, with travel paid"
+   },
+   "name": {
+    "ar": "تدريب مفوضية الأمم المتحدة لشؤون اللاجئين",
+    "en": "UNHCR Internship"
+   },
+   "host": "UNHCR",
+   "country": null,
+   "scene": "camp",
+   "email": null,
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "apply": "https://www.unhcr.org/get-involved/work-us/careers-unhcr/types-contracts-and-appointments/internships",
+   "sources": {
+    "main": "https://www.unhcr.org/get-involved/work-us/careers-unhcr/types-contracts-and-appointments/internships"
+   },
+   "deadline": null,
+   "deadlineFrom": {
+    "quote": "Internships can begin at any time during the year and normally last between two to six months",
+    "src": "main"
+   },
+   "length": {
+    "ar": "من شهرين لـ٦ شهور",
+    "en": "2 to 6 months"
+   },
+   "blocked": true,
+   "rules": [
+    {
+     "kind": "level",
+     "in": [
+      "bachelor",
+      "master",
+      "phd"
+     ],
+     "graduateMonths": 24,
+     "quote": "be a recent graduate* or current student in a graduate/undergraduate school programme",
+     "src": "main"
+    },
+    {
+     "kind": "yearsDone",
+     "min": 2,
+     "quote": "have completed at least two years of undergraduate studies",
+     "src": "main"
+    },
+    {
+     "kind": "country",
+     "of": "nationality",
+     "text": {
+      "ar": "أي جنسية",
+      "en": "Any nationality"
+     },
+     "out": [],
+     "quote": "Internships are open to all nationalities.",
+     "src": "main"
+    },
+    {
+     "kind": "language",
+     "anyOf": [
+      "en"
+     ],
+     "quote": "be proficient in English at minimum B2 level.",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "insurance",
+     "text": {
+      "ar": "التأمين الصحي عليك، ولازم تثبته قبل ما تبدأ",
+      "en": "You arrange your own health insurance and show proof before you start"
+     },
+     "quote": "candidates are responsible for arranging medical insurance",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "form",
+     "note": {
+      "ar": "بتقدّم على تدريب معين من موقع الوظايف بتاعهم",
+      "en": "You apply to a specific opening on their jobs site"
+     },
+     "quote": "Interested candidates should apply via the main UNHCR recruitment platform.",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "part",
+     "text": {
+      "ar": "مبلغ شهري بيساعد في المعيشة",
+      "en": "A monthly amount that helps with living costs"
+     },
+     "quote": "will receive an allowance to partially help support costs related to food, local transportation and living expenses",
+     "src": "main"
+    },
+    "travel": {
+     "who": "them",
+     "text": {
+      "ar": "بيرجعولك تمن السفر، والفيزا عليك",
+      "en": "They refund your travel, and you pay for the visa"
+     },
+     "quote": "UNHCR will also reimburse interns engaged from a location outside the country of the duty station for return travel costs to/from the duty station",
+     "src": "main"
+    },
+    "living": {
+     "who": "part",
+     "text": {
+      "ar": "مبلغ شهري بيساعد في الأكل والمواصلات",
+      "en": "A monthly amount towards food and transport"
+     },
+     "quote": "will receive an allowance to partially help support costs related to food, local transportation and living expenses",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "romania-bachelor",
+   "kind": "bachelor",
+   "city": {
+    "ar": "رومانيا",
+    "en": "Romania"
+   },
+   "what": {
+    "ar": "بكالوريوس ببلاش في رومانيا، ومعاه سنة لغة",
+    "en": "A free degree in Romania, plus a year of Romanian"
+   },
+   "name": {
+    "ar": "منحة الحكومة الرومانية للبكالوريوس",
+    "en": "Romanian Government Scholarship (bachelor's)"
+   },
+   "host": "Romanian Ministry of Foreign Affairs",
+   "country": "RO",
+   "scene": "europe",
+   "email": null,
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "apply": "https://scholarships.studyinromania.gov.ro/",
+   "sources": {
+    "main": "https://scholarships.studyinromania.gov.ro/scholarship-about",
+    "faq": "https://scholarships.studyinromania.gov.ro/scholarship-faq",
+    "travel": "https://studyinromania.gov.ro/scholarships"
+   },
+   "deadline": null,
+   "deadlineFrom": {
+    "quote": "Applications can be submitted only via the online platform, between 16 February 2026 and 31 March 2026",
+    "src": "main"
+   },
+   "length": {
+    "ar": "سنة لغة وبعدها من ٣ لـ٦ سنين",
+    "en": "A language year, then 3 to 6 years"
+   },
+   "round": "shut",
+   "window": {
+    "ar": "دور ٢٠٢٦ كان من ١٦ فبراير لـ٣١ مارس. ٢٠٢٧ لسه ما اتعلنش",
+    "en": "The 2026 round ran from 16 February to 31 March. 2027 hasn't been announced yet"
+   },
+   "rules": [
+    {
+     "kind": "level",
+     "in": [
+      "school"
+     ],
+     "quote": "bachelor’s degree programmes are addressed to graduates of high school studies",
+     "src": "main"
+    },
+    {
+     "kind": "gpa",
+     "min": 70,
+     "scale": 100,
+     "quote": "an average of the study years, for the last graduated school of at least 7 (seven) corresponding to the scoring system in Romania or the \"Good\" score",
+     "src": "main"
+    },
+    {
+     "kind": "country",
+     "of": "nationality",
+     "text": {
+      "ar": "أي بلد برّه الاتحاد الأوروبي",
+      "en": "Any country outside the EU"
+     },
+     "out": [
+      "RO"
+     ],
+     "quote": "Foreign citizens from all non-EU countries",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "not-medicine",
+     "text": {
+      "ar": "كل المجالات ما عدا الطب والأسنان والصيدلة",
+      "en": "Any subject except medicine, dentistry and pharmacy"
+     },
+     "quote": "scholarships are NOT awarded in the fields of MEDICINE, DENTAL MEDICINE and PHARMACY",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "romanian",
+     "text": {
+      "ar": "الدراسة بالروماني، ومعاها سنة لغة مجانية الأول",
+      "en": "You study in Romanian, after a free language year"
+     },
+     "quote": "the beneficiaries of the scholarships granted by the Romanian state for undergraduate and master`s studies study only in Romanian",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "school-cert",
+     "quote": "Copies of the diplomas obtained",
+     "src": "main"
+    },
+    {
+     "id": "transcript",
+     "quote": "Copies of transcripts of the completed studies",
+     "src": "main"
+    },
+    {
+     "id": "birth",
+     "quote": "Copy of the birth certificate (or equivalent document)",
+     "src": "main"
+    },
+    {
+     "id": "passport",
+     "quote": "Copy of the first three pages of the valid passport.",
+     "src": "main"
+    },
+    {
+     "id": "cv",
+     "quote": "Curriculum Vitae in English, French or Romanian.",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "part",
+     "text": {
+      "ar": "في سكن الجامعة لو فيه مكان",
+      "en": "In a university dorm if there's room"
+     },
+     "quote": "financing the accommodation expenses in the student dormitories",
+     "src": "main"
+    },
+    "travel": {
+     "who": "you",
+     "text": {
+      "ar": "السفر عليك",
+      "en": "You pay for travel"
+     },
+     "quote": "scholarships do not cover personal expenses and international transport",
+     "src": "travel"
+    },
+    "living": {
+     "who": "part",
+     "text": {
+      "ar": "مبلغ شهري، ومش كاتبين كام",
+      "en": "A monthly amount, but they don't say how much"
+     },
+     "quote": "granting a monthly scholarship, for students enrolled in bachelor's, master's or doctoral studies",
+     "src": "main"
+    },
+    "fees": {
+     "who": "them",
+     "text": {
+      "ar": "المصاريف عليهم",
+      "en": "Tuition covered"
+     },
+     "quote": "financing the tuition expenses for the actual studies",
+     "src": "main"
+    }
+   }
+  },
+  {
+   "id": "romania-masters",
+   "kind": "masters",
+   "city": {
+    "ar": "رومانيا",
+    "en": "Romania"
+   },
+   "what": {
+    "ar": "ماجستير ببلاش في رومانيا، ومعاه سنة لغة",
+    "en": "A free master's in Romania, plus a year of Romanian"
+   },
+   "name": {
+    "ar": "منحة الحكومة الرومانية للماجستير",
+    "en": "Romanian Government Scholarship (master's)"
+   },
+   "host": "Romanian Ministry of Foreign Affairs",
+   "country": "RO",
+   "scene": "europe",
+   "email": null,
+   "checked": "2027-01-01",
+   "added": "2027-01-01",
+   "apply": "https://scholarships.studyinromania.gov.ro/",
+   "sources": {
+    "main": "https://scholarships.studyinromania.gov.ro/scholarship-about",
+    "faq": "https://scholarships.studyinromania.gov.ro/scholarship-faq",
+    "travel": "https://studyinromania.gov.ro/scholarships"
+   },
+   "deadline": null,
+   "deadlineFrom": {
+    "quote": "Applications can be submitted only via the online platform, between 16 February 2026 and 31 March 2026",
+    "src": "main"
+   },
+   "length": {
+    "ar": "سنة لغة وبعدها لحد سنتين",
+    "en": "A language year, then up to 2 years"
+   },
+   "round": "shut",
+   "window": {
+    "ar": "دور ٢٠٢٦ كان من ١٦ فبراير لـ٣١ مارس. ٢٠٢٧ لسه ما اتعلنش",
+    "en": "The 2026 round ran from 16 February to 31 March. 2027 hasn't been announced yet"
+   },
+   "rules": [
+    {
+     "kind": "degree",
+     "need": "bachelor",
+     "text": {
+      "ar": "بكالوريوس، أو هتخلصه قبل ما تبدأ",
+      "en": "You'll have finished your bachelor's before you start"
+     },
+     "quote": "master’s degree programmes are addressed to undergraduates",
+     "src": "main"
+    },
+    {
+     "kind": "country",
+     "of": "nationality",
+     "text": {
+      "ar": "أي بلد برّه الاتحاد الأوروبي",
+      "en": "Any country outside the EU"
+     },
+     "out": [
+      "RO"
+     ],
+     "quote": "Foreign citizens from all non-EU countries",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "good-average",
+     "text": {
+      "ar": "متوسط ٧ من ١٠، أو تقدير جيد على الأقل",
+      "en": "An average of 7 out of 10, or at least a \"Good\" grade"
+     },
+     "quote": "an average of the study years, for the last graduated school of at least 7 (seven) corresponding to the scoring system in Romania or the \"Good\" score",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "not-medicine",
+     "text": {
+      "ar": "كل المجالات ما عدا الطب والأسنان والصيدلة",
+      "en": "Any subject except medicine, dentistry and pharmacy"
+     },
+     "quote": "scholarships are NOT awarded in the fields of MEDICINE, DENTAL MEDICINE and PHARMACY",
+     "src": "main"
+    },
+    {
+     "kind": "note",
+     "id": "romanian",
+     "text": {
+      "ar": "الدراسة بالروماني، ومعاها سنة لغة مجانية الأول",
+      "en": "You study in Romanian, after a free language year"
+     },
+     "quote": "the beneficiaries of the scholarships granted by the Romanian state for undergraduate and master`s studies study only in Romanian",
+     "src": "main"
+    }
+   ],
+   "papers": [
+    {
+     "id": "diploma",
+     "quote": "Copies of the diplomas obtained",
+     "src": "main"
+    },
+    {
+     "id": "transcript",
+     "quote": "Copies of transcripts of the completed studies",
+     "src": "main"
+    },
+    {
+     "id": "birth",
+     "quote": "Copy of the birth certificate (or equivalent document)",
+     "src": "main"
+    },
+    {
+     "id": "passport",
+     "quote": "Copy of the first three pages of the valid passport.",
+     "src": "main"
+    },
+    {
+     "id": "cv",
+     "quote": "Curriculum Vitae in English, French or Romanian.",
+     "src": "main"
+    }
+   ],
+   "fare": {
+    "housing": {
+     "who": "part",
+     "text": {
+      "ar": "في سكن الجامعة لو فيه مكان",
+      "en": "In a university dorm if there's room"
+     },
+     "quote": "financing the accommodation expenses in the student dormitories",
+     "src": "main"
+    },
+    "travel": {
+     "who": "you",
+     "text": {
+      "ar": "السفر عليك",
+      "en": "You pay for travel"
+     },
+     "quote": "scholarships do not cover personal expenses and international transport",
+     "src": "travel"
+    },
+    "living": {
+     "who": "part",
+     "text": {
+      "ar": "مبلغ شهري، ومش كاتبين كام",
+      "en": "A monthly amount, but they don't say how much"
+     },
+     "quote": "granting a monthly scholarship, for students enrolled in bachelor's, master's or doctoral studies",
+     "src": "main"
+    },
+    "fees": {
+     "who": "them",
+     "text": {
+      "ar": "المصاريف عليهم",
+      "en": "Tuition covered"
+     },
+     "quote": "financing the tuition expenses for the actual studies",
      "src": "main"
     }
    }

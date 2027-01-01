@@ -114,7 +114,7 @@ describe('the station', () => {
     const at = (lastVisit) => draw({ lang: 'en', card: PEOPLE.engineer }, 'station', undefined, { ui: { since: lastVisit } });
     assert.ok(at('2026-12-24').includes('class="fresh"'));
     assert.ok(!at(null).includes('class="fresh"'));
-    assert.ok(!at('2026-12-25').includes('class="fresh"'));
+    assert.ok(!at('2027-01-01').includes('class="fresh"'));
   });
   test('an unknown fare is called unknown, never paid', () => {
     const s = draw({ lang: 'en', card: PEOPLE.engineer }, 'check', 'wfp-internship');
