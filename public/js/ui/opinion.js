@@ -52,7 +52,7 @@ export function opinionLines(o, { lang, her, programme, card, result }) {
     waits: () => (x.rough ? (ar ? `بتفتح حوالي ${monthYear(x.at.slice(0, 7), lang)}` : `Opens around ${monthYear(x.at.slice(0, 7), lang)}`) : ar ? `بتفتح ${day(x.at)}` : `Opens on ${day(x.at)}`),
     soon: () => (ar ? (x.days <= 0 ? 'بتقفل النهارده' : `فاضل ${count(x.days, 'يوم واحد', 'يومين', 'أيام', 'يوم')}`) : x.days <= 0 ? 'Closes today' : `${x.days} ${x.days === 1 ? 'day' : 'days'} left`),
     tight: () => (ar ? 'جواب التوصية مش بيطلع في يوم وليلة' : "You won't get a recommendation letter overnight"),
-    paid: () => (ar ? 'كل المصاريف عليهم' : 'Everything is paid for'), cost: () => own(ar ? 'المصاريف عليك' : "You'll have to cover the costs"),
+    paid: () => (ar ? 'السكن والمصروف عليهم' : 'Housing and living costs are covered'), cost: () => own(ar ? 'المصاريف عليك' : "You'll have to cover the costs"),
     field: () => (ar ? 'تخصصك مكتوب في شروطهم' : 'They ask for your major by name'),
     stop: () => own(reason(result, card, lang, her)), gone: () => (ar ? 'الدور ده قفل' : 'This round has closed'),
   }[x.id]()));

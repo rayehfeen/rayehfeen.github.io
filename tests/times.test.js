@@ -3,6 +3,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { timeLeft, nextOut, timetable, leavingWithin } from '../public/js/core/times.js';
+import { daysLeft } from '../public/js/core/plan.js';
 import { judge, roughly } from '../public/js/core/check.js';
 import { needsAsking } from '../public/js/core/ask.js';
 import { makeContext, screenOf } from '../public/js/ui/context.js';
@@ -25,8 +26,8 @@ describe('how long is left', () => {
     assert.deepEqual(timeLeft({ deadline: '2026-12-31T10:00:59+02:00' }, now), { days: 0, hours: 0, minutes: 0 });
   });
   test('in days only when their page gives no hour: the hour in our file is ours', () => {
-    assert.deepEqual(timeLeft({ deadline: '2027-01-04T23:59:00+02:00', noHour: true }, now), { days: 5 });
-    assert.deepEqual(timeLeft({ deadline: '2026-12-31T23:59:00+02:00', noHour: true }, now), { days: 1 });
+    assert.deepEqual(timeLeft({ deadline: '2027-01-04T23:59:00+02:00', noHour: true }, now), { days: 4 });
+    assert.deepEqual(timeLeft({ deadline: '2026-12-31T23:59:00+02:00', noHour: true }, now), { days: 0 });
   });
   test('nothing to count without a date, or after it', () => {
     assert.equal(timeLeft({ deadline: null }, now), null);
@@ -52,7 +53,7 @@ describe('how long is left', () => {
     assert.equal(say({ deadline: '2026-12-31T17:30:00+02:00' }, 'ar'), 'فاضل ٧ ساعات');
     assert.equal(say({ deadline: '2026-12-31T17:30:00+02:00' }, 'en'), '7 hours left');
     assert.equal(say({ deadline: '2026-12-31T10:30:00+02:00' }, 'ar'), 'فاضل ٣٠ دقيقة');
-    assert.equal(say({ deadline: '2027-01-04T17:12:00+02:00' }, 'ar'), 'فاضل ٥ أيام');
+    assert.equal(say({ deadline: '2027-01-04T17:12:00+02:00' }, 'ar'), 'فاضل ٤ أيام');
     assert.equal(say({ deadline: null }, 'ar'), '');
   });
 });
@@ -61,8 +62,7 @@ describe('the next one out', () => {
   const soon = r('soon', { verdict: 'ask', programme: { deadline: '2027-01-02T12:00:00+02:00' } });
   const mine = r('mine', { verdict: 'papers', programme: { deadline: '2027-01-09T12:00:00+02:00' } });
   const later = r('later', { programme: { deadline: '2027-01-20T12:00:00+02:00' } });
-  test('is the first this student can already catch, not one that still has a question', () => assert.equal(nextOut([later, soon, mine], now).programme.id, 'mine'));
-  test('or the first with a question when there is nothing else', () => assert.equal(nextOut([soon], now).programme.id, 'soon'));
+  test('is the one that leaves first, even when it still has a question', () => assert.equal(nextOut([later, soon, mine], now).programme.id, 'soon'));
   const waits = (id, opens) => r(id, { notOpenYet: true, opens, programme: { deadline: '2027-01-02T12:00:00+02:00' } });
   test('while nothing is leaving, the first one to open', () => {
     assert.equal(nextOut([waits('w2', '2027-02-05'), waits('w1', '2027-01-05')], now).programme.id, 'w1');
@@ -217,5 +217,25 @@ describe('the front page', () => {
     const page2 = homePage({ lang: 'en', settings: SETTINGS, programmes: programmes.map((p) => (p.calls ? { ...p, calls: [['2026-01-01', '2026-02-01']], window: undefined, round: undefined } : p)), rides: [], updated, fresh: null, today: now });
     const n = (s) => Number(s.match(/of the (\d+)|out of the (\d+)/)?.slice(1).find(Boolean));
     assert.ok(n(page2) < n(page('en')), 'a programme whose rounds are all over is not counted as open');
+  });
+});
+
+describe('the days left and the date agree', () => {
+  const left = (now, deadline) => daysLeft(deadline, new Date(now));
+  test('from the first to the fifteenth is fourteen days, at any hour', () => {
+    for (const h of ['00:10', '04:00', '12:00', '23:50']) assert.equal(left(`2027-01-01T${h}:00+02:00`, '2027-01-15T23:59:00-05:00'), 14, h);
+  });
+  test('tomorrow is one, today is none', () => {
+    assert.equal(left('2027-01-01T01:00:00+02:00', '2027-01-02T23:59:00+02:00'), 1);
+    assert.equal(left('2027-01-01T01:00:00+02:00', '2027-01-01T23:59:00+02:00'), 0);
+  });
+  test('a page with no hour: today, tomorrow, then numbers', () => {
+    const say = (now) => leftWords({ deadline: '2027-01-03T23:59:00+03:00', noHour: true }, 'en', new Date(now));
+    assert.equal(say('2027-01-03T09:00:00+02:00'), 'Last day today');
+    for (const h of ['00:30', '12:00', '23:30']) { assert.equal(say(`2027-01-02T${h}:00+02:00`), 'Last day tomorrow', h); assert.equal(say(`2027-01-01T${h}:00+02:00`), '2 days left', h); }
+  });
+  test('the words say the same number as the day', () => {
+    assert.equal(leftWords({ deadline: '2027-01-15T23:59:00-05:00' }, 'en', new Date('2027-01-01T04:00:00+02:00')), '14 days left');
+    assert.equal(leftWords({ deadline: '2027-01-03T23:59:00+03:00' }, 'en', new Date('2027-01-01T04:00:00+02:00')), '2 days left');
   });
 });

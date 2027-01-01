@@ -44,7 +44,7 @@ let programmes = null;
 let main = null;
 let fresh = null;
 let failed = false;
-const ui = { editing: false, wiping: false, draft: {}, found: [], errors: [], status: '', question: '', reply: '', replied: false, server: false, installer: null, arr: { ...ARR }, line: { ...LINE }, signIn: SETTINGS.firebase?.with ?? null, cafe: null, saying: {}, adult: false, leaving: false };
+const ui = { editing: false, wiping: false, draft: {}, found: [], errors: [], status: '', question: '', reply: '', replied: false, server: false, installer: null, arr: { ...ARR }, line: { ...LINE }, signIn: SETTINGS.firebase?.with ?? null, cafeOpen: SETTINGS.cafeOpen, cafe: null, saying: {}, adult: false, leaving: false };
 
 const route = () => {
   const [screen = 'station', id, topic] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
@@ -223,7 +223,7 @@ const ACTIONS = {
   },
   filter(el) { filter(el.dataset); },
   drop(el) { change({ ...state, filters: dropFilter({ ...EMPTY_FILTERS, ...state.filters }, el.dataset.field) }); },
-  clear() { change({ ...state, filters: { ...EMPTY_FILTERS } }); },
+  clear() { change({ ...state, filters: { ...EMPTY_FILTERS, wish: state.filters?.wish ?? 'any' } }); },
   save(el) { const { id } = el.dataset; if (state.mine[id]?.saved) ACTIONS.remove(el); else change(mark(state, id, { saved: true })); },
   compare(el) {
     const next = toggleCompare(state, el.dataset.id);
@@ -571,6 +571,7 @@ async function getFresh() {
 
 /** The small server is optional: without it, the app hides the built-in AI and copies reports instead. */
 async function findServer() {
+  if (!SETTINGS.server) return;
   try {
     const res = await fetch('../api/health');
     ui.server = res.ok && (await res.json()).ok === true;

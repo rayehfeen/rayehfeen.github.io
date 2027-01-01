@@ -10,7 +10,7 @@ final class Check {
             while (in.hasNextLine()) {
                 String[] q = in.nextLine().split("\t", -1);
                 switch (q[0]) {
-                    case "due": out.append(Due.mark(Long.parseLong(q[1]), Long.parseLong(q[2]))).append(' ').append(Due.daysLeft(Long.parseLong(q[1]), Long.parseLong(q[2]))); break;
+                    case "due": out.append(Due.mark(Long.parseLong(q[1]), Long.parseLong(q[2]), Long.parseLong(q[3]))).append(' ').append(Due.daysLeft(Long.parseLong(q[2]), Long.parseLong(q[3]))); break;
                     case "awake": out.append(Due.awake(Integer.parseInt(q[1]))); break;
                     case "file": out.append(Served.file(q[1])); break;
                     case "type": out.append(Served.type(q[1])).append(' ').append(Served.isText(Served.type(q[1]))); break;

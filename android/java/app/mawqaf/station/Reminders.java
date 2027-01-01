@@ -54,13 +54,14 @@ public final class Reminders extends JobService {
             JSONObject it = items.getJSONObject(i);
             String id = it.getString("id");
             long at = it.getLong("time");
-            int mark = Due.mark(at, now);
+            long day = it.optLong("day", Due.dayOf(at));
+            int mark = Due.mark(at, day, now);
             if (mark == 0 || !Served.isId(id) || !sent.add(id + ":" + mark)) continue;
             Intent open = new Intent(c, MainActivity.class).putExtra("id", id).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             PendingIntent tap = PendingIntent.getActivity(c, id.hashCode(), open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
             phone.notify(id, JOB, new Notification.Builder(c, CHANNEL)
                 .setSmallIcon(R.drawable.bell_bus).setColor(c.getColor(R.color.teal))
-                .setContentTitle(it.getString("title")).setContentText(it.getJSONObject("words").getString(String.valueOf(Due.daysLeft(at, now))))
+                .setContentTitle(it.getString("title")).setContentText(it.getJSONObject("words").optString(String.valueOf(Due.daysLeft(day, now))))
                 .setContentIntent(tap).setAutoCancel(true).build());
         }
         box(c).edit().putStringSet("sent", sent).apply();

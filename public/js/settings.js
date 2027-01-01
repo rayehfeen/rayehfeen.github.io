@@ -4,6 +4,9 @@ export const SETTINGS = {
   file: 'rayeh-feen', // the name, where only plain letters are allowed
   tagline: { ar: 'شوف تركب أنهي فرصة، وورقك ناقص إيه', en: 'Find opportunities you can actually apply for' },
   url: 'https://rayehfeen.github.io', // the public address, without a slash at the end
+  mail: 'rayehfeen@googlegroups.com', // where students write to us. It is shown on the site; write null to take it off every page.
+  server: false, // the small server in worker/, which answers questions and takes reports. While it is off, the site never looks for it and the privacy page does not mention it.
+  cafeOpen: false, // true gives the café a place among the main buttons. Until then it is only promised on the station and the front page.
   telegram: null,   // public channel link, once it exists
   androidFile: 'download/rayeh-feen.apk', // the Android app inside the site; npm run android puts it there
   // Counting visits, without cookies and without anything about the person: https://rayehfeen.goatcounter.com. This is the first word of that address, and it is public.

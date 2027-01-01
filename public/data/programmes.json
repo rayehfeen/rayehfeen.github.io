@@ -8531,8 +8531,8 @@
       "en": "You won't graduate before this summer"
      },
      "why": {
-      "ar": "اللي يتخرج قبلها مش مقبول",
-      "en": "You can't take part if you graduate before it starts"
+      "ar": "ماينفعش تكون متخرج قبل الصيف ده",
+      "en": "You can't graduate before this summer"
      },
      "who": {
       "ar": "شؤون الطلبة",
@@ -9291,8 +9291,8 @@
       "en": "You'll go back to university for at least one more term afterwards"
      },
      "why": {
-      "ar": "اللي خلّص دراسته مش مقبول",
-      "en": "They don't take people who've already graduated"
+      "ar": "لازم ترجع تكمّل الكلية بعد البرنامج",
+      "en": "You have to go back to your degree after the programme"
      },
      "who": {
       "ar": "شؤون الطلبة",
@@ -9814,8 +9814,8 @@
       "en": "Your GPA is 3.75 out of 4 or higher, or you're in the top 5% of your class"
      },
      "why": {
-      "ar": "شرط أساسي عندهم",
-      "en": "They won't look at you without it"
+      "ar": "محتاجين معدل 3.75 أو أول ٥٪ في الدفعة",
+      "en": "They want a 3.75 GPA or the top 5% of your class"
      },
      "quote": "have a minimum of GPA equivalent to a 3.75/4.0 grade or higher, or top 5% of your class",
      "src": "how"
@@ -10711,8 +10711,8 @@
       "en": "Your country is on their list, and you've worked in development"
      },
      "why": {
-      "ar": "لازم الاتنين. القايمة على صفحتهم",
-      "en": "You need both. The list is on their page"
+      "ar": "لازم بلدك في قايمتهم، ومعاك خبرة في التنمية",
+      "en": "Your country must be on their list, and you need development experience"
      },
      "quote": "citizens of certain developing countries with relevant professional experience",
      "src": "main"
@@ -11162,8 +11162,8 @@
       "en": "Your course and your country are both on their lists"
      },
      "why": {
-      "ar": "القوايم على صفحتهم. مصر فيها",
-      "en": "The lists are on their page, and Egypt is on them"
+      "ar": "لازم الكورس بتاعك يبقى في قايمتهم. مصر فيها",
+      "en": "Your course must be on their list. Egypt already is"
      },
      "quote": "You must also be offered a place to study on a eligible course, as well as being ordinarily resident in one of the eligible countries.",
      "src": "main"
@@ -12375,8 +12375,8 @@
       "en": "Your country is on the development-aid list, which includes Egypt"
      },
      "why": {
-      "ar": "للدول اللي في القايمة",
-      "en": "Only for listed countries"
+      "ar": "لازم بلدك تبقى في قايمتهم. مصر فيها",
+      "en": "Your country must be on their list. Egypt is"
      },
      "quote": "we support graduate students and PhD students from DAC countries who intend to pursue a Master's degree or PhD in Germany",
      "src": "main"
@@ -12777,8 +12777,8 @@
       "en": "Your country is on the new year's list"
      },
      "why": {
-      "ar": "القايمة بتنزل مع كل دور",
-      "en": "The list comes out with each call"
+      "ar": "لازم بلدك تبقى في قايمة السنة الجديدة",
+      "en": "Your country must be on the new year's list"
      },
      "quote": "The Call and the List of eligible countries and other territories can be found at the following link",
      "src": "main"
@@ -15122,12 +15122,12 @@
    ],
    "fare": {
     "housing": {
-     "who": "pay",
+     "who": "part",
      "text": {
-      "ar": "من المرتب",
-      "en": "You cover it from your stipend"
+      "ar": "جزء من المبلغ ده للسكن",
+      "en": "The monthly amount goes towards it"
      },
-     "quote": null,
+     "quote": "A monthly stipend intended to contribute towards the cost of lodging, board and local transportation of 1,645 Swiss francs.",
      "src": "main"
     },
     "travel": {
@@ -15140,10 +15140,10 @@
      "src": "main"
     },
     "living": {
-     "who": "them",
+     "who": "part",
      "text": {
-      "ar": "من ١٦٤٥ فرنك في الشهر",
-      "en": "From CHF 1,645 a month"
+      "ar": "من ١٦٤٥ فرنك في الشهر، مساهمة في المعيشة",
+      "en": "From CHF 1,645 a month, towards your living costs"
      },
      "quote": "A monthly stipend intended to contribute towards the cost of lodging, board and local transportation of 1,645 Swiss francs.",
      "src": "main"
@@ -16522,8 +16522,8 @@
       "en": "You belong to a group that's underrepresented or treated unfairly in your country's tech industry"
      },
      "why": {
-      "ar": "المنحة معمولة للناس دي",
-      "en": "The programme is made for them"
+      "ar": "للفئات القليلة أو المظلومة في شغل التكنولوجيا في بلدها",
+      "en": "For people who are underrepresented in tech in their country"
      },
      "quote": "We invite anyone from any background who faces under-representation, systemic bias, or discrimination in the technology industry of their country to apply.",
      "src": "main"
@@ -17298,8 +17298,8 @@
       "en": "Your school is public, experimental, STEM or Nile"
      },
      "why": {
-      "ar": "المنحة دي للمدارس دي بس",
-      "en": "It's only for students from these schools"
+      "ar": "للمدارس الحكومي والتجريبي وSTEM والنيل بس",
+      "en": "Only for public, experimental, STEM and Nile schools"
      },
      "quote": "Egyptian students graduate from the public, experimental, STEM, and Nile schools",
      "src": "main"
@@ -18371,7 +18371,8 @@
      "quote": "For families with annual incomes below $100,000, the expected parent contribution is zero.",
      "src": "aid"
     }
-   }
+   },
+   "need": true
   },
   {
    "id": "yale-college",
@@ -18543,7 +18544,8 @@
      "quote": "considers all applicants for admission without regard to their ability to pay and meets 100% of every family’s demonstrated financial need",
      "src": "aid"
     }
-   }
+   },
+   "need": true
   },
   {
    "id": "princeton-college",
@@ -18715,7 +18717,8 @@
      "quote": "The full need of all admitted international students is met the same as it is for students from the United States.",
      "src": "aid"
     }
-   }
+   },
+   "need": true
   },
   {
    "id": "bowdoin-college",
@@ -18897,7 +18900,8 @@
      "quote": "Bowdoin meets the full calculated need of all admitted students without loans, and admission is need blind.",
      "src": "aid"
     }
-   }
+   },
+   "need": true
   },
   {
    "id": "amherst-college",
@@ -19066,7 +19070,8 @@
      "quote": "we’re fully committed to meeting your entire calculated need",
      "src": "aid"
     }
-   }
+   },
+   "need": true
   },
   {
    "id": "brown-college",
@@ -19232,7 +19237,8 @@
      "quote": "We meet full demonstrated need for students who are admitted provided they apply for financial aid at the time they apply for admission.",
      "src": "aid"
     }
-   }
+   },
+   "need": true
   },
   {
    "id": "notre-dame-college",
@@ -19914,8 +19920,8 @@
       "en": "Your country and field are on their list"
      },
      "why": {
-      "ar": "القايمة ملف على نفس الصفحة",
-      "en": "The list is a file on the same page"
+      "ar": "لازم بلدك وتخصصك يبقوا في قايمتهم",
+      "en": "Your country and major must be on their list"
      },
      "quote": "To view the list of eligible fields of study and countries",
      "src": "main"
@@ -20196,8 +20202,8 @@
       "en": "You have an offer, even a conditional one, from a university on their list"
      },
      "why": {
-      "ar": "القايمة على صفحتهم",
-      "en": "The list is on their page"
+      "ar": "لازم قبول من جامعة في قايمتهم",
+      "en": "You need an offer from a university on their list"
      },
      "quote": "Conditional admission in one of the approved universities",
      "src": "main"
@@ -21223,8 +21229,8 @@
    "host": "US Department of State",
    "country": "US",
    "scene": "washington",
-   "email": null,
-   "checked": "2026-12-30",
+   "email": "flexglobal.egy@afs.org",
+   "checked": "2027-01-01",
    "added": "2026-12-30",
    "apply": "https://www.discoverflexglobal.org/",
    "sources": {
@@ -21235,24 +21241,17 @@
    },
    "deadline": null,
    "deadlineFrom": {
-    "quote": "There are no FLEX Global applications currently open. Please check back in September.",
+    "quote": "Recruitment for the FLEX Global program has started.",
     "src": "dates"
    },
-   "opens": "2027-09-01",
    "length": {
     "ar": "سنة دراسية",
     "en": "One school year"
    },
    "window": {
-    "ar": "بيقولوا ارجعوا بصّوا في سبتمبر",
-    "en": "They say to check back in September"
+    "ar": "التقديم بدأ، ومش كاتبين ميعاد لمصر",
+    "en": "Applications have started. No closing date is given for Egypt"
    },
-   "calls": [
-    [
-     "2027-09-01",
-     null
-    ]
-   ],
    "rules": [
     {
      "kind": "level",
@@ -21374,6 +21373,11 @@
      "quote": "FLEX Global is a competitive, merit-based exchange program funded by the U.S. Government",
      "src": "dates"
     }
+   },
+   "round": "undated",
+   "how": {
+    "ar": "من مصر: ابعت إيميل لـ flexglobal.egy@afs.org واسأل لسه بيستقبلوا ولا لأ. الأردن والمغرب وتونس والبحرين ميعادهم عدّى.",
+    "en": "From Egypt, email flexglobal.egy@afs.org and ask if they're still taking applications. The deadlines for Jordan, Morocco, Tunisia and Bahrain have passed."
    }
   },
   {
@@ -21692,8 +21696,8 @@
       "en": "You'll be 16 or older in September 2027"
      },
      "why": {
-      "ar": "الأصغر من كده يقدر يشارك، بس مايسافرش",
-      "en": "Younger students can take part but can't travel"
+      "ar": "أقل من ١٦ يقدر يشارك، بس مايسافرش",
+      "en": "Under 16s can take part, but they can't travel"
      },
      "quote": "only those members of a winning team who are 16 years old at the time of their visit (September 2027) will be able to travel",
      "src": "main"
@@ -22520,8 +22524,8 @@
       "en": "Born between 1 September 2009 and 1 April 2012"
      },
      "why": {
-      "ar": "ده شرط السن بالظبط",
-      "en": "That's the exact age rule"
+      "ar": "لمواليد سبتمبر ٢٠٠٩ لحد أبريل ٢٠١٢",
+      "en": "For people born between September 2009 and April 2012"
      },
      "quote": "born between 1 September 2009 and 1 April 2012",
      "src": "list"
@@ -22995,8 +22999,8 @@
       "en": "Your family's income is limited, or your parents didn't go to university"
      },
      "why": {
-      "ar": "لازم واحدة منهم على الأقل",
-      "en": "You need at least one of the two"
+      "ar": "لازم دخل محدود، أو تكون أول واحد في بيتكم يدخل جامعة",
+      "en": "You need a limited income, or to be the first in your family at university"
      },
      "quote": "Meet at least ONE of the following:",
      "src": "main"
@@ -23351,8 +23355,8 @@
       "en": "You have a business idea, or a business no older than five years"
      },
      "why": {
-      "ar": "الأقدم من كده مش بيدخل",
-      "en": "Older businesses can't enter"
+      "ar": "مشروعك مايزيدش عن ٥ سنين",
+      "en": "Your business can't be older than 5 years"
      },
      "quote": "Applications from applicants who either have a business idea or have a business no older than 5 years.",
      "src": "main"
@@ -24617,8 +24621,8 @@
       "en": "You graduated within the last five years"
      },
      "why": {
-      "ar": "الأقدم من كده مش بيتقبل",
-      "en": "Earlier graduates can't join"
+      "ar": "للمتخرجين من ٥ سنين أو أقل",
+      "en": "For people who graduated in the last 5 years"
      },
      "quote": "ألا يكون قد مر أكثر من 5 سنوات على تاريخ التخرج.",
      "src": "news"
@@ -26183,8 +26187,8 @@
       "en": "Your grade is \"Very Good\" or higher"
      },
      "why": {
-      "ar": "الأقل من كده مش بيدخل",
-      "en": "Lower grades can't apply"
+      "ar": "محتاجين تقدير جيد جدًا على الأقل",
+      "en": "They want at least \"Very Good\""
      },
      "quote": "ان يكون التقدير العام للأعوام السابقة: جيد جدا على الأقل.",
      "src": "main"
@@ -26345,8 +26349,8 @@
       "en": "Your grade is \"Very Good\" or higher"
      },
      "why": {
-      "ar": "الأقل من كده مش بيدخل",
-      "en": "Lower grades can't apply"
+      "ar": "محتاجين تقدير جيد جدًا على الأقل",
+      "en": "They want at least \"Very Good\""
      },
      "quote": "التقديـر للسنـة الدراسيــة السـابـقـة جيد جدا فأعلى.",
      "src": "main"
@@ -26899,8 +26903,8 @@
       "en": "Your grade is \"Very Good\" for sciences, or \"Good\" for humanities"
      },
      "why": {
-      "ar": "ده أقل تقدير بيقبلوه",
-      "en": "It's the lowest grade they take"
+      "ar": "محتاجين جيد جدًا لو علمي، أو جيد لو أدبي",
+      "en": "They want \"Very Good\" for science majors, \"Good\" for arts"
      },
      "quote": "Minimum of “Good” for applicants in the humanities and social sciences. Minimum of “Very Good” for applicants in the sciences.",
      "src": "main"
@@ -27091,8 +27095,8 @@
       "en": "You studied Islamic studies at Al-Azhar or Dar al-Ulum"
      },
      "why": {
-      "ar": "المنحة دي ليهم بس",
-      "en": "This grant is only for them"
+      "ar": "لخريجي الدراسات الإسلامية من الأزهر أو دار العلوم",
+      "en": "For Islamic studies graduates of Al-Azhar or Dar al-Ulum"
      },
      "quote": "for graduates of Islamic Studies from relevant faculties at Al-Azhar University or the faculties of Dar Al-Ulum",
      "src": "main"
@@ -27105,8 +27109,8 @@
       "en": "Your grade is \"Good\" or higher"
      },
      "why": {
-      "ar": "ده أقل تقدير بيقبلوه",
-      "en": "It's the lowest grade they take"
+      "ar": "محتاجين جيد جدًا لو علمي، أو جيد لو أدبي",
+      "en": "They want \"Very Good\" for science majors, \"Good\" for arts"
      },
      "quote": "For Master’s degree applicants: Bachelor’s degree, minimum grade of “Good.”",
      "src": "main"
@@ -27405,8 +27409,8 @@
       "en": "You've taken part in three shows or art projects since graduating"
      },
      "why": {
-      "ar": "لازم تثبتها بورق",
-      "en": "You have to prove them"
+      "ar": "لازم ٣ معارض أو أعمال فنية بعد التخرج",
+      "en": "You need 3 exhibitions or art projects since graduating"
      },
      "quote": "Applicants must prove participation in at least three post-graduate artistic activities or exhibitions.",
      "src": "main"
@@ -27614,8 +27618,8 @@
       "en": "You're interested in how the internet is run: domain names, policy or security"
      },
      "why": {
-      "ar": "ده موضوع الزمالة كله",
-      "en": "That's what the fellowship is about"
+      "ar": "الزمالة كلها عن إزاي الإنترنت بيتدار",
+      "en": "The whole fellowship is about how the internet is run"
      },
      "quote": "Be interested in, or already engaged in, the various components of ‌ICANN‍'s work",
      "src": "main"
@@ -28119,8 +28123,8 @@
       "en": "You'll go back to your bachelor's for at least one term after the summer"
      },
      "why": {
-      "ar": "اللي هيتخرج قبلها مش بيدخل",
-      "en": "Anyone graduating before then can't join"
+      "ar": "لازم ترجع تكمّل الكلية بعد الصيف",
+      "en": "You have to go back to your degree after the summer"
      },
      "still": "2027-08-07",
      "quote": "who intends to continue that undergraduate enrollment for at least one additional academic term after the program ends in August",
@@ -28310,8 +28314,8 @@
       "en": "You're in your second-to-last year"
      },
      "why": {
-      "ar": "دي السنة اللي بياخدوها بس",
-      "en": "It's the only year they take"
+      "ar": "للي في السنة اللي قبل الأخيرة بس",
+      "en": "Only for students in their second-to-last year"
      },
      "quote": "in their penultimate year of undergraduate studies",
      "src": "main"
@@ -28889,8 +28893,8 @@
       "en": "You'll still be enrolled at a university in July and August"
      },
      "why": {
-      "ar": "لازم ورقة تثبت كده",
-      "en": "They need proof of it"
+      "ar": "لازم ورقة إنك مقيّد في جامعة في الصيف",
+      "en": "You need proof you are still enrolled in the summer"
      },
      "still": "2027-08-31",
      "quote": "evidence that you will be considered a student during the summer internship (July and August)",
@@ -29050,8 +29054,8 @@
       "en": "One of your referees works in a GSI-FAIR collaboration"
      },
      "why": {
-      "ar": "الجامعات اللي برّه أوروبا بتدخل كده بس",
-      "en": "It's the only way in for universities outside Europe"
+      "ar": "لازم واحد من اللي هيزكّوك شغّال مع GSI-FAIR",
+      "en": "One of your referees must work with GSI-FAIR"
      },
      "quote": "should be a member of a GSI-FAIR collaboration",
      "src": "main"
@@ -29521,8 +29525,8 @@
       "en": "Your family is on Takaful and Karama, or the ministry waived your school fees"
      },
      "why": {
-      "ar": "لازم واحدة من الاتنين",
-      "en": "It has to be one of the two"
+      "ar": "لازم تكافل وكرامة، أو إعفا من الوزارة",
+      "en": "You need Takaful and Karama, or a ministry fee exemption"
      },
      "quote": "أن يكون الطالب من المستفيدين من مبادرة تكافل وكرامة أو الطلاب الذين تم إعفائهم من المصروفات من قبل وزارة التربية والتعليم",
      "src": "main"
@@ -29690,8 +29694,8 @@
       "en": "Your SAT score is 1350 or higher"
      },
      "why": {
-      "ar": "أقل من كده ماتقدرش تقدّم",
-      "en": "You can't apply with less"
+      "ar": "محتاجين ١٣٥٠ في الـSAT على الأقل",
+      "en": "They want at least 1350 on the SAT"
      },
      "quote": "A minimum SAT score of 1350 is required to apply.",
      "src": "main"
@@ -30082,8 +30086,8 @@
       "en": "Your household doesn't file taxes in the EU"
      },
      "why": {
-      "ar": "شرط للمنحة",
-      "en": "The scholarship requires it"
+      "ar": "للي أهله مش بيدفعوا ضرايب في الاتحاد الأوروبي",
+      "en": "Only if your family doesn't pay tax in the EU"
      },
      "quote": "whose household does not file taxes within the European Union",
      "src": "main"
@@ -30700,8 +30704,8 @@
       "en": "You'll study full time"
      },
      "why": {
-      "ar": "المرتب للي مش بيشتغل بس",
-      "en": "The stipend is only for students without a job"
+      "ar": "المرتب للمتفرغين للدراسة بس",
+      "en": "The stipend is only for full-time students"
      },
      "quote": "Monthly stipends apply to non-employed students and are as follows",
      "src": "news"
@@ -31488,8 +31492,8 @@
       "en": "You're in your second-to-last year right now"
      },
      "why": {
-      "ar": "أي سنة تانية مابيبصوش عليها",
-      "en": "They don't look at any other year"
+      "ar": "للي في السنة اللي قبل الأخيرة بس",
+      "en": "Only for students in their second-to-last year"
      },
      "quote": "applications from non-prefinal students and students in a PhD course are not considered",
      "src": "main"

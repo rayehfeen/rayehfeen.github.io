@@ -1,5 +1,6 @@
 // One page for every opportunity, for people who arrive from a search or from a friend's message: ride/<id>/ and en/ride/<id>/.
 // They are made when the site is published and are not kept in the project, because they carry the state of that day.
+import { mailTo } from '../public/js/core/mail.js';
 import { html } from '../public/js/ui/dom.js';
 import { icon, text, placeText } from '../public/js/ui/bits.js';
 import { scene } from '../public/js/ui/scenes.js';
@@ -13,7 +14,7 @@ import { shell, topBar } from './site.mjs';
 
 const T = {
   ar: {
-    guide: 'كل الفرص بالاسم', guideP: 'كل فرصة راجعناها، باسمها. مش عارف تبدأ منين؟ جاوب على كام سؤال وهنوريك اللي ينفعك بس.', guideAbout: (n) => `${num(n, 'ar')} فرصة راجعناها من صفحاتها الرسمية: منح وتدريب وبحث علمي وتبادل ومسابقات وتطوّع. كل واحدة بشروطها وورقها وآخر ميعاد ليها.`,
+    seeAll: 'كل الفرص', guide: 'كل الفرص بالاسم', guideP: 'كل فرصة راجعناها، باسمها. مش عارف تبدأ منين؟ جاوب على كام سؤال وهنوريك اللي ينفعك بس.', guideAbout: (n) => `${num(n, 'ar')} فرصة راجعناها من صفحاتها الرسمية: منح وتدريب وبحث علمي وتبادل ومسابقات وتطوّع. كل واحدة بشروطها وورقها وآخر ميعاد ليها.`,
     ask: 'جاوب على الأسئلة', find: 'اسم أو بلد أو جامعة', none: 'مفيش عندنا فرصة بالاسم ده.',
     more: 'مالقيتش اللي في بالك؟', moreP: 'دي قوايم رسمية لدول كاملة. إحنا ما راجعناش كل اللي فيها، فاقرا الشروط هناك كويس.', freshP: 'إعلانات بنجمعها كل يوم من مواقع كتير',
     title: (name) => `${name}: الشروط والورق وآخر ميعاد`, about: (what, when) => `${what}. ${when}. الشروط والورق المطلوب ومين بيدفع إيه، من صفحتهم الرسمية.`,
@@ -22,7 +23,7 @@ const T = {
     of: { one: (n) => `جنسيتك: ${n}`, many: (n, here) => `جنسيتك: واحدة من ${num(n, 'ar')} بلد${here ? '، ومنهم مصر' : ''}`, but: (n) => `أي جنسية ما عدا ${n}` }, or: ' أو ',
   },
   en: {
-    guide: 'Every opportunity, by name', guideP: "Everything we've checked, by name. Not sure where to start? Answer a few questions and we'll only show you what fits.", guideAbout: (n) => `${n} opportunities checked against their official pages: scholarships, internships, research, exchanges, contests and volunteering. Each one with its requirements, documents and deadline.`,
+    seeAll: 'See all', guide: 'Every opportunity, by name', guideP: "Everything we've checked, by name. Not sure where to start? Answer a few questions and we'll only show you what fits.", guideAbout: (n) => `${n} opportunities checked against their official pages: scholarships, internships, research, exchanges, contests and volunteering. Each one with its requirements, documents and deadline.`,
     ask: 'Answer the questions', find: 'Name, country or university', none: "We don't have an opportunity by that name.",
     more: "Didn't find what you had in mind?", moreP: "These are official lists covering whole countries. We haven't checked everything on them, so read the requirements there carefully.", freshP: 'Listings we collect every day from many sites',
     title: (name) => `${name}: who can apply, documents and deadline`, about: (what, when) => `${what}. ${when}. Requirements, documents and who pays, from their official page.`,
@@ -98,7 +99,7 @@ function ridePage(c, r, settings) {
   const fares = [['housing', c.w.housing], ['travel', c.w.travel], ['living', c.w.living], ['fees', c.t.check.fees]].filter(([k]) => p.fare[k]);
   const address = settings.url ? `${settings.url.replace(/\/$/, '')}/${path[lang]}` : '';
   const message = `${c.t.check.shareText(name, p.deadline && !r.gone && day(p.deadline, lang))}\n${address || p.apply}`;
-  const body = html`<header class="hero small ticket">${topBar(lang, settings, home, `${up}${path[lang === 'ar' ? 'en' : 'ar']}`, html`<a href="${up}${folder(lang)}">${t.guide}</a>`)}
+  const body = html`<header class="hero small ticket">${topBar(lang, settings, home, `${up}${path[lang === 'ar' ? 'en' : 'ar']}`, html`<a href="${up}${folder(lang)}">${t.seeAll}</a>`)}
   <div class="wrap t-top"><div class="t-say"><p class="t-kind"><b class="k-${p.kind}">${c.t.kinds[p.kind]}</b><span>${placeText(c, p)}</span></p><h1>${name}</h1>${lang === 'ar' && p.name.en !== name && html`<p class="t-name" lang="en" dir="ltr">${p.name.en}</p>`}<p class="t-what">${text(c, p.what)}</p>
     <p class="t-when"><strong data-gone="${c.w.gone}">${line}</strong>${left}</p>${note && html`<p>${note}</p>`}${r.gone && html`<p>${t.gone}</p>`}
     <div class="ctas"><a class="btn sign" href="${up}app/?lang=${lang}#/check/${p.id}">${t.check}</a><a class="btn black" href="${p.apply}" target="_blank" rel="noopener" data-official="${p.id}">${t.official}</a></div></div><div class="t-scene">${scene(p.scene)}</div></div></header>
@@ -106,7 +107,7 @@ function ridePage(c, r, settings) {
   <aside class="t-side"><section><h2>${c.w.fare}</h2><dl>${fares.map(([k, title]) => html`<div class="who-${p.fare[k].who}"><dt>${title} <span>${c.t.check.pays[p.fare[k].who]}</span></dt><dd>${text(c, p.fare[k].text)}</dd></div>`)}<div><dt>${c.w.length}</dt><dd>${text(c, p.length)}</dd></div></dl></section>
     ${p.how && html`<section><h2>${c.t.check.how}</h2><p>${text(c, p.how)}</p></section>`}
     <section class="t-send"><a class="btn go" href="https://wa.me/?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">${icon('share', 20)}${t.send}</a><button class="btn line" id="copy" hidden data-done="${t.copied}">${c.t.check.copyLink}</button></section>
-    <p class="t-checked">${p.blocked ? c.t.check.blocked(day(p.checked, lang)) : `${c.w.checked(day(p.checked, lang))}.`}</p></aside></main>`;
+    <p class="t-checked">${p.blocked ? c.t.check.blocked(day(p.checked, lang)) : `${c.w.checked(day(p.checked, lang))}.`}${settings.mail && html` <a href="${mailTo(settings.mail, lang, p, settings.url ?? '')}">${c.w.wrong}</a>`}</p></aside></main>`;
   return shell({ lang, settings, title: `${t.title(name)} | ${settings.name[lang]}`, about: t.about(text(c, p.what), line), up, path, picture: `share-${p.kind}`, body, look: ['ride'], run: ['ride'] });
 }
 
@@ -126,7 +127,7 @@ function guidePage(c, results, settings) {
   const group = (title, kind, list) => list.length > 0 && html`<details class="g-part k-${kind}"><summary><h2>${title}</h2><b>${num(list.length, lang)}</b></summary><ul>${list.sort(sooner).map(line)}</ul></details>`;
   const body = html`<header class="hero small">${topBar(lang, settings, home, `${up}${path[lang === 'ar' ? 'en' : 'ar']}`, html`<a href="${up}app/?lang=${lang}">${c.w.station}</a>`)}<div class="wrap g-top"><h1>${t.guide}</h1><p class="lede">${t.guideP}</p><div class="ctas"><a class="btn sign" href="${home}">${t.ask}</a></div></div></header>
   <main class="wrap g-list"><input type="search" id="find" hidden aria-label="${t.find}" placeholder="${t.find}" autocomplete="off"><p id="none" role="status" hidden>${t.none}</p>
-  ${KINDS.map((k) => group(c.t.kinds[k], k, results.filter((r) => r.programme.kind === k && !r.programme.of)))}${group(c.t.line.title, 'masters', results.filter((r) => r.programme.of))}
+  ${KINDS.map((k) => html`${group(c.t.kinds[k], k, results.filter((r) => r.programme.kind === k && !r.programme.of))}${group(`${c.t.kinds[k]}: ${c.t.line.title}`, k, results.filter((r) => r.programme.kind === k && r.programme.of))}`)}
   <section class="g-more"><h2>${t.more}</h2><ul><li><a href="${up}app/?lang=${lang}#/arrivals"><b>${c.t.arr.title}</b><span>${t.freshP}</span></a></li></ul><p>${t.moreP}</p><ul>${ELSEWHERE.map(([at, url, what]) => html`<li><a href="${url}" target="_blank" rel="noopener"><b>${countryName(at, lang)}</b><span>${what[lang]}</span></a></li>`)}</ul></section></main>`;
   return shell({ lang, settings, title: `${t.guide} | ${settings.name[lang]}`, about: t.guideAbout(results.length), up, path, body, look: ['ride'], run: ['ride'] });
 }
@@ -148,7 +149,7 @@ export function siteMap({ settings, programmes, rides }) {
   const base = `${settings.url.replace(/\/$/, '')}/`;
   const url = (path, day) => `<url><loc>${base}${path}</loc>${day ? `<lastmod>${day}</lastmod>` : ''}</url>`;
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[
-    ...['', 'en/', 'ride/', 'en/ride/', 'privacy/', 'en/privacy/'].map((p) => url(p)),
+    ...['', 'en/', 'ride/', 'en/ride/', 'about/', 'en/about/', 'privacy/', 'en/privacy/'].map((p) => url(p)),
     ...shownOf(programmes, rides).flatMap((p) => ['ar', 'en'].map((lang) => url(folder(lang, p.id), p.checked))),
   ].join('\n')}\n</urlset>\n`;
 }

@@ -50,7 +50,7 @@ export function plateBox(c, r) {
 export const title = (c, name, note, cls = '') => html`<header class="head ${cls}"><div class="wide"><h1>${name}</h1>${note && html`<p>${note}</p>`}</div></header>`;
 
 export function topBar(c, here) {
-  const names = { station: c.w.station, arrivals: c.t.arr.nav, ...(c.signIn && { cafe: c.t.cafe.tab }), trips: c.w.trips, card: c.w.card };
+  const names = { station: c.w.station, arrivals: c.t.arr.nav, ...(c.signIn && c.cafeOpen && { cafe: c.t.cafe.tab }), trips: c.w.trips, card: c.w.card };
   const night = c.night;
   const saved = Object.values(c.mine).filter((m) => m.saved).length;
   return html`<header class="topbar"><div class="wide"><a class="brand" href="#/station" data-key="brand">${SETTINGS.name[c.lang]}</a>

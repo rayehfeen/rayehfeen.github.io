@@ -11,7 +11,8 @@ export const HIDDEN = ['phd'];
 export const shown = (programmes) => programmes.filter((p) => !HIDDEN.includes(p.kind));
 export const VERDICTS = ['on', 'papers', 'ask'];
 export const REGIONS = ['europe', 'arab', 'asia', 'america', 'africa'];
-export const EMPTY_FILTERS = Object.freeze({ kinds: [], regions: [], countries: [], money: 'any', verdicts: [], text: '' });
+/** `wish` is who the student hopes will pay, from the questions: it puts rides in order and hides none. `money` is the strict choice above the rides. */
+export const EMPTY_FILTERS = Object.freeze({ kinds: [], regions: [], countries: [], money: 'any', wish: 'any', verdicts: [], text: '' });
 
 const REGION = {
   arab: 'EG SD SA JO PS SY LB IQ YE LY TN DZ MA AE KW QA BH OM MR SO DJ KM',
@@ -80,18 +81,22 @@ export function cleanFilters(saved, programmes) {
   const places = new Set(programmes.flatMap((p) => [placeOf(p), ...through(p)]));
   const list = (v, ok) => (Array.isArray(v) ? [...new Set(v.filter(ok))] : []);
   const f = saved && typeof saved === 'object' ? saved : {};
+  const known = (m) => (['full', 'some'].includes(m) ? m : 'any');
+  // Saved before the wish existed: the answer to the question used to be a strict filter.
+  const old = !('wish' in f);
   return {
     kinds: list(f.kinds, (k) => KINDS.includes(k)),
     regions: list(f.regions, (r) => REGIONS.includes(r)),
     countries: list(f.countries, (c) => places.has(c)),
-    money: ['full', 'some'].includes(f.money) ? f.money : 'any',
+    money: old ? 'any' : known(f.money),
+    wish: known(old ? f.money : f.wish),
     verdicts: list(f.verdicts, (v) => VERDICTS.includes(v)),
     text: typeof f.text === 'string' ? f.text.slice(0, 60) : '',
   };
 }
 
 const time = (r) => (r.programme.deadline ? new Date(r.programme.deadline).getTime() : r.programme.opens ? 8e15 : 8.5e15);
-const PAYS = { full: 0, home: 1, part: 2, ask: 3, none: 4 };
+const PAYS = { full: 0, need: 1, home: 2, part: 3, ask: 4, none: 5 };
 /** The programme names the student's own field, and they are in it. */
 export const yours = (r) => (r.rules ?? []).some((x) => x.rule.kind === 'major' && x.state === 'met');
 const NEAR = 21 * 86400e3;

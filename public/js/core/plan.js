@@ -6,7 +6,8 @@ export const stageOf = (entry) => entry?.stage ?? (entry?.applied ? 'sent' : 'pa
 
 const MARKS = [1, 3, 7, 14];
 
-export const daysLeft = (at, today = new Date()) => Math.ceil((new Date(at) - today) / DAY);
+/** Days between today's date and the date shown, the way people count: tomorrow is one, whatever the hour. */
+export const daysLeft = (at, today = new Date()) => Math.round((Date.parse(safeDay(at)) - Date.parse(dayHere(today))) / DAY);
 
 // Other people are slow: a letter comes first, then papers that take thought, then the ones an office prints.
 export const slowness = (paper) => (['letter', 'referees', 'referees3', 'work-proof'].includes(paper.id) ? 0 : ['statement', 'motivation', 'project', 'proposal', 'essay', 'sample', 'video', 'form', 'admission'].includes(paper.id) ? 1 : 2);

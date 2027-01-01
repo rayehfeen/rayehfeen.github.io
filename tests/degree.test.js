@@ -67,9 +67,10 @@ test('an age counted on a later day has a year that is a question', () => {
 
 describe('money', () => {
   const p = (housing, travel, living, fees) => ({ fare: { housing: { who: housing }, travel: { who: travel }, living: { who: living }, ...(fees && { fees: { who: fees } }) } });
-  test('full only when living, housing and any fees are covered', () => {
+  test('full only when living, housing and any fees are covered, and their page does not leave the trip to you', () => {
     assert.equal(money(p('them', 'them', 'them')), 'full');
-    assert.equal(money(p('them', 'you', 'them', 'them')), 'full');
+    assert.equal(money(p('them', 'you', 'them', 'them')), 'part');
+    assert.equal(money(p('them', 'unknown', 'them', 'them')), 'full');
     assert.equal(money(p('them', 'them', 'them', 'you')), 'part');
   });
   test('rent paid out of a salary that covers it is still full', () => {
@@ -86,6 +87,10 @@ describe('money', () => {
   test('a page that says nothing is a question, never paid', () => {
     assert.equal(money(p('unknown', 'unknown', 'unknown')), 'ask');
     assert.equal(money(p('you', 'ask', 'you')), 'ask');
+  });
+  test('aid that depends on what the family earns is called that, and still counts for who wants a full one', () => {
+    assert.equal(money({ kind: 'bachelor', need: true, ...p('them', 'unknown', 'them', 'them') }), 'need');
+    assert.ok(moneyFits('need', 'full') && moneyFits('need', 'some'));
   });
   test('wishes', () => {
     assert.ok(moneyFits('full', 'full') && !moneyFits('part', 'full') && !moneyFits('ask', 'full'));

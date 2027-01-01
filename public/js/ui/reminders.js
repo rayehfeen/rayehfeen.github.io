@@ -1,5 +1,5 @@
 // Reminders on the phone itself. Browsers do not promise them, so the calendar file stays the main one.
-import { dueReminders } from '../core/plan.js';
+import { dueReminders, safeDay } from '../core/plan.js';
 import { stageOf } from '../core/mine.js';
 import { thisRound } from '../core/check.js';
 import { manyDays } from './words.js';
@@ -28,8 +28,8 @@ export const forget = async () => { if (phone()) { phone().remind('[]'); return;
 /** The background part cannot read the page's storage, so it gets a small list: city and date, nothing else. */
 export async function shareWithWorker(state, programmes) {
   if (!programmes) return;
-  const items = waiting(state, programmes).map((i) => ({ ...i, words: Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map((d) => [d, manyDays(d, i.lang)])) }));
-  if (phone()) { phone().remind(JSON.stringify(items.map(({ id, at, title, words }) => ({ id, time: Date.parse(at), title, words })))); return; }
+  const items = waiting(state, programmes).map((i) => ({ ...i, words: Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map((d) => [d, manyDays(d, i.lang)])) }));
+  if (phone()) { phone().remind(JSON.stringify(items.map(({ id, at, title, words }) => ({ id, time: Date.parse(at), day: Date.parse(safeDay(at)) / 864e5, title, words })))); return; }
   if (!('caches' in window)) return;
   try {
     await (await caches.open(BOX)).put('list', new Response(JSON.stringify({ items, sent: [...new Set([...state.reminded, ...await alreadySent()])] })));

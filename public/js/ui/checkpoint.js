@@ -9,8 +9,12 @@ import { isNew } from '../core/mine.js';
 import { stagePicker } from './trips.js';
 import { rideAfter } from './station.js';
 import { quip } from '../core/quip.js';
+import { mailTo } from '../core/mail.js';
+import { SETTINGS } from '../settings.js';
 
-const openPage = (c, p, src) => html`<a href="${p.sources[src] ?? p.apply}" target="_blank" rel="noopener">${c.w.openPage}</a>`;
+const openPage = (c, p, src) => html`<a href="${p.sources[src] ?? p.apply}" target="_blank" rel="noopener" data-official="${p.id}">${c.w.openPage}</a>`;
+/** Their own page stays one press away whatever is still missing. When applying is the main step, that button already leads there. */
+const theirs = (c) => { const { verdict, gone, unsure, notOpenYet, programme: p } = c.result; return !gone && verdict !== 'no' && (verdict !== 'on' || notOpenYet) && !(unsure && verdict === 'on') && html`<a class="btn line" href="${p.sources[p.of ? 'own' : 'main'] ?? p.apply}" target="_blank" rel="noopener" data-official="${p.id}" data-key="theirs">${c.w.openPage}</a>`; };
 
 /** Which question on the card settles this rule. */
 export function fieldOf(rule, card) {
@@ -90,7 +94,7 @@ export function checkpoint(c) {
       <h3>${c.w.papers}</h3>${r.verdict ? (r.papers.length ? r.papers.map((x) => paperRow(c, x)) : html`<p>${p.paperless ? c.w.noPapers : c.w.unlisted}</p>`) : plain.papers.map((x) => html`<div class="line"><div class="flat"><span>${paperName(x, c.lang)}</span></div></div>`)}
       ${stamp && html`<div class="stampbox" role="status"><div class="stamp">${stamp}</div>${joke && html`<p class="quip">${joke}</p>`}</div>`}</div></div>
     <aside class="side">
-      <section class="panelbox now">${r.clash && r.verdict !== 'no' && html`<p class="warn">${c.w.clash}</p>`}${mainAction(c)}
+      <section class="panelbox now">${r.clash && r.verdict !== 'no' && html`<p class="warn">${c.w.clash}</p>`}${mainAction(c)}${theirs(c)}
         ${c.card && html`<div class="acts-row">${act('save', Boolean(m.saved), [c.t.station.save, c.t.station.saved])}${act('compare', c.compare.includes(p.id), [c.t.station.compare, c.t.station.comparing])}${act('hide', Boolean(m.hidden), [c.t.station.hide, c.t.station.unhide])}</div>`}</section>
       ${opinionBox(c)}
       ${m.saved && html`<section class="panelbox mineof">${stagePicker(c, p.id)}<label class="notes"><span>${s.note}</span><textarea id="note" rows="3" maxlength="500" data-id="${p.id}" data-key="note" placeholder="${s.notePlace}">${m.note ?? ''}</textarea><small>${s.noteKept}</small></label></section>`}
@@ -98,7 +102,7 @@ export function checkpoint(c) {
       ${p.how && html`<section class="panelbox"><h2>${s.how}</h2><p>${text(c, p.how)}</p></section>`}
       <section class="links">${r.verdict && r.papers.length > 0 && html`<button class="textbtn" data-do="story" data-key="story">${icon('share', 20)}${c.t.story.make}</button>`}<button class="textbtn" data-do="whatsapp" data-key="whatsapp">${icon('share', 20)}${s.share}</button><button class="textbtn" data-do="copy-link" data-key="copy-link">${s.copyLink}</button>${p.deadline && !r.gone && html`<button class="textbtn" data-do="calendar" data-id="${p.id}" data-key="cal">${icon('date', 20)}${c.w.oneCalendar}</button>`}<button class="textbtn" data-do="print" data-key="print">${icon('print', 20)}${s.print}</button></section>
       ${p.blocked && html`<p class="warn">${s.blocked(shortDate(p.checked, c.lang))}</p>`}
-      <p class="quiet">${!p.blocked && `${c.w.checked(shortDate(p.checked, c.lang))}. `}${openPage(c, p, p.of ? 'own' : 'main')}. <button class="textbtn" data-do="wrong" data-key="wrong">${c.w.wrong}</button></p>
+      <p class="quiet">${!p.blocked && `${c.w.checked(shortDate(p.checked, c.lang))}. `}${openPage(c, p, p.of ? 'own' : 'main')}. ${c.server || !SETTINGS.mail ? html`<button class="textbtn" data-do="wrong" data-key="wrong">${c.w.wrong}</button>` : html`<a href="${mailTo(SETTINGS.mail, c.lang, p, SETTINGS.url)}" data-key="wrong">${c.w.wrong}</a>`}</p>
       ${after && html`<a class="nextride" href="#/check/${after.programme.id}" data-key="next-ride">${scene(after.programme.scene)}<span><small>${c.t.nextRide}</small><b>${cityOf(c, after)}</b>${text(c, after.programme.what)}</span></a>`}
     </aside></div>`;
 }

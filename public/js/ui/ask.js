@@ -73,7 +73,7 @@ const QUESTIONS = {
   },
   grade(c) {
     const { t, lang, draft: { card }, ui } = c;
-    const mode = ui.scale ?? String(card.gpa?.scale ?? 4);
+    const mode = ui.scale ?? String(card.gpa?.scale ?? usual(card));
     return html`<fieldset><legend>${t.grade.scale}</legend><div class="tiles nums">${Object.entries(t.grade.scales).map(([k, title]) => tile(c, { type: 'radio', name: 'scale', value: k, on: mode === k, title, cls: 'mini' }))}</div></fieldset>
       ${mode === 'word' ? html`<fieldset><legend>${t.grade.value}</legend><div class="tiles nums">${[85, 75, 65, 50].map((k) => tile(c, { type: 'radio', name: 'gradeword', value: k, on: card.gpa?.scale === 100 && card.gpa.value === k, title: t.grade.words[k], cls: 'mini' }))}</div></fieldset>${card.gpa && html`<p class="note">${t.grade.wordNote(card.gpa.value)}</p>`}`
     : html`<label class="field"><span>${t.grade.value}</span><input type="text" inputmode="decimal" name="gpa" data-key="gpa" autocomplete="off" placeholder="${{ 4: num(3.4, lang), 5: num(4.2, lang), 100: num(82, lang) }[mode]}" value="${ui.gpa ?? (card.gpa ? num(card.gpa.value, lang) : '')}" ${ui.badGpa ? html`aria-invalid="true" aria-describedby="badgpa"` : ''}></label>${ui.badGpa && html`<p class="warn" id="badgpa" role="alert">${t.grade.bad}</p>`}`}`;
@@ -98,8 +98,10 @@ export function askView({ draft, lang, her, programmes, today, ui }) {
   const c = { t, all, draft, lang, her, today, ui };
   const steps = stepsFor(draft);
   const at = steps.indexOf(draft.step);
-  const head = draft.step === 'level' ? t.level.by[standOf(draft.card)] : t[draft.step];
+  const head = draft.step === 'level' ? t.level.by[standOf(draft.card)] : { ...t[draft.step], ...(draft.step === 'major' && standOf(draft.card) === 'done' && { q: t.major.was }) };
   const answered = isAnswered(draft.step, draft);
+  // Nothing is picked yet: the three answers are the buttons, and a bar under them would only cover them.
+  const blank = draft.step === 'goal' && !standOf(draft.card);
   const left = leftOf({ draft, programmes, today });
   const last = nextStep(draft, draft.step) === null;
   const reachable = (s) => steps.slice(0, steps.indexOf(s)).every((x) => canPass(x, draft));
@@ -110,7 +112,7 @@ export function askView({ draft, lang, her, programmes, today, ui }) {
     ${QUESTIONS[draft.step](c)}
     ${(draft.step === 'major' || (draft.step === 'goal' && !standOf(draft.card))) && html`<label class="cvline"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path d="M6 3h9l4 4v14H6zM12 17v-7M8.5 13 12 9.5 15.5 13" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span><b>${t.cv}</b><small>${t.cvNote}</small></span><input class="sr" type="file" name="cv" data-key="cv" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>`}
     ${ui.status && html`<p class="warn" role="status">${ui.status}</p>`}</div>
-    <div class="window-foot">${prevStep(draft, draft.step) && html`<button type="button" class="btn line" data-ask="back" data-key="ask-back">${t.back}</button>`}<button class="btn ${last ? 'go' : ''}" type="submit" data-key="ask-next">${last ? t.done : answered || REQUIRED.includes(draft.step) ? t.next : t.skip}</button></div>
+    ${!blank && html`<div class="window-foot">${prevStep(draft, draft.step) && html`<button type="button" class="btn line" data-ask="back" data-key="ask-back">${t.back}</button>`}<button class="btn ${last ? 'go' : ''}" type="submit" data-key="ask-next">${last ? t.done : answered || REQUIRED.includes(draft.step) ? t.next : t.skip}</button></div>`}
   </form>
   <p class="counter ${left === 0 ? 'none' : ''}" role="status">${counterText({ draft, lang, her, programmes, today })}${left === 0 && html`<small>${t.zero}</small>`}</p></div>`;
 }
@@ -126,6 +128,8 @@ export function rankView({ draft, lang, her, programmes, today, many = 4 }) {
   })}`;
 }
 
+/** Schools here mark out of a hundred, and most universities out of four. */
+const usual = (card) => (card.level === 'school' ? 100 : 4);
 export const freshUi = () => ({ find: '', group: null, scale: null, gpa: null, badGpa: false, status: '' });
 
 /**
@@ -184,7 +188,7 @@ export function mountAsk(root, given) {
     find(el) { c.ui.find = el.value; draw(root.querySelector('#majors'), majorList({ ...c, t: talk(c.lang, c.her).ask })); },
     gpa(el) {
       c.ui.gpa = el.value;
-      const scale = Number(c.ui.scale ?? c.draft.card.gpa?.scale ?? 4);
+      const scale = Number(c.ui.scale ?? c.draft.card.gpa?.scale ?? usual(c.draft.card));
       const value = readNumber(el.value);
       const ok = value > 0 && value <= scale;
       c.ui.scale = String(scale);

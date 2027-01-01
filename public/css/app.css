@@ -104,7 +104,7 @@ main{flex:1;display:flex;flex-direction:column;min-width:0;padding-bottom:5rem;o
 .why{font-weight:800;font-size:.98rem;line-height:1.5}.ride .why{margin-inline:-.9rem;padding:.35rem .9rem;background:var(--soft)}
 .ride.papers .why{background:var(--sign);color:#000}.ride.on .why{background:var(--teal);color:#fff}
 .facts{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:auto;flex-wrap:wrap}
-.pay{font-weight:800;font-size:.95rem;line-height:1.5;padding:.1rem .6rem;border:2px solid var(--edge)}.pay.full{background:var(--teal);border-color:var(--teal);color:#fff}.pay.ask{border-style:dashed}.pay.home{background:var(--soft)}
+.pay{font-weight:800;font-size:.95rem;line-height:1.5;padding:.1rem .6rem;border:2px solid var(--edge)}.pay.full{background:var(--teal);border-color:var(--teal);color:#fff}.pay.need{background:#CDE8E5;color:#000}.pay.ask{border-style:dashed}.pay.home{background:var(--soft)}
 .plate{display:inline-grid;justify-items:center;background:#fff;color:#000;border:2px solid #000;border-radius:.35rem;border-top:.45rem solid #3C78C8;padding:.05rem .65rem .15rem;font-weight:800;line-height:1.4;font-size:1rem}.plate small{font-weight:700;font-size:.9rem;line-height:1.3}.plate.hurry{border-top-color:var(--red)}.plate.hurry small{color:#B31A0E}.plate.long{font-size:.92rem;text-align:center}
 .acts-row{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--edge)}.acts-row .act+.act{border-inline-start:2px solid var(--edge)}
 .act{display:flex;align-items:center;justify-content:center;gap:.35rem;min-height:2.9rem;border:0;background:none;color:var(--text);font-weight:700;font-size:.94rem;padding:.2rem .3rem}.act:hover{background:var(--hover)}.act[aria-pressed=true]{background:var(--sign);color:#000}.act[aria-pressed=true] .i-save path{fill:#000}
@@ -327,3 +327,14 @@ form.fill{display:grid;gap:1.4rem;background:var(--card);border:3px solid var(--
 .checkedpage{padding-block:1.6rem 3rem;display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;justify-items:start}.leftout{width:100%}@media (max-width:22rem){.leftout li{grid-template-columns:minmax(0,1fr)}.leftout .tag{justify-self:start}.acts-row .act{flex-direction:column;gap:0;font-size:.88rem}}.leftout h2{font-size:clamp(1.7rem,3vw,2.2rem);margin-bottom:.7rem}.leftout h2 b{font:800 1.05rem/1 var(--read);background:var(--ink);color:#fff;padding:.25rem .6rem;vertical-align:.3em}
 .leftout ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(24rem,100%),1fr));gap:.8rem}.leftout li{display:grid;grid-template-columns:7.2rem 1fr;gap:.9rem;align-items:start;border:3px solid var(--edge);background:var(--card);padding:.8rem .9rem}
 .leftout .tag{text-align:center;font-size:.92rem;line-height:1.5;padding:.2rem .3rem}.leftout a{display:inline-block;font-weight:800;min-height:1.9rem}.leftout p{font-size:1rem}.r-not-egypt .tag,.r-not-students .tag{background:var(--red);border-color:var(--red);color:#fff}.r-closed .tag{background:#000;border-color:#000;color:#fff}.r-no-answer .tag{background:var(--sign);border-color:#000;color:#000}
+.behind{display:flex;flex-wrap:wrap;gap:0 1.5rem;font-weight:700}.behind a{display:inline-flex;align-items:center;min-height:2.75rem}
+.wished{font-weight:700;margin-block:.2rem .8rem}.nudge{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;border:3px dashed currentColor;padding:.6rem .9rem;margin-bottom:1rem;font-weight:700}
+/* On a phone the greeting takes one line, so the first rides to start with show sooner. */
+@media (max-width:47.99rem){.yard .wide{min-height:8.6rem;gap:.8rem;padding-top:.9rem}[data-feast] .yard .wide{padding-top:1.7rem}.yard h1{font-size:clamp(1.7rem,8.2vw,2.5rem);line-height:1.25}.yard h1+p{margin-top:.35rem;line-height:1.5}.yard-t{padding-bottom:1.6rem}.yard-bus{flex-basis:5.6rem}.outnext strong{font-size:1.45rem}.seek{min-height:3.5rem}}
+@media (max-width:30rem){.door:lang(en){font-size:clamp(.95rem,4.1vw,1.1rem);padding-inline:.15rem}}
+/* The string of lights hangs over the way back; the first line starts below it. */
+@media (max-width:47.99rem){[data-feast] .gate .gate-t{padding-top:1.1rem}}
+/* One ride alone in its part fills the row, and two share it, instead of leaving a hole beside them. */
+@container (min-width:38rem){.ride.lead:only-child{grid-column:1/-1}.rides:has(>:nth-child(2):last-child):not(:has(>.lead)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* A long answer beside a rule takes a second line instead of leaving the sheet. */
+.val{max-width:min(11.5rem,42vw);white-space:normal;text-align:center;text-wrap:balance;line-height:1.5}.empty p+p{margin-top:.4rem}.empty .btn{margin-top:.8rem}

@@ -69,7 +69,7 @@ describe('a ride with several rounds', () => {
   });
   test('is reminded of like any other', () => {
     const items = waiting({ lang: 'en', mine: { x: { saved: true } } }, [rounds], new Date('2027-01-15T09:00:00Z'));
-    assert.deepEqual(dueReminders(items, [], new Date('2027-01-15T09:00:00Z')).map((i) => i.left), [3]);
+    assert.deepEqual(dueReminders(items, [], new Date('2027-01-15T09:00:00Z')).map((i) => i.left), [2]);
   });
 });
 

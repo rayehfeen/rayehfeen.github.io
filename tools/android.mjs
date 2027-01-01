@@ -7,7 +7,7 @@ import { randomBytes } from 'node:crypto';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SETTINGS } from '../public/js/settings.js';
-import { daysLeft, dueReminders } from '../public/js/core/plan.js';
+import { daysLeft, dueReminders, safeDay } from '../public/js/core/plan.js';
 import { namesIn, notInside } from './apk.mjs';
 import { forPhone, phoneList } from './phone-list.mjs';
 
@@ -69,9 +69,9 @@ run(javac, ['-encoding', 'UTF-8', '-d', join(work, 'check'), join(src, 'Due.java
 const ask = (lines) => run(join(jdk, 'bin', 'java.exe'), ['-cp', join(work, 'check'), 'app.mawqaf.station.Check'], `${lines.map((l) => l.join('\t')).join('\n')}\n`).trim().split(/\r?\n/);
 const now = Date.UTC(2026, 11, 25, 7);
 const spots = Array.from({ length: 900 }, (_, i) => now - 2 * 86400e3 + i * 1700e3 + (i % 7));
-ask(spots.map((at) => ['due', at, now])).forEach((line, i) => {
+ask(spots.map((at) => ['due', at, Date.parse(safeDay(new Date(at).toISOString())) / 864e5, now])).forEach((line, i) => {
   const [due] = dueReminders([{ id: 'x', at: new Date(spots[i]).toISOString() }], [], new Date(now));
-  must(line === `${due ? due.key.slice(2) : 0} ${daysLeft(spots[i], new Date(now))}`.replace(' -0', ' 0'), `reminders differ at ${new Date(spots[i]).toISOString()}: phone ${line}`);
+  must(line === `${due ? due.key.slice(2) : 0} ${daysLeft(new Date(spots[i]).toISOString(), new Date(now))}`.replace(' -0', ' 0'), `reminders differ at ${new Date(spots[i]).toISOString()}: phone ${line}`);
 });
 const rules = [
   [['file', '/app/'], 'www/app/index.html'], [['file', '/'], 'www/index.html'], [['file', '/js/app.js'], 'www/js/app.js'], [['file', '/../secret'], 'null'], [['file', '/a\\b'], 'null'],

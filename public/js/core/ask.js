@@ -47,7 +47,7 @@ export function pickStand(draft, stand) {
 /** A short mark of the card and choices some answers were copied from, to notice when those have changed since. */
 function markOf({ card, filters }) {
   const f = { ...EMPTY_FILTERS, ...filters };
-  const said = JSON.stringify([card, f.kinds, f.regions, f.money]);
+  const said = JSON.stringify([card, f.kinds, f.regions, f.wish]);
   let h = 7;
   for (let i = 0; i < said.length; i++) h = Math.imul(h ^ said.charCodeAt(i), 0x01000193) >>> 0;
   return h.toString(36);
@@ -57,7 +57,7 @@ function markOf({ card, filters }) {
 export function draftFrom({ card, filters }) {
   if (!card) return structuredClone(BLANK);
   const f = { ...EMPTY_FILTERS, ...filters };
-  return { ...structuredClone(BLANK), of: markOf({ card, filters }), studySet: Boolean(card.study), card: structuredClone(card), goals: f.kinds.length ? [...f.kinds] : [...linesFor(card)], regions: [...f.regions], anywhere: !f.regions.length, money: f.money };
+  return { ...structuredClone(BLANK), of: markOf({ card, filters }), studySet: Boolean(card.study), card: structuredClone(card), goals: f.kinds.length ? [...f.kinds] : [...linesFor(card)], regions: [...f.regions], anywhere: !f.regions.length, money: f.wish };
 }
 
 /** Answers half done in an earlier visit. @returns null when there is nothing usable */
@@ -104,7 +104,7 @@ const cardOf = ({ card }) => {
   if (standOf(card) === 'school') delete out.major;
   return out;
 };
-const filtersOf = (d) => ({ ...EMPTY_FILTERS, kinds: linesFor(d.card).every((k) => d.goals.includes(k)) ? [] : [...d.goals], regions: d.anywhere ? [] : [...d.regions], money: d.money ?? 'any' });
+const filtersOf = (d) => ({ ...EMPTY_FILTERS, kinds: linesFor(d.card).every((k) => d.goals.includes(k)) ? [] : [...d.goals], regions: d.anywhere ? [] : [...d.regions], wish: d.money ?? 'any' });
 export const finish = (draft) => ({ card: cardOf(draft), filters: filtersOf(draft) });
 
 /** Nobody sees a suggestion before answering. A single programme opened by its link was asked for by name. */

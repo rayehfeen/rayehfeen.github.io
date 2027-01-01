@@ -2,7 +2,7 @@
 import { readFile, writeFile, readdir, mkdir, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { SETTINGS as KEPT, after } from '../public/js/settings.js';
-import { homePage, privacyPage, lostPage, appPolicy } from './site.mjs';
+import { homePage, aboutPage, privacyPage, lostPage, appPolicy } from './site.mjs';
 import { ridePages, siteMap } from './ride.mjs';
 import { expand } from '../public/js/core/family.js';
 import { opening } from '../public/js/ui/opening.js';
@@ -21,6 +21,7 @@ const asking = await modulesOf('js/start.js');
 for (const lang of ['ar', 'en']) {
   const dir = lang === 'ar' ? '' : 'en/';
   await put(`${dir}index.html`, homePage({ lang, settings: SETTINGS, programmes, rides, updated, fresh, today }).replace('</head>', () => `${needs(asking, ['data/programmes.json'], lang === 'ar' ? '' : '../')}</head>`));
+  await put(`${dir}about/index.html`, aboutPage({ lang, settings: SETTINGS }));
   await put(`${dir}privacy/index.html`, privacyPage({ lang, settings: SETTINGS }));
 }
 await put('404.html', lostPage({ settings: SETTINGS }));
@@ -53,4 +54,4 @@ const hash = createHash('sha256').update(template);
 for (const f of files) hash.update(f).update(await readFile(at(f)));
 const plan = (await readFile(at('js/core/plan.js'), 'utf8')).replace(/^export /gm, '');
 await put('sw.js', template.replace('/*VERSION*/', () => hash.digest('hex').slice(0, 12)).replace('/*FILES*/', () => files.map((f) => `'${f.replace(/index\.html$/, '')}'`).join(', ')).replace('/*PLAN*/', () => plan));
-console.log(`Built 5 pages, ${pages.size} for the opportunities, and an offline copy of ${files.length} files.`);
+console.log(`Built 7 pages, ${pages.size} for the opportunities, and an offline copy of ${files.length} files.`);

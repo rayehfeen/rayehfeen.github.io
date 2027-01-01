@@ -205,9 +205,20 @@ const UNLISTED = {
 /** The class a pupil finishes with is nobody else's business. */
 const forThem = (rule, card) => rule.kind !== 'finish' || isEmpty(card.level) || atSchool(card);
 
+/** University starts after school ends. A call that closes from October on is for the next autumn. */
+function intakeOf(programme, today) {
+  const on = programme.deadline ? day(programme.deadline) : programme.opens && day(programme.opens) > today ? day(programme.opens) : today;
+  return on.getUTCFullYear() + (on.getUTCMonth() >= 9 ? 1 : 0);
+}
+const schoolOver = (programme, today) => ({ kind: 'finish', id: 'school-over', max: intakeOf(programme, today), quote: null, ours: true });
+
 function judgeTrack(programme, track, card, mine, ctx) {
   const rules = [...(programme.rules ?? []), ...(track?.rules ?? [])].filter((r) => forThem(r, card)).map((r) => checkRule(r, card, ctx));
   if (atSchool(card) && !rules.some((r) => SETTLES.includes(r.rule.kind))) rules.push({ rule: PUPILS, state: 'ask' });
+  if (programme.kind === 'bachelor' && atSchool(card) && !isEmpty(card.finish) && !rules.some((r) => r.rule.kind === 'finish')) {
+    const over = checkRule(schoolOver(programme, ctx.today), card, ctx);
+    if (over.state === 'unmet') rules.push(over);
+  }
   // A track for certain students stays a question until we know whether this is one of them.
   for (const rule of unsaid(track, card)) if (!rules.some((r) => r.state === 'card' && r.rule.kind === rule.kind && r.rule.of === rule.of)) rules.push({ rule, state: 'card' });
   const papers = (track?.papers ?? programme.papers ?? []).map((p) => checkPaper(p, card, mine));

@@ -96,7 +96,7 @@ describe('an ad is for you only when it touches you', () => {
     for (const { item, fits } of five) assert.ok(item.fields.some((x) => ['health', 'science'].includes(x)) || fits.why.includes('every'), `${item.title} [${item.fields}]`);
   });
   test('an ad that names another field is never "for you"', () => {
-    for (const card of Object.values(PEOPLE)) for (const { item, fits } of see(card)) assert.ok(fits.why.includes('field') || fits.why.includes('every'), item.title);
+    for (const card of Object.values(PEOPLE)) for (const { item, fits } of see(card)) assert.ok(['field', 'branch', 'every'].some((w) => fits.why.includes(w)), item.title);
     const ad = { id: 'x', title: 'Fellowship for Investigative Journalism 2027', org: 'X', kind: 'scholarship', fields: ['humanities'], src: 'n', news: true, seen: '2026-12-24' };
     assert.equal(fitOf(ad, { card: PEOPLE.pharmacist, filters: EMPTY_FILTERS, today: TODAY }), null);
     const wide = { ...ad, title: 'Young Leaders Fellowship 2027', fields: [] };

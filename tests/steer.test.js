@@ -22,7 +22,7 @@ describe('who an ad suits', () => {
     assert.equal(fit(ad({ fields: ['business'] })), null);
     assert.ok(fit(ad()).why.includes('field'));
   });
-  test('every major belongs to a field', () => { for (const id of MAJORS.keys()) if (id !== 'other') assert.ok(['computing', 'engineering', 'health', 'science', 'agriculture', 'business', 'humanities'].some((x) => fit(ad({ fields: [x] }), { ...card, major: id })?.why.includes('field')), id); });
+  test('every major belongs to a field', () => { for (const id of MAJORS.keys()) if (id !== 'other') assert.ok(['computing', 'engineering', 'health', 'science', 'agriculture', 'business', 'humanities'].some((x) => fit(ad({ title: 'Intern', fields: [x] }), { ...card, major: id })?.why.includes('field')), id); });
   test('near home, from home and international come first', () => {
     const far = fit(ad()).score;
     assert.ok(fit(ad({ country: 'EG' })).score > far && fit(ad({ country: 'EG' })).why.includes('near'));

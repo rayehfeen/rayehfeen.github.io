@@ -50,7 +50,7 @@ describe('the questions', () => {
 describe('the answers become a card and filters', () => {
   test('goals, places and money become filters; the rest is the card', () => {
     const { card, filters } = finish({ ...empty(), goals: ['masters', 'phd'], regions: ['europe'], money: 'full', card: { major: 'cs', level: 'graduate', papers: {}, languages: ['en'] } });
-    assert.deepEqual(filters, { ...EMPTY_FILTERS, kinds: ['masters', 'phd'], regions: ['europe'], money: 'full' });
+    assert.deepEqual(filters, { ...EMPTY_FILTERS, kinds: ['masters', 'phd'], regions: ['europe'], wish: 'full' });
     assert.equal(card.major, 'cs');
     assert.deepEqual(card.papers, { letters: 0 });
   });
@@ -63,7 +63,7 @@ describe('the answers become a card and filters', () => {
     assert.equal(card.graduated, '2026-07');
   });
   test('coming back to the questions starts from the saved answers', () => {
-    const d = draftFrom({ card: { major: 'cs', level: 'bachelor', year: 2 }, filters: { ...EMPTY_FILTERS, kinds: ['phd'], regions: ['asia'], money: 'some' } });
+    const d = draftFrom({ card: { major: 'cs', level: 'bachelor', year: 2 }, filters: { ...EMPTY_FILTERS, kinds: ['phd'], regions: ['asia'], wish: 'some' } });
     assert.deepEqual([d.goals, d.regions, d.money, d.card.year], [['phd'], ['asia'], 'some', 2]);
     assert.deepEqual(draftFrom({ card: { major: 'cs' }, filters: { ...EMPTY_FILTERS } }).goals, [...KINDS]);
   });
@@ -86,13 +86,13 @@ describe('nothing is suggested before asking', () => {
     assert.equal(s.length, 4);
     assert.ok(s.every((r) => r.programme.kind === 'masters' && r.verdict !== 'no'));
   });
-  test('the live count follows every answer, places and money too', () => {
+  test('the live count follows every answer, and who pays hides nothing', () => {
     const count = (d) => stillPossible(programmes, d, TODAY).length;
     const all = { ...empty(), goals: [...KINDS], card: { level: 'graduate', major: 'cs' } };
     assert.equal(count(empty()), programmes.filter((p) => KINDS.includes(p.kind) && !judge(p, null, {}, TODAY).gone).length, 'before the first answer only the closed ones are out');
     assert.ok(count({ ...all, goals: ['fellowship'] }) < count(all));
     assert.ok(count({ ...all, regions: ['asia'] }) < count(all));
-    assert.ok(count({ ...all, money: 'full' }) < count(all));
+    assert.equal(count({ ...all, money: 'full' }), count(all));
   });
 });
 

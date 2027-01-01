@@ -38,10 +38,12 @@ describe('reminders in the phone app', () => {
     globalThis.StationPhone = helper();
     await shareWithWorker({ ...state, card: { gpa: 3 } }, [programme]);
     const [[, items]] = calls;
-    assert.deepEqual(Object.keys(items[0]).sort(), ['id', 'time', 'title', 'words']);
+    assert.deepEqual(Object.keys(items[0]).sort(), ['day', 'id', 'time', 'title', 'words']);
     assert.equal(items[0].time, Date.parse(programme.deadline));
+    assert.equal(items[0].day * 86400e3, Date.parse('2027-01-15'));
     assert.equal(items[0].title, 'Geneva');
-    assert.deepEqual(Object.keys(items[0].words).map(Number), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+    assert.equal(items[0].words[0], 'Last day today');
+    assert.deepEqual(Object.keys(items[0].words).map(Number), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
   });
   test('the page does not remind a second time, and wiping clears the phone too', async () => {
     globalThis.StationPhone = helper();

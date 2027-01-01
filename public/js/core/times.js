@@ -16,10 +16,9 @@ const byDay = (a, b) => at(a) - at(b);
 const running = (r) => !r.gone && !r.notOpenYet && r.verdict !== 'no';
 const dated = (results, now) => results.filter((r) => running(r) && timeLeft(r.programme, now));
 
-/** The next one out that this student can catch as things stand, then the next one that still has a question, then the first one to open. */
+/** The next one out that is not closed to this student, even when it still has a question: a day that passes does not wait for the answer. Then the first one to open. */
 export function nextOut(results, now = new Date()) {
-  const list = dated(results, now).sort(byDay);
-  return list.find((r) => r.verdict !== 'ask') ?? list[0] ?? results.filter((r) => r.notOpenYet && r.verdict !== 'no').sort(ORDER.soon)[0] ?? null;
+  return dated(results, now).sort(byDay)[0] ?? results.filter((r) => r.notOpenYet && r.verdict !== 'no').sort(ORDER.soon)[0] ?? null;
 }
 
 export const leavingWithin = (results, days, now = new Date()) => dated(results, now).filter((r) => daysLeft(r.programme.deadline, now) <= days);

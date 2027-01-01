@@ -81,6 +81,25 @@ function asked(item, card, today) {
 export const asks = (item) => [item.need, item.last && 'last', item.grad && 'grad', item.pay === false && 'unpaid', item.fee && 'fee', item.ages && 'ages'].filter(Boolean);
 
 /** @returns { score, why, care, visa } or null when the ad itself rules the student out */
+/** "Engineering" is many jobs. A title that names one is for that one first. */
+const BRANCH = [
+  [['architecture'], /(?<!\b(?:computer|software|data|cloud|system|systems|solution|solutions|network|enterprise)\s)\barchitect(ure|ural)?\b/i],
+  [['civil-eng'], /\bcivil(?!\s+(affairs|liberties|service|society|rights))\b|\b(roadway|structural|geotechnical|construction)\b/i],
+  [['mechanical-eng'], /\b(mechanical|mechatronics?|automotive|aerospace)\b/i],
+  [['electrical-eng', 'computer-eng'], /\b(electrical|electronics?|silicon|hardware|embedded)\b/i],
+  [['computer-eng'], /\bsoftware\b/i],
+  [['chemical-eng', 'materials-eng'], /\b(chemical|process engineer\w*)\b/i],
+  [['materials-eng'], /\b(materials|metallurg\w*)\b/i],
+  [['industrial-eng', 'mechanical-eng'], /\b(manufacturing|industrial)\b/i],
+  [['biomedical-eng'], /\bbiomedical\b/i],
+];
+const ENGINEERS = new Set(BRANCH.flatMap(([ids]) => ids));
+/** 1 the student's own branch, -1 another one, 0 none named. */
+function branchOf(title, major) {
+  if (!ENGINEERS.has(major)) return 0;
+  const named = BRANCH.filter(([, words]) => words.test(title));
+  return !named.length ? 0 : named.some(([ids]) => ids.includes(major)) ? 1 : -1;
+}
 export function fitOf(item, { card, filters, today = new Date() }) {
   if (!card) return null;
   const why = [];
@@ -100,7 +119,8 @@ export function fitOf(item, { card, filters, today = new Date() }) {
 
   const mine = fieldsFor(card.major);
   const at = mine.findIndex((x) => item.fields?.includes(x));
-  if (at >= 0) { score += at ? 3 : 5; why.push('field'); }
+  const branch = at >= 0 ? branchOf(item.title, card.major) : 0;
+  if (at >= 0) { score += (at ? 3 : 5) + branch * 3; why.push(branch < 0 ? 'branch' : 'field'); }
   // Another field is not for this student. No field at all suits everyone only when it is not a job at a desk somewhere.
   else if (mine.length && (item.fields?.length || !WIDE.includes(item.kind))) return null;
   else if (!item.fields?.length) why.push('every');
@@ -152,14 +172,21 @@ export function arrivals(items, { card, filters, today = new Date(), all = false
 
 const cost = (r) => (r.verdict === 'on' ? 0 : r.missing.length) + r.rules.filter((x) => ['ask', 'card'].includes(x.state)).length;
 const when = (r) => (r.programme.deadline ? Date.parse(r.programme.deadline) : Infinity);
+/** An ad worth a place among the first three: in the student's own field, for their passport or near home, or open to every subject in so many words. */
+const EVERY = /\b(all|any) (majors?|fields?|subjects?|disciplines?|programm?es?|courses?)\b|\bgovernment\b|\bfully.funded scholarships?\b/i;
+const meant = ({ item, fits }, pupil) => pupil || !fits || fits.why.some((k) => ['field', 'yours', 'near'].includes(k)) || EVERY.test(item.title);
 /** Three rides to start with: the least work, the best paid from another line, and something that just came in. */
-export function picks(results, fresh) {
-  const wait = (r) => (r.notOpenYet ? 1 : 0);
+const WOMEN = /\b(women|woman|girls?|female|females)\b/i;
+export function picks(results, fresh, pupil = false, today = new Date(), her = false) {
+  const news = fresh.find((x) => meant(x, pupil) && (her || !WOMEN.test(x.item.title)));
+  // A paper takes days to get, so a ride that leaves this week with papers still missing goes behind those that can be caught.
+  const late = (r) => r.verdict !== 'on' && r.missing.length > 0 && when(r) - today < 7 * 864e5;
+  const wait = (r) => (r.notOpenYet ? 1 : late(r) ? 2 : 0);
   const line = [...results].sort((a, b) => wait(a) - wait(b) || cost(a) - cost(b) || yours(b) - yours(a) || (when(a) === when(b) ? 0 : when(a) - when(b)));
   const easy = line[0];
   const paid = line.filter((r) => r !== easy && money(r.programme) === 'full');
   const dream = paid.find((r) => r.programme.kind !== easy.programme.kind) ?? paid[0];
-  return [easy && { why: 'easy', result: easy }, dream && { why: 'dream', result: dream }, fresh[0] && { why: 'new', ...fresh[0] }].filter(Boolean);
+  return [easy && { why: 'easy', result: easy }, dream && { why: 'dream', result: dream }, news && { why: 'new', ...news }].filter(Boolean);
 }
 
 const WHAT = { internship: 'internship', research: 'undergraduate research internship', masters: "master's scholarship", fellowship: 'fellowship for students', volunteer: 'volunteer', bachelor: "bachelor's scholarship for international students", exchange: 'exchange programme for students', course: 'free online course', contest: 'competition for students' };

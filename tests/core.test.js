@@ -103,7 +103,7 @@ describe('reminders', () => {
     assert.deepEqual(dueReminders(items, ['a:7'], TODAY), []);
   });
   test('never fire after the deadline', () => assert.deepEqual(dueReminders([{ id: 'x', at: '2026-12-24T00:00:00Z' }], [], TODAY), []));
-  test('days left counts part days up', () => assert.equal(daysLeft('2026-12-26T01:00:00+02:00', TODAY), 1));
+  test('a deadline just after midnight is a day away', () => assert.equal(daysLeft('2026-12-26T01:00:00+02:00', TODAY), 1));
 });
 
 describe('ready letters', () => {

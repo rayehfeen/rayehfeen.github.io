@@ -40,7 +40,8 @@ export const manyPapers = (n, lang) => (lang === 'en' ? `${n} ${n === 1 ? 'docum
 const SPANS = { days: ['day', 'يوم', 'يومين', 'أيام', 'يوم'], hours: ['hour', 'ساعة', 'ساعتين', 'ساعات', 'ساعة'], minutes: ['minute', 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة'] };
 const span = (n, of, lang) => { const [en, one, two, few, many] = SPANS[of]; return lang === 'en' ? `${n} ${en}${n === 1 ? '' : 's'}` : n === 1 ? one : n === 2 ? two : `${num(n, 'ar')} ${n <= 10 ? few : many}`; };
 const remains = (words, lang) => (lang === 'en' ? `${words} left` : `فاضل ${words}`);
-export const manyDays = (n, lang) => remains(span(n, 'days', lang), lang);
+const TODAY = ['النهارده آخر يوم', 'Last day today'];
+export const manyDays = (n, lang) => (n === 0 ? TODAY[lang === 'en' ? 1 : 0] : remains(span(n, 'days', lang), lang));
 /** A countdown in words, without the parts that are zero: four days, seven hours and twelve minutes. */
 export function countWords(left, lang) {
   const parts = Object.keys(SPANS).filter((k) => left[k]).map((k) => span(left[k], k, lang));
@@ -52,8 +53,8 @@ export function leftWords(p, lang, now = new Date()) {
   const left = timeLeft(p, now);
   if (!left) return '';
   const days = daysLeft(p.deadline, now);
-  if (p.noHour && days <= 2) return (safeDay(p.deadline) === dayHere(now) ? ['النهارده آخر يوم', 'Last day today'] : ['بكرة آخر يوم', 'Last day tomorrow'])[lang === 'en' ? 1 : 0];
-  if (p.noHour || left.days) return manyDays(days, lang);
+  if (p.noHour && days <= 1) return (safeDay(p.deadline) === dayHere(now) ? TODAY : ['بكرة آخر يوم', 'Last day tomorrow'])[lang === 'en' ? 1 : 0];
+  if (p.noHour || left.days) return manyDays(Math.max(1, days), lang);
   return remains(left.hours ? span(left.hours, 'hours', lang) : countWords(left, lang), lang);
 }
 
@@ -230,7 +231,7 @@ export function reason(res, card, lang, her) {
   if (state === 'ask') return ar ? `صفحتهم مش واضحة في ${FIELD[rule.kind]?.[0] ?? 'شرط'}` : `Their page isn't clear about ${FIELD[rule.kind]?.[1] ?? 'one rule'}`;
   const line = ruleLine(first, card, lang, her);
   if (rule.kind === 'major') return ar ? `مش لتخصص ${MAJORS.get(card.major)[lang]}` : `Not open to ${midSentence(MAJORS.get(card.major)[lang])} students`;
-  if (first.back) return ar ? `لازم ${line.what}، ${line.says}` : `Needs ${line.what}. ${line.says}`;
+  if (first.back) return ar ? `لازم ${line.what}، ${line.says}` : `Not yet: ${midSentence(line.what)}. ${line.says}`;
   return ar ? `لازم ${line.what}` : `Needs: ${line.what}`;
 }
 const FIELD = {
@@ -248,7 +249,7 @@ export function words(lang, her) {
     other: 'English', back: 'رجوع', station: 'الموقف', trips: 'تقديماتي', help: 'الإيميلات والخطوات', toRide: 'ارجع للرحلة', card: 'الكارنيه', check: 'لجنة الورق',
     noCard: g('املا الكارنيه، ونقولك تركب إيه.', 'املي الكارنيه، ونقولك تركبي إيه.'), noCardBtn: g('املا الكارنيه', 'املي الكارنيه'),
     ready: (n) => (n === 1 ? 'فرصة واحدة جاهزة' : n === 2 ? 'فرصتين جاهزين' : `${num(n, 'ar')} ${n <= 10 ? 'فرص' : 'فرصة'} جاهزة`), needPapers: (n) => (n === 1 ? 'واحدة ناقصها ورق' : n === 2 ? 'اتنين ناقصهم ورق' : `${num(n, 'ar')} ناقصهم ورق`),
-    toAsk: (n) => (n === 1 ? 'واحدة محتاجة سؤال' : n === 2 ? 'اتنين محتاجين سؤال' : `${num(n, 'ar')} محتاجين سؤال`), noneNow: 'مفيش حاجة على خطّك دلوقتي. بص على الأسباب تحت.',
+    toAsk: (n) => (n === 1 ? g('واحدة اسأل عنها الأول', 'واحدة اسألي عنها الأول') : n === 2 ? g('اتنين اسأل عنهم الأول', 'اتنين اسألي عنهم الأول') : `${num(n, 'ar')} ${g('اسأل عنهم الأول', 'اسألي عنهم الأول')}`), noneNow: 'مفيش حاجة على خطّك دلوقتي. بص على الأسباب تحت.',
     gone: 'طلعت خلاص',
     rules: 'الشروط', papers: 'ورقك', have: 'معايا', missing: 'ناقص', later: 'بعدين', optional: 'اختياري', noPapers: 'صفحتهم مش طالبة ورق دلوقتي.', unlisted: 'صفحتهم مش كاتبة الورق المطلوب. شوفه في استمارة التقديم.',
     stamp: { on: 'ورقك كامل', papers: 'ورقك ناقص', ask: g('اسأل الأول', 'اسألي الأول'), no: 'مش خطّك' },

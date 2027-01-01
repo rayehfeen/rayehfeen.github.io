@@ -132,5 +132,6 @@ export function card(c) {
       <section class="panelbox"><h2>${t.copy}</h2><p>${c.w.copyNote}</p><button class="btn line" data-do="copy-card" data-key="copy-card">${c.w.saveCopy}</button>${restore(c)}</section>
       <section class="panelbox"><h2>${t.look}</h2>${voice}<div class="chips"><button class="chip" data-do="look" data-key="look2" aria-pressed="${String(c.night)}">${icon(c.night ? 'moon' : 'sun', 20)}${c.t.station.look}</button><button class="chip" data-do="lang" data-key="lang2" lang="${c.lang === 'ar' ? 'en' : 'ar'}">${c.w.other}</button></div>${c.canInstall && html`<button class="btn sign" data-do="install">${c.w.installMe}</button>`}</section>
       <section class="panelbox"><h2>${t.wipe}</h2>${c.wiping ? html`<div class="warn"><p>${c.w.wipeSure}</p><div class="pair"><button class="btn" data-do="wipe-yes">${c.w.wipeYes}</button><button class="btn line" data-do="wipe-no" data-key="wipe-no">${c.w.cancel}</button></div></div>` : html`<p>${t.wipeP}</p><button class="textbtn" data-do="wipe" data-key="wipe">${c.w.wipe}</button>`}</section>
+      <p class="behind"><a href="../${c.lang === 'en' ? 'en/' : ''}about/" data-key="about">${t.who}</a><a href="../${c.lang === 'en' ? 'en/' : ''}privacy/" data-key="privacy">${t.privacy}</a></p>
     </div></div>`;
 }

@@ -10,7 +10,7 @@ Only the owner of the site can do it, with their own Google account.
 4. Firestore → **Rules** → delete what is there, paste all of `cafe/firestore.rules`, and Publish.
 5. Project settings (the gear) → Your apps → the web icon `</>` → register an app. Copy `apiKey`, `authDomain`, `projectId` and `appId` into `firebase` in `public/js/settings.js`, and add `with: ['google']`.
    These four are public by design. What protects the café is the rules of step 4.
-6. `npm run build`, `npm test`, and put it online.
+6. In the same file set `cafeOpen: true`, so the café gets its place among the main buttons. Then `npm run build`, `npm test`, and put it online.
 7. Open the café on the site and sign in. In the console, under Authentication → Users, copy your **User UID**. In Firestore, start a collection called `owners`, with a document whose ID is that UID (one field is needed, such as `name`).
    Next time you open the café, the owner's desk is there: posts waiting to be read, and the button that opens the café.
 
